@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Robust.Client.Graphics;
+using Robust.Shared.Analyzers;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input;
@@ -15,7 +16,8 @@ namespace Content.Client._Inferus.Treatment;
 /// It owns the hand every minigame shares. Right-click leaves the minigame. I really need to make it so pressing any key does the same.
 /// All positions are in UI units.
 /// </summary>
-public class ViewportMinigameControl : Control
+[Virtual]
+public partial class ViewportMinigameControl : Control
 {
     /// <summary>Draws a thin red outline around the viewport area, to check it is where it should be</summary>
     private const bool ShowBounds = false;
@@ -60,6 +62,18 @@ public class ViewportMinigameControl : Control
     private float _alertness = 1f;
     private Vector2 _lastAnchor;
     private float _anchorBlend;
+    private float _fade;
+    private bool _closing;
+    private bool _removalQueued;
+
+    /// <summary>The color the viewport is darkened with while the minigame is up</summary>
+    public Color DimColor { get; set; } = Color.Black;
+
+    /// <summary>How dark the viewport gets at most, from 0 to 1</summary>
+    public float DimAmount { get; set; } = 0.45f;
+
+    /// <summary>How long the darkening takes to fade in and out, in seconds</summary>
+    public float FadeSeconds { get; set; } = 0.25f;
 
     protected ViewportMinigameControl()
     {
@@ -93,6 +107,17 @@ public class ViewportMinigameControl : Control
     {
         LayoutContainer.SetPosition(control, center - new Vector2(diameter / 2f));
         control.SetSize = new Vector2(diameter);
+    }
+
+    /// <summary>
+    /// Fades the minigame out and then removes it
+    /// </summary>
+    public void FadeOut()
+    {
+        _closing = true;
+        MouseFilter = MouseFilterMode.Ignore;
+        Pressing = false;
+        HandAnchor = null;
     }
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)
@@ -136,6 +161,19 @@ public class ViewportMinigameControl : Control
         base.FrameUpdate(args);
 
         FitToViewport();
+
+        _fade = Math.Clamp(_fade + (_closing ? -1f : 1f) * args.DeltaSeconds / MathF.Max(0.01f, FadeSeconds), 0f, 1f);
+        if (_closing && _fade <= 0f)
+        {
+            // Removing a control while the UI is still going through its children breaks that loop, so it is done a moment later
+            if (!_removalQueued)
+            {
+                _removalQueued = true;
+                Robust.Shared.Timing.Timer.Spawn(0, Orphan);
+            }
+
+            return;
+        }
         ViewportSize = Size;
         Center = Size / 2f;
 
@@ -186,6 +224,10 @@ public class ViewportMinigameControl : Control
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
+
+        // Smoothstep, so the darkening eases in and out. The children are drawn after this, so everything else stays bright
+        var eased = _fade * _fade * (3f - 2f * _fade);
+        handle.DrawRect(new UIBox2(0f, 0f, PixelWidth, PixelHeight), DimColor.WithAlpha(DimAmount * eased));
 
         if (ShowBounds)
             handle.DrawRect(new UIBox2(0f, 0f, PixelWidth - 1f, PixelHeight - 1f), Color.Red.WithAlpha(0.6f), false);

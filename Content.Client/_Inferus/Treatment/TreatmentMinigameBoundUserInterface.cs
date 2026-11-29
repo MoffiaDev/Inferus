@@ -33,6 +33,7 @@ public sealed class TreatmentMinigameBoundUserInterface(EntityUid owner, Enum ui
             _control?.SetPain(minigame.Pain);
             _control?.SetAlertness(minigame.Alertness);
             _control?.SetLimbScale(minigame.LimbScale);
+            _control?.SetStack(minigame.StackCount);
         }
     }
 
@@ -43,7 +44,7 @@ public sealed class TreatmentMinigameBoundUserInterface(EntityUid owner, Enum ui
         if (!disposing)
             return;
 
-        _control?.Orphan();
+        _control?.FadeOut();
         _control = null;
     }
 }

@@ -26,6 +26,19 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
     private bool _inBand;
     private bool _grabbed;
     private float _limbScale = 1f;
+    private float _shown = -MathF.PI / 2f;
+    private float _stack = 1f;
+    private float _stackShown = 1f;
+    private bool _stackSet;
+
+    /// <summary>How quickly the gauze catches up with the hand</summary>
+    public float FollowRate { get; set; } = 14f;
+
+    /// <summary>The size the gauze disc shrinks to when the stack is almost gone, as a fraction of its full size</summary>
+    public float MinGauzeScale { get; set; } = 0.35f;
+
+    /// <summary>How thick the limb outline gets once the whole stack is used, as a fraction of the limb radius.</summary>
+    public float MaxOutlineFraction { get; set; } = 0.25f;
 
     public GauzeMinigameControl()
     {
@@ -38,11 +51,32 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
         _limbScale = Math.Clamp(scale, 0.4f, 1.6f);
     }
 
+    /// <summary>How much of the gauze stack is left, from 0 to 1</summary>
+    public void SetStack(int count)
+    {
+        if (!_stackSet)
+        {
+            _stackStart = Math.Max(count, 1);
+            _stackSet = true;
+            _stackShown = count;
+        }
+
+        _stack = count;
+    }
+
+    private int _stackStart = 1;
+
+    /// <summary>The stack size that gets the full sized gauze disc. Smaller stacks get a proportionally smaller disc.</summary>
+    public float FullStackCount { get; set; } = 10f;
+
+    /// <summary>How much thickness each applied sheet adds to the outline, as a fraction of the limb radius.</summary>
+    public float ThicknessPerSheet { get; set; } = 0.018f;
+
     protected override MinigameHand HandControl => Hand;
 
     private Vector2 GauzePosition()
     {
-        return Center + new Vector2(MathF.Cos(_angle), MathF.Sin(_angle)) * _orbit;
+        return Center + new Vector2(MathF.Cos(_shown), MathF.Sin(_shown)) * _orbit;
     }
 
     protected override void OnPressed()
@@ -64,20 +98,32 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
 
     protected override void UpdateMinigame(float dt)
     {
+        // The gauze eases towards the hand, the short way round the ring, and does not depend on the frame rate
+        var around = _angle - _shown;
+        while (around > MathF.PI)
+            around -= MathF.Tau;
+        while (around < -MathF.PI)
+            around += MathF.Tau;
+
+        _shown += around * (1f - MathF.Exp(-FollowRate * dt));
+        _stackShown += (_stack - _stackShown) * (1f - MathF.Exp(-6f * dt));
         // The gauze sits outside the ring, so the ring is kept small enough for both to fit in the viewport.
         var shortSide = MathF.Min(ViewportSize.X, ViewportSize.Y);
         _ring = MathF.Min(MathF.Max(shortSide * 0.18f * _limbScale, 50f), MathF.Min(320f, shortSide * 0.25f));
-        _gauze = _ring * 0.45f;
-        _orbit = _ring + _gauze;
+        // The outline grows outwards, and the gauze shrinks and sits against the outer edge of it.
+        var fullGauze = _ring * 0.45f;
+        _gauze = fullGauze * Math.Clamp(_stackShown / MathF.Max(1f, FullStackCount), MinGauzeScale, 1f);
+        var thickness = 1f + MathF.Min(_ring * MaxOutlineFraction, _ring * ThicknessPerSheet * MathF.Max(0f, _stackStart - _stackShown));
+        _orbit = _ring + thickness + _gauze;
 
         if (_grabbed)
             Track();
         else
             HandAnchor = null;
 
-        Place(Limb, Center, _ring * 2f);
-        Place(Orbit, Center, _orbit * 2f);
-        Place(Progress, Center, _ring * 2f);
+                Place(Limb, Center, (_ring + thickness) * 2f);
+        Limb.OutlineThickness = thickness;        Place(Orbit, Center, _orbit * 2f);
+        Place(Progress, Center, (_ring + thickness) * 2f);
         Place(Gauze, GauzePosition(), _gauze * 2f);
 
         Progress.StartAngle = _lapStart;

@@ -12,7 +12,7 @@ public enum TreatmentMinigameUiKey : byte
 /// Shake is how far the hand drifts from the cursor, in pixels, the server sends it again while the user is in pain
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class TreatmentMinigameState(float shake, float pain, float alertness, float limbScale) : BoundUserInterfaceState
+public sealed class TreatmentMinigameState(float shake, float pain, float alertness, float limbScale, int stackCount = 1) : BoundUserInterfaceState
 {
     public readonly float Shake = shake;
 
@@ -22,8 +22,11 @@ public sealed class TreatmentMinigameState(float shake, float pain, float alertn
     /// <summary>How awake the user is, 1 is normal and 0 is about to pass out</summary>
     public readonly float Alertness = alertness;
 
-    /// <summary>How big the limb being treated is, 1 is normal. Bigger limbs get a bigger ring and take longer.</summary>
+    /// <summary>How big the limb being treated is, 1 is normal</summary>
     public readonly float LimbScale = limbScale;
+
+    /// <summary>How many sheets are left in the gauze stack</summary>
+    public readonly int StackCount = stackCount;
 }
 
 /// <summary>

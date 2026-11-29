@@ -59,7 +59,7 @@ public sealed partial class HealingSystem
                 continue;
 
             game.NextRefresh = _timing.CurTime + TimeSpan.FromSeconds(1);
-            _ui.SetUiState(uid, TreatmentMinigameUiKey.Key, BuildMinigameState(game, user));
+            _ui.SetUiState(uid, TreatmentMinigameUiKey.Key, BuildMinigameState(uid, game, user));
         }
     }
 
@@ -86,7 +86,7 @@ public sealed partial class HealingSystem
         return TryComp<ConsciousnessComponent>(user, out var consciousness) && consciousness.Unconscious;
     }
 
-    private TreatmentMinigameState BuildMinigameState(TreatmentMinigameComponent game, EntityUid user)
+    private TreatmentMinigameState BuildMinigameState(EntityUid item, TreatmentMinigameComponent game, EntityUid user)
     {
         var painRatio = 0f;
         if (TryComp<PainComponent>(user, out var pain) && pain.MaxPain > 0f)
@@ -112,8 +112,10 @@ public sealed partial class HealingSystem
         if (TryComp<TargetingComponent>(user, out var targeting))
             limbScale = GetLimbScale(targeting.Target);
 
+        var stackCount = TryComp<StackComponent>(item, out var stack) ? stack.Count : 1;
+
         // The hand goes red with whichever of pain and shock is worse
-        return new TreatmentMinigameState(shake, Math.Max(painRatio, shockRatio), alertness, limbScale);
+        return new TreatmentMinigameState(shake, Math.Max(painRatio, shockRatio), alertness, limbScale, stackCount);
     }
 
     private bool TryStartTreatmentMinigame(Entity<HealingComponent> healing, EntityUid target, EntityUid user)
@@ -132,7 +134,7 @@ public sealed partial class HealingSystem
         game.LastLap = _timing.CurTime;
         game.NextRefresh = _timing.CurTime + TimeSpan.FromSeconds(1);
 
-        _ui.SetUiState(healing.Owner, TreatmentMinigameUiKey.Key, BuildMinigameState(game, user));
+        _ui.SetUiState(healing.Owner, TreatmentMinigameUiKey.Key, BuildMinigameState(healing.Owner, game, user));
         _ui.TryOpenUi(healing.Owner, TreatmentMinigameUiKey.Key, user);
         return true;
     }
@@ -178,6 +180,8 @@ public sealed partial class HealingSystem
 
         if (done && !last)
             CloseMinigame(ent, user);
+        else if (!done)
+            _ui.SetUiState(ent.Owner, TreatmentMinigameUiKey.Key, BuildMinigameState(ent.Owner, ent.Comp, user));
     }
 
     private void ApplyMinigameHeal(Entity<HealingComponent> healing, Entity<DamageableComponent> target, EntityUid user)
