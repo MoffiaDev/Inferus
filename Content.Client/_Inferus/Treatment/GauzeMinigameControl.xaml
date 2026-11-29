@@ -1,0 +1,19 @@
+<local:ViewportMinigameControl xmlns="https://spacestation14.io"
+                               xmlns:local="clr-namespace:Content.Client._Inferus.Treatment">
+    <!-- everything inside Field is placed by the code behind -->
+    <LayoutContainer Name="Field" MouseFilter="Ignore">
+        <local:CircleControl Name="Limb" FillColor="#BF736659" OutlineColor="#FFFFFFFF" />
+        <local:CircleControl Name="Orbit" OutlineColor="#FFFFFF1F" />
+        <local:ArcControl Name="Progress" ArcColor="#7CFC7CFF" />
+        <local:CircleControl Name="Gauze" FillColor="#CFCFCFFF" />
+        <local:MinigameHand Name="Hand" />
+    </LayoutContainer>
+    <local:OutlinedLabel Name="HintLabel"
+                         Text="{Loc 'treatment-gauze-hint'}"
+                         OutlineColor="#333333cb"
+                         FontSize="22"
+                         OutlineSize="2"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Top"
+                         Margin="0 70 0 0" />
+</local:ViewportMinigameControl>

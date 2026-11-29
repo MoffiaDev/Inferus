@@ -319,6 +319,11 @@
   - type: Stack
     stackType: Gauze
     count: 10
+  - type: TreatmentMinigame # Inferus
+  - type: UserInterface # Inferus
+    interfaces:
+      enum.TreatmentMinigameUiKey.Key:
+        type: TreatmentMinigameBoundUserInterface
   - type: StackPrice
     price: 10
 

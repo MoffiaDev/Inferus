@@ -40,6 +40,7 @@ public sealed partial class HealingSystem : EntitySystem
         SubscribeLocalEvent<HealingComponent, UseInHandEvent>(OnHealingUse);
         SubscribeLocalEvent<HealingComponent, AfterInteractEvent>(OnHealingAfterInteract);
         SubscribeLocalEvent<DamageableComponent, HealingDoAfterEvent>(OnDoAfter);
+        InitializeMinigame(); // Inferus
     }
 
     private void OnDoAfter(Entity<DamageableComponent> target, ref HealingDoAfterEvent args)
@@ -208,6 +209,9 @@ public sealed partial class HealingSystem : EntitySystem
             _popupSystem.PopupEntity(Loc.GetString("medical-item-cant-use", ("item", healing.Owner)), healing, user);
             return false;
         }
+
+        if (TryStartTreatmentMinigame(healing, target.Owner, user)) // Inferus
+            return true;
 
         _audio.PlayPredicted(healing.Comp.HealingBeginSound, healing, user);
 
