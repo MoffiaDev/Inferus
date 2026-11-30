@@ -143,7 +143,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
 
     private void OnNameSetMode(Entity<NameFilterComponent> ent, ref NameFilterSetModeMessage args)
     {
-        if (ent.Comp.Mode == args.Mode)
+        if (ent.Comp.Mode == args.Mode || !Enum.IsDefined(args.Mode)) // Inferus - reject unknown modes from the client
             return;
 
         ent.Comp.Mode = args.Mode;
@@ -173,7 +173,8 @@ public sealed partial class AutomationFilterSystem : EntitySystem
             NameFilterMode.Contain => name.Contains(check),
             NameFilterMode.Start => name.StartsWith(check),
             NameFilterMode.End => name.EndsWith(check),
-            NameFilterMode.Match => name == check
+            NameFilterMode.Match => name == check,
+            _ => false // Inferus - unknown modes never match
         };
         // entity names usually don't change except for the end including a label
         args.CouldAllow = ent.Comp.Mode switch
@@ -254,7 +255,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         Dirty(ent);
 
         var msg = Loc.GetString("logic-gate-cycle", ("gate", ent.Comp.Gate.ToString().ToUpper()));
-        _popup.PopupClient(msg, ent, args.User);
+        _popup.PopupEntity(msg, ent, args.User);
     }
 
     private void OnCombinedExamined(Entity<CombinedFilterComponent> ent, ref ExaminedEvent args)
@@ -276,7 +277,8 @@ public sealed partial class AutomationFilterSystem : EntitySystem
             LogicGate.Xor => a != b,
             LogicGate.Nor => !(a || b),
             LogicGate.Nand => !(a && b),
-            LogicGate.Xnor => a == b
+            LogicGate.Xnor => a == b,
+            _ => false // Inferus - unknown gates never allow
         };
         args.CouldAllow = couldAllowA || couldAllowB; // if any subfilter could allow it, this could allow it too
     }
@@ -293,7 +295,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
     private void OnPressureSetMin(Entity<PressureFilterComponent> ent, ref PressureFilterSetMinMessage args)
     {
         var min = args.Min;
-        if (min == ent.Comp.Min || min > ent.Comp.Max || min < 0f)
+        if (!float.IsFinite(min) || min == ent.Comp.Min || min > ent.Comp.Max || min < 0f) // Inferus - reject NaN from the client
             return;
 
         ent.Comp.Min = min;
@@ -303,7 +305,7 @@ public sealed partial class AutomationFilterSystem : EntitySystem
     private void OnPressureSetMax(Entity<PressureFilterComponent> ent, ref PressureFilterSetMaxMessage args)
     {
         var max = args.Max;
-        if (max == ent.Comp.Max || max < ent.Comp.Min)
+        if (!float.IsFinite(max) || max == ent.Comp.Max || max < ent.Comp.Min) // Inferus - reject NaN from the client
             return;
 
         ent.Comp.Max = max;

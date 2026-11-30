@@ -135,19 +135,19 @@ public sealed partial class LimbBleedingSystem : EntitySystem
 
         if (GetTourniquetLimb(targeting.Target) is not { } category)
         {
-            _popup.PopupClient(Loc.GetString("shitmed-tourniquet-bad-target"), target, user);
+            _popup.PopupEntity(Loc.GetString("shitmed-tourniquet-bad-target"), target, user);
             return true;
         }
 
         if (FindLimb(target, category) is not { } limb)
         {
-            _popup.PopupClient(Loc.GetString("shitmed-tourniquet-no-limb"), target, user);
+            _popup.PopupEntity(Loc.GetString("shitmed-tourniquet-no-limb"), target, user);
             return true;
         }
 
         if (HasComp<TourniquetedComponent>(limb))
         {
-            _popup.PopupClient(Loc.GetString("shitmed-tourniquet-already", ("limb", Name(limb))), target, user);
+            _popup.PopupEntity(Loc.GetString("shitmed-tourniquet-already", ("limb", Name(limb))), target, user);
             return true;
         }
 

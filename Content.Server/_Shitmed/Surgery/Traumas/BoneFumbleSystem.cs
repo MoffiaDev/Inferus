@@ -19,7 +19,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Shitmed.Surgery.Traumas;
 
-public sealed class BoneFumbleSystem : EntitySystem
+public sealed partial class BoneFumbleSystem : EntitySystem
 {
     private static readonly SoundPathSpecifier FumbleSound = new("/Audio/Effects/slip.ogg");
 

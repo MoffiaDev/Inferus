@@ -1,0 +1,52 @@
+<local:ViewportMinigameControl xmlns="https://spacestation14.io"
+                               xmlns:local="clr-namespace:Content.Client._Inferus.Treatment"
+                               DimAmount="0.45"
+                               FadeSeconds="0.25"
+                               DimColor="#000000">
+    <!-- everything inside Field is placed by the code behind, the burns are added in front of Hand by the code -->
+    <LayoutContainer Name="Field" MouseFilter="Ignore">
+        <!-- never shown, the burns copy their colours: a fresh burn with its rim, and a burn covered in ointment -->
+        <local:CircleControl Name="BurnStyle" Visible="False" FillColor="#B0401ADD" OutlineColor="#5A1A0EDD" />
+        <local:CircleControl Name="SalveStyle" Visible="False" FillColor="#F2ECDCE6" />
+        <local:CircleControl Name="Limb" FillColor="#BF736659" OutlineColor="#FFFFFFFF" OutlineThickness="3" />
+        <local:ArcControl Name="Progress" ArcColor="#F2ECDCFF" />
+        <local:MinigameHand Name="Hand"
+                           FistOnPress="False"
+                           MaxOpacity="0.55"
+                           HandScale="2.5"
+                           FadeStart="0.15"
+                           BottomFade="160"
+                           SwayPivot="0.3"
+                           SwayPerSpeed="0.0007"
+                           MaxSway="0.1"
+                           SwayStiffness="38"
+                           SwayDamping="0.45" />
+    </LayoutContainer>
+    <BoxContainer Orientation="Vertical"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Top"
+                  Margin="0 60 0 0"
+                  SeparationOverride="4"
+                  MouseFilter="Ignore">
+        <local:OutlinedLabel Name="HintLabel"
+                             Text="{Loc 'treatment-ointment-hint'}"
+                             OutlineColor="#333333cb"
+                             FontSize="22"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+        <local:OutlinedLabel Name="ExitLabel"
+                             Text="{Loc 'treatment-minigame-exit-hint'}"
+                             OutlineColor="#333333cb"
+                             TextColor="#BBBBBB"
+                             FontSize="15"
+                             OutlineSize="1"
+                             HorizontalAlignment="Center" />
+    </BoxContainer>
+    <local:OutlinedLabel Name="StackLabel"
+                         OutlineColor="#333333cb"
+                         FontSize="18"
+                         OutlineSize="2"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Bottom"
+                         Margin="0 0 0 40" />
+</local:ViewportMinigameControl>

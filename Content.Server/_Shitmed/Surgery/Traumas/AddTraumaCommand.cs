@@ -15,7 +15,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Shitmed.Surgery.Traumas;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class AddTraumaCommand : IConsoleCommand
+public sealed partial class AddTraumaCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _proto = default!;

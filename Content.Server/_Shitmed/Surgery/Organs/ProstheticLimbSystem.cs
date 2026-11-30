@@ -21,7 +21,7 @@ public sealed partial class ProstheticLimbSystem : EntitySystem
         EntityUid? limb = null;
         foreach (var proto in ent.Comp.Organs)
         {
-            var organ = Spawn(proto, Transform(ent).Coordinates);
+            var organ = SpawnAtPosition(proto, Transform(ent).Coordinates);
             if (!_container.Insert(organ, container, force: true))
             {
                 Del(organ);

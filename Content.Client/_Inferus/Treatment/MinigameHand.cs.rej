@@ -1,0 +1,33 @@
+diff a/Content.Client/_Inferus/Treatment/MinigameHand.cs b/Content.Client/_Inferus/Treatment/MinigameHand.cs	(rejected hunks)
+@@ -129,15 +129,25 @@ public void Update(Vector2 palm, bool pressing, float pain, float deltaSeconds)
+
+         _time += deltaSeconds;
+
+-        // The speed is smoothed so the shake does not make the arm flicker
+         var speed = (palm - _lastPalm) / deltaSeconds;
+         _lastPalm = palm;
+-        _speed += (speed - _speed) * Math.Min(1f, deltaSeconds * 12f);
+
+-        // Moving right leans the arm so its end trails to the left, like it hangs off the hand.
+-        // While held down there is no sway, the arm settles back upright without swinging past it
+-        var target = pressing ? 0f : Math.Clamp(_speed.X * SwayPerSpeed, -MaxSway, MaxSway);
+-        var damping = 2f * (pressing ? 1f : SwayDamping) * MathF.Sqrt(SwayStiffness);
++        // Held down, the arm is steady. The sway drops out quickly and the speed is forgotten, so letting go does not jolt it
++        if (pressing)
++        {
++            _sway *= MathF.Exp(-30f * deltaSeconds);
++            _swayVelocity = 0f;
++            _speed = Vector2.Zero;
++            return;
++        }
++
++        // The speed is smoothed so the shake does not make the arm flicker
++        _speed += (speed - _speed) * (1f - MathF.Exp(-10f * deltaSeconds));
++
++        // The hand trails behind the way it moves, so moving left tips it right around the pivot.
++        // tanh eases into the limit instead of stopping dead against it
++        var target = -MaxSway * MathF.Tanh(_speed.X * SwayPerSpeed / MathF.Max(0.001f, MaxSway));
++        var damping = 2f * SwayDamping * MathF.Sqrt(SwayStiffness);
+         var steps = Math.Max(1, (int) MathF.Ceiling(deltaSeconds / 0.008f));
+         var step = deltaSeconds / steps;
+         for (var i = 0; i < steps; i++)

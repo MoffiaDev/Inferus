@@ -46,8 +46,6 @@ public sealed partial class WoundSystem : EntitySystem
     [Dependency] private EntityQuery<WoundComponent> _woundQuery = default!;
     [Dependency] private EntityQuery<DamageableComponent> _damageableQuery = default!;
 
-    private readonly Dictionary<string, DamageGroupPrototype> _damageTypeToGroup = new();
-
     // Inferus - whether a damage type has a wound prototype, so the lookup does not run (and log) on every hit
     private readonly Dictionary<string, bool> _validWoundTypes = new();
 
@@ -63,7 +61,6 @@ public sealed partial class WoundSystem : EntitySystem
         SubscribeLocalEvent<WoundComponent, WoundSeverityChangedEvent>(OnWoundSeverityChanged);
         SubscribeLocalEvent<WoundDamageModelComponent, DamageDealtEvent>(OnDamageDealt);
 
-        BuildDamageTypeToGroupCache();
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
     }
 
@@ -71,20 +68,8 @@ public sealed partial class WoundSystem : EntitySystem
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
-        if (args.WasModified<DamageGroupPrototype>())
-            BuildDamageTypeToGroupCache();
         if (args.WasModified<EntityPrototype>())
             _validWoundTypes.Clear();
-    }
-
-    private void BuildDamageTypeToGroupCache()
-    {
-        _damageTypeToGroup.Clear();
-        foreach (var group in ProtoMan.EnumeratePrototypes<DamageGroupPrototype>())
-        {
-            foreach (var damageType in group.DamageTypes)
-                _damageTypeToGroup[damageType] = group;
-        }
     }
 
     private void OnWoundableInit(Entity<WoundableComponent> ent, ref ComponentInit args)
@@ -102,7 +87,6 @@ public sealed partial class WoundSystem : EntitySystem
             HoldingWoundable = TryGetNetEntity(comp.HoldingWoundable, out var holding) ? holding.Value : NetEntity.Invalid,
             WoundSeverityPoint = comp.WoundSeverityPoint,
             WoundType = comp.WoundType,
-            DamageGroup = comp.DamageGroup,
             DamageType = comp.DamageType,
             ScarWound = comp.ScarWound,
             IsScar = comp.IsScar,
@@ -122,7 +106,6 @@ public sealed partial class WoundSystem : EntitySystem
         comp.HoldingWoundable = TryGetEntity(state.HoldingWoundable, out var holding) ? holding.Value : EntityUid.Invalid;
         comp.WoundSeverityPoint = state.WoundSeverityPoint;
         comp.WoundType = state.WoundType;
-        comp.DamageGroup = state.DamageGroup;
         if (state.DamageType != null)
             comp.DamageType = state.DamageType;
         comp.ScarWound = state.ScarWound;
@@ -450,11 +433,6 @@ public sealed partial class WoundSystem : EntitySystem
 
     #region Wounds
 
-    public DamageGroupPrototype? GetDamageGroupByType(string id)
-    {
-        return _damageTypeToGroup.GetValueOrDefault(id);
-    }
-
     /// <summary>
     /// A wound prototype is an entity prototype whose ID is the damage type it represents and that has a <see cref="WoundComponent"/>.
     /// </summary>
@@ -465,7 +443,7 @@ public sealed partial class WoundSystem : EntitySystem
 
         // Inferus - HasIndex does not log, a missing wound prototype is normal for damage types like Structural
         var id = new ProtoId<EntityPrototype>(WoundPrototypeId(protoId));
-        valid = ProtoMan.HasIndex(id) && ProtoMan.Index(id).TryGetComponent<WoundComponent>(out _, _factory);
+        valid = ProtoMan.HasIndex(id) && ProtoMan.Index(id).TryComp<WoundComponent>(out _, _factory);
         _validWoundTypes[protoId] = valid;
         return valid;
     }
@@ -503,7 +481,7 @@ public sealed partial class WoundSystem : EntitySystem
         if (TryContinueWound(uid, woundId, severity, out woundInduced, woundable))
             return true;
 
-        return TryCreateWound(uid, woundId, severity, out woundInduced, GetDamageGroupByType(woundId)?.ID, woundable);
+        return TryCreateWound(uid, woundId, severity, out woundInduced, woundable);
     }
 
     public bool TryCreateWound(
@@ -511,7 +489,6 @@ public sealed partial class WoundSystem : EntitySystem
         string woundProtoId,
         FixedPoint2 severity,
         [NotNullWhen(true)] out Entity<WoundComponent>? woundCreated,
-        ProtoId<DamageGroupPrototype>? damageGroup,
         WoundableComponent? woundable = null)
     {
         woundCreated = null;
@@ -522,7 +499,7 @@ public sealed partial class WoundSystem : EntitySystem
             return false;
 
         var wound = Spawn(WoundPrototypeId(woundProtoId));
-        if (AddWound(uid, wound, severity, damageGroup, woundable))
+        if (AddWound(uid, wound, severity, woundable))
         {
             woundCreated = (wound, Comp<WoundComponent>(wound));
             return true;
@@ -563,7 +540,6 @@ public sealed partial class WoundSystem : EntitySystem
         EntityUid target,
         EntityUid wound,
         FixedPoint2 woundSeverity,
-        ProtoId<DamageGroupPrototype>? damageGroup,
         WoundableComponent woundable)
     {
         if (!_woundQuery.TryComp(wound, out var woundComp)
@@ -573,7 +549,6 @@ public sealed partial class WoundSystem : EntitySystem
             return false;
 
         woundComp.HoldingWoundable = target;
-        woundComp.DamageGroup = damageGroup;
 
         if (!_container.Insert(wound, woundable.Wounds))
             return false;

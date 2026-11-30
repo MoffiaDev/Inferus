@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Shitmed.Surgery.Traumas;
 
-public sealed class TraumaBloodlossSystem : EntitySystem
+public sealed partial class TraumaBloodlossSystem : EntitySystem
 {
     [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private IGameTiming _timing = default!;

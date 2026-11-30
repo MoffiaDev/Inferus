@@ -16,7 +16,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Shitmed.PartStatus;
 
-public sealed class PartStatusSystem : EntitySystem
+public sealed partial class PartStatusSystem : EntitySystem
 {
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private BodySystem _body = default!;

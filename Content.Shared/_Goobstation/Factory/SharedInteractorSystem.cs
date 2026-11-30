@@ -108,7 +108,8 @@ public abstract partial class SharedInteractorSystem : EntitySystem
         {
             SignalState.Momentary => !ent.Comp.AltInteract,
             SignalState.Low => false,
-            SignalState.High => true
+            SignalState.High => true,
+            _ => ent.Comp.AltInteract // Inferus - ignore unknown signal states
         };
         SetAltInteract(ent, alt);
     }

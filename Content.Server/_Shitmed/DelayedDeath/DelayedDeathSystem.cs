@@ -11,7 +11,7 @@ using Content.Shared.Popups;
 
 namespace Content.Server._Shitmed.DelayedDeath;
 
-public sealed class DelayedDeathSystem : EntitySystem
+public sealed partial class DelayedDeathSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private MobStateSystem _mobState = default!;

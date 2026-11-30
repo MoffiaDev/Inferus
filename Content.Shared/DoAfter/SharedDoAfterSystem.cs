@@ -274,6 +274,13 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             return false;
         }
 
+        // Inferus - injured arms slow the user down. Works on a copy so callers that reuse their args do not stack the multiplier.
+        var delayEv = new Content.Shared._Shitmed.DoAfter.GetDoAfterDelayMultiplierEvent();
+        RaiseLocalEvent(args.User, delayEv);
+        if (delayEv.Multiplier != 1f)
+            args = new DoAfterArgs(args) { Delay = args.Delay * delayEv.Multiplier };
+        // End Inferus
+
         id = new DoAfterId(args.User, comp.NextId++);
         var doAfter = new DoAfter(id.Value.Index, args, GameTiming.CurTime);
 
@@ -328,11 +335,6 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
 
         // TODO DO AFTER
         // Why does this tag exist? Just make this a bool on the component?
-        // Inferus - injured arms slow the user down
-        var delayEv = new Content.Shared._Shitmed.DoAfter.GetDoAfterDelayMultiplierEvent();
-        RaiseLocalEvent(args.User, delayEv);
-        args.Delay *= delayEv.Multiplier;
-
         if (args.Delay <= TimeSpan.Zero || _tag.HasTag(args.User, InstantDoAftersTag))
         {
             RaiseDoAfterEvents(doAfter, comp);

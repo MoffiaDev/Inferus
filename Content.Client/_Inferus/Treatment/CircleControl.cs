@@ -16,6 +16,9 @@ public sealed class CircleControl : Control
     /// <summary>How thick the outline band is in pixels</summary>
     public float OutlineThickness { get; set; } = 1f;
 
+    // Reused between frames so drawing the band does not allocate
+    private Vector2[] _verts = [];
+
     public CircleControl()
     {
         MouseFilter = MouseFilterMode.Ignore;
@@ -42,7 +45,10 @@ public sealed class CircleControl : Control
         // One triangle strip for the whole band, so there are no seams or overlapping lines
         var segments = Math.Max(48, (int) (radius * 0.8f));
         var inner = radius - thickness;
-        var verts = new Vector2[(segments + 1) * 2];
+        if (_verts.Length != (segments + 1) * 2)
+            _verts = new Vector2[(segments + 1) * 2];
+
+        var verts = _verts;
         for (var i = 0; i <= segments; i++)
         {
             var a = MathF.Tau * i / segments;

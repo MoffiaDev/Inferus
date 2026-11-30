@@ -23,7 +23,7 @@ using System.Linq;
 
 namespace Content.Shared._Shitmed.Autodoc.Systems;
 
-public abstract class SharedAutodocSystem : EntitySystem
+public abstract partial class SharedAutodocSystem : EntitySystem
 {
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] protected IGameTiming Timing = default!;
@@ -86,7 +86,7 @@ public abstract class SharedAutodocSystem : EntitySystem
         if (IsActive(ent))
             return;
 
-        if (args.Program >= ent.Comp.Programs.Count)
+        if (args.Program < 0 || args.Program >= ent.Comp.Programs.Count) // Inferus - index comes from the client
             return;
 
         var program = ent.Comp.Programs[args.Program];
@@ -286,6 +286,16 @@ public abstract class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool ImportProgram(Entity<AutodocComponent> ent, AutodocProgram program, EntityUid user)
     {
+        // Inferus - validate every step first, so a bad step does not leave a half imported program behind
+        foreach (var step in program.Steps)
+        {
+            if (!step.Validate(ent, this))
+            {
+                Log.Warning($"User {ToPrettyString(user)} tried to add an invalid autodoc step!");
+                return false;
+            }
+        }
+
         var idx = CreateProgram(ent, program.Title);
 
         if (!idx.HasValue)
@@ -293,11 +303,6 @@ public abstract class SharedAutodocSystem : EntitySystem
 
         for (int key = 0; key < program.Steps.Count; ++key)
         {
-            if (!program.Steps[key].Validate(ent, this))
-            {
-                Log.Warning($"User {ToPrettyString(user)} tried to add an invalid autodoc step!");
-                return false;
-            }
             AddStep(ent, idx.Value, program.Steps[key], key, user);
         }
         return true;
@@ -329,7 +334,7 @@ public abstract class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool RemoveProgram(Entity<AutodocComponent> ent, int index)
     {
-        if (IsActive(ent) || index >= ent.Comp.Programs.Count)
+        if (IsActive(ent) || index < 0 || index >= ent.Comp.Programs.Count) // Inferus - indices come from the client
             return false;
 
         ent.Comp.Programs.RemoveAt(index);
@@ -342,7 +347,7 @@ public abstract class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool AddStep(Entity<AutodocComponent> ent, int programIndex, IAutodocStep step, int index, EntityUid user)
     {
-        if (IsActive(ent) || programIndex >= ent.Comp.Programs.Count)
+        if (IsActive(ent) || programIndex < 0 || programIndex >= ent.Comp.Programs.Count) // Inferus - indices come from the client
             return false;
 
         var program = ent.Comp.Programs[programIndex];
@@ -361,11 +366,11 @@ public abstract class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool RemoveStep(Entity<AutodocComponent> ent, int programIndex, int step)
     {
-        if (IsActive(ent) || programIndex >= ent.Comp.Programs.Count)
+        if (IsActive(ent) || programIndex < 0 || programIndex >= ent.Comp.Programs.Count) // Inferus - indices come from the client
             return false;
 
         var program = ent.Comp.Programs[programIndex];
-        if (step >= program.Steps.Count)
+        if (step < 0 || step >= program.Steps.Count)
             return false;
 
         program.Steps.RemoveAt(step);
@@ -387,7 +392,7 @@ public abstract class SharedAutodocSystem : EntitySystem
     public bool StartProgram(Entity<AutodocComponent> ent, int index, EntityUid user)
     {
         // no error since UI checks this too
-        if (IsActive(ent) || index >= ent.Comp.Programs.Count || GetPatient(ent) is not {} patient)
+        if (IsActive(ent) || index < 0 || index >= ent.Comp.Programs.Count || GetPatient(ent) is not {} patient) // Inferus - index comes from the client
             return false;
 
         var active = EnsureComp<ActiveAutodocComponent>(ent);

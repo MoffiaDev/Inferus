@@ -13,6 +13,7 @@ using Content.Shared.Alert;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -28,7 +29,6 @@ using Content.Shared.Ninja.Systems; // Inferus
 using Content.Shared.Popups;
 using Content.Shared.Speech;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
@@ -57,7 +57,6 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PullingSystem _pulling = default!;
-    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _status = default!;
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _newStatus = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private GrabIntentSystem _grab = default!;
@@ -83,8 +82,12 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private BlurryVisionSystem _blurryVision = default!; // Inferus
 
     public static readonly EntProtoId MartsGenericSlow = "MartialArtsGenericSlowdownEffect";
+    public static readonly EntProtoId DragonPowerEffect = "StatusEffectDragonPower"; // Inferus
+    public static readonly EntProtoId LossOfSurpriseEffect = "StatusEffectLossOfSurprise"; // Inferus
+    public static readonly EntProtoId BlurryVisionEffect = "StatusEffectMartialArtsBlurryVision"; // Inferus
 
     public override void Initialize()
     {
@@ -197,8 +200,8 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             return;
 
         var dragonQuery =
-            EntityQueryEnumerator<DragonKungFuTimerComponent, StatusEffectsComponent, MobStateComponent, PhysicsComponent>();
-        while (dragonQuery.MoveNext(out var uid, out var timer, out var status, out var mobState, out var physics))
+            EntityQueryEnumerator<DragonKungFuTimerComponent, MobStateComponent, PhysicsComponent>();
+        while (dragonQuery.MoveNext(out var uid, out var timer, out var mobState, out var physics))
         {
             if (mobState.CurrentState != MobState.Alive)
                 continue;
@@ -213,11 +216,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
                 || _timing.CurTime < timer.LastMoveTime + timer.PauseDuration)
                 continue;
 
-            _status.TryAddStatusEffect<DragonPowerBuffComponent>(uid,
-                "DragonPower",
-                timer.BuffLength,
-                true,
-                status);
+            _newStatus.TrySetStatusEffectDuration(uid, DragonPowerEffect, timer.BuffLength); // Inferus - new status effects
 
             // So that it doesn't update constantly
             timer.LastMoveTime = _timing.CurTime;
@@ -401,7 +400,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     {
         if (ent.Comp.MartialArtsForm != MartialArtsForms.SleepingCarp)
             return;
-        _popupSystem.PopupClient(Loc.GetString("gun-disabled"), ent, ent);
+        _popupSystem.PopupEntity(Loc.GetString("gun-disabled"), ent, ent);
         args.Cancel();
     }
 

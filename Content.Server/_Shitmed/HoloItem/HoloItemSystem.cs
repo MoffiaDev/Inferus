@@ -67,7 +67,7 @@ public sealed partial class HoloItemSystem : EntitySystem
             if (!_powerCell.TryUseCharge(ent.Owner, ent.Comp.ChargeUse, user: args.User))
                 return;
 
-            Spawn(proto, args.ClickLocation);
+            SpawnAtPosition(proto, args.ClickLocation);
         }
 
         args.Handled = true;

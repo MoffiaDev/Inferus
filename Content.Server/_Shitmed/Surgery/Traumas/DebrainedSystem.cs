@@ -12,7 +12,7 @@ using Content.Shared.Standing;
 
 namespace Content.Server._Shitmed.Surgery.Traumas;
 
-public sealed class DebrainedSystem : EntitySystem
+public sealed partial class DebrainedSystem : EntitySystem
 {
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private StandingStateSystem _standing = default!;
@@ -48,7 +48,7 @@ public sealed class DebrainedSystem : EntitySystem
         RemComp<DelayedDeathComponent>(ent);
     }
 
-        private void OnSpeakAttempt(Entity<DebrainedComponent> ent, ref SpeakAttemptEvent args)
+    private void OnSpeakAttempt(Entity<DebrainedComponent> ent, ref SpeakAttemptEvent args)
     {
         _popup.PopupEntity(Loc.GetString("speech-muted"), ent, ent);
         args.Cancel();

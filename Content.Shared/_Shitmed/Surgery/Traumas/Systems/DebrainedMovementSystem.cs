@@ -5,7 +5,7 @@ using Content.Shared.Movement.Events;
 
 namespace Content.Shared._Shitmed.Surgery.Traumas.Systems;
 
-public sealed class DebrainedMovementSystem : EntitySystem
+public sealed partial class DebrainedMovementSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _blocker = default!;
 

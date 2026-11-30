@@ -20,11 +20,14 @@ namespace Content.Client._Inferus.Treatment;
 public partial class ViewportMinigameControl : Control
 {
     /// <summary>Draws a thin red outline around the viewport area, to check it is where it should be</summary>
-    private const bool ShowBounds = false;
+    private static readonly bool ShowBounds = false;
 
     [Dependency] private IUserInterfaceManager _uiManager = default!;
 
     public event Action? CloseRequested;
+
+    /// <summary>Raised every time one step of the treatment is done, the server then uses up one of the stack</summary>
+    public event Action? StepDone;
 
     /// <summary>The middle of this control, which is the middle of the game viewport</summary>
     protected Vector2 Center;
@@ -54,6 +57,7 @@ public partial class ViewportMinigameControl : Control
     private Vector2 _hand;
     private Vector2 _handVelocity;
     private bool _handReady;
+    private bool _handPlaced;
     private Vector2 _shakeOffset;
     private Vector2 _shakeGoal;
     private float _shakeTimer;
@@ -79,6 +83,8 @@ public partial class ViewportMinigameControl : Control
     {
         IoCManager.InjectDependencies(this);
         MouseFilter = MouseFilterMode.Stop;
+        // The arm and everything else stay inside the viewport instead of drawing over the rest of the UI
+        RectClipContent = true;
     }
 
     /// <summary>The hand of the minigame, a MinigameHand in its XAML, it has to be a child of a LayoutContainer</summary>
@@ -100,6 +106,22 @@ public partial class ViewportMinigameControl : Control
     public void SetAlertness(float alertness)
     {
         _alertness = Math.Clamp(alertness, 0f, 1f);
+    }
+
+    /// <summary>How big the limb being treated is, 1 is normal</summary>
+    public virtual void SetLimbScale(float scale)
+    {
+    }
+
+    /// <summary>How many are left in the stack of the treatment item</summary>
+    public virtual void SetStack(int count)
+    {
+    }
+
+    /// <summary>Tells the server a step of the treatment is done</summary>
+    protected void CompleteStep()
+    {
+        StepDone?.Invoke();
     }
 
     /// <summary>Puts a control in a LayoutContainer so it is a circle of the given size around the given middle</summary>
@@ -174,6 +196,14 @@ public partial class ViewportMinigameControl : Control
 
             return;
         }
+
+        // Everything in the minigame fades in and out with the darkening, instead of popping
+        var eased = _fade * _fade * (3f - 2f * _fade);
+        foreach (var child in Children)
+        {
+            child.Modulate = Color.White.WithAlpha(eased);
+        }
+
         ViewportSize = Size;
         Center = Size / 2f;
 
@@ -187,7 +217,8 @@ public partial class ViewportMinigameControl : Control
 
         // The hand is on a loose spring, y'know, for *realism*!!
         var stiffness = 170f * (0.25f + 0.75f * _alertness);
-        var damping = 0.66f * MathF.Sqrt(stiffness);        var steps = Math.Max(1, (int) MathF.Ceiling(dt / 0.008f));
+        var damping = 0.66f * MathF.Sqrt(stiffness);
+        var steps = Math.Max(1, (int) MathF.Ceiling(dt / 0.008f));
         var step = dt / steps;
         for (var i = 0; i < steps; i++)
         {
@@ -214,8 +245,14 @@ public partial class ViewportMinigameControl : Control
 
         if (HandControl is { } hand)
         {
-            hand.Refresh(Pressing, _pain);
-            LayoutContainer.SetPosition(hand, HandPos - hand.MinSize / 2f);
+            // The hand covers the whole field and draws the arm itself, with the palm on the hand position
+            if (!_handPlaced)
+            {
+                LayoutContainer.SetAnchorAndMarginPreset(hand, LayoutContainer.LayoutPreset.Wide);
+                _handPlaced = true;
+            }
+
+            hand.Update(HandPos, Pressing, _pain, dt);
         }
 
         UpdateMinigame(dt);

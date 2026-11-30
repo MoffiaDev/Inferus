@@ -7,6 +7,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Body.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Database;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
@@ -21,6 +22,7 @@ public sealed partial class HealingSystem
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     private const float BaseShake = 3f;
     private const float PainShake = 22f;
@@ -80,6 +82,9 @@ public sealed partial class HealingSystem
 
     private bool UserKnockedOut(EntityUid user)
     {
+        if (TerminatingOrDeleted(user))
+            return true;
+
         if (TryComp<MobStateComponent>(user, out var mobState) && mobState.CurrentState != MobState.Alive)
             return true;
 
@@ -96,7 +101,7 @@ public sealed partial class HealingSystem
         var shockRatio = 0f;
         if (TryComp<DamageableComponent>(user, out var damageable))
         {
-            var damageDict = _damageable.GetAllDamage(new Entity<DamageableComponent>(user, damageable).AsNullable()).DamageDict;
+            var damageDict = _damageable.GetPositiveDamage((user, damageable)).DamageDict;
             if (damageDict.TryGetValue("OrganShock", out var shockDamage))
                 shockRatio = Math.Clamp(shockDamage.Float() / ShockFull, 0f, 1f);
         }
@@ -155,6 +160,13 @@ public sealed partial class HealingSystem
 
         var healingEnt = new Entity<HealingComponent>(ent.Owner, healing);
         var targetEnt = new Entity<DamageableComponent>(target, damageable);
+
+        // The item has to stay in the user's hand, a pocketed or handed over stack ends the treatment
+        if (!_hands.IsHolding(user, ent.Owner))
+        {
+            CloseMinigame(ent, user);
+            return;
+        }
 
         if ((user != target && !_interactionSystem.InRangeUnobstructed(user, target)) || !HasDamage(healingEnt, targetEnt))
         {

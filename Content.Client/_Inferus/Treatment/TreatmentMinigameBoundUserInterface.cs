@@ -8,7 +8,7 @@ namespace Content.Client._Inferus.Treatment;
 [UsedImplicitly]
 public sealed class TreatmentMinigameBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    private GauzeMinigameControl? _control;
+    private ViewportMinigameControl? _control;
 
     protected override void Open()
     {
@@ -16,10 +16,18 @@ public sealed class TreatmentMinigameBoundUserInterface(EntityUid owner, Enum ui
 
         // The control puts itself over the game viewport
         var uiManager = IoCManager.Resolve<IUserInterfaceManager>();
-        _control = new GauzeMinigameControl();
+        var kind = EntMan.TryGetComponent<TreatmentMinigameComponent>(Owner, out var game)
+            ? game.Kind
+            : TreatmentMinigameKind.Gauze;
+
+        _control = kind switch
+        {
+            TreatmentMinigameKind.Ointment => new OintmentMinigameControl(),
+            _ => new GauzeMinigameControl(),
+        };
         uiManager.WindowRoot.AddChild(_control);
 
-        _control.Lap += () => SendMessage(new TreatmentLapMessage());
+        _control.StepDone += () => SendMessage(new TreatmentLapMessage());
         _control.CloseRequested += Close;
     }
 

@@ -13,7 +13,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Speech.Muting;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
@@ -25,7 +25,8 @@ namespace Content.Shared._Goobstation.MartialArts;
 
 public abstract partial class SharedMartialArtsSystem
 {
-    public static ProtoId<AlertCategoryPrototype> NinjutsuAlertCategory = "Ninjutsu";
+    public static readonly ProtoId<AlertCategoryPrototype> NinjutsuAlertCategory = "Ninjutsu";
+    public static readonly ProtoId<AlertPrototype> LossOfSurpriseAlert = "LossOfSurprise"; // Inferus
 
     private void InitializeNinjutsu()
     {
@@ -42,7 +43,7 @@ public abstract partial class SharedMartialArtsSystem
 
         SubscribeLocalEvent<NinjutsuSneakAttackComponent, ComponentInit>(OnSneakAttackInit);
         SubscribeLocalEvent<NinjutsuSneakAttackComponent, ComponentRemove>(OnSneakAttackRemove);
-        SubscribeLocalEvent<NinjutsuSneakAttackComponent, StatusEffectEndedEvent>(OnAlertEffectEnded);
+        SubscribeLocalEvent<NinjutsuLossOfSurpriseComponent, StatusEffectRemovedEvent>(OnLossOfSurpriseRemoved); // Inferus - new status effects
     }
 
     private void OnBeforeGunShot(Entity<NinjutsuSneakAttackComponent> ent, ref SelfBeforeGunShotEvent args)
@@ -50,10 +51,13 @@ public abstract partial class SharedMartialArtsSystem
         ResetDebuff(ent);
     }
 
-    private void OnAlertEffectEnded(Entity<NinjutsuSneakAttackComponent> ent, ref StatusEffectEndedEvent args)
+    private void OnLossOfSurpriseRemoved(Entity<NinjutsuLossOfSurpriseComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        if (args.Key == "LossOfSurprise")
-            _alerts.ShowAlert(ent.Owner, ent.Comp.Alert);
+        if (TerminatingOrDeleted(args.Target)
+            || !TryComp(args.Target, out NinjutsuSneakAttackComponent? sneakAttack))
+            return;
+
+        _alerts.ShowAlert(args.Target, sneakAttack.Alert);
     }
 
     private void OnSneakAttackRemove(Entity<NinjutsuSneakAttackComponent> ent, ref ComponentRemove args)
@@ -93,7 +97,7 @@ public abstract partial class SharedMartialArtsSystem
         if (!TryComp(ent, out NinjutsuSneakAttackComponent? sneakAttack))
             return;
 
-        if (HasComp<NinjutsuLossOfSurpriseComponent>(ent))
+        if (_newStatus.HasEffectComp<NinjutsuLossOfSurpriseComponent>(ent))
         {
             _popupSystem.PopupEntity(Loc.GetString("ninjutsu-fail-loss-of-surprise"), ent, ent);
             ResetDebuff(ent);
@@ -129,7 +133,7 @@ public abstract partial class SharedMartialArtsSystem
             || !TryComp(uid, out NinjutsuSneakAttackComponent? sneakAttack))
             return;
 
-        if (HasComp<NinjutsuLossOfSurpriseComponent>(uid))
+        if (_newStatus.HasEffectComp<NinjutsuLossOfSurpriseComponent>(uid))
         {
             ResetDebuff(uid);
             return;
@@ -182,7 +186,7 @@ public abstract partial class SharedMartialArtsSystem
 
     private void OnNinjutsuAttackPerformed(Entity<NinjutsuSneakAttackComponent> ent, ref AfterComboCheckEvent args)
     {
-        if (!HasComp<NinjutsuLossOfSurpriseComponent>(ent))
+        if (!_newStatus.HasEffectComp<NinjutsuLossOfSurpriseComponent>(ent))
         {
             ResetDebuff(ent);
             return;
@@ -265,7 +269,7 @@ public abstract partial class SharedMartialArtsSystem
 
     private float GetDamageMultiplier(EntityUid uid)
     {
-        if (HasComp<NinjutsuLossOfSurpriseComponent>(uid) ||
+        if (_newStatus.HasEffectComp<NinjutsuLossOfSurpriseComponent>(uid) ||
             !TryComp(uid, out NinjutsuSneakAttackComponent? sneakAttack))
             return 1f;
 
@@ -282,10 +286,11 @@ public abstract partial class SharedMartialArtsSystem
 
     private void ResetDebuff(EntityUid uid)
     {
-        _status.TryAddStatusEffect<NinjutsuLossOfSurpriseComponent>(uid,
-            "LossOfSurprise",
-            TimeSpan.FromSeconds(5),
-            true);
+        // Inferus - new status effects. The alert is shown here instead of via StatusEffectAlert,
+        // because it shares the Ninjutsu category with the sneak attack alert.
+        var duration = TimeSpan.FromSeconds(5);
+        if (_newStatus.TrySetStatusEffectDuration(uid, LossOfSurpriseEffect, duration))
+            _alerts.ShowAlert(uid, LossOfSurpriseAlert, cooldown: (_timing.CurTime, _timing.CurTime + duration));
 
         TryRevealNinja(uid); // Inferus - was _stealth.TryRevealNinja(uid)
     }

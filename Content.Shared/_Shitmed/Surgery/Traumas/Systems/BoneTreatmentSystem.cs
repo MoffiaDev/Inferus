@@ -51,13 +51,13 @@ public sealed partial class BoneTreatmentSystem : EntitySystem
         var category = SharedTargetingSystem.ToOrganCategory(targeting.Target);
         if (FindBone(target, category) is not { } limb)
         {
-            _popup.PopupClient(Loc.GetString("shitmed-bone-treatment-no-limb"), target, user);
+            _popup.PopupEntity(Loc.GetString("shitmed-bone-treatment-no-limb"), target, user);
             return true;
         }
 
         if (limb.Comp.BoneSeverity < item.Comp.MinimumSeverity)
         {
-            _popup.PopupClient(Loc.GetString("shitmed-bone-treatment-not-needed", ("limb", Name(limb))), target, user);
+            _popup.PopupEntity(Loc.GetString("shitmed-bone-treatment-not-needed", ("limb", Name(limb))), target, user);
             return true;
         }
 

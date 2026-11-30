@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitmed.Surgery;
 
-public sealed class SurgerySystem : EntitySystem
+public sealed partial class SurgerySystem : EntitySystem
 {
     private const float CloseRange = 3f;
 

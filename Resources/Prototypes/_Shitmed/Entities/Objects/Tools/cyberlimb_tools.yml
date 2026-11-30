@@ -160,6 +160,9 @@
     sprite: _Shitmed/Objects/Tools/cyberling.rsi
     layers:
     - state: screwdriver
+      map: [ "enum.DamageStateVisualLayers.Base" ] # Inferus - the parent's RandomSprite needs this layer
+  - type: RandomSprite # Inferus - no random handle colours on the cyber sprite
+    available: []
   - type: Tool
     speedModifier: 1.75
   - type: Tag
@@ -192,6 +195,9 @@
     sprite: _Shitmed/Objects/Tools/cyberling.rsi
     layers:
     - state: cutters
+      map: [ "enum.DamageStateVisualLayers.Base" ] # Inferus - the parent's RandomSprite needs this layer
+  - type: RandomSprite # Inferus - no random handle colours on the cyber sprite
+    available: []
   - type: Tool
     speedModifier: 1.75
   - type: Tag

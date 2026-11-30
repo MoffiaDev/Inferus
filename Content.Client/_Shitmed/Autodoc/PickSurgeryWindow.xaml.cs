@@ -89,7 +89,7 @@ public sealed partial class PickSurgeryWindow : FancyWindow
 
         foreach (var proto in _proto.EnumeratePrototypes<EntityPrototype>())
         {
-            if (proto.Abstract || !proto.TryGetComponent<SurgeryComponent>(out _, _factory))
+            if (proto.Abstract || !proto.TryComp<SurgeryComponent>(out _, _factory))
                 continue;
 
             Surgeries.AddItem(proto.Name, metadata: new EntProtoId<SurgeryComponent>(proto.ID));

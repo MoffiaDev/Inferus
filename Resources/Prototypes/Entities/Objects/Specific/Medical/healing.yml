@@ -52,6 +52,13 @@
   - type: Stack
     stackType: Ointment
     count: 10
+  - type: TreatmentMinigame # Inferus
+    kind: Ointment
+    minLapTime: 0.5
+  - type: UserInterface # Inferus
+    interfaces:
+      enum.TreatmentMinigameUiKey.Key:
+        type: TreatmentMinigameBoundUserInterface
   - type: StackPrice
     price: 5
 

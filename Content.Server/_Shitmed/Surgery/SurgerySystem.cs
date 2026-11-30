@@ -70,7 +70,7 @@ public sealed partial class SurgerySystem : EntitySystem
 
         foreach (var proto in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
-            if (!proto.Abstract && proto.TryGetComponent<SurgeryComponent>(out _, _factory))
+            if (!proto.Abstract && proto.TryComp<SurgeryComponent>(out _, _factory))
                 _surgeries.Add(new EntProtoId(proto.ID));
         }
 
@@ -253,7 +253,7 @@ public sealed partial class SurgerySystem : EntitySystem
 
         foreach (var reg in step.Tool.Values)
         {
-            if (EntityManager.TryGetComponent(tool, reg.Component.GetType(), out var comp) && comp is ISurgeryToolComponent toolComp)
+            if (TryComp(tool, reg.Component.GetType(), out var comp) && comp is ISurgeryToolComponent toolComp)
             {
                 matched = toolComp;
                 return true;

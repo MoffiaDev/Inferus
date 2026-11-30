@@ -37,13 +37,6 @@ public sealed partial class WoundComponent : Component
     public WoundType WoundType = WoundType.External;
 
     /// <summary>
-    /// Damage group of this wound.
-    /// </summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadOnly)]
-    public ProtoId<DamageGroupPrototype>? DamageGroup;
-
-    /// <summary>
     /// Damage type of this wound.
     /// </summary>
     [DataField(required: true)]
@@ -109,7 +102,6 @@ public sealed class WoundComponentState : ComponentState
 
     public WoundType WoundType;
 
-    public ProtoId<DamageGroupPrototype>? DamageGroup;
     public string? DamageType;
 
     public EntProtoId? ScarWound;

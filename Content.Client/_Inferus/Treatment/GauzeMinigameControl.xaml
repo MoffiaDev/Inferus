@@ -5,18 +5,48 @@
                                DimColor="#000000">
     <!-- everything inside Field is placed by the code behind -->
     <LayoutContainer Name="Field" MouseFilter="Ignore">
+        <!-- the band the gauze travels along, and arrows showing the way round -->
+        <local:CircleControl Name="Orbit" OutlineColor="#05050505" />
+        <local:ChevronRingControl Name="Arrows" ChevronColor="#FFFFFF80" Count="4" />
         <local:CircleControl Name="Limb" FillColor="#BF736659" OutlineColor="#FFFFFFFF" />
-        <local:CircleControl Name="Orbit" OutlineColor="#1313130a" />
         <local:ArcControl Name="Progress" ArcColor="#7CFC7CFF" />
         <local:CircleControl Name="Gauze" FillColor="#CFCFCFFF" />
-        <local:MinigameHand Name="Hand" />
+        <local:MinigameHand Name="Hand"
+                           MaxOpacity="0.55"
+                           HandScale="2.5"
+                           FadeStart="0.15"
+                           BottomFade="160"
+                           SwayPivot="0.3"
+                           SwayPerSpeed="0.0007"
+                           MaxSway="0.1"
+                           SwayStiffness="38"
+                           SwayDamping="0.45" />
     </LayoutContainer>
-    <local:OutlinedLabel Name="HintLabel"
-                         Text="{Loc 'treatment-gauze-hint'}"
+    <BoxContainer Orientation="Vertical"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Top"
+                  Margin="0 60 0 0"
+                  SeparationOverride="4"
+                  MouseFilter="Ignore">
+        <local:OutlinedLabel Name="HintLabel"
+                             Text="{Loc 'treatment-gauze-hint'}"
+                             OutlineColor="#333333cb"
+                             FontSize="22"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+        <local:OutlinedLabel Name="ExitLabel"
+                             Text="{Loc 'treatment-minigame-exit-hint'}"
+                             OutlineColor="#333333cb"
+                             TextColor="#BBBBBB"
+                             FontSize="15"
+                             OutlineSize="1"
+                             HorizontalAlignment="Center" />
+    </BoxContainer>
+    <local:OutlinedLabel Name="StackLabel"
                          OutlineColor="#333333cb"
-                         FontSize="22"
+                         FontSize="18"
                          OutlineSize="2"
                          HorizontalAlignment="Center"
-                         VerticalAlignment="Top"
-                         Margin="0 70 0 0" />
+                         VerticalAlignment="Bottom"
+                         Margin="0 0 0 40" />
 </local:ViewportMinigameControl>

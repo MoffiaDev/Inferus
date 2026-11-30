@@ -25,12 +25,13 @@ public sealed class TreatmentMinigameState(float shake, float pain, float alertn
     /// <summary>How big the limb being treated is, 1 is normal</summary>
     public readonly float LimbScale = limbScale;
 
-    /// <summary>How many sheets are left in the gauze stack</summary>
+    /// <summary>How many are left in the stack of the treatment item</summary>
     public readonly int StackCount = stackCount;
 }
 
 /// <summary>
-/// Sent by the client every time the gauze has gone a full lap around the limb
+/// Sent by the client every time one step of a treatment is done, a full lap of gauze around the limb or a set of burns covered in ointment.
+/// The server uses up one of the stack and heals for each
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class TreatmentLapMessage : BoundUserInterfaceMessage;

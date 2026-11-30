@@ -89,6 +89,12 @@
     sprite: _Shitmed/Objects/Tools/cyberling.rsi
     layers:
     - state: anomalyscanner
+      map: [ "enum.AnomalyScannerVisualLayers.Base" ] # Inferus start - the scanner screen system needs these layers
+    - map: [ "enum.AnomalyScannerVisualLayers.Screen" ]
+      visible: false
+      shader: unshaded
+  - type: GenericVisualizer # The cyber sprite has no screen or severity states, so leave the overlays hidden
+    visuals: {} # Inferus end
   - type: Tag
     tags:
     - CyberHandItem

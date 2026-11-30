@@ -7,7 +7,7 @@ using Content.Shared.Body;
 
 namespace Content.Shared._Shitmed.Surgery.Traumas.Systems;
 
-public sealed class BoneDoAfterSystem : EntitySystem
+public sealed partial class BoneDoAfterSystem : EntitySystem
 {
     /// <summary>
     /// The limbs that matter when the body works with its hands.

@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Shitmed.Surgery.Organs;
 
-public sealed class OrganFailureSystem : EntitySystem
+public sealed partial class OrganFailureSystem : EntitySystem
 {
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(2);
 

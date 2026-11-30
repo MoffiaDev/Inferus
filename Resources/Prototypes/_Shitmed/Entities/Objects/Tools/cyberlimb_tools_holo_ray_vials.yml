@@ -169,12 +169,24 @@
     sprite: _Shitmed/Objects/Tools/cyberling.rsi
     layers:
     - state: cyber_vial
+      map: [ "enum.OpenableVisuals.Layer" ] # Inferus - the inherited openable visuals look for icon_empty otherwise
     - state: cyber_vial-1
       map: [ "enum.SolutionContainerLayers.Fill" ]
       visible: false
   - type: SolutionContainerVisuals
     maxFillLevels: 6
     fillBaseName: cyber_vial-
+  # Inferus start - the arm vial has no lid sprites, so it stays open
+  - type: Openable
+    opened: true
+    closeable: false
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: { state: cyber_vial }
+          False: { state: cyber_vial }
+  # Inferus end
 
 - type: entity
   id: VialCyberEmpty
