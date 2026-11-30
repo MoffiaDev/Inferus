@@ -1,0 +1,17 @@
+- type: guideEntry
+  id: TreatmentMinigames
+  name: guide-entry-treatment-minigames
+  text: "/ServerInfo/_Inferus/Guidebook/Medical/Minigames/TreatmentMinigames.xml"
+  children:
+  - TreatmentMinigameGauze
+  - TreatmentMinigameOintment
+
+- type: guideEntry
+  id: TreatmentMinigameGauze
+  name: guide-entry-treatment-minigame-gauze
+  text: "/ServerInfo/_Inferus/Guidebook/Medical/Minigames/Gauze.xml"
+
+- type: guideEntry
+  id: TreatmentMinigameOintment
+  name: guide-entry-treatment-minigame-ointment
+  text: "/ServerInfo/_Inferus/Guidebook/Medical/Minigames/Ointment.xml"

@@ -20,11 +20,7 @@ public sealed class TreatmentMinigameBoundUserInterface(EntityUid owner, Enum ui
             ? game.Kind
             : TreatmentMinigameKind.Gauze;
 
-        _control = kind switch
-        {
-            TreatmentMinigameKind.Ointment => new OintmentMinigameControl(),
-            _ => new GauzeMinigameControl(),
-        };
+        _control = TreatmentMinigameControls.Create(kind);
         uiManager.WindowRoot.AddChild(_control);
 
         _control.StepDone += () => SendMessage(new TreatmentLapMessage());
@@ -42,6 +38,8 @@ public sealed class TreatmentMinigameBoundUserInterface(EntityUid owner, Enum ui
             _control?.SetAlertness(minigame.Alertness);
             _control?.SetLimbScale(minigame.LimbScale);
             _control?.SetStack(minigame.StackCount);
+            _control?.SetLimbShape(minigame.LimbShape);
+            _control?.SetPart(minigame.PartName);
         }
     }
 

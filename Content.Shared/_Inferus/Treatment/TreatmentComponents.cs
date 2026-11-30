@@ -10,7 +10,7 @@ public enum TreatmentMinigameKind : byte
     /// <summary>Drag gauze around the limb, every lap is one sheet</summary>
     Gauze,
 
-    /// <summary>Rub ointment into the burns on the limb, every covered set of burns is one use</summary>
+    /// <summary>Rub ointment over the whole limb, every half of the limb covered is one use</summary>
     Ointment,
 }
 

@@ -1,10 +1,15 @@
 using Content.Shared._Inferus.Treatment;
+using Content.Shared._Shitmed.Surgery.Bleeding;
+using Content.Shared._Shitmed.Surgery.Wounds.Components;
+using Content.Shared._Shitmed.Surgery.Wounds.Systems;
+using Content.Shared.Body;
 using Content.Shared._Shitmed.Surgery.Consciousness;
 using Content.Shared._Shitmed.Surgery.Pain;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Database;
 using Content.Shared.Hands.EntitySystems;
@@ -23,6 +28,8 @@ public sealed partial class HealingSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private WoundSystem _wounds = default!;
+    [Dependency] private LimbBleedingSystem _limbBleeding = default!;
 
     private const float BaseShake = 3f;
     private const float PainShake = 22f;
@@ -80,6 +87,41 @@ public sealed partial class HealingSystem
         };
     }
 
+    // Arms lie across, legs stand up, the torso is a big band, and the small round parts are circles
+    private static TreatmentLimbShape GetLimbShape(TargetBodyPart part)
+    {
+        return part switch
+        {
+            TargetBodyPart.LeftArm or TargetBodyPart.RightArm => TreatmentLimbShape.Horizontal,
+            TargetBodyPart.LeftLeg or TargetBodyPart.RightLeg => TreatmentLimbShape.Vertical,
+            TargetBodyPart.Head or TargetBodyPart.LeftHand or TargetBodyPart.RightHand
+                or TargetBodyPart.LeftFoot or TargetBodyPart.RightFoot => TreatmentLimbShape.Round,
+            _ => TreatmentLimbShape.Wide,
+        };
+    }
+
+    /// <summary>
+    /// The limb of a wound body the user has picked on their targeting doll, or null when it is missing or the user has no doll
+    /// </summary>
+    private Entity<OrganComponent, WoundableComponent>? GetTreatedLimb(EntityUid target, EntityUid user)
+    {
+        if (!TryComp<TargetingComponent>(user, out var targeting))
+            return _wounds.FindWoundable(target, SharedTargetingSystem.ToOrganCategory(TargetBodyPart.Chest));
+
+        return _wounds.FindWoundable(target, SharedTargetingSystem.ToOrganCategory(targeting.Target));
+    }
+
+    /// <summary>
+    /// Whether one use of the treatment would do anything to the limb, healing its wounds or stopping it bleeding
+    /// </summary>
+    private bool LimbNeedsTreatment(Entity<HealingComponent> healing, Entity<WoundDamageModelComponent> body, Entity<OrganComponent, WoundableComponent> limb)
+    {
+        if (_wounds.WoundableHasHealable(body, limb, healing.Comp.Damage))
+            return true;
+
+        return healing.Comp.BloodlossModifier < 0 && _limbBleeding.IsBleeding(limb, limb.Comp2);
+    }
+
     private bool UserKnockedOut(EntityUid user)
     {
         if (TerminatingOrDeleted(user))
@@ -114,13 +156,26 @@ public sealed partial class HealingSystem
         // A drowsy hand shakes more as well as answering slower
         shake *= 1f + (1f - alertness);
         var limbScale = 1f;
+        var limbShape = TreatmentLimbShape.Wide;
         if (TryComp<TargetingComponent>(user, out var targeting))
+        {
             limbScale = GetLimbScale(targeting.Target);
+            limbShape = GetLimbShape(targeting.Target);
+        }
 
         var stackCount = TryComp<StackComponent>(item, out var stack) ? stack.Count : 1;
 
+        // The name of the part being treated, so the user can see where the treatment goes
+        string? partName = null;
+        if (game.Target is { } target && HasComp<WoundDamageModelComponent>(target))
+        {
+            partName = GetTreatedLimb(target, user) is { } limb
+                ? Name(limb)
+                : Loc.GetString("treatment-part-missing");
+        }
+
         // The hand goes red with whichever of pain and shock is worse
-        return new TreatmentMinigameState(shake, Math.Max(painRatio, shockRatio), alertness, limbScale, stackCount);
+        return new TreatmentMinigameState(shake, Math.Max(painRatio, shockRatio), alertness, limbScale, stackCount, partName, limbShape);
     }
 
     private bool TryStartTreatmentMinigame(Entity<HealingComponent> healing, EntityUid target, EntityUid user)
@@ -174,7 +229,30 @@ public sealed partial class HealingSystem
             return;
         }
 
-        ApplyMinigameHeal(healingEnt, targetEnt, user);
+        // Wound bodies are treated one part at a time, the part picked on the targeting doll
+        Entity<OrganComponent, WoundableComponent>? limb = null;
+        if (TryComp<WoundDamageModelComponent>(target, out var woundModel))
+        {
+            var body = new Entity<WoundDamageModelComponent>(target, woundModel);
+            limb = GetTreatedLimb(target, user);
+            if (limb == null)
+            {
+                _popupSystem.PopupEntity(Loc.GetString("treatment-part-missing-popup"), target, user);
+                return;
+            }
+
+            // Nothing to do on this part, the user can pick another one without losing any of the stack
+            if (!LimbNeedsTreatment(healingEnt, body, limb.Value))
+            {
+                _popupSystem.PopupEntity(Loc.GetString("treatment-part-done", ("part", limb.Value.Owner)), target, user);
+                return;
+            }
+        }
+
+        ApplyMinigameHeal(healingEnt, targetEnt, user, limb);
+
+        if (limb is { } treated && woundModel != null && !LimbNeedsTreatment(healingEnt, (target, woundModel), treated) && HasDamage(healingEnt, targetEnt))
+            _popupSystem.PopupEntity(Loc.GetString("treatment-part-done", ("part", treated.Owner)), target, user);
 
         var last = true;
         TryComp<StackComponent>(ent, out var stack);
@@ -196,11 +274,17 @@ public sealed partial class HealingSystem
             _ui.SetUiState(ent.Owner, TreatmentMinigameUiKey.Key, BuildMinigameState(ent.Owner, ent.Comp, user));
     }
 
-    private void ApplyMinigameHeal(Entity<HealingComponent> healing, Entity<DamageableComponent> target, EntityUid user)
+    private void ApplyMinigameHeal(
+        Entity<HealingComponent> healing,
+        Entity<DamageableComponent> target,
+        EntityUid user,
+        Entity<OrganComponent, WoundableComponent>? limb)
     {
         TryComp<BloodstreamComponent>(target, out var bloodstream);
 
-        if (healing.Comp.BloodlossModifier != 0 && bloodstream != null)
+        // On a wound body only a bleeding part gets its bleeding slowed
+        var bleedingHere = limb is not { } bleedLimb || _limbBleeding.IsBleeding(bleedLimb, bleedLimb.Comp2);
+        if (healing.Comp.BloodlossModifier != 0 && bloodstream != null && bleedingHere)
         {
             var isBleeding = bloodstream.BleedAmount > 0;
             _bloodstreamSystem.TryModifyBleedAmount((target.Owner, bloodstream), healing.Comp.BloodlossModifier);
@@ -216,7 +300,12 @@ public sealed partial class HealingSystem
         if (healing.Comp.ModifyBloodLevel != 0 && bloodstream != null)
             _bloodstreamSystem.TryModifyBloodLevel((target.Owner, bloodstream), healing.Comp.ModifyBloodLevel);
 
-        _damageable.TryChangeDamage(target.Owner, healing.Comp.Damage * _damageable.UniversalTopicalsHealModifier, out var healed, true, origin: user);
+        var heal = healing.Comp.Damage * _damageable.UniversalTopicalsHealModifier;
+        DamageSpecifier healed;
+        if (limb is { } part && TryComp<WoundDamageModelComponent>(target, out var woundModel))
+            healed = _wounds.HealWoundable((target.Owner, woundModel), part, heal, user);
+        else
+            _damageable.TryChangeDamage(target.Owner, heal, out healed, true, origin: user);
 
         _adminLogger.Add(LogType.Healed,
             $"{ToPrettyString(user):user} healed {ToPrettyString(target.Owner):target} for {healed.GetTotal():damage} damage");

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Inferus.Treatment;
 using Content.Client.UserInterface.Controls;
 using Robust.Client.Graphics;
 using Robust.Shared.Analyzers;
@@ -15,6 +16,7 @@ namespace Content.Client._Inferus.Treatment;
 /// It puts itself exactly over the game viewport, so the XAML of a minigame is laid out relative to the viewport.
 /// It owns the hand every minigame shares. Right-click leaves the minigame. I really need to make it so pressing any key does the same.
 /// All positions are in UI units.
+/// In demo mode, used by the guidebook, it stays the size it is given, ignores the mouse, and a minigame's DemoUpdate plays it by itself.
 /// </summary>
 [Virtual]
 public partial class ViewportMinigameControl : Control
@@ -69,6 +71,8 @@ public partial class ViewportMinigameControl : Control
     private float _fade;
     private bool _closing;
     private bool _removalQueued;
+    private bool _demo;
+    private bool _demoPressing;
 
     /// <summary>The color the viewport is darkened with while the minigame is up</summary>
     public Color DimColor { get; set; } = Color.Black;
@@ -85,6 +89,45 @@ public partial class ViewportMinigameControl : Control
         MouseFilter = MouseFilterMode.Stop;
         // The arm and everything else stay inside the viewport instead of drawing over the rest of the UI
         RectClipContent = true;
+    }
+
+    /// <summary>Whether this is a guidebook demo that plays itself</summary>
+    public bool DemoMode => _demo;
+
+    /// <summary>
+    /// Turns this into a demo that plays itself inside whatever it is put in. The first child of a minigame is its play field,
+    /// every child after it is text over the viewport, which the demo hides. HandScale shrinks the hand to fit a small demo.
+    /// </summary>
+    public void StartDemo(float handScale)
+    {
+        _demo = true;
+        _fade = 1f;
+        MouseFilter = MouseFilterMode.Ignore;
+
+        var first = true;
+        foreach (var child in Children)
+        {
+            if (!first)
+                child.Visible = false;
+
+            first = false;
+        }
+
+        if (HandControl is { } hand)
+            hand.HandScale *= handScale;
+
+        ResetDemoStack();
+        OnDemoStarted();
+    }
+
+    /// <summary>The shape of the part being treated</summary>
+    public virtual void SetLimbShape(TreatmentLimbShape shape)
+    {
+    }
+
+    /// <summary>The name of the body part being treated, or null when there are no separate parts</summary>
+    public virtual void SetPart(string? partName)
+    {
     }
 
     /// <summary>The hand of the minigame, a MinigameHand in its XAML, it has to be a child of a LayoutContainer</summary>
@@ -118,10 +161,30 @@ public partial class ViewportMinigameControl : Control
     {
     }
 
-    /// <summary>Tells the server a step of the treatment is done</summary>
+    /// <summary>How big the stack is at the start of a demo</summary>
+    public int DemoStack { get; set; } = 5;
+
+    private int _demoStackLeft;
+
+    /// <summary>Tells the server a step of the treatment is done, a demo uses up its pretend stack instead</summary>
     protected void CompleteStep()
     {
+        if (_demo)
+        {
+            // A pretend stack that runs out fills back up, so a demo can go on forever
+            _demoStackLeft = _demoStackLeft <= 1 ? DemoStack : _demoStackLeft - 1;
+            SetStack(_demoStackLeft);
+            return;
+        }
+
         StepDone?.Invoke();
+    }
+
+    /// <summary>Fills the pretend stack of a demo back up, for when it starts over</summary>
+    protected void ResetDemoStack()
+    {
+        _demoStackLeft = DemoStack;
+        SetStack(_demoStackLeft);
     }
 
     /// <summary>Puts a control in a LayoutContainer so it is a circle of the given size around the given middle</summary>
@@ -182,7 +245,8 @@ public partial class ViewportMinigameControl : Control
     {
         base.FrameUpdate(args);
 
-        FitToViewport();
+        if (!_demo)
+            FitToViewport();
 
         _fade = Math.Clamp(_fade + (_closing ? -1f : 1f) * args.DeltaSeconds / MathF.Max(0.01f, FadeSeconds), 0f, 1f);
         if (_closing && _fade <= 0f)
@@ -208,6 +272,29 @@ public partial class ViewportMinigameControl : Control
         Center = Size / 2f;
 
         var dt = args.DeltaSeconds;
+
+        // A demo moves its own cursor and presses its own button
+        if (_demo)
+        {
+            if (!_hasCursor)
+            {
+                _cursor = Center + new Vector2(0f, Size.Y * 0.4f);
+                _hasCursor = true;
+            }
+
+            var pressing = _demoPressing;
+            DemoUpdate(dt, ref _cursor, ref pressing);
+            if (pressing != _demoPressing)
+            {
+                _demoPressing = pressing;
+                Pressing = pressing;
+                if (pressing)
+                    OnPressed();
+                else
+                    OnReleased();
+            }
+        }
+
         var cursor = _hasCursor ? _cursor : Center;
         if (!_handReady)
         {
@@ -290,6 +377,19 @@ public partial class ViewportMinigameControl : Control
     private float Noise() => (float) _random.NextDouble() * 2f - 1f;
 
     protected virtual void OnPressed()
+    {
+    }
+
+    /// <summary>Runs once when a guidebook demo starts</summary>
+    protected virtual void OnDemoStarted()
+    {
+    }
+
+    /// <summary>
+    /// Runs every frame of a guidebook demo before the hand moves. Move the cursor and set pressing to play the minigame,
+    /// a minigame without a demo leaves both alone and the hand just rests
+    /// </summary>
+    protected virtual void DemoUpdate(float deltaSeconds, ref Vector2 cursor, ref bool pressing)
     {
     }
 

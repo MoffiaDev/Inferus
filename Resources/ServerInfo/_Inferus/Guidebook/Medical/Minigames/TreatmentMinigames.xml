@@ -1,0 +1,28 @@
+<Document>
+# Treatment Minigames
+Unlike most forks, Inferus has Treatment Minigames inspired by Orsoniks' 'Casualties: Unknown'.
+
+Medical tools and healing items will open a small minigame over your view, and how well you play decides how fast the treatment goes. They are forgiving, you cannot hurt anyone by playing badly, but it takes longer.
+
+  <Box>
+    <GuideMinigameEmbed Minigame="Gauze" Width="300" Height="220" HandScale="0.35"/>
+    <GuideMinigameEmbed Minigame="Ointment" Width="300" Height="220" HandScale="0.35"/>
+  </Box>
+
+## Starting and stopping
+Use the treatment on someone, or on yourself, to start. Right-click at any time to stop. The minigame also ends when you run out of the item, when there is nothing left to treat, if you walk away from your patient, or if you put the item down.
+
+## Treating one part at a time
+Every use treats only the body part picked on your targeting doll. The part's name is shown at the bottom of the minigame. When a part has nothing left that the item can fix, you are told so and none of the item is used, so pick another part on the doll and carry on without closing the minigame.
+
+Bigger parts get a bigger circle, so a chest takes longer to wrap than a hand.
+
+## Your hand
+Your hand follows the cursor but.. it never sits perfectly still, not unless you have the [color=#a4885c]Skilled Hands[/color] trait.
+
+Pain, shock and drowsiness all make it shake more and respond slower. If you are badly hurt yourself, it may be quicker to let someone else treat you!
+
+## Each treatment
+- [textlink="Gauze" link="TreatmentMinigameGauze"]: wrap the gauze around the limb.
+- [textlink="Ointment" link="TreatmentMinigameOintment"]: spread ointment over the whole limb.
+</Document>

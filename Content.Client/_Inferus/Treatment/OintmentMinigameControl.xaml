@@ -3,13 +3,23 @@
                                DimAmount="0.45"
                                FadeSeconds="0.25"
                                DimColor="#000000">
-    <!-- everything inside Field is placed by the code behind, the burns are added in front of Hand by the code -->
+    <!-- everything inside Field is placed by the code behind -->
     <LayoutContainer Name="Field" MouseFilter="Ignore">
-        <!-- never shown, the burns copy their colours: a fresh burn with its rim, and a burn covered in ointment -->
-        <local:CircleControl Name="BurnStyle" Visible="False" FillColor="#B0401ADD" OutlineColor="#5A1A0EDD" />
-        <local:CircleControl Name="SalveStyle" Visible="False" FillColor="#F2ECDCE6" />
-        <local:CircleControl Name="Limb" FillColor="#BF736659" OutlineColor="#FFFFFFFF" OutlineThickness="3" />
-        <local:ArcControl Name="Progress" ArcColor="#F2ECDCFF" />
+        <!-- the burned limb, FillColor is the burn and SalveColor the ointment worked into it -->
+        <local:OintmentLimbControl Name="Limb"
+                                   FillColor="#A0503AB0"
+                                   OutlineColor="#FFFFFFFF"
+                                   OutlineThickness="3"
+                                   SalveColor="#F4EFE2F0"
+                                   BlobSize="0.85" />
+        <!-- one segment for each ointment used, half of the limb each -->
+        <local:SegmentBarControl Name="CoverBar"
+                                 Segments="2"
+                                 Gap="4"
+                                 BackgroundColor="#00000099"
+                                 FillColor="#F4EFE2FF"
+                                 DoneColor="#7CFC7CFF"
+                                 DividerColor="#FFFFFFAA" />
         <local:MinigameHand Name="Hand"
                            FistOnPress="False"
                            MaxOpacity="0.55"
@@ -42,11 +52,24 @@
                              OutlineSize="1"
                              HorizontalAlignment="Center" />
     </BoxContainer>
-    <local:OutlinedLabel Name="StackLabel"
-                         OutlineColor="#333333cb"
-                         FontSize="18"
-                         OutlineSize="2"
-                         HorizontalAlignment="Center"
-                         VerticalAlignment="Bottom"
-                         Margin="0 0 0 40" />
+    <BoxContainer Orientation="Vertical"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Bottom"
+                  Margin="0 0 0 40"
+                  SeparationOverride="2"
+                  MouseFilter="Ignore">
+        <!-- the part picked on the targeting doll, it only shows for bodies with separate parts -->
+        <local:OutlinedLabel Name="PartLabel"
+                             Visible="False"
+                             OutlineColor="#333333cb"
+                             FontSize="20"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+        <local:OutlinedLabel Name="StackLabel"
+                             OutlineColor="#333333cb"
+                             TextColor="#DDDDDD"
+                             FontSize="16"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+    </BoxContainer>
 </local:ViewportMinigameControl>

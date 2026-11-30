@@ -42,11 +42,24 @@
                              OutlineSize="1"
                              HorizontalAlignment="Center" />
     </BoxContainer>
-    <local:OutlinedLabel Name="StackLabel"
-                         OutlineColor="#333333cb"
-                         FontSize="18"
-                         OutlineSize="2"
-                         HorizontalAlignment="Center"
-                         VerticalAlignment="Bottom"
-                         Margin="0 0 0 40" />
+    <BoxContainer Orientation="Vertical"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Bottom"
+                  Margin="0 0 0 40"
+                  SeparationOverride="2"
+                  MouseFilter="Ignore">
+        <!-- the part picked on the targeting doll, it only shows for bodies with separate parts -->
+        <local:OutlinedLabel Name="PartLabel"
+                             Visible="False"
+                             OutlineColor="#333333cb"
+                             FontSize="20"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+        <local:OutlinedLabel Name="StackLabel"
+                             OutlineColor="#333333cb"
+                             TextColor="#DDDDDD"
+                             FontSize="16"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+    </BoxContainer>
 </local:ViewportMinigameControl>

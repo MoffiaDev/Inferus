@@ -64,6 +64,19 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
     private float _flash;
     private float _pulse;
 
+    private enum DemoPhase : byte { Approach, Wrap, Rest }
+
+    private DemoPhase _demoPhase;
+    private float _demoTimer;
+    private float _demoAngle;
+    private int _demoLaps;
+
+    /// <summary>How many laps the guidebook demo wraps before it starts over</summary>
+    public int DemoLaps { get; set; } = 2;
+
+    /// <summary>How long one lap takes in the guidebook demo, in seconds</summary>
+    public float DemoLapSeconds { get; set; } = 2.2f;
+
     public GauzeMinigameControl()
     {
         RobustXamlLoader.Load(this);
@@ -89,6 +102,68 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
 
         _stack = count;
         StackLabel.Text = Loc.GetString("treatment-gauze-left", ("count", count));
+    }
+
+    public override void SetPart(string? partName)
+    {
+        PartLabel.Text = partName;
+        PartLabel.Visible = partName != null;
+    }
+
+    protected override void OnDemoStarted()
+    {
+        _demoPhase = DemoPhase.Approach;
+        _demoTimer = 0f;
+        _demoLaps = 0;
+    }
+
+    protected override void DemoUpdate(float dt, ref Vector2 cursor, ref bool pressing)
+    {
+        _demoTimer += dt;
+
+        switch (_demoPhase)
+        {
+            case DemoPhase.Approach:
+                // Reach for the gauze, then pick it up once the hand is on it
+                cursor = Vector2.Lerp(cursor, GauzePosition(), 1f - MathF.Exp(-5f * dt));
+                if (_demoTimer > 0.8f && Vector2.Distance(HandPos, GauzePosition()) < _gauze * 0.6f)
+                {
+                    pressing = true;
+                    _demoAngle = _shown;
+                    _demoPhase = DemoPhase.Wrap;
+                    _demoTimer = 0f;
+                }
+
+                break;
+
+            case DemoPhase.Wrap:
+                // Drag it clockwise around the limb, along the middle of the track
+                _demoAngle += MathF.Tau / MathF.Max(0.2f, DemoLapSeconds) * dt;
+                cursor = Center + new Vector2(MathF.Cos(_demoAngle), MathF.Sin(_demoAngle)) * _orbit;
+                if (_demoLaps >= DemoLaps)
+                {
+                    pressing = false;
+                    _demoPhase = DemoPhase.Rest;
+                    _demoTimer = 0f;
+                }
+
+                break;
+
+            case DemoPhase.Rest:
+                // Let go and move off, then put everything back and go again
+                cursor = Vector2.Lerp(cursor, Center + new Vector2(ViewportSize.X * 0.3f, ViewportSize.Y * 0.35f), 1f - MathF.Exp(-3f * dt));
+                if (_demoTimer > 1.4f)
+                {
+                    _angle = _shown = -MathF.PI / 2f;
+                    _progress = 0f;
+                    _lapStart = _angle;
+                    _stackSet = false;
+                    ResetDemoStack();
+                    OnDemoStarted();
+                }
+
+                break;
+        }
     }
 
     protected override MinigameHand HandControl => Hand;
@@ -161,8 +236,8 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
         Limb.OutlineColor = Color.InterpolateBetween(LimbOutlineColor, LapFlashColor, _flash);
 
         // The faint band is exactly as wide as the gauze, so it shows the path the gauze takes
-        Place(Orbit, Center, (_orbit + _gauze) * 2f);
-        Orbit.OutlineThickness = _gauze * 2f * UIScale;
+        Place(Orbit, Center, (_orbit + _gauze) * 1.25f);
+        Orbit.OutlineThickness = _gauze * 1.25f * UIScale;
 
         // The arrows drift the way to go, and step back once the gauze is held
         Place(Arrows, Center, _orbit * 2f);
@@ -228,6 +303,7 @@ public sealed partial class GauzeMinigameControl : ViewportMinigameControl
         _progress -= MathF.Tau;
         _lapStart = _angle - _progress;
         _flash = 1f;
+        _demoLaps++;
         CompleteStep();
     }
 }
