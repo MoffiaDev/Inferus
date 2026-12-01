@@ -1,0 +1,43 @@
+<Document>
+  # Sawians
+
+  <Box>
+    <GuideEntityEmbed Entity="MobExperiment" Caption="Experiment"/>
+    <GuideEntityEmbed Entity="MobMilky" Caption="Milky"/>
+    <GuideEntityEmbed Entity="MobDune" Caption="Dune"/>
+  </Box>
+
+  Sawians are bioengineered creatures, created by NanoTrasen's SAW program.
+
+  They were designed after first contact, when NanoTrasen's pharmaceutical division needed a way to test drugs on many species at once. Each sawian is a deliberate middle-ground between several species, so a medicine that is safe for a sawian is likely to be safe for most of the crew.
+
+  Much of modern medicine, from bicaridine to tricordrazine, was tested on sawians.
+
+  ## The SAW Program
+
+  Details of the program were leaked decades ago. The scandal did little damage. NanoTrasen has done worse, and it owns enough of the media to bury the story. Sawians are still created, chipped and put to work today.
+
+  - [bold]Chipped[/bold] sawians carry a NanoTrasen control chip and are leased out as labour. On paper the gap between a chipped sawian and an ordinary NanoTrasen employee is small, in practice, the chip decides where they work.
+  - [bold]Unchipped[/bold] sawians have escaped, had their chip removed, or were released. They work much like anyone else.
+
+  ## Sawians in the Inferus Sector
+
+  NanoTrasen has no formal presence in the sector, but it still leases chipped sawians to Aetheris Dynamics. The arrangement suits both sides, Aetheris gains cheap, reliable workers, and NanoTrasen keeps its assets under control on stations it does not own, as a quiet reminder of how much of the galaxy's workforce it holds.
+
+  Aetheris Dynamics is far less overbearing than NanoTrasen, so many unchipped sawians come to the sector by choice. Treat a sawian crewmate as you would any other! Whether they are chipped is their business and their employer's.
+
+  ## Lines
+
+  Three sawian lines are common on Aetheris outposts: the [bold]Experiment[/bold] (SAW-01), the [bold]Milky[/bold] (SAW-03) and the [bold]Dune[/bold] (SAW-12). See their own pages for details.
+
+  ## Naming
+
+  Sawians are typically given a designation at birth and not a name. Most pick a name for themselves once they can, often a common human one as they're often raised around them, and many keep their designation as a surname or nickname.
+
+  - [color=#449944]Acceptable:[/color] Sam Ortega
+  - [color=#449944]Acceptable:[/color] Ivy SAW-6284
+  - [color=#449944]Acceptable:[/color] Rook
+  - [color=#994444]Bad:[/color] Experiment Experimentson
+  - [color=#994444]Bad:[/color] Subject 69
+  - [color=#994444]Bad:[/color] Urist McExpie
+</Document>

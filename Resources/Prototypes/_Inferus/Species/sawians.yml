@@ -1,0 +1,93 @@
+# erm, what the saw?
+
+- type: species
+  id: Experiment
+  name: species-name-Experiment
+  roundStart: true
+  prototype: MobExperiment
+  defaultSkinTone: "#333333"
+  defaultEyeColor: "#FFCB00"
+  dollPrototype: AppearanceExperiment
+  skinColoration: SawianColors
+  defaultMarkings:
+  - id: VulpSawTail
+    colors: [ "#333333", "#615223", "#FFC300" ]
+  - id: VulpWedgeHead
+    colors: [ "#333333", "#131313", "#000000", "#333333" ]
+  - id: VulpThreeSpurs
+    colors: [ "#333333" ]
+  defaultSoundsBySex:
+  - MaleVulpkanin
+  - FemaleVulpkanin
+  - MaleVulpkanin
+  voices:
+  - MaleVulpkanin
+  - FemaleVulpkanin
+
+- type: species
+  id: Milky
+  name: species-name-Milky
+  roundStart: true
+  prototype: MobMilky
+  defaultSkinTone: "#FFFFFF"
+  defaultEyeColor: "#00FFC3"
+  dollPrototype: AppearanceMilky
+  skinColoration: SawianColors
+  defaultMarkings:
+  - id: VulpSawTail
+    colors: [ "#F2F2F2", "#D9D9D9", "#FFFFFF" ]
+  - id: VulpWedgeHeadRounder
+    colors: [ "#F2F2F2" ]
+  - id: VulpTwoSpurs
+    colors: [ "#F2F2F2" ]
+  defaultSoundsBySex:
+  - MaleVulpkanin
+  - FemaleVulpkanin
+  - MaleVulpkanin
+  voices:
+  - MaleVulpkanin
+  - FemaleVulpkanin
+  minHeight: 0.75
+  defaultHeight: 0.85
+  maxHeight: 0.95
+  minWidth: 0.8
+  defaultWidth: 0.9
+  maxWidth: 1.0
+
+- type: species
+  id: Dune
+  name: species-name-Dune
+  roundStart: true
+  prototype: MobDune
+  defaultSkinTone: "#B3986F"
+  defaultEyeColor: "#FFFFFF"
+  dollPrototype: AppearanceDune
+  skinColoration: Hues
+  defaultMarkings:
+  - id: LizardSnoutVisageRound
+  - id: LizardJaggedTeeth
+    colors: [ "#FFFFFF" ]
+  - id: LizardFrillsDoomed
+    colors: [ "#4B4339" ]
+  - id: LizardAntennaeDoomed
+    colors: [ "#B59970", "#FFE1B5" ]
+  - id: LizardTailKrillion
+    colors: [ "#FFDFAF", "#C2A578" ]
+  defaultSoundsBySex:
+  - MaleReptilian
+  - FemaleReptilian
+  - MaleReptilian
+  voices:
+  - MaleReptilian
+  - FemaleReptilian
+  minHeight: 0.95
+  defaultHeight: 1.05
+  maxHeight: 1.2
+  minWidth: 0.95
+  defaultWidth: 1.05
+  maxWidth: 1.2
+
+# Experiments and milkies range from pitch black to pure white, which the vulpkanin palette doesn't allow
+- type: skinColoration
+  id: SawianColors
+  strategy: !type:ClampedHsvColoration {}

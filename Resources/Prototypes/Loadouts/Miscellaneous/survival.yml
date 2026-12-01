@@ -24,6 +24,10 @@
     - Apid
     - Gastropoid
     - Ovinia
+    # Inferus - sawians
+    - Experiment
+    - Milky
+    - Dune
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox

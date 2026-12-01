@@ -1,0 +1,23 @@
+<Document>
+  # Experiment
+
+  <Box>
+    <GuideEntityEmbed Entity="MobExperiment" Caption=""/>
+  </Box>
+
+  The Experiment (SAW-01) is the first stable specimen in the sawian line, a hybrid between humans, rodents and vulpkanins.
+
+  With its wedge-shaped head and bony head spurs, it's the creature most people picture when they hear the word "sawian".
+
+  ## Physiology
+
+  Experiments have [color=lightgreen]bioluminescent eyes[/color] that cast a soft orange glow in the direction they face. It is not bright enough to replace a flashlight, but it does help in dark environments.
+
+  Their claws make their unarmed attacks deal Slash damage.
+
+  Their animal-like digestive system can [color=lightgreen]digest raw meat and blood[/color] without ill effects. Like vulpkanin, they are [color=palevioletred]poisoned[/color] by allicin (found in garlic and onions) and theobromine (found in caffeinated beverages and chocolate).
+
+  The shape of their muzzle means they tend to spill some liquid when drinking.
+
+  Their short fur means they take [color=lightgreen]10% less Cold damage[/color], but [color=palevioletred]10% more Heat damage[/color].
+</Document>

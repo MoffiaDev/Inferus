@@ -20,4 +20,9 @@
     <GuideEntityEmbed Entity="MobGastropoid" Caption="Gastropoid"/>! <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobAllulalo" Caption="Allulalo"/>! <!--Macrocosm-->
   </Box>
+  <Box>
+    <GuideEntityEmbed Entity="MobExperiment" Caption="Experiment"/>! <!--Inferus-->
+    <GuideEntityEmbed Entity="MobMilky" Caption="Milky"/>! <!--Inferus-->
+    <GuideEntityEmbed Entity="MobDune" Caption="Dune"/>! <!--Inferus-->
+  </Box>
 </Document>
