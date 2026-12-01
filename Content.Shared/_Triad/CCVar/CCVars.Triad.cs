@@ -1,9 +1,8 @@
 using Robust.Shared.Configuration;
 
-namespace Content.Shared._Triad.CCVar;
+namespace Content.Shared.CCVar;
 
-[CVarDefs]
-public sealed class TriadCCVars : CVars
+public sealed partial class CCVars
 {
     /// <summary>
     /// Whether radiators pushed into the top thermal bucket (white-hot) slowly

@@ -19,7 +19,7 @@ namespace Content.Client._Triad.Atmos;
 /// the light to the prototype's disabled default. The sprite glow layer is
 /// client-local, so this system owns it outright.
 /// </remarks>
-public sealed class RadiatorGlowSystem : EntitySystem
+public sealed partial class RadiatorGlowSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedPointLightSystem _pointLight = default!;

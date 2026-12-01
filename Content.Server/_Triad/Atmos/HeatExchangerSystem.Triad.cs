@@ -10,7 +10,7 @@ using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Temperature.Systems;
 using Content.Shared._Triad.Atmos;
-using Content.Shared._Triad.CCVar;
+using Content.Shared.CCVar;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -53,7 +53,7 @@ public sealed partial class HeatExchangerSystem
         SubscribeLocalEvent<HeatExchangerComponent, StepTriggeredOffEvent>(OnStepOff);
         SubscribeLocalEvent<HeatExchangerComponent, AnchorStateChangedEvent>(OnAnchorChanged);
 
-        Subs.CVar(_cfg, TriadCCVars.RadiatorOverheatDamage, v => _overheatDamage = v, true);
+        Subs.CVar(_cfg, CCVars.RadiatorOverheatDamage, v => _overheatDamage = v, true);
     }
 
     private static bool IsHazardTemperature(HeatExchangerComponent comp)
