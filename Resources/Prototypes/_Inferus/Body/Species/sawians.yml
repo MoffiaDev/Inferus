@@ -364,12 +364,12 @@
     sprite:
       sprite: Effects/creampie.rsi
       state: creampie_vulpkanin
-  # Bioluminescent sight: the eyes give off a warm glow in front of them
+  # Bioluminescent sight: the eyes give off a cyan glow in front of them
   - type: PointLight
     radius: 1.5
     energy: 0.6
     softness: 3
-    color: "#ffa64d"
+    color: "#59f1ff"
     lightMask: ConeSingle
     autoRot: true
     castShadows: false
