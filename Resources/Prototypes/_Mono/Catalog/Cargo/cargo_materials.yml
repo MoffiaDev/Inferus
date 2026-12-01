@@ -1,0 +1,49 @@
+- type: cargoProduct
+  id: MaterialCopper
+  icon:
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: copper_3
+  product: CrateMaterialCopper
+  cost: 1800
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: MaterialLead
+  icon:
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: lead_3
+  product: CrateMaterialLead
+  cost: 1500
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: MaterialSulfur
+  icon:
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: sulfur_3
+  product: CrateMaterialSulfur
+  cost: 1200
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: MaterialLithium
+  icon:
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: lithium_3
+  product: CrateMaterialLithium
+  cost: 3000
+  category: cargoproduct-category-name-materials
+  group: market
+
+- type: cargoProduct
+  id: MaterialTitanium
+  icon:
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: titanium_3
+  product: CrateMaterialTitanium
+  cost: 3600
+  category: cargoproduct-category-name-materials
+  group: market

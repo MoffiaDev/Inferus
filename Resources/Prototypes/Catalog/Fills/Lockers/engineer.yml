@@ -202,6 +202,8 @@
     - id: RCD
     - id: RCDAmmo
     - id: MetalFoamGrenade
+    - id: SheetCopper10 # Inferus - round-start copper
+    - id: SheetLead10 # Inferus - round-start lead
     - id: PlushieLizardJobTechnicalassistant
       prob: 0.02
     - id: PlushieLizardJobStationengineer

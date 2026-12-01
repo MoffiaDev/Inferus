@@ -18,6 +18,8 @@
     - id: ClothingOuterCoatRnd
     - id: AnomalyScanner
     - id: NodeScanner
+    - id: SheetLithium10 # Inferus - round-start lithium
+    - id: SheetTitanium10 # Inferus - round-start titanium
     - id: NetworkConfigurator
       prob: 0.5
     - id: PlushieLizardJobResearchassistant

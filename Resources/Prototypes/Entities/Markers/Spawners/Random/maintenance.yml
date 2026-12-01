@@ -219,6 +219,12 @@
           weight: 0.25
         - id: MaterialWoodPlank10
           weight: 0.25
+        - id: SheetCopper10 # Inferus
+          weight: 0.5
+        - id: SheetLead10 # Inferus
+          weight: 0.5
+        - id: SheetSulfur10 # Inferus
+          weight: 0.25
       - id: Plunger
       - id: PowerCellMedium
       - id: PowerCellSmall
@@ -290,6 +296,8 @@
       - id: NetProbeCartridge
       - id: WelderIndustrial
       - id: SheetPlasteel10
+      - id: SheetTitanium10 # Inferus
+      - id: SheetLithium10 # Inferus
       - id: ClothingMaskGasExplorer
       - id: TechnologyDisk
       - id: ResearchDisk5000

@@ -1,0 +1,79 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialCopper
+  name: copper sheet crate
+  description: 50 sheets of copper.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetCopper10
+        amount: 5
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialLead
+  name: lead sheet crate
+  description: 50 sheets of lead.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetLead10
+        amount: 5
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialSulfur
+  name: sulfur sheet crate
+  description: 40 sheets of sulfur.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetSulfur10
+        amount: 4
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialLithium
+  name: lithium sheet crate
+  description: 30 sheets of lithium.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetLithium10
+        amount: 3
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialTitanium
+  name: titanium sheet crate
+  description: 30 sheets of titanium.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: SheetTitanium10
+        amount: 3
+
+# Not placed anywhere by default: a starter stock crate for maps / expeditions to use.
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateMaterialMonolithStarter
+  name: industrial starter materials
+  description: A starter stock of copper, lead, sulfur, lithium and titanium.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SheetCopper10
+          amount: 3
+        - id: SheetLead10
+          amount: 2
+        - id: SheetSulfur10
+          amount: 2
+        - id: SheetLithium10
+        - id: SheetTitanium10

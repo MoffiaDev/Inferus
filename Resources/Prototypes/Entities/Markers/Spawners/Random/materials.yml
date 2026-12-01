@@ -118,6 +118,8 @@
     - id: SheetSteel
     - id: SheetGlass
     - id: SheetPlastic
+    - id: SheetCopper10 # Inferus
+    - id: SheetLead10 # Inferus
     - id: CableApcStack
     - id: CableMVStack
     - id: CableHVStack
@@ -127,6 +129,7 @@
   table: !type:GroupSelector
     children:
     - id: SheetPlasteel10
+    - id: SheetTitanium10 # Inferus
 
 ## High value construction materials
 - type: entityTable
@@ -172,12 +175,14 @@
     - id: SheetPlasma
     - id: IngotGold
     - id: IngotSilver
+    - id: SheetLithium10 # Inferus
 
 - type: entityTable
   id: RandomRareHighValueMaterialsTable
   table: !type:GroupSelector
     children:
     - id: SheetUranium
+    - id: SheetIridite1 # Inferus
 
 ## Supplementary Materials
 - type: entityTable
@@ -220,6 +225,9 @@
     - id: MaterialCloth10
     - id: MaterialCardboard10
     - id: SheetPlastic10
+    - id: SheetCopper10 # Inferus
+    - id: SheetLead10 # Inferus
+    - id: SheetSulfur10 # Inferus
     - id: CableApcStack10
     - id: CableMVStack10
     - id: CableHVStack10
@@ -231,6 +239,9 @@
     - id: SheetUranium1
     - id: IngotGold1
     - id: IngotSilver1
+    - id: SheetLithium10 # Inferus
+    - id: SheetTitanium10 # Inferus
+    - id: SheetIridite1 # Inferus
 
 ## Cables
 - type: entityTable

@@ -161,6 +161,12 @@
       - id: SheetPlasteel
       - id: MaterialWoodPlank
       - id: PartRodMetal
+    - !type:GroupSelector # Inferus - industrial materials, stacks of 10
+      weight: 15
+      children:
+      - id: SheetCopper10
+      - id: SheetLead10
+      - id: SheetSulfur10
     - !type:GroupSelector # tertiary materials, singles
       weight: 5
       children:
@@ -168,6 +174,8 @@
       - id: SheetUranium1
       - id: IngotGold1
       - id: IngotSilver1
+      - id: SheetLithium1 # Inferus
+      - id: SheetTitanium1 # Inferus
 
 - type: entity
   parent: CrateGenericSteel
