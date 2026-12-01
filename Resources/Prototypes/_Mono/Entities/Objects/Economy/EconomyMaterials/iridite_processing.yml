@@ -1,0 +1,115 @@
+# Intermediate products of the gasless iridite route. Monolith uses a centrifuge and arc furnace plus
+# reagents for the later steps; Inferus lathes only take materials, so all steps run in the industrial ore processor.
+- type: entity
+  parent: MaterialBase
+  id: MaterialIriditeSlag
+  name: iridite slag
+  description: Needs further processing into the fine powder required for gasless iridite production.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/iridite_midsteps.rsi
+    state: slag
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - Ore # lets the ore processor accept it
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      IriditeSlag: 1
+  - type: Stack
+    stackType: IriditeSlag
+    count: 1
+
+- type: stack
+  id: IriditeSlag
+  name: iridite slag
+  icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: slag }
+  spawn: MaterialIriditeSlag
+  maxCount: 5
+
+- type: material
+  id: IriditeSlag
+  stackEntity: MaterialIriditeSlag
+  name: materials-iridite-slag
+  unit: materials-unit-chunk
+  icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: slag }
+  color: "#544438"
+  price: 0.1
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialIriditePowder
+  name: raw iridite powder
+  description: Ground iridite slag, ready to be fused into crystals.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/iridite_midsteps.rsi
+    state: powder
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - Ore # lets the ore processor accept it
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      IriditePowder: 1
+  - type: Stack
+    stackType: IriditePowder
+    count: 1
+
+- type: stack
+  id: IriditePowder
+  name: raw iridite powder
+  icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: powder }
+  spawn: MaterialIriditePowder
+  maxCount: 5
+
+- type: material
+  id: IriditePowder
+  stackEntity: MaterialIriditePowder
+  name: materials-iridite-powder
+  unit: materials-unit-chunk
+  icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: powder }
+  color: "#544438"
+  price: 0.1
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialIriditeCrystal
+  name: crystalline iridite
+  description: Fused iridite. One more pass in the industrial ore processor turns it into a sheet.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/iridite_midsteps.rsi
+    state: crystal
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - Ore # lets the ore processor accept it
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      IriditeCrystal: 1
+  - type: Stack
+    stackType: IriditeCrystal
+    count: 1
+
+- type: stack
+  id: IriditeCrystal
+  name: crystalline iridite
+  icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: crystal }
+  spawn: MaterialIriditeCrystal
+  maxCount: 5
+
+- type: material
+  id: IriditeCrystal
+  stackEntity: MaterialIriditeCrystal
+  name: materials-iridite-crystal
+  unit: materials-unit-chunk
+  icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: crystal }
+  color: "#544438"
+  price: 0.1

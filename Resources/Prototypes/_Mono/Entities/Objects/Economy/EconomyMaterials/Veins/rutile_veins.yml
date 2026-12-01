@@ -1,0 +1,45 @@
+- type: entity
+  abstract: true
+  id: BaseVeinRutile
+  suffix: Rutile
+  description: An ore vein rich with rutile, to be processed into titanium.
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: RutileOre
+  - type: Sprite
+    layers:
+    - state: rock_rutile
+      sprite: Structures/Walls/stone-ore.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+
+- type: entity
+  parent: [ BaseVeinRutile, AsteroidRock ]
+  id: AsteroidRockRutile
+
+- type: entity
+  parent: [ BaseVeinRutile, IronRock ]
+  id: IronRockRutile
+
+- type: entity
+  parent: [ BaseVeinRutile, WallRock ]
+  id: WallRockRutile
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockRutile
+      WallRockChromite: WallRockChromiteRutile
+      WallRockSand: WallRockSandRutile
+      WallRockSnow: WallRockSnowRutile
+
+- type: entity
+  parent: [ BaseVeinRutile, WallRockSnow ]
+  id: WallRockSnowRutile
+
+- type: entity
+  parent: [ BaseVeinRutile, WallRockSand ]
+  id: WallRockSandRutile
+
+- type: entity
+  parent: [ BaseVeinRutile, WallRockChromite ]
+  id: WallRockChromiteRutile

@@ -1,0 +1,20 @@
+- type: latheRecipe
+  id: SheetLead
+  result: SheetLead1
+  completetime: 0.06
+  materials:
+    GalenaOre: 100
+
+- type: latheRecipe
+  id: SheetTitanium
+  result: SheetTitanium1
+  completetime: 0.06
+  materials:
+    RutileOre: 150
+
+- type: latheRecipe
+  id: SheetSulfur
+  result: SheetSulfur1
+  completetime: 0.06
+  materials:
+    SulfurOre: 100

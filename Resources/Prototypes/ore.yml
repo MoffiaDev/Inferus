@@ -103,6 +103,9 @@
     OreGold: 2
     CopperOre: 6 # Inferus
     LithiumOre: 3 # Inferus
+    GalenaOre: 4 # Inferus
+    RutileOre: 3 # Inferus
+    SulfurOre: 3 # Inferus
     OrePlasma: 4
     OreSilver: 1
     OreUranium: 1

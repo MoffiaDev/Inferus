@@ -1,0 +1,72 @@
+- type: entity
+  parent: MaterialBase
+  id: MaterialTitanium
+  name: titanium
+  description: Titanium is a strong, light metal prized for armor, tools and anything that must survive the harsh vacuum of space.. and typical station life.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: titanium_3
+    layers:
+    - state: titanium_3
+      map: ["base"]
+  - type: Tag
+    tags:
+    - Sheet
+  - type: Item
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    heldPrefix: titanium
+  - type: Stack
+    stackType: Titanium
+    count: 100
+    baseLayer: base
+    layerStates:
+    - titanium
+    - titanium_2
+    - titanium_3
+  - type: Material
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Titanium: 100
+
+- type: entity
+  parent: MaterialTitanium
+  id: SheetTitanium1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialTitanium
+  id: SheetTitanium10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: MaterialTitanium
+  id: SheetTitanium50
+  suffix: 50
+  components:
+  - type: Stack
+    count: 50
+
+- type: material
+  id: Titanium
+  stackEntity: SheetTitanium1
+  name: materials-titanium
+  unit: materials-unit-sheet
+  icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: titanium }
+  color: "#B8C0C8"
+  price: 0.4
+
+- type: stack
+  id: Titanium
+  name: stack-titanium
+  icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: titanium }
+  spawn: SheetTitanium1
+  maxCount: 100

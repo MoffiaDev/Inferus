@@ -18,9 +18,10 @@
   id: Igniter
   result: Igniter
   materials:
-    Steel: 300
+    Steel: 200 # Inferus: was 300
     Plastic: 100
     Glass: 100
+    Sulfur: 50 # Inferus
 
 - type: latheRecipe
   parent: BaseWeaponRecipe
@@ -38,7 +39,7 @@
     Steel: 50
     Plastic: 100
     Glass: 50
-    #one fourth of what making a flash would cost
+    Sulfur: 25 # Inferus
 
 - type: latheRecipe
   id: ExplosivePayload
@@ -51,7 +52,7 @@
     Plastic: 100
     Glass: 50
     Plasma: 50
-    Silver: 50
+    Sulfur: 100 # Inferus
 
 - type: latheRecipe
   parent: BasePartRecipe
@@ -61,6 +62,7 @@
     Steel: 100
     Plastic: 200
     Glass: 100
+    Copper: 50 # Inferus
 
 - type: latheRecipe
   parent: BasePartRecipe
@@ -70,6 +72,7 @@
     Steel: 100
     Plastic: 200
     Glass: 100
+    Copper: 50 # Inferus
 
 - type: latheRecipe
   parent: BasePartRecipe
@@ -79,6 +82,7 @@
     Steel: 100
     Plastic: 200
     Plasma: 100
+    Copper: 100 # Inferus
 
 - type: latheRecipe
   id: AnomalyLocator
@@ -148,10 +152,11 @@
   result: ClothingBackpackHolding
   completetime: 5
   materials:
-    Steel: 2000
+    Steel: 1000 # Inferus: was 2000
     Silver: 750
     Plasma: 1500
     Uranium: 150
+    Iridite: 50 # Inferus
 
 - type: latheRecipe
   parent: ClothingBackpackHolding
@@ -173,8 +178,9 @@
   result: ClothingMaskWeldingGas
   completetime: 3
   materials:
-    Steel: 600
+    Steel: 300 # Inferus: was 600
     Glass: 200
+    Lead: 300 # Inferus
 
 - type: latheRecipe
   id: WeaponForceGun
@@ -192,18 +198,20 @@
   result: DeviceQuantumSpinInverter
   completetime: 5
   materials:
-    Steel: 700
+    Steel: 500 # Inferus: was 700
     Glass: 100
     Uranium: 100
+    Lead: 200 # Inferus
 
 - type: latheRecipe
   id: DeviceDesynchronizer
   result: DeviceDesynchronizer
   completetime: 5
   materials:
-    Steel: 700
+    Steel: 500 # Inferus: was 700
     Glass: 100
     Uranium: 200
+    Lead: 200 # Inferus
 
 - type: latheRecipe
   id: WeaponProtoKineticAccelerator
@@ -236,7 +244,7 @@
   materials:
     Steel: 500
     Glass: 400
-    Gold: 100
+    Titanium: 100 # Inferus
 
 - type: latheRecipe
   id: CableDetStack1
@@ -247,7 +255,9 @@
   materials:
     Plastic: 50
     Plasma: 25
-    Gold: 20
+    Copper: 20 # Inferus
+    Sulfur: 10 # Inferus
+    # Inferus: removed Gold: 20
 
 - type: latheRecipe
   id: EmptyDetonator
@@ -256,4 +266,5 @@
   - Weapons
   completetime: 3
   materials:
-    Steel: 100
+    Steel: 50 # Inferus: was 100
+    Lead: 50 # Inferus

@@ -1,0 +1,19 @@
+- type: latheRecipePack
+  id: MonolithPartsStatic
+  recipes:
+  - PowerCellHyperIridite
+
+- type: latheRecipePack
+  id: MonolithAmmoStatic
+  recipes:
+  - MagazineBoxPistolLead
+  - MagazineBoxRifleLead
+  - MagazineBoxLightRifleLead
+  - MagazineBoxMagnumLead
+  - BoxLethalshotLead
+  - MagazineBoxPistolIncendiarySulfur
+  - MagazineBoxRifleIncendiarySulfur
+  - MagazineBoxLightRifleIncendiarySulfur
+  - BoxShotgunIncendiarySulfur
+  - MagazineBoxAntiMaterielTitanium
+  - GrenadeBlastTitanium

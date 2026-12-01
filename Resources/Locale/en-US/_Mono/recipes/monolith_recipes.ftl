@@ -1,0 +1,16 @@
+mono-recipe-power-cell-medium-lithium = lithium medium power cell
+mono-recipe-power-cell-high-lithium = lithium high-capacity power cell
+mono-recipe-power-cell-hyper-lithium = lithium hyper-capacity power cell
+mono-recipe-power-cell-hyper-iridite = iridite hyper-capacity power cell
+mono-recipe-power-cage-high-lithium = lithium high-capacity power cage
+mono-recipe-magazine-box-pistol-lead = lead pistol magazine box
+mono-recipe-magazine-box-rifle-lead = lead rifle magazine box
+mono-recipe-magazine-box-light-rifle-lead = lead light rifle magazine box
+mono-recipe-magazine-box-magnum-lead = lead magnum magazine box
+mono-recipe-box-lethalshot-lead = lead lethal shotgun shell box
+mono-recipe-magazine-box-pistol-incendiary-sulfur = sulfur incendiary pistol magazine box
+mono-recipe-magazine-box-rifle-incendiary-sulfur = sulfur incendiary rifle magazine box
+mono-recipe-magazine-box-light-rifle-incendiary-sulfur = sulfur incendiary light rifle magazine box
+mono-recipe-box-shotgun-incendiary-sulfur = sulfur incendiary shotgun shell box
+mono-recipe-magazine-box-anti-materiel-titanium = titanium anti-materiel magazine box
+mono-recipe-grenade-blast-titanium = titanium blast grenade

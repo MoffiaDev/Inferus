@@ -1,0 +1,7 @@
+- type: latheRecipePack
+  id: IriditeSmelting
+  recipes:
+  - IriditeSlag
+  - IriditeSlagIntoPowder
+  - IriditePowderIntoCrystal
+  - IriditeCrystalIntoSheet

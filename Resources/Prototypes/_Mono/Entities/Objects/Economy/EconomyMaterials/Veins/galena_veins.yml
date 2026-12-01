@@ -1,0 +1,45 @@
+- type: entity
+  abstract: true
+  id: BaseVeinGalena
+  suffix: Galena
+  description: An ore vein rich with galena, to be repurposed into lead.
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: GalenaOre
+  - type: Sprite
+    layers:
+    - state: rock_lead
+      sprite: Structures/Walls/stone-ore.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+
+- type: entity
+  parent: [ BaseVeinGalena, AsteroidRock ]
+  id: AsteroidRockGalena
+
+- type: entity
+  parent: [ BaseVeinGalena, IronRock ]
+  id: IronRockGalena
+
+- type: entity
+  parent: [ BaseVeinGalena, WallRock ]
+  id: WallRockGalena
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockGalena
+      WallRockChromite: WallRockChromiteGalena
+      WallRockSand: WallRockSandGalena
+      WallRockSnow: WallRockSnowGalena
+
+- type: entity
+  parent: [ BaseVeinGalena, WallRockSnow ]
+  id: WallRockSnowGalena
+
+- type: entity
+  parent: [ BaseVeinGalena, WallRockSand ]
+  id: WallRockSandGalena
+
+- type: entity
+  parent: [ BaseVeinGalena, WallRockChromite ]
+  id: WallRockChromiteGalena

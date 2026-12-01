@@ -1,0 +1,156 @@
+- type: entity
+  parent: OreBase
+  id: GalenaOre
+  name: galena
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: GalenaOre
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/ore.rsi
+    state: galena
+  - type: Item
+    sprite: _Mono/Objects/Materials/ore.rsi
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      GalenaOre: 100
+  - type: Extractable
+    grindableSolutionName: ore
+  - type: SolutionContainerManager
+    solutions:
+      ore:
+        reagents:
+        - ReagentId: Sulfur
+          Quantity: 5
+
+- type: entity
+  id: GalenaOre1
+  parent: GalenaOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: GalenaOre
+  name: galena
+  icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: galena }
+  spawn: GalenaOre1
+  maxCount: 100
+
+- type: material
+  id: GalenaOre
+  stackEntity: GalenaOre1
+  name: materials-raw-galena
+  unit: materials-unit-chunk
+  icon: { sprite: _Mono/Objects/Materials/ore.rsi, state: galena }
+  price: 0.05
+
+- type: ore
+  id: GalenaOre
+  oreEntity: GalenaOre1
+  minOreYield: 1
+  maxOreYield: 4
+
+- type: entity
+  parent: OreBase
+  id: RutileOre
+  name: rutile
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: RutileOre
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/ore.rsi
+    state: rutile
+  - type: Item
+    sprite: _Mono/Objects/Materials/ore.rsi
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      RutileOre: 100
+
+- type: entity
+  id: RutileOre1
+  parent: RutileOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: RutileOre
+  name: rutile
+  icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: rutile }
+  spawn: RutileOre1
+  maxCount: 100
+
+- type: material
+  id: RutileOre
+  stackEntity: RutileOre1
+  name: materials-raw-rutile
+  unit: materials-unit-chunk
+  icon: { sprite: _Mono/Objects/Materials/ore.rsi, state: rutile }
+  price: 0.05
+
+- type: ore
+  id: RutileOre
+  oreEntity: RutileOre1
+  minOreYield: 1
+  maxOreYield: 3
+
+- type: entity
+  parent: OreBase
+  id: SulfurOre
+  name: sulfur
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: SulfurOre
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/ore.rsi
+    state: sulfur
+  - type: Item
+    sprite: _Mono/Objects/Materials/ore.rsi
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      SulfurOre: 100
+  - type: Extractable
+    grindableSolutionName: ore
+  - type: SolutionContainerManager
+    solutions:
+      ore:
+        reagents:
+        - ReagentId: Sulfur
+          Quantity: 10
+
+- type: entity
+  id: SulfurOre1
+  parent: SulfurOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: SulfurOre
+  name: sulfur
+  icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: sulfur }
+  spawn: SulfurOre1
+  maxCount: 100
+
+- type: material
+  id: SulfurOre
+  stackEntity: SulfurOre1
+  name: materials-raw-sulfur
+  unit: materials-unit-chunk
+  icon: { sprite: _Mono/Objects/Materials/ore.rsi, state: sulfur }
+  price: 0.05
+
+- type: ore
+  id: SulfurOre
+  oreEntity: SulfurOre1
+  minOreYield: 1
+  maxOreYield: 4

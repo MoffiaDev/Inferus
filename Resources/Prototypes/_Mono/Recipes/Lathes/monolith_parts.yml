@@ -1,0 +1,12 @@
+- type: latheRecipe
+  parent: BasePowerCellRecipe
+  id: PowerCellHyperIridite
+  name: mono-recipe-power-cell-hyper-iridite
+  result: PowerCellHyperPrinted
+  completetime: 10
+  materials:
+    Steel: 300
+    Glass: 300
+    Lithium: 300
+    Titanium: 100
+    Iridite: 50

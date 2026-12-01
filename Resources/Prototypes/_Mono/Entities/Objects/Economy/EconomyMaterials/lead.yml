@@ -1,0 +1,72 @@
+- type: entity
+  parent: MaterialBase
+  id: MaterialLead
+  name: lead
+  description: Lead is a dense, soft metal. Heavy enough to stop radiation and cheap enough to throw at things. Just don't get any in your body.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: lead_3
+    layers:
+    - state: lead_3
+      map: ["base"]
+  - type: Tag
+    tags:
+    - Sheet
+  - type: Item
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    heldPrefix: lead
+  - type: Stack
+    stackType: Lead
+    count: 100
+    baseLayer: base
+    layerStates:
+    - lead
+    - lead_2
+    - lead_3
+  - type: Material
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Lead: 100
+
+- type: entity
+  parent: MaterialLead
+  id: SheetLead1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialLead
+  id: SheetLead10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: MaterialLead
+  id: SheetLead50
+  suffix: 50
+  components:
+  - type: Stack
+    count: 50
+
+- type: material
+  id: Lead
+  stackEntity: SheetLead1
+  name: materials-lead
+  unit: materials-unit-sheet
+  icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: lead }
+  color: "#4A5560"
+  price: 0.15
+
+- type: stack
+  id: Lead
+  name: stack-lead
+  icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: lead }
+  spawn: SheetLead1
+  maxCount: 100

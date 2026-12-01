@@ -16,9 +16,9 @@
       params:
         volume: -4
   - type: Sprite
-    sprite: Objects/Materials/Sheets/metal.rsi
+    sprite: _Mono/Objects/Materials/Sheets/metal.rsi # Inferus - Monolith sheet art, was Objects/Materials/Sheets/metal.rsi
   - type: Item
-    sprite: Objects/Materials/Sheets/metal.rsi
+    sprite: _Mono/Objects/Materials/Sheets/metal.rsi # Inferus - Monolith sheet art, was Objects/Materials/Sheets/metal.rsi
   - type: Tag
     tags:
     - Sheet

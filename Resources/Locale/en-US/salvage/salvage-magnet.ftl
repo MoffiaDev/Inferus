@@ -22,6 +22,9 @@ salvage-magnet-resources = {$resource ->
     [OreBananium] Bananium
     [OreCopper] Copper
     [OreLithium] Lithium
+    [OreGalena] Lead (galena)
+    [OreRutile] Titanium (rutile)
+    [OreSulfur] Sulfur
     *[other] {$resource}
 }
 

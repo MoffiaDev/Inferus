@@ -13,6 +13,9 @@
   - MaterialDiamond
   - SheetCopper # Inferus
   - SheetLithium # Inferus
+  - SheetLead # Inferus
+  - SheetTitanium # Inferus
+  - SheetSulfur # Inferus
 
 - type: latheRecipePack
   id: RGlassSmelting

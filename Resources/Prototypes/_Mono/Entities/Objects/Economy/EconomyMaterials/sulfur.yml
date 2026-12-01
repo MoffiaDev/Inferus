@@ -1,0 +1,72 @@
+- type: entity
+  parent: MaterialBase
+  id: MaterialSulfur
+  name: sulfur
+  description: Pressed sulfur, a yellow brittle solid. Good for pyrotechnics and worse for your sinuses.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    state: sulfur_3
+    layers:
+    - state: sulfur_3
+      map: ["base"]
+  - type: Tag
+    tags:
+    - Sheet
+  - type: Item
+    sprite: _Mono/Objects/Materials/industry-sheets.rsi
+    heldPrefix: sulfur
+  - type: Stack
+    stackType: Sulfur
+    count: 100
+    baseLayer: base
+    layerStates:
+    - sulfur
+    - sulfur_2
+    - sulfur_3
+  - type: Material
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Sulfur: 100
+
+- type: entity
+  parent: MaterialSulfur
+  id: SheetSulfur1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialSulfur
+  id: SheetSulfur10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: MaterialSulfur
+  id: SheetSulfur50
+  suffix: 50
+  components:
+  - type: Stack
+    count: 50
+
+- type: material
+  id: Sulfur
+  stackEntity: SheetSulfur1
+  name: materials-sulfur
+  unit: materials-unit-sheet
+  icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: sulfur }
+  color: "#E3D44A"
+  price: 0.1
+
+- type: stack
+  id: Sulfur
+  name: stack-sulfur
+  icon: { sprite: /Textures/_Mono/Objects/Materials/industry-sheets.rsi, state: sulfur }
+  spawn: SheetSulfur1
+  maxCount: 100

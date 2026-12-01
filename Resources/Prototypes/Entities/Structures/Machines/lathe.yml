@@ -140,6 +140,7 @@
     - PowerCellsStatic
     - ElectronicsStatic
     - HydroponicsStatic
+    - MonolithPartsStatic # Inferus
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic
@@ -446,6 +447,7 @@
       unlitRunningState: unlit-building
       staticPacks:
       - SecurityAmmoStatic
+      - MonolithAmmoStatic # Inferus
     - type: EmagLatheRecipes
       emagStaticPacks:
       - SyndicateAmmoStatic
@@ -638,6 +640,7 @@
     - OreSmelting
     - RGlassSmelting
     - AdvancedSmelting
+    - IriditeSmelting # Inferus - Triad_Sector (Monolith)
 
 - type: entity
   parent: [ BaseLathe, BaseLatheWorkSoundsOre ] # Inferus - sounds of a print run

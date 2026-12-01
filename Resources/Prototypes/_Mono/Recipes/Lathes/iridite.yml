@@ -1,0 +1,36 @@
+# Industrial ore processor, gasless route
+- type: latheRecipe
+  id: IriditeSlag
+  result: MaterialIriditeSlag
+  completetime: 5
+  applyMaterialDiscount: false
+  materials:
+    RawPlasma: 1200
+    LithiumOre: 200
+    CopperOre: 200
+    RawIron: 1600
+    Coal: 400
+
+- type: latheRecipe
+  id: IriditeSlagIntoPowder
+  result: MaterialIriditePowder
+  completetime: 30
+  applyMaterialDiscount: false
+  materials:
+    IriditeSlag: 1
+
+- type: latheRecipe
+  id: IriditePowderIntoCrystal
+  result: MaterialIriditeCrystal
+  completetime: 30
+  applyMaterialDiscount: false
+  materials:
+    IriditePowder: 3
+
+- type: latheRecipe
+  id: IriditeCrystalIntoSheet
+  result: SheetIridite1
+  completetime: 60
+  applyMaterialDiscount: false
+  materials:
+    IriditeCrystal: 1

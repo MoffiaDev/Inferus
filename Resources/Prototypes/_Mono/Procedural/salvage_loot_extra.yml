@@ -1,0 +1,20 @@
+- type: salvageLoot
+  id: OreGalena
+  guaranteed: true
+  loots:
+    - !type:BiomeMarkerLoot
+      proto: OreGalena
+
+- type: salvageLoot
+  id: OreRutile
+  guaranteed: true
+  loots:
+    - !type:BiomeMarkerLoot
+      proto: OreRutile
+
+- type: salvageLoot
+  id: OreSulfur
+  guaranteed: true
+  loots:
+    - !type:BiomeMarkerLoot
+      proto: OreSulfur

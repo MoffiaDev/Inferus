@@ -15,8 +15,9 @@
   parent: BaseToolRecipe
   id: BaseBigToolRecipe
   materials:
-    Steel: 800
+    Steel: 500 # Inferus: was 800
     Glass: 300
+    Copper: 150 # Inferus
 
 # Recipes
 
@@ -57,7 +58,8 @@
   - Parts
   completetime: 0.1
   materials:
-    Steel: 30
+    Steel: 10 # Inferus: was 30
+    Copper: 20 # Inferus
 
 - type: latheRecipe
   parent: CableStack
@@ -82,8 +84,9 @@
   result: Pickaxe
   completetime: 4
   materials:
-    Steel: 1000
+    Steel: 400 # Inferus: was 1000
     Wood: 500
+    Titanium: 150 # Inferus
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -98,8 +101,9 @@
   id: Multitool
   result: Multitool
   materials:
-    Steel: 200
-    Plastic: 200
+    Steel: 150 # Inferus: was 200
+    Plastic: 150 # Inferus: was 200
+    Copper: 100 # Inferus
 
 - type: latheRecipe
   parent: Multitool
@@ -111,8 +115,10 @@
   id: PowerDrill
   result: PowerDrill
   materials:
-    Steel: 600
+    Steel: 350 # Inferus: was 600
     Plastic: 200
+    Titanium: 100 # Inferus
+    Copper: 50 # Inferus
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -120,8 +126,10 @@
   result: RCDEmpty
   completetime: 4
   materials:
-    Steel: 1000
+    Steel: 600 # Inferus: was 1000
     Plastic: 300
+    Titanium: 200 # Inferus
+    Copper: 100 # Inferus
 
 - type: latheRecipe
   parent: BaseToolRecipe
@@ -200,10 +208,11 @@
   result: JawsOfLife
   completetime: 6
   materials:
-    Steel: 1000
+    Steel: 800 # Inferus: was 1000
     Glass: 500
     Plasma: 300
-    Gold: 50
+    Titanium: 100 # Inferus
+    # Inferus: removed Gold: 50
 
 - type: latheRecipe
   parent: BaseToolRecipe

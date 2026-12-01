@@ -9,6 +9,9 @@
     OreSilver: 0.25
     OreCopper: 0.25 # Inferus
     OreLithium: 0.15 # Inferus
+    OreGalena: 0.20 # Inferus
+    OreRutile: 0.12 # Inferus
+    OreSulfur: 0.12 # Inferus
     OrePlasma: 0.20
     OreUranium: 0.20
     OreArtifactFragment: 0.10

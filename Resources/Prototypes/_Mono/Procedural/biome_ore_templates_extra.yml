@@ -1,0 +1,38 @@
+- type: biomeMarkerLayer
+  id: OreGalena
+  entityMask:
+    AsteroidRock: AsteroidRockGalena
+    WallRock: WallRockGalena
+    WallRockChromite: WallRockChromiteGalena
+    WallRockSand: WallRockSandGalena
+    WallRockSnow: WallRockSnowGalena
+  maxCount: 20
+  minGroupSize: 5
+  maxGroupSize: 10
+  radius: 4
+
+- type: biomeMarkerLayer
+  id: OreRutile
+  entityMask:
+    AsteroidRock: AsteroidRockRutile
+    WallRock: WallRockRutile
+    WallRockChromite: WallRockChromiteRutile
+    WallRockSand: WallRockSandRutile
+    WallRockSnow: WallRockSnowRutile
+  maxCount: 12
+  minGroupSize: 4
+  maxGroupSize: 8
+  radius: 4
+
+- type: biomeMarkerLayer
+  id: OreSulfur
+  entityMask:
+    AsteroidRock: AsteroidRockSulfur
+    WallRock: WallRockSulfur
+    WallRockChromite: WallRockChromiteSulfur
+    WallRockSand: WallRockSandSulfur
+    WallRockSnow: WallRockSnowSulfur
+  maxCount: 15
+  minGroupSize: 4
+  maxGroupSize: 8
+  radius: 4

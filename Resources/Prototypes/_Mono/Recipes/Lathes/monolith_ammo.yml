@@ -1,0 +1,102 @@
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxPistolLead
+  name: mono-recipe-magazine-box-pistol-lead
+  result: MagazineBoxPistol
+  materials:
+    Lead: 400
+    Steel: 100
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxRifleLead
+  name: mono-recipe-magazine-box-rifle-lead
+  result: MagazineBoxRifle
+  materials:
+    Lead: 500
+    Steel: 100
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxLightRifleLead
+  name: mono-recipe-magazine-box-light-rifle-lead
+  result: MagazineBoxLightRifle
+  materials:
+    Lead: 600
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxMagnumLead
+  name: mono-recipe-magazine-box-magnum-lead
+  result: MagazineBoxMagnum
+  materials:
+    Lead: 150
+    Steel: 30
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: BoxLethalshotLead
+  name: mono-recipe-box-lethalshot-lead
+  result: BoxLethalshot
+  materials:
+    Lead: 220
+    Steel: 40
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxPistolIncendiarySulfur
+  name: mono-recipe-magazine-box-pistol-incendiary-sulfur
+  result: MagazineBoxPistolIncendiary
+  materials:
+    Sulfur: 250
+    Plastic: 200
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxRifleIncendiarySulfur
+  name: mono-recipe-magazine-box-rifle-incendiary-sulfur
+  result: MagazineBoxRifleIncendiary
+  materials:
+    Sulfur: 300
+    Plastic: 250
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxLightRifleIncendiarySulfur
+  name: mono-recipe-magazine-box-light-rifle-incendiary-sulfur
+  result: MagazineBoxLightRifleIncendiary
+  materials:
+    Sulfur: 350
+    Plastic: 300
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: BoxShotgunIncendiarySulfur
+  name: mono-recipe-box-shotgun-incendiary-sulfur
+  result: BoxShotgunIncendiary
+  materials:
+    Sulfur: 140
+    Plastic: 100
+    Steel: 80
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxAntiMaterielTitanium
+  name: mono-recipe-magazine-box-anti-materiel-titanium
+  result: MagazineBoxAntiMateriel
+  materials:
+    Titanium: 120
+    Steel: 40
+
+- type: latheRecipe
+  id: GrenadeBlastTitanium
+  name: mono-recipe-grenade-blast-titanium
+  result: GrenadeBlast
+  categories:
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 300
+    Plastic: 250
+    Titanium: 120

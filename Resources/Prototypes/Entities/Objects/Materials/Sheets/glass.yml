@@ -17,9 +17,9 @@
       params:
         volume: -4
   - type: Sprite
-    sprite: Objects/Materials/Sheets/glass.rsi
+    sprite: _Mono/Objects/Materials/Sheets/glass.rsi # Inferus - Monolith sheet art, was Objects/Materials/Sheets/glass.rsi
   - type: Item
-    sprite: Objects/Materials/Sheets/glass.rsi
+    sprite: _Mono/Objects/Materials/Sheets/glass.rsi # Inferus - Monolith sheet art, was Objects/Materials/Sheets/glass.rsi
   - type: Damageable
     damageModifierSet: Glass
 

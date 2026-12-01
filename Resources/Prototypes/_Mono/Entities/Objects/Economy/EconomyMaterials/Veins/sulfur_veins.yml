@@ -1,0 +1,45 @@
+- type: entity
+  abstract: true
+  id: BaseVeinSulfur
+  suffix: Sulfur
+  description: An ore vein rich with sulfur.
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: SulfurOre
+  - type: Sprite
+    layers:
+    - state: rock_painite
+      sprite: Structures/Walls/stone-ore.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+
+- type: entity
+  parent: [ BaseVeinSulfur, AsteroidRock ]
+  id: AsteroidRockSulfur
+
+- type: entity
+  parent: [ BaseVeinSulfur, IronRock ]
+  id: IronRockSulfur
+
+- type: entity
+  parent: [ BaseVeinSulfur, WallRock ]
+  id: WallRockSulfur
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockSulfur
+      WallRockChromite: WallRockChromiteSulfur
+      WallRockSand: WallRockSandSulfur
+      WallRockSnow: WallRockSnowSulfur
+
+- type: entity
+  parent: [ BaseVeinSulfur, WallRockSnow ]
+  id: WallRockSnowSulfur
+
+- type: entity
+  parent: [ BaseVeinSulfur, WallRockSand ]
+  id: WallRockSandSulfur
+
+- type: entity
+  parent: [ BaseVeinSulfur, WallRockChromite ]
+  id: WallRockChromiteSulfur

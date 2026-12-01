@@ -1,0 +1,14 @@
+materials-raw-galena = galena
+materials-raw-rutile = rutile
+materials-raw-sulfur = sulfur ore
+materials-lead = lead
+stack-lead = lead
+materials-titanium = titanium
+stack-titanium = titanium
+materials-sulfur = sulfur
+stack-sulfur = sulfur
+materials-iridite = iridite
+stack-iridite = iridite
+materials-iridite-slag = iridite slag
+materials-iridite-powder = iridite powder
+materials-iridite-crystal = iridite crystal
