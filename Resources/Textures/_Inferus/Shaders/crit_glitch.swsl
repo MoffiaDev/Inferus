@@ -9,7 +9,7 @@ const highp float MaxTear = 0.5;
 const highp float TearChance = 0.65;
 const highp float CensorBlocksMax = 12.0;
 const highp float CensorBlocksMin = 36.0;
-const highp float Desaturation = 1;
+const highp float Desaturation = 1.0;
 const highp float Darken = 0.05;
 
 highp float hash12(highp vec2 p) {

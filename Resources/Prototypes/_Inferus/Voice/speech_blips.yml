@@ -73,6 +73,8 @@
   name: speech-blip-vulp
   species:
   - Vulpkanin
+  - Experiment
+  - Milky
   sound:
     path: /Audio/_Inferus/Voice/Blips/vulp.ogg
     params:
@@ -223,6 +225,7 @@
   name: speech-blip-lizard
   species:
   - Reptilian
+  - Dune
   sound:
     path: /Audio/_Inferus/Voice/Blips/lizard.ogg
     params:

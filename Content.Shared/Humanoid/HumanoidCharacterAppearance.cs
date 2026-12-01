@@ -71,6 +71,7 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
             skinColor,
             new()
         );
+        appearance = ApplySpeciesDefaultLook(appearance, speciesPrototype); // Inferus: species default eye color and markings
         return EnsureValid(appearance, species, sex);
     }
 

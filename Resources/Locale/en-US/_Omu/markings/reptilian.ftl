@@ -1,0 +1,13 @@
+marking-LizardFrillsDoomed = Doomed Frills
+marking-LizardAntennaeDoomed = Doomed Antennae
+marking-LizardAntennaeDoomed-doomed_antennae = Doomed Antennae (Antennae)
+marking-LizardAntennaeDoomed-doomed_antennae_1 = Doomed Antennae (Tips)
+marking-LizardBugEyesFace = Bug Eyes (Over Eyes)
+marking-LizardBugEyesHead = Bug Eyes (Under Eyes)
+marking-LizardSnoutRoundNoggin = Round Noggin
+marking-LizardSnoutRoundNoggin-round_noggin = Round Noggin (Head)
+marking-LizardSnoutRoundNoggin-round_noggin_1 = Round Noggin (Accent)
+marking-LizardJaggedTeeth = Jagged Teeth
+marking-LizardTailKrillion = Krillion Tail
+marking-LizardTailKrillion-krillion_tail = Krillion Tail (Tail)
+marking-LizardTailKrillion-krillion_tail_1 = Krillion Tail (Accent)

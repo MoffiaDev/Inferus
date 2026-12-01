@@ -4,12 +4,12 @@ uniform sampler2D SCREEN_TEXTURE;
 
 uniform highp float painLevel;
 
-const highp float PainRadiusMax = 1;
+const highp float PainRadiusMax = 1.0;
 const highp float PainRadiusMin = 0.25;
 const highp float PainEdgeSoftness = 0.15;
 const highp float PainPulseRate = 0.25;
 const highp float PainPulseAmount = 0.15;
-const highp float StaticSpeed = 30;
+const highp float StaticSpeed = 30.0;
 const highp float StaticStrength = 0.5;
 const highp float WanderAmount = 0.075;
 
