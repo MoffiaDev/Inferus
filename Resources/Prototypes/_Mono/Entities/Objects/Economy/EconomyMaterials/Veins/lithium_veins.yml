@@ -1,0 +1,45 @@
+- type: entity
+  abstract: true
+  id: BaseVeinLithium
+  suffix: Lithium
+  description: An ore vein rich with lithium.
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: LithiumOre
+  - type: Sprite
+    layers:
+    - state: rock_marble
+      sprite: Structures/Walls/stone-ore.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+
+- type: entity
+  parent: [ BaseVeinLithium, AsteroidRock ]
+  id: AsteroidRockLithium
+
+- type: entity
+  parent: [ BaseVeinLithium, IronRock ]
+  id: IronRockLithium
+
+- type: entity
+  parent: [ BaseVeinLithium, WallRock ]
+  id: WallRockLithium
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockLithium
+      WallRockChromite: WallRockChromiteLithium
+      WallRockSand: WallRockSandLithium
+      WallRockSnow: WallRockSnowLithium
+
+- type: entity
+  parent: [ BaseVeinLithium, WallRockSnow ]
+  id: WallRockSnowLithium
+
+- type: entity
+  parent: [ BaseVeinLithium, WallRockSand ]
+  id: WallRockSandLithium
+
+- type: entity
+  parent: [ BaseVeinLithium, WallRockChromite ]
+  id: WallRockChromiteLithium

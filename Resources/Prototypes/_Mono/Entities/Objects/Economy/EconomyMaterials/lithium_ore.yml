@@ -1,0 +1,54 @@
+- type: entity
+  parent: OreBase
+  id: LithiumOre
+  name: lithium ore
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: LithiumOre
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/ore.rsi
+    state: lithium
+  - type: Item
+    sprite: _Mono/Objects/Materials/ore.rsi
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      LithiumOre: 100
+  - type: Extractable
+    grindableSolutionName: ore
+  - type: SolutionContainerManager
+    solutions:
+      ore:
+        reagents:
+        - ReagentId: Lithium
+          Quantity: 10
+
+- type: entity
+  id: LithiumOre1
+  parent: LithiumOre
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: stack
+  id: LithiumOre
+  name: stack-lithium-ore
+  icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: lithium }
+  spawn: LithiumOre1
+  maxCount: 100
+
+- type: material
+  id: LithiumOre
+  stackEntity: LithiumOre1
+  name: materials-raw-lithium
+  unit: materials-unit-chunk
+  icon: { sprite: _Mono/Objects/Materials/ore.rsi, state: lithium }
+  price: 0.05
+
+- type: ore
+  id: LithiumOre
+  oreEntity: LithiumOre1
+  minOreYield: 1
+  maxOreYield: 3

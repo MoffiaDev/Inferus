@@ -7,6 +7,7 @@ salvage-asteroid-name = Asteroid
 salvage-magnet-window-title = Salvage magnet
 salvage-expedition-window-progression = Progression
 
+# Inferus
 salvage-magnet-resources = {$resource ->
     [OreIron] Iron
     [OreCoal] Coal
@@ -19,6 +20,8 @@ salvage-magnet-resources = {$resource ->
     [OreUranium] Uranium
     [OreArtifactFragment] Artifact fragments
     [OreBananium] Bananium
+    [OreCopper] Copper
+    [OreLithium] Lithium
     *[other] {$resource}
 }
 

@@ -1,0 +1,6 @@
+- type: latheRecipe
+  id: SheetLithium
+  result: SheetLithium1
+  completetime: 0.06
+  materials:
+    LithiumOre: 150

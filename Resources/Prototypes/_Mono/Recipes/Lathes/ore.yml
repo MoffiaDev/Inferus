@@ -1,0 +1,7 @@
+# Smelting: malachite -> copper sheet
+- type: latheRecipe
+  id: SheetCopper
+  result: SheetCopper1
+  completetime: 0.06
+  materials:
+    CopperOre: 100

@@ -161,6 +161,12 @@
       - !type:PlaySoundBehavior
         sound:
           path: /Audio/Effects/break_stone.ogg
+      # Inferus - stones for crafting the forge
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          DesertStone:
+            min: 2
+            max: 4
 
 - type: entity
   parent: [ BaseRock, StructureHealthFurnitureWeak ]

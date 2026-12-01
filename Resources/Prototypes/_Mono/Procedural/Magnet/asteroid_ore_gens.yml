@@ -1,0 +1,15 @@
+- type: oreDunGen
+  id: OreCopper
+  replacement: AsteroidRock
+  entity: AsteroidRockCopper
+  count: 4
+  minGroupSize: 5
+  maxGroupSize: 7
+
+- type: oreDunGen
+  id: OreLithium
+  replacement: AsteroidRock
+  entity: AsteroidRockLithium
+  count: 3
+  minGroupSize: 4
+  maxGroupSize: 6

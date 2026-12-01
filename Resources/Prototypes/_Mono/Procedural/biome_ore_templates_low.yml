@@ -1,0 +1,27 @@
+# Medium value
+- type: biomeMarkerLayer
+  id: OreCopperLow
+  entityMask:
+    AsteroidRock: AsteroidRockCopper
+    WallRock: WallRockCopper
+    WallRockChromite: WallRockChromiteCopper
+    WallRockSand: WallRockSandCopper
+    WallRockSnow: WallRockSnowCopper
+  maxCount: 10
+  minGroupSize: 2
+  maxGroupSize: 5
+  radius: 4
+
+# High value
+- type: biomeMarkerLayer
+  id: OreLithiumLow
+  entityMask:
+    AsteroidRock: AsteroidRockLithium
+    WallRock: WallRockLithium
+    WallRockChromite: WallRockChromiteLithium
+    WallRockSand: WallRockSandLithium
+    WallRockSnow: WallRockSnowLithium
+  maxCount: 6
+  minGroupSize: 2
+  maxGroupSize: 4
+  radius: 4

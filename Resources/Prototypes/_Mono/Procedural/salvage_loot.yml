@@ -1,0 +1,13 @@
+- type: salvageLoot
+  id: OreCopper
+  guaranteed: true
+  loots:
+    - !type:BiomeMarkerLoot
+      proto: OreCopper
+
+- type: salvageLoot
+  id: OreLithium
+  guaranteed: true
+  loots:
+    - !type:BiomeMarkerLoot
+      proto: OreLithium

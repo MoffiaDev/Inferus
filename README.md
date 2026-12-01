@@ -85,3 +85,5 @@ Content under these subdirectories either originate from their respective fork, 
 | `_Omu`           | Omu Station         | https://github.com/ProjectOmu/OmuStation                |    AGPL 3.0 / MIT   |
 | `_CD`            | Cosmatic Drift      | https://github.com/cosmatic-drift-14/cosmatic-drift     |    MIT   |
 | `_Polonium`      | Polonium Station    | https://github.com/polonium14/polonium-station          | AGPL 3.0 |
+| `_Triad`         | Triad Sector        | https://github.com/Triad-Sector/Triad_Sector            | AGPL 3.0 / MIT |
+| `_Mono`          | Monolith | https://github.com/Triad-Sector/Triad_Sector/tree/main/Resources/Prototypes/_Mono | AGPL 3.0 / MIT / MPL 2.0 |

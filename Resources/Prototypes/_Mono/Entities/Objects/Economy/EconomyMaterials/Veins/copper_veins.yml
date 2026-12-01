@@ -1,0 +1,45 @@
+- type: entity
+  abstract: true
+  id: BaseVeinCopper
+  suffix: Copper
+  description: An ore vein rich with copper.
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: CopperOre
+  - type: Sprite
+    layers:
+    - state: rock_copper
+      sprite: Structures/Walls/stone-ore.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+
+- type: entity
+  parent: [ BaseVeinCopper, AsteroidRock ]
+  id: AsteroidRockCopper
+
+- type: entity
+  parent: [ BaseVeinCopper, IronRock ]
+  id: IronRockCopper
+
+- type: entity
+  parent: [ BaseVeinCopper, WallRock ]
+  id: WallRockCopper
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockCopper
+      WallRockChromite: WallRockChromiteCopper
+      WallRockSand: WallRockSandCopper
+      WallRockSnow: WallRockSnowCopper
+
+- type: entity
+  parent: [ BaseVeinCopper, WallRockSnow ]
+  id: WallRockSnowCopper
+
+- type: entity
+  parent: [ BaseVeinCopper, WallRockSand ]
+  id: WallRockSandCopper
+
+- type: entity
+  parent: [ BaseVeinCopper, WallRockChromite ]
+  id: WallRockChromiteCopper

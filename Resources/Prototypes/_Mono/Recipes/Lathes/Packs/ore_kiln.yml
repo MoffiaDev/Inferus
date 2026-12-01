@@ -1,0 +1,8 @@
+- type: latheRecipePack
+  id: OreSmeltingKiln
+  recipes:
+  - SheetSteel
+  - SheetGlass1
+  - IngotGold1
+  - IngotSilver1
+  - SheetCopper
