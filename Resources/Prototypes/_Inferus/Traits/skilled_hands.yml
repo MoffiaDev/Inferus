@@ -1,6 +1,0 @@
-- type: trait
-  id: SkilledHands
-  name: trait-skilled-hands-name
-  description: trait-skilled-hands-desc
-  components:
-    - type: SkilledHands

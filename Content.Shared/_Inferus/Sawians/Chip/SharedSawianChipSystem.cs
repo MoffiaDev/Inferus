@@ -1,9 +1,11 @@
+using Content.Shared._Inferus.Examine;
 using Content.Shared._Inferus.IdentityManagement;
 using Content.Shared.Implants.Components;
 using Content.Shared.Medical.HealthAnalyzer;
-using Content.Shared.Mindshield.Components;
+using Content.Shared.Mindshield;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Inferus.Sawians.Chip;
 
@@ -15,6 +17,7 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private HealthAnalyzerSystem _analyzer = default!;
+    [Dependency] private MindShieldSystem _mindShield = default!;
 
     public override void Initialize()
     {
@@ -22,6 +25,18 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
 
         SubscribeLocalEvent<SawianChipComponent, SawianChipScanActionEvent>(OnScanAction);
         SubscribeLocalEvent<ChippedComponent, ObscureIdentityEvent>(OnObscureIdentity);
+        SubscribeLocalEvent<ChippedComponent, ExamineObscuredEvent>(OnExamineObscured);
+    }
+
+    /// <summary>
+    /// Replaces the whole examine text of a mindshielded person while the chip is working
+    /// </summary>
+    private void OnExamineObscured(Entity<ChippedComponent> ent, ref ExamineObscuredEvent args)
+    {
+        if (args.Message != null || ent.Owner == args.Target || !IsObscured(args.Target) || !IsFunctional(ent.AsNullable()))
+            return;
+
+        args.Message = FormattedMessage.FromUnformatted(Loc.GetString("sawian-chip-examine-obscured"));
     }
 
     /// <summary>
@@ -53,9 +68,18 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
             _analyzer.StartScan((ent, analyzer), user, user);
     }
 
+    /// <summary>
+    /// Whether a chip can't make out this person
+    /// </summary>
+    public bool IsObscured(EntityUid target)
+    {
+        _mindShield.GetMindshieldStatus(target, out var isMindshielded, out _);
+        return isMindshielded;
+    }
+
     private void OnObscureIdentity(Entity<ChippedComponent> ent, ref ObscureIdentityEvent args)
     {
-        if (args.Name != null || !HasComp<MindShieldComponent>(args.Target) || !IsFunctional(ent.AsNullable()))
+        if (args.Name != null || !IsObscured(args.Target) || !IsFunctional(ent.AsNullable()))
             return;
 
         args.Name = Loc.GetString(ent.Comp.ObscuredName);
