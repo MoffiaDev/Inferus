@@ -24,7 +24,7 @@
 
 - type: stack
   id: IriditeSlag
-  name: iridite slag
+  name: mono-stack-iridite-slag
   icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: slag }
   spawn: MaterialIriditeSlag
   maxCount: 5
@@ -62,7 +62,7 @@
 
 - type: stack
   id: IriditePowder
-  name: raw iridite powder
+  name: mono-stack-iridite-powder
   icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: powder }
   spawn: MaterialIriditePowder
   maxCount: 5
@@ -100,7 +100,7 @@
 
 - type: stack
   id: IriditeCrystal
-  name: crystalline iridite
+  name: mono-stack-iridite-crystal
   icon: { sprite: /Textures/_Mono/Objects/Materials/iridite_midsteps.rsi, state: crystal }
   spawn: MaterialIriditeCrystal
   maxCount: 5

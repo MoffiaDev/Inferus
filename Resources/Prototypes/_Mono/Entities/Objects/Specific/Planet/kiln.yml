@@ -75,8 +75,8 @@
 
 - type: construction
   id: Forge
-  name: forge
-  description: Primitive method for refining ore.
+  name: mono-construction-forge-name
+  description: mono-construction-forge-desc
   graph: ForgeGraph
   startNode: start
   targetNode: ForgeNode
@@ -106,18 +106,18 @@
         amount: 10
         doAfter: 1
       - tag: RockMaterial
-        name: a rock
+        name: mono-construction-forge-rock
         icon:
           sprite: _Mono/Objects/Misc/desert_stone.rsi
           state: icon
       - tag: RockMaterial
-        name: a rock
+        name: mono-construction-forge-rock
         icon:
           sprite: _Mono/Objects/Misc/desert_stone.rsi
           state: icon
         doAfter: 4
       - tag: RockMaterial
-        name: a rock
+        name: mono-construction-forge-rock
         icon:
           sprite: _Mono/Objects/Misc/desert_stone.rsi
           state: icon

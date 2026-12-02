@@ -34,7 +34,7 @@
 
 - type: stack
   id: GalenaOre
-  name: galena
+  name: mono-stack-galena-ore
   icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: galena }
   spawn: GalenaOre1
   maxCount: 100
@@ -81,7 +81,7 @@
 
 - type: stack
   id: RutileOre
-  name: rutile
+  name: mono-stack-rutile-ore
   icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: rutile }
   spawn: RutileOre1
   maxCount: 100
@@ -136,7 +136,7 @@
 
 - type: stack
   id: SulfurOre
-  name: sulfur
+  name: mono-stack-sulfur-ore
   icon: { sprite: /Textures/_Mono/Objects/Materials/ore.rsi, state: sulfur }
   spawn: SulfurOre1
   maxCount: 100
