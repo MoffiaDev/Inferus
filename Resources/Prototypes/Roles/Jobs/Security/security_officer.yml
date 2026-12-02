@@ -4,6 +4,11 @@
   description: job-description-security
   playTimeTracker: JobSecurityOfficer
   requirements:
+    # Inferus
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - SawianChipped
     - !type:DepartmentTimeRequirement
       department: Security
       time: 4h

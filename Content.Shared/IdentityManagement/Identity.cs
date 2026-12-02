@@ -1,5 +1,6 @@
 using Content.Shared.Ghost.Components;
 using Content.Shared.IdentityManagement.Components;
+using Content.Shared._Inferus.IdentityManagement; // Inferus
 
 namespace Content.Shared.IdentityManagement;
 
@@ -27,6 +28,16 @@ public static class Identity
         var meta = ent.GetComponent<MetaDataComponent>(uid);
         if (meta.EntityLifeStage <= EntityLifeStage.Initializing)
             return meta.EntityName; // Identity component and such will not yet have initialized and may throw NREs
+
+        // Inferus: some viewers can't tell who someone is at all, like a sawian chip looking at a mindshield
+        if (viewer is { } viewerUid && viewerUid != uid)
+        {
+            var obscure = new ObscureIdentityEvent(uid);
+            ent.EventBus.RaiseLocalEvent(viewerUid, ref obscure);
+            if (obscure.Name != null)
+                return obscure.Name;
+        }
+        // End Inferus
 
         var uidName = meta.EntityName;
 

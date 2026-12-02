@@ -4,6 +4,11 @@
   description: job-description-qm
   playTimeTracker: JobQuartermaster
   requirements:
+    # Inferus
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - SawianChipped
     - !type:RoleTimeRequirement
       role: JobCargoTechnician
       time: 5h

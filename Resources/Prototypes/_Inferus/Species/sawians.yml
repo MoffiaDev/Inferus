@@ -4,6 +4,9 @@
   id: Experiment
   name: species-name-Experiment
   roundStart: true
+  naming: DesignationFirst
+  maleFirstNames: NamesSawian
+  femaleFirstNames: NamesSawian
   prototype: MobExperiment
   defaultSkinTone: "#333333"
   defaultEyeColor: "#FFCB00"
@@ -28,6 +31,9 @@
   id: Milky
   name: species-name-Milky
   roundStart: true
+  naming: DesignationFirst
+  maleFirstNames: NamesSawian
+  femaleFirstNames: NamesSawian
   prototype: MobMilky
   defaultSkinTone: "#FFFFFF"
   defaultEyeColor: "#00FFC3"
@@ -58,6 +64,9 @@
   id: Dune
   name: species-name-Dune
   roundStart: true
+  naming: DesignationFirst
+  maleFirstNames: NamesSawian
+  femaleFirstNames: NamesSawian
   prototype: MobDune
   defaultSkinTone: "#B3986F"
   defaultEyeColor: "#FFFFFF"

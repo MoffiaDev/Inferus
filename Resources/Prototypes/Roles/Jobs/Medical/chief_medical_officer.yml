@@ -6,6 +6,11 @@
   description: job-description-cmo
   playTimeTracker: JobChiefMedicalOfficer
   requirements:
+    # Inferus
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - SawianChipped
     - !type:RoleTimeRequirement
       role: JobChemist
       time: 2.5h

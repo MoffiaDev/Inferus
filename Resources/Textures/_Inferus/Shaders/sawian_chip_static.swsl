@@ -1,0 +1,29 @@
+
+const highp float pixel_scale = 1.0;
+const highp float frame_rate = 12.0;
+
+highp float hash(highp vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void fragment() {
+    highp vec4 sprite = zTexture(UV);
+
+    if (sprite.a == 0.0) {
+        discard;
+    }
+
+    highp vec2 pixel = floor(FRAGCOORD.xy / pixel_scale);
+    highp float frame = floor(TIME * frame_rate);
+
+    highp float noise = hash(pixel + vec2(frame * 17.0, frame * 31.0));
+
+    highp float scan = 0.85 + 0.15 * sin(FRAGCOORD.y * 1.5 + TIME * 8.0);
+
+    highp float shade = dot(sprite.rgb, vec3(0.299, 0.587, 0.114));
+    highp float grey = mix(noise, shade, 0.2) * scan;
+
+    COLOR = vec4(vec3(grey), sprite.a);
+}
