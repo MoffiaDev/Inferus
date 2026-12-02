@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "By BoiWab, inspired by the work of Orsoniks. Ported from https://github.com/ProjectOmu/OmuStation/pull/2270",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "doomed_frills",
+            "directions": 4
+        }
+    ]
+}

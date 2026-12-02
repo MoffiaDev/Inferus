@@ -1,0 +1,27 @@
+# Damage modifier sets for the sawian species.
+
+# short fur so a milder version of the vulpkanin heat weakness
+- type: damageModifierSet
+  id: Experiment
+  coefficients:
+    Heat: 1.1
+    Cold: 0.9
+
+# small and scrawny so they bruise, cut and break easily
+- type: damageModifierSet
+  id: Milky
+  coefficients:
+    Blunt: 1.15
+    Slash: 1.15
+    Piercing: 1.15
+    Heat: 1.1
+    Cold: 0.9
+
+# chitinous plating and a high pain tolerance, but no fur to keep warm
+- type: damageModifierSet
+  id: Dune
+  coefficients:
+    Blunt: 0.85
+    Slash: 0.85
+    Piercing: 0.85
+    Cold: 1.2

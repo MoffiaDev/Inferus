@@ -1,0 +1,785 @@
+#region Experiment
+
+- type: markingsGroup
+  parent: Vulpkanin
+  id: Experiment
+  whitelistAliases: [ Vulpkanin ]
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 4 # spurs plus spur earrings, scars and stripes
+      required: true
+      default: [ VulpThreeSpurs ]
+    enum.HumanoidVisualLayers.Snout:
+      limit: 1
+      required: true
+      default: [ VulpWedgeHead ]
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+      default: [ VulpSawTail ]
+
+- type: entity
+  parent: AppearanceVulpkanin
+  id: AppearanceExperiment
+  categories: [ HideSpawnMenu ]
+  name: experiment appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganExperimentTorso
+      Head: OrganExperimentHead
+      ArmLeft: OrganExperimentArmLeft
+      ArmRight: OrganExperimentArmRight
+      HandLeft: OrganExperimentHandLeft
+      HandRight: OrganExperimentHandRight
+      LegLeft: OrganExperimentLegLeft
+      LegRight: OrganExperimentLegRight
+      FootLeft: OrganExperimentFootLeft
+      FootRight: OrganExperimentFootRight
+      Eyes: OrganExperimentEyes
+      Brain: OrganVulpkaninBrain
+      Tongue: OrganVulpkaninTongue
+      Appendix: OrganVulpkaninAppendix
+      Ears: OrganVulpkaninEars
+      Lungs: OrganVulpkaninLungs
+      Heart: OrganVulpkaninHeart
+      Stomach: OrganVulpkaninStomach
+      Liver: OrganVulpkaninLiver
+      Kidneys: OrganVulpkaninKidneys
+  - type: HumanoidProfile
+    species: Experiment
+
+- type: entity
+  parent:
+  - AppearanceExperiment
+  - BaseSpeciesMobOrganic
+  id: MobExperiment
+  name: Urist McExpie
+  components:
+  - type: DamageVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#ccac1f"
+      Burn:
+        sprite: Mobs/Effects/burn_damage.rsi
+  - type: MessyDrinker
+    spillChance: 0.33
+  - type: Speech
+    speechSounds: Vulpkanin
+    speechVerb: Vulpkanin
+    allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl' ]
+  - type: TypingIndicator
+    proto: vulpkanin
+  - type: Vocal
+    emoteSounds: MaleVulpkanin
+  - type: Damageable
+    damageModifierSet: Experiment
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Piercing: 2
+        Slash: 3
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: SulfurBlood
+        Quantity: 600
+  - type: TemperatureDamage
+    heatDamageThreshold: 320
+    coldDamageThreshold: 240
+    coldDamage:
+      types:
+        Cold: 0.05 # Per second, scales with temperature & other constants
+    heatDamage:
+      types:
+        Heat: 2 # Per second, scales with temperature & other constants
+  - type: Wagging
+    action: ActionToggleWaggingVulpkanin
+  - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_vulpkanin
+  # Bioluminescent sight: the eyes give off a warm glow in front of them
+  - type: PointLight
+    radius: 3.5
+    energy: 1.2
+    softness: 3
+    color: "#ffa64d"
+    lightMask: ConeSingle
+    autoRot: true
+    castShadows: false
+
+- type: entity
+  parent: OrganVulpkaninTorso
+  id: OrganExperimentTorso
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninHead
+  id: OrganExperimentHead
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninArmLeft
+  id: OrganExperimentArmLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninArmRight
+  id: OrganExperimentArmRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninHandLeft
+  id: OrganExperimentHandLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninHandRight
+  id: OrganExperimentHandRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninLegLeft
+  id: OrganExperimentLegLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninLegRight
+  id: OrganExperimentLegRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninFootLeft
+  id: OrganExperimentFootLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninFootRight
+  id: OrganExperimentFootRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+- type: entity
+  parent: OrganVulpkaninEyes
+  id: OrganExperimentEyes
+  components:
+  - type: VisualOrgan # the species' eyes are drawn above the snout, unlike eye markings on the head
+    data:
+      sprite: _Inferus/Mobs/Species/Experiment/parts.rsi
+      state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/_Inferus/Mobs/Species/Experiment/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Experiment
+
+#endregion
+
+#region Milky
+
+- type: markingsGroup
+  parent: Vulpkanin
+  id: Milky
+  whitelistAliases: [ Vulpkanin ]
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 4 # spurs plus spur earrings, scars and stripes
+      required: true
+      default: [ VulpTwoSpurs ]
+    enum.HumanoidVisualLayers.Snout:
+      limit: 1
+      required: true
+      default: [ VulpWedgeHead ]
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+      default: [ VulpSawTail ]
+
+- type: entity
+  parent: AppearanceVulpkanin
+  id: AppearanceMilky
+  categories: [ HideSpawnMenu ]
+  name: milky appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganMilkyTorso
+      Head: OrganMilkyHead
+      ArmLeft: OrganMilkyArmLeft
+      ArmRight: OrganMilkyArmRight
+      HandLeft: OrganMilkyHandLeft
+      HandRight: OrganMilkyHandRight
+      LegLeft: OrganMilkyLegLeft
+      LegRight: OrganMilkyLegRight
+      FootLeft: OrganMilkyFootLeft
+      FootRight: OrganMilkyFootRight
+      Eyes: OrganMilkyEyes
+      Brain: OrganVulpkaninBrain
+      Tongue: OrganVulpkaninTongue
+      Appendix: OrganVulpkaninAppendix
+      Ears: OrganVulpkaninEars
+      Lungs: OrganVulpkaninLungs
+      Heart: OrganVulpkaninHeart
+      Stomach: OrganVulpkaninStomach
+      Liver: OrganVulpkaninLiver
+      Kidneys: OrganVulpkaninKidneys
+  - type: HumanoidProfile
+    species: Milky
+
+- type: entity
+  parent:
+  - AppearanceMilky
+  - BaseSpeciesMobOrganic
+  id: MobMilky
+  name: Urist McMilky
+  components:
+  - type: DamageVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#ccac1f"
+      Burn:
+        sprite: Mobs/Effects/burn_damage.rsi
+  - type: MessyDrinker
+    spillChance: 0.33
+  - type: Speech
+    speechSounds: Vulpkanin
+    speechVerb: Vulpkanin
+    allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl' ]
+  - type: TypingIndicator
+    proto: vulpkanin
+  - type: Vocal
+    emoteSounds: MaleVulpkanin
+  - type: Damageable
+    damageModifierSet: Milky
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Piercing: 1
+        Slash: 2
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: SulfurBlood
+        Quantity: 600
+  - type: TemperatureDamage
+    heatDamageThreshold: 320
+    coldDamageThreshold: 240
+    coldDamage:
+      types:
+        Cold: 0.05 # Per second, scales with temperature & other constants
+    heatDamage:
+      types:
+        Heat: 2 # Per second, scales with temperature & other constants
+  - type: Wagging
+    action: ActionToggleWaggingVulpkanin
+  - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_vulpkanin
+  # Bioluminescent sight: the eyes give off a cyan glow in front of them
+  - type: PointLight
+    radius: 1.5
+    energy: 0.6
+    softness: 3
+    color: "#59f1ff"
+    lightMask: ConeSingle
+    autoRot: true
+    castShadows: false
+
+- type: entity
+  parent: OrganVulpkaninTorso
+  id: OrganMilkyTorso
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninHead
+  id: OrganMilkyHead
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninArmLeft
+  id: OrganMilkyArmLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninArmRight
+  id: OrganMilkyArmRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninHandLeft
+  id: OrganMilkyHandLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninHandRight
+  id: OrganMilkyHandRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninLegLeft
+  id: OrganMilkyLegLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninLegRight
+  id: OrganMilkyLegRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninFootLeft
+  id: OrganMilkyFootLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninFootRight
+  id: OrganMilkyFootRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+- type: entity
+  parent: OrganVulpkaninEyes
+  id: OrganMilkyEyes
+  components:
+  - type: VisualOrgan # the species' eyes are drawn above the snout, unlike eye markings on the head
+    data:
+      sprite: _Inferus/Mobs/Species/Milky/parts.rsi
+      state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/_Inferus/Mobs/Species/Milky/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Milky
+
+#endregion
+
+#region Dune
+
+- type: markingsGroup
+  parent: Reptilian
+  id: Dune
+  whitelistAliases: [ Reptilian ]
+  limits:
+    enum.HumanoidVisualLayers.Snout:
+      limit: 1
+      required: true
+      default: [ LizardSnoutVisageRound ]
+    enum.HumanoidVisualLayers.SnoutCover:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+      default: [ LizardTailKrillion ]
+
+- type: entity
+  parent: AppearanceReptilian
+  id: AppearanceDune
+  categories: [ HideSpawnMenu ]
+  name: dune appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganDuneTorso
+      Head: OrganDuneHead
+      ArmLeft: OrganDuneArmLeft
+      ArmRight: OrganDuneArmRight
+      HandLeft: OrganDuneHandLeft
+      HandRight: OrganDuneHandRight
+      LegLeft: OrganDuneLegLeft
+      LegRight: OrganDuneLegRight
+      FootLeft: OrganDuneFootLeft
+      FootRight: OrganDuneFootRight
+      Eyes: OrganDuneEyes
+      Brain: OrganReptilianBrain
+      Tongue: OrganReptilianTongue
+      Appendix: OrganReptilianAppendix
+      Ears: OrganReptilianEars
+      Lungs: OrganReptilianLungs
+      Heart: OrganReptilianHeart
+      Stomach: OrganDuneStomach
+      Liver: OrganReptilianLiver
+      Kidneys: OrganReptilianKidneys
+  - type: HumanoidProfile
+    species: Dune
+
+- type: entity
+  parent:
+  - AppearanceDune
+  - BaseSpeciesMobOrganic
+  id: MobDune
+  name: Urist McDune
+  components:
+  - type: FootprintOwner
+    leftBarePrint: footprint-left-bare-lizard
+    rightBarePrint: footprint-right-bare-lizard
+  - type: DuneAccent
+  - type: Speech
+    speechSounds: Lizard
+    allowedEmotes: [ 'Thump' ]
+  - type: TypingIndicator
+    proto: lizard
+  - type: Vocal
+    emoteSounds: MaleReptilian
+  - type: BodyEmotes
+    soundsId: ReptilianBodyEmotes
+  - type: Damageable
+    damageModifierSet: Dune
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    angle: 30
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 5
+        Blunt: 2
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: SulfurBlood
+        Quantity: 600
+  - type: TemperatureDamage
+    heatDamageThreshold: 330
+    coldDamageThreshold: 270
+    coldDamage:
+      types:
+        Cold: 0.1 # Per second, scales with temperature & other constants
+    heatDamage:
+      types:
+        Heat: 1.5 # Per second, scales with temperature & other constants
+  - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_lizard
+
+- type: entity
+  parent: OrganReptilianTorso
+  id: OrganDuneTorso
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianHead
+  id: OrganDuneHead
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.HeadTop
+    - enum.HumanoidVisualLayers.HeadSide
+    dependentHidingLayers:
+      enum.HumanoidVisualLayers.Snout:
+      - enum.HumanoidVisualLayers.SnoutCover # jagged teeth hide with the snout
+
+- type: entity
+  parent: OrganReptilianArmLeft
+  id: OrganDuneArmLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianArmRight
+  id: OrganDuneArmRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianHandLeft
+  id: OrganDuneHandLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianHandRight
+  id: OrganDuneHandRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianLegLeft
+  id: OrganDuneLegLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianLegRight
+  id: OrganDuneLegRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianFootLeft
+  id: OrganDuneFootLeft
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianFootRight
+  id: OrganDuneFootRight
+  components:
+  - type: Sprite
+    sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianEyes
+  id: OrganDuneEyes
+  components:
+  - type: VisualOrgan # the species' eyes are drawn above the snout, unlike eye markings on the head
+    data:
+      sprite: _Inferus/Mobs/Species/Dune/parts.rsi
+      state: eyes
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/_Inferus/Mobs/Species/Dune/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Dune
+
+- type: entity
+  parent: OrganReptilianStomach
+  id: OrganDuneStomach
+  components:
+  - type: Stomach
+    specialDigestible: # Carnivore: unlike reptilians, no fruit, crayons or paper
+      tags:
+      - ReptilianFood
+      - Meat
+      - Pill
+
+#endregion

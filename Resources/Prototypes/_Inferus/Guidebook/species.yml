@@ -1,0 +1,23 @@
+- type: guideEntry
+  id: Sawians
+  name: guide-entry-sawians
+  text: "/ServerInfo/_Inferus/Guidebook/Mobs/Sawians.xml"
+  children:
+  - Experiment
+  - Milky
+  - Dune
+
+- type: guideEntry
+  id: Experiment
+  name: species-name-Experiment
+  text: "/ServerInfo/_Inferus/Guidebook/Mobs/Experiment.xml"
+
+- type: guideEntry
+  id: Milky
+  name: species-name-Milky
+  text: "/ServerInfo/_Inferus/Guidebook/Mobs/Milky.xml"
+
+- type: guideEntry
+  id: Dune
+  name: species-name-Dune
+  text: "/ServerInfo/_Inferus/Guidebook/Mobs/Dune.xml"

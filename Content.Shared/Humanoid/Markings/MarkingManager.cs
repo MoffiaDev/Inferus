@@ -126,7 +126,7 @@ public sealed partial class MarkingManager
         }
         else
         {
-            if (!prototype.GroupWhitelist.Contains(group))
+            if (!prototype.GroupWhitelist.Contains(group) && !IsAliasWhitelisted(group, prototype)) // Inferus - markings group whitelist aliases
                 return false;
         }
 

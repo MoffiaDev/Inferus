@@ -211,6 +211,17 @@ public sealed partial class HumanoidProfileEditor
     private void SetSpecies(string newSpecies)
     {
         Profile = Profile?.WithSpecies(newSpecies);
+        // Inferus: species with a signature look start from it, so switching to them shows the intended default
+        if (Profile != null
+            && _prototypeManager.Index<SpeciesPrototype>(newSpecies) is { } newSpeciesProto
+            && HumanoidCharacterAppearance.HasSpeciesDefaultLook(newSpeciesProto))
+        {
+            Profile = Profile.WithCharacterAppearance(HumanoidCharacterAppearance.DefaultWithSpecies(newSpecies, Profile.Sex));
+            UpdateSkinColor();
+            UpdateEyePickers();
+            UpdateMarkings();
+        }
+        // End Inferus
         OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
         _markingsModel.OrganData = _markingManager.GetMarkingData(newSpecies);
         _markingsModel.ValidateMarkings();

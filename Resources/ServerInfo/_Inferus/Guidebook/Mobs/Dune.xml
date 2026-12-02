@@ -1,0 +1,28 @@
+<Document>
+  # Dune
+
+  <Box>
+    <GuideEntityEmbed Entity="MobDune" Caption=""/>
+  </Box>
+
+  The Dune (SAW-12) is a large, furless sawian line that blends reptilian and chitinid traits.
+
+  Dunes are built for heavy labour. They are big, tough and hard to hit, and they feel very little pain.
+
+  ## Physiology
+
+  Dunes are [color=lightgreen]taller and broader[/color] than most of the crew, and their chitinous plating makes them take [color=lightgreen]15% less Blunt, Slash and Piercing damage[/color].
+
+  Their heavy claws make their unarmed attacks deal strong Slash damage, with some Blunt damage behind it.
+
+  They are [color=palevioletred]strict carnivores[/color]: they can only digest meat, food prepared for reptilians, and pills. Like reptilians, they are [color=palevioletred]poisoned[/color] by allicin (found in garlic and onions) and theobromine (found in caffeinated beverages and chocolate).
+
+  Without fur to keep them warm, they take [color=palevioletred]20% more Cold damage[/color] and are uncomfortable in cold rooms.
+
+  ## Speech
+
+  Dunes speak slowly and simply. They call themselves "Dune", call everyone else "friend", leave out small words, break longer words into syllables and often trail off, or growl when upset.
+
+  - "Fri-end... Hel-lo... Dune hun-gry."
+  - "Grrr! Dune not like boom-stick!"
+</Document>
