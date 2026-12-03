@@ -4,6 +4,11 @@
   description: job-description-rd
   playTimeTracker: JobResearchDirector
   requirements:
+  # Inferus
+  - !type:TraitsRequirement
+    inverted: true
+    traits:
+    - SawianChipped
   - !type:RoleTimeRequirement
     role: JobScientist
     time: 5h

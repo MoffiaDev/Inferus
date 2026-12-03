@@ -1,0 +1,42 @@
+# Inferus - mending a cracked or broken bone with a bone setter and bone gel.
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepSetBone
+  categories: [ HideSpawnMenu ]
+  name: set the bone
+  components:
+  - type: SurgeryStep
+    pain: 15
+    tool:
+    - type: BoneSetter
+    add:
+    - type: BoneSet
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepGelBone
+  categories: [ HideSpawnMenu ]
+  name: apply bone gel
+  components:
+  - type: SurgeryStep
+    pain: 5
+    tool:
+    - type: BoneGel
+    remove:
+    - type: BoneSet
+  - type: SurgeryBoneStep
+    restore: true
+
+- type: entity
+  parent: SurgeryBase
+  id: SurgeryMendBone
+  categories: [ HideSpawnMenu ]
+  name: mend the bone
+  components:
+  - type: Surgery
+    priority: 40
+    requirement: SurgeryOpenIncision
+    steps:
+    - SurgeryStepSetBone
+    - SurgeryStepGelBone
+  - type: SurgeryBoneCondition

@@ -114,6 +114,14 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         else if (doAfter.Args.Broadcast)
             RaiseLocalEvent((object)ev);
 
+        // Inferus - automation interactor
+        if (component.RaiseEndedEvent && Exists(doAfter.Args.User))
+        {
+            var ended = new Content.Shared._Goobstation.Factory.DoAfterEndedEvent(doAfter.Args.Target, doAfter.Cancelled);
+            RaiseLocalEvent(doAfter.Args.User, ref ended);
+        }
+        // End Inferus
+
         if (component.AwaitedDoAfters.Remove(doAfter.Index, out var tcs))
             tcs.SetResult(doAfter.Cancelled ? DoAfterStatus.Cancelled : DoAfterStatus.Finished);
     }
@@ -265,6 +273,13 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             id = null;
             return false;
         }
+
+        // Inferus - injured arms slow the user down. Works on a copy so callers that reuse their args do not stack the multiplier.
+        var delayEv = new Content.Shared._Shitmed.DoAfter.GetDoAfterDelayMultiplierEvent();
+        RaiseLocalEvent(args.User, delayEv);
+        if (delayEv.Multiplier != 1f)
+            args = new DoAfterArgs(args) { Delay = args.Delay * delayEv.Multiplier };
+        // End Inferus
 
         id = new DoAfterId(args.User, comp.NextId++);
         var doAfter = new DoAfter(id.Value.Index, args, GameTiming.CurTime);

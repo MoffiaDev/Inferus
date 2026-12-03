@@ -273,6 +273,7 @@
     - MechBoards
     - ShuttleBoards
     - ReactorCircuitboards # FH edit
+    - AutodocBoards # Inferus
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards
@@ -487,6 +488,8 @@
     - SurgeryStatic
     dynamicPacks:
     - Chemistry
+    - CyberneticOrgans # Inferus
+    - Prosthetics # Inferus
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget

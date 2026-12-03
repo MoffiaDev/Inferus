@@ -2,19 +2,30 @@
 
 # Goobstation - Martial Arts
 
-- type: statusEffect
-  id: BlurryVision
-  alwaysAllowed: true
+# Inferus - migrated from legacy statusEffect prototypes to entity status effects
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectMartialArtsBlurryVision
+  name: blurry vision
+  components:
+  - type: MartialArtsBlurryVisionStatusEffect
 
-- type: statusEffect
-  id: DragonPower
-  alert: DragonPower
-  alwaysAllowed: true
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectDragonPower
+  name: dragon power
+  components:
+  - type: DragonPowerBuff
+  - type: StatusEffectAlert
+    alert: DragonPower
 
-- type: statusEffect
-  id: LossOfSurprise
-  alert: LossOfSurprise
-  alwaysAllowed: true
+# Alert is handled by the Ninjutsu code, since it shares an alert category with SneakAttack.
+- type: entity
+  parent: MobStatusEffectBase
+  id: StatusEffectLossOfSurprise
+  name: loss of surprise
+  components:
+  - type: NinjutsuLossOfSurprise
 
 - type: entity
   parent: MobStatusEffectBase

@@ -4,6 +4,11 @@
   description: job-description-hop
   playTimeTracker: JobHeadOfPersonnel
   requirements:
+    # Inferus
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - SawianChipped
     - !type:DepartmentTimeRequirement
       department: Engineering
       time: 2.5h

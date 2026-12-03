@@ -1,0 +1,14 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+              Orientation="Vertical"
+              HorizontalAlignment="Center"
+              Margin="5 5 5 5">
+    <!-- the frame the demo plays in, the demo is put inside Stage by the code behind -->
+    <PanelContainer Name="Frame" HorizontalAlignment="Center">
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat BackgroundColor="#1B1B1E" BorderColor="#3A3A3F" BorderThickness="2" />
+        </PanelContainer.PanelOverride>
+        <Control Name="Stage" Margin="2 2 2 2" />
+    </PanelContainer>
+    <Label Name="Caption" Visible="False" HorizontalAlignment="Center" StyleClasses="LabelSubText" />
+</BoxContainer>

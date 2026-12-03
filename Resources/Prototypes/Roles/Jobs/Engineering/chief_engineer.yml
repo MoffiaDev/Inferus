@@ -4,6 +4,11 @@
   description: job-description-ce
   playTimeTracker: JobChiefEngineer
   requirements:
+    # Inferus
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - SawianChipped
     - !type:RoleTimeRequirement
       role: JobAtmosphericTechnician
       time: 2.5h

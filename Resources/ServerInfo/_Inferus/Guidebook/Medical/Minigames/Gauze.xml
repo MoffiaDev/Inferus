@@ -1,0 +1,28 @@
+<Document>
+# Gauze
+  <Box>
+    <GuideEntityEmbed Entity="Gauze"/>
+  </Box>
+
+Gauze treats cuts and punctures and slows bleeding.
+
+  <Box>
+    <GuideMinigameEmbed Minigame="Gauze" Caption="guide-minigame-gauze-caption"/>
+  </Box>
+
+## How to wrap
+1. Move your hand onto the gauze. It gets an outline when you can pick it up!
+
+2. Hold down the mouse button to grab it.
+
+3. Drag it clockwise around the limb, following the arrows on the track.
+
+Every full lap uses up one gauze and treats the part.
+
+The green arc on the limb shows how far round the current lap is, and the outline flashes when a lap is done. Going the wrong way does nothing, and if your hand drifts too far off the track the lap, it pauses until you get back on it.
+
+## Tips
+- The limb outline gets thicker with every sheet you wrap, and the roll gets smaller as it runs out.
+- Smooth, steady circles work better than fast ones. A shaky hand that leaves the track loses time!
+- Bleeding is only slowed on a part that is actually bleeding, so.. dress the bleeding part first.
+</Document>

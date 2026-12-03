@@ -50,6 +50,10 @@ public sealed class ItemSpriteTest : GameTest
         {
             foreach (var (proto, _) in pair.GetPrototypesWithComponent<ItemComponent>(ignored: Ignored))
             {
+                // Inferus: detached limbs get their sprite from the body parts they are built from, like DetachedBody itself
+                if (proto.Components.ContainsKey("DetachedLimb"))
+                    continue;
+
                 var dummy = pair.Client.EntMan.Spawn(proto.ID);
                 pair.Client.EntMan.RunMapInit(dummy, pair.Client.MetaData(dummy));
                 var spriteComponent = pair.Client.EntMan.GetComponentOrNull<SpriteComponent>(dummy);

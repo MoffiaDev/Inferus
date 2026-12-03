@@ -9,11 +9,13 @@ using Content.Shared.Clothing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio;
@@ -35,6 +37,11 @@ public partial class SharedMartialArtsSystem
         SubscribeLocalEvent<GrantCorporateJudoComponent, ClothingGotUnequippedEvent>(OnRemoveCorporateJudo);
 
         SubscribeLocalEvent<ArmbarredComponent, StoodEvent>(OnArmbarredStood);
+
+        // Inferus - eye poke blur as a new status effect
+        SubscribeLocalEvent<MartialArtsBlurryVisionStatusEffectComponent, StatusEffectAppliedEvent>(OnBlurApplied);
+        SubscribeLocalEvent<MartialArtsBlurryVisionStatusEffectComponent, StatusEffectRemovedEvent>(OnBlurRemoved);
+        SubscribeLocalEvent<StatusEffectContainerComponent, GetBlurEvent>(OnStatusGetBlur);
         SubscribeLocalEvent<ArmbarredComponent, PullStoppedMessage>(OnArmbarStopped);
     }
 
@@ -77,8 +84,7 @@ public partial class SharedMartialArtsSystem
     private void OnJudoDiscombobulate(Entity<CanPerformComboComponent> ent, ref JudoDiscombobulatePerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
-            || !TryUseMartialArt(ent, proto, out var target, out _)
-            || !TryComp(target, out StatusEffectsComponent? status))
+            || !TryUseMartialArt(ent, proto, out var target, out _))
             return;
 
         _movementMod.TryUpdateMovementSpeedModDuration(target, MartsGenericSlow, TimeSpan.FromSeconds(5), 0.5f, 0.5f);
@@ -93,17 +99,12 @@ public partial class SharedMartialArtsSystem
     private void OnJudoEyePoke(Entity<CanPerformComboComponent> ent, ref JudoEyePokePerformedEvent args)
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
-            || !TryUseMartialArt(ent, proto, out var target, out _)
-            || !TryComp(target, out StatusEffectsComponent? status))
+            || !TryUseMartialArt(ent, proto, out var target, out _))
             return;
 
         _newStatus.TryUpdateStatusEffectDuration(target, "StatusEffectBlindness", TimeSpan.FromSeconds(2)); // Inferus - blindness is a new status effect upstream
 
-        _status.TryAddStatusEffect<BlurryVisionComponent>(target,
-            "BlurryVision",
-            TimeSpan.FromSeconds(5),
-            true,
-            status);
+        _newStatus.TrySetStatusEffectDuration(target, BlurryVisionEffect, TimeSpan.FromSeconds(5)); // Inferus - new status effects
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
 
@@ -205,7 +206,6 @@ public partial class SharedMartialArtsSystem
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out var _)
-            || !TryComp(target, out StatusEffectsComponent? status)
             || !TryComp<PullableComponent>(target, out var pullable))
             return;
 
@@ -243,4 +243,27 @@ public partial class SharedMartialArtsSystem
     }
 
     #endregion
+
+    // Inferus - eye poke blur as a new status effect
+    private void OnBlurApplied(Entity<MartialArtsBlurryVisionStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
+    {
+        _blurryVision.UpdateBlurMagnitude(args.Target);
+    }
+
+    private void OnBlurRemoved(Entity<MartialArtsBlurryVisionStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
+    {
+        if (!TerminatingOrDeleted(args.Target))
+            _blurryVision.UpdateBlurMagnitude(args.Target);
+    }
+
+    private void OnStatusGetBlur(EntityUid uid, StatusEffectContainerComponent comp, GetBlurEvent args)
+    {
+        if (!_newStatus.TryEffectsWithComp<MartialArtsBlurryVisionStatusEffectComponent>(uid, out var effects))
+            return;
+
+        foreach (var effect in effects)
+        {
+            args.Blur += effect.Comp1.Magnitude;
+        }
+    }
 }

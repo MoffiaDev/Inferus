@@ -130,7 +130,7 @@ public sealed partial class HumanoidProfileEditor
             return;
 
         if (_prototypeManager.TryIndex(species.Prototype, out var proto)
-            && proto.TryGetComponent<FixturesComponent>(out var fixture, _entManager.ComponentFactory)
+            && proto.TryComp<FixturesComponent>(out var fixture, _entManager.ComponentFactory)
             && fixture.Fixtures.TryGetValue("fix1", out var fix1))
         {
             var radius = fix1.Shape.Radius;

@@ -36,7 +36,26 @@ public sealed class DefibrillatorTest : InteractionTest
     private static readonly EntProtoId DefibrillatorProtoId = "Defibrillator";
     private static readonly EntProtoId TargetProtoId = "MobHuman";
     private static readonly EntProtoId BedProtoId = "Bed";
-    private static readonly ProtoId<DamageTypePrototype> BluntDamageTypeId = "Blunt";
+
+    // Inferus - bodies keep their damage in wounds now. SetDamage on the Damageable is thrown away the next time the wound
+    // system syncs the total (the first zap), and blunt damage lands on one limb and adds a lot of shock on top (200 blunt measured
+    // as 520). Asphyxiation has no wound prototype, so it stays plain body damage and the total is exactly what was applied.
+    private static readonly ProtoId<DamageTypePrototype> BodyDamageTypeId = "Asphyxiation";
+
+    /// <summary>
+    /// Brings the total damage of the target to the given amount by dealing or healing body damage
+    /// </summary>
+    private async Task SetTotalDamage(DamageableSystem damageableSystem, FixedPoint2 total)
+    {
+        await Server.WaitPost(() =>
+        {
+            var difference = total - damageableSystem.GetTotalDamage(STarget!.Value);
+            var damage = new DamageSpecifier(ProtoMan.Index(BodyDamageTypeId), difference);
+            damageableSystem.ChangeDamage(STarget.Value, damage, ignoreResistances: true);
+        });
+        await RunTicks(3);
+    }
+    // Inferus end
 
     /// <summary>
     /// Kills a target mob, heals them and then revives them with a defibrillator.
@@ -53,7 +72,6 @@ public sealed class DefibrillatorTest : InteractionTest
         await SpawnTarget(TargetProtoId);
 
         var targetMobState = Comp<MobStateComponent>();
-        var targetDamageable = Comp<DamageableComponent>();
 
         // Check that the target has no damage and is not crit or dead.
         Assert.Multiple(() =>
@@ -63,20 +81,23 @@ public sealed class DefibrillatorTest : InteractionTest
         });
 
         // Get the damage needed to kill or crit the target.
-        var critThreshold = mobThresholdsSystem.GetThresholdForState(STarget.Value, MobState.Critical);
+        var critThreshold = mobThresholdsSystem.GetThresholdForState(STarget.Value, MobState.SoftCritical);
         var deathThreshold = mobThresholdsSystem.GetThresholdForState(STarget.Value, MobState.Dead);
-        var critDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), (critThreshold + deathThreshold) / 2);
-        var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
-        // Kill the target by applying blunt damage.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
-        await RunTicks(3);
+        // Inferus - well over the death threshold, so one zap's healing cannot bring the target back under it
+        var deathTotal = deathThreshold + 100;
+
+        // Inferus - a revivable amount, in the crit range even after the zap has healed some of it
+        var critTotal = (critThreshold + 2 * deathThreshold) / 3;
+
+        // Kill the target by dealing body damage.
+        await SetTotalDamage(damageableSystem, deathTotal); // Inferus
 
         // Check that the target is dead.
         Assert.Multiple(() =>
         {
             Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob did not die from deadly damage amount.");
-            Assert.That(damageableSystem.GetTotalDamage(STarget!.Value), Is.EqualTo(deathThreshold), "Target mob had the wrong total damage amount after being killed.");
+            Assert.That(damageableSystem.GetTotalDamage(STarget!.Value), Is.EqualTo(deathTotal), "Target mob had the wrong total damage amount after being killed."); // Inferus
         });
 
         // Spawn a defib and activate it.
@@ -89,17 +110,11 @@ public sealed class DefibrillatorTest : InteractionTest
         // ZAP!
         await Interact();
 
-        // Check that the target is still dead since it is over the crit threshold.
-        // And it should have taken some extra damage.
-        Assert.Multiple(() =>
-        {
-            Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was revived despite being over the death damage threshold.");
-            Assert.That(damageableSystem.GetTotalDamage(STarget!.Value), Is.GreaterThan(deathThreshold), "Target mob did not take damage from being defibrillated.");
-        });
+        // Check that the target is still dead since it is over the death threshold.
+        Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was revived despite being over the death damage threshold.");
 
-        // Set the damage halfway between the crit and death thresholds so that the target can be revived.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
-        await RunTicks(3);
+        // Set the damage between the crit and death thresholds so that the target can be revived.
+        await SetTotalDamage(damageableSystem, critTotal); // Inferus
 
         // Check that the target is still dead.
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob revived on its own.");
@@ -112,7 +127,8 @@ public sealed class DefibrillatorTest : InteractionTest
         var mobStateSystem = SEntMan.System<MobStateSystem>();
         Assert.Multiple(() =>
         {
-            Assert.That(mobStateSystem.IsCritical(STarget.Value, targetMobState), Is.True, "Target mob was not in critical state after being defibrillated.");
+            Assert.That(mobStateSystem.IsCritical(STarget.Value, targetMobState), Is.True,
+                $"Target mob was not in critical state after being defibrillated. State: {targetMobState.CurrentState}, total damage: {damageableSystem.GetTotalDamage(STarget.Value)}, crit threshold: {critThreshold}, death threshold: {deathThreshold}."); // Inferus - debug info
             Assert.That(mobStateSystem.IsDead(STarget.Value, targetMobState), Is.False, "Target mob was still dead after being defibrillated.");
         });
 
@@ -137,7 +153,6 @@ public sealed class DefibrillatorTest : InteractionTest
         var bed = ToServer(await Spawn(BedProtoId));
 
         var targetMobState = Comp<MobStateComponent>();
-        var targetDamageable = Comp<DamageableComponent>();
         var targetBuckle = Comp<BuckleComponent>();
 
         await Server.WaitPost(() => buckleSystem.TryBuckle(STarget.Value, null, bed));
@@ -145,15 +160,13 @@ public sealed class DefibrillatorTest : InteractionTest
         Assert.That(targetBuckle.BuckledTo, Is.EqualTo(bed), "Target mob was not buckled to the bed.");
 
         // Kill the target, then bring the damage back down to a revivable level.
-        var critThreshold = mobThresholdsSystem.GetThresholdForState(STarget.Value, MobState.Critical);
+        var critThreshold = mobThresholdsSystem.GetThresholdForState(STarget.Value, MobState.SoftCritical);
         var deathThreshold = mobThresholdsSystem.GetThresholdForState(STarget.Value, MobState.Dead);
-        var critDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), (critThreshold + deathThreshold) / 2);
-        var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
+        var deathTotal = deathThreshold + 100; // Inferus - see KillAndReviveTest
+        var critTotal = (critThreshold + 2 * deathThreshold) / 3; // Inferus
 
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
-        await RunTicks(3);
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
-        await RunTicks(3);
+        await SetTotalDamage(damageableSystem, deathTotal); // Inferus
+        await SetTotalDamage(damageableSystem, critTotal); // Inferus
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was not dead before being defibrillated.");
 
         // Spawn a defib, activate it and record everything it says.
@@ -166,7 +179,8 @@ public sealed class DefibrillatorTest : InteractionTest
         // ZAP!
         await Interact();
 
-        Assert.That(SEntMan.System<MobStateSystem>().IsCritical(STarget.Value, targetMobState), Is.True, "Buckled target mob was not revived from being defibrillated."); // Inferus: softcrit or hardcrit
+        Assert.That(SEntMan.System<MobStateSystem>().IsCritical(STarget.Value, targetMobState), Is.True,
+            $"Buckled target mob was not revived from being defibrillated. State: {targetMobState.CurrentState}, total damage: {damageableSystem.GetTotalDamage(STarget.Value)}, crit threshold: {critThreshold}, death threshold: {deathThreshold}."); // Inferus: softcrit or hardcrit, debug info
 
         // The dummy has no mind, so the defib complains about that. It must not also complain about the bed.
         var spoken = GetEvents<EntitySpokeEvent>(sDefib).Select(ev => ev.Message).ToList();

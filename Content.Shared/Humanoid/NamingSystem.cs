@@ -37,6 +37,11 @@ namespace Content.Shared.Humanoid
                 case SpeciesNaming.FirstDashFirst:
                     return Loc.GetString("namepreset-firstdashfirst",
                         ("first1", GetFirstName(speciesProto, gender)), ("first2", GetFirstName(speciesProto, gender)));
+                // Inferus start - a five digit designation and a quoted name, like #54125-"Rook"
+                case SpeciesNaming.DesignationFirst:
+                    return Loc.GetString("namepreset-designationfirst",
+                        ("designation", _random.Next(100000).ToString("D5")), ("first", GetFirstName(speciesProto, gender)));
+                // Inferus end
                 case SpeciesNaming.FirstLast:
                 default:
                     return Loc.GetString("namepreset-firstlast",

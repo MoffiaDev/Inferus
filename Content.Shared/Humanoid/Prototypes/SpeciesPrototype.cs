@@ -183,4 +183,5 @@ public enum SpeciesNaming : byte
     FirstLast,
     FirstDashFirst,
     TheFirstofLast,
+    DesignationFirst, // Inferus - #01234-"First", for sawians
 }

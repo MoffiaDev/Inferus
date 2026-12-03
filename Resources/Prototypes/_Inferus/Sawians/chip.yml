@@ -1,0 +1,40 @@
+- type: entity
+  parent: BaseSubdermalImplant
+  id: SawianChipImplant
+  name: sawian control chip
+  description: A NanoTrasen control chip wired into a sawian's skull. It watches its host, reports ion storms, and carries a small charge for when its host stops being useful.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+    permanent: true
+    implantAction: ActionSawianChipScan
+    implantComponents:
+    - type: Chipped
+    - type: Synth
+      alertChance: 1.0
+  - type: SawianChip
+  - type: HealthAnalyzer
+    silent: true
+    maxScanRange: null
+  - type: UserInterface
+    interfaces:
+      enum.HealthAnalyzerUiKey.Key:
+        type: HealthAnalyzerBoundUserInterface
+        requireInputValidation: false
+
+- type: entity
+  parent: BaseAction
+  id: ActionSawianChipScan
+  name: Chip Diagnostics
+  description: Have your control chip report on your body's condition.
+  components:
+  - type: Action
+    useDelay: 2
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Objects/Specific/Medical/healthanalyzer.rsi
+    layers:
+    - state: icon
+      map: [ "enum.ActionVisuals.Icon" ]
+  - type: InstantAction
+    event: !type:SawianChipScanActionEvent

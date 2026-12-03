@@ -1,0 +1,35 @@
+<Document>
+# Ointment
+  <Box>
+    <GuideEntityEmbed Entity="Ointment"/>
+  </Box>
+
+Ointment treats burns from heat, cold and shock, and a little of caustic burns.
+
+  <Box>
+    <GuideMinigameEmbed Minigame="Ointment" Caption="guide-minigame-ointment-caption"/>
+  </Box>
+
+## The limb
+The part you are treating is shown as a burned limb, shaped by what it is:
+- Arms are horizontal.
+- Legs are vertical.
+- The torso is a big, thick band.
+- The head, hands and feet are circles.
+
+## How to apply
+1. Move your hand onto the limb.
+2. Hold the mouse button and rub back and forth to spread the ointment.
+3. Keep going until the whole limb is covered.
+
+Only a moving hand spreads ointment, so.. holding still does nothing. (duh)
+
+The bar under the limb has two halves. Each half you fill uses one ointment and treats the part, so covering the whole limb takes two. Once it is fully covered, the coat soaks in and a fresh one starts, while there is still something to treat.
+
+Picking a different part on your targeting doll starts that part with a clean limb.
+
+## Tips
+- Long, even strokes along the limb cover it fastest.
+- Ointment does not wear off, so you can come back for any patches you missed!
+- The very edges do not have to be perfect, the bar fills a little before every last spot is covered!
+</Document>

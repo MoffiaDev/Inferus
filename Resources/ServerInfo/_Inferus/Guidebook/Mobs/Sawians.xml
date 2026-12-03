@@ -26,14 +26,26 @@
 
   Aetheris Dynamics is far less overbearing than NanoTrasen, so many unchipped sawians come to the sector by choice. Treat a sawian crewmate as you would any other! Whether they are chipped is their business and their employer's.
 
+  ## Chipped
+
+  Sawians who take the [bold]Chipped[/bold] trait start the shift with a control chip in their skull. It can't be removed, and it does a few things:
+
+  - It can report on the user's body condition, like a health analyzer, through an action.
+  - It warns the user when an ion storm hits the station. The storm knocks the chip offline for a few minutes, and an offline chip does nothing at all.
+  - It can't make out anyone with a mindshield. The user sees them as static, and can't tell who they are on examine.
+  - Trying to pull the chip out with an implanter will cause detonation.
+  - Aetheris won't put a chipped sawian in security or command. The chip answers to NanoTrasen, and neither side wants it near the station's locks or its secrets.
+  - If the user is converted into a revolutionary or turned into a zombie, the chip may arm itself. A few seconds later it violently termintates its user. An ion storm can save them.
+
   ## Lines
 
   Three sawian lines are common on Aetheris outposts: the [bold]Experiment[/bold] (SAW-01), the [bold]Milky[/bold] (SAW-03) and the [bold]Dune[/bold] (SAW-12). See their own pages for details.
 
   ## Naming
 
-  Sawians are typically given a designation at birth and not a name. Most pick a name for themselves once they can, often a common human one as they're often raised around them, and many keep their designation as a surname or nickname.
+  Sawians are typically given a five digit designation at birth and not a name. Most pick a name for themselves once they can, often a common human one as they're often raised around them, and many keep their designation as a surname or nickname. Paperwork writes both together, the designation first and the chosen name in quotes.
 
+  - [color=#449944]Acceptable:[/color] #54125-"Rook"
   - [color=#449944]Acceptable:[/color] Sam Ortega
   - [color=#449944]Acceptable:[/color] Ivy SAW-6284
   - [color=#449944]Acceptable:[/color] Rook

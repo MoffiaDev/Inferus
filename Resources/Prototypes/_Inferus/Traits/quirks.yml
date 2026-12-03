@@ -1,0 +1,28 @@
+- type: trait
+  id: SawianChipped
+  name: trait-sawian-chipped-name
+  description: trait-sawian-chipped-desc
+  category: Quirks
+  cost: -4
+  conditions:
+  - !type:AnyOfCondition
+    conditions:
+    - !type:IsSpeciesCondition
+      species: Experiment
+    - !type:IsSpeciesCondition
+      species: Milky
+    - !type:IsSpeciesCondition
+      species: Dune
+  effects:
+  - !type:AddImplantsEffect
+    implants:
+    - SawianChipImplant
+
+- type: trait
+  id: SkilledHands
+  name: trait-skilled-hands-name
+  description: trait-skilled-hands-desc
+  category: Quirks
+  cost: 4
+  components:
+    - type: SkilledHands

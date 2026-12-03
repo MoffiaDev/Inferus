@@ -1,0 +1,632 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Inferus - the medical techfab prints cybernetic organs once the Cybernetic Organs technology is researched.
+- type: latheRecipe
+  abstract: true
+  id: BaseCyberneticOrganRecipe
+  completetime: 6
+  materials:
+    Steel: 250
+    Plastic: 250
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticHeart
+  result: OrganCyberneticHeart
+  materials:
+    Steel: 300
+    Plastic: 300
+    Glass: 100
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticLungs
+  result: OrganCyberneticLungs
+  materials:
+    Steel: 300
+    Plastic: 300
+    Glass: 100
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticLiver
+  result: OrganCyberneticLiver
+  materials:
+    Steel: 250
+    Plastic: 250
+    Glass: 100
+    Silver: 50
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticKidneys
+  result: OrganCyberneticKidneys
+  materials:
+    Steel: 250
+    Plastic: 250
+    Glass: 100
+    Silver: 50
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticStomach
+  result: OrganCyberneticStomach
+  materials:
+    Steel: 250
+    Plastic: 250
+    Glass: 100
+    Silver: 50
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticEars
+  result: OrganCyberneticEars
+  materials:
+    Steel: 200
+    Plastic: 200
+    Glass: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: OrganCyberneticEyes
+  result: OrganCyberneticEyes
+  materials:
+    Steel: 300
+    Plastic: 300
+    Glass: 200
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmLeft
+  result: ProstheticArmLeft
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 300
+    Glass: 100
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmRight
+  result: ProstheticArmRight
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 300
+    Glass: 100
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegLeft
+  result: ProstheticLegLeft
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 300
+    Glass: 100
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegBudgetLeft
+  result: ProstheticLegBudgetLeft
+  completetime: 10
+  materials:
+    Steel: 300
+    Plastic: 200
+    Glass: 50
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegSpeedLeft
+  result: ProstheticLegSpeedLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegRight
+  result: ProstheticLegRight
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 300
+    Glass: 100
+    Silver: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegBudgetRight
+  result: ProstheticLegBudgetRight
+  completetime: 10
+  materials:
+    Steel: 300
+    Plastic: 200
+    Glass: 50
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegSpeedRight
+  result: ProstheticLegSpeedRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmReaperLeft
+  result: ProstheticArmReaperLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmReaperRight
+  result: ProstheticArmReaperRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmMechwrightLeft
+  result: ProstheticArmMechwrightLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmMechwrightRight
+  result: ProstheticArmMechwrightRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmEngineerLeft
+  result: ProstheticArmEngineerLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmEngineerRight
+  result: ProstheticArmEngineerRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmRipperLeft
+  result: ProstheticArmRipperLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmRipperRight
+  result: ProstheticArmRipperRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmPersephoneLeft
+  result: ProstheticArmPersephoneLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmPersephoneRight
+  result: ProstheticArmPersephoneRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmAngelLeft
+  result: ProstheticArmAngelLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmAngelRight
+  result: ProstheticArmAngelRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmSpacerLeft
+  result: ProstheticArmSpacerLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmSpacerRight
+  result: ProstheticArmSpacerRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmGorillaLeft
+  result: ProstheticArmGorillaLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmGorillaRight
+  result: ProstheticArmGorillaRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmBulwarkLeft
+  result: ProstheticArmBulwarkLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmBulwarkRight
+  result: ProstheticArmBulwarkRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmMantisBladeLeft
+  result: ProstheticArmMantisBladeLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmMantisBladeRight
+  result: ProstheticArmMantisBladeRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmZeusLeft
+  result: ProstheticArmZeusLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmZeusRight
+  result: ProstheticArmZeusRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmHeraklesLeft
+  result: ProstheticArmHeraklesLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmHeraklesRight
+  result: ProstheticArmHeraklesRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmScribeLeft
+  result: ProstheticArmScribeLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmScribeRight
+  result: ProstheticArmScribeRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmInvestigatorLeft
+  result: ProstheticArmInvestigatorLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticArmInvestigatorRight
+  result: ProstheticArmInvestigatorRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 400
+    Glass: 200
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegHydraulicLeft
+  result: ProstheticLegHydraulicLeft
+  completetime: 10
+  materials:
+    Steel: 700
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegHydraulicRight
+  result: ProstheticLegHydraulicRight
+  completetime: 10
+  materials:
+    Steel: 700
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegPilebunkerLeft
+  result: ProstheticLegPilebunkerLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegPilebunkerRight
+  result: ProstheticLegPilebunkerRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegCargoLeft
+  result: ProstheticLegCargoLeft
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+
+- type: latheRecipe
+  parent: BaseCyberneticOrganRecipe
+  id: ProstheticLegCargoRight
+  result: ProstheticLegCargoRight
+  completetime: 10
+  materials:
+    Steel: 600
+    Plastic: 300
+    Glass: 100
+    Silver: 200
+
+- type: latheRecipe
+  id: OmnimedTool
+  result: OmnimedTool
+  completetime: 4
+  materials:
+    Steel: 1800
+
+- type: latheRecipePack
+  id: CyberneticOrgans
+  recipes:
+  - OrganCyberneticHeart
+  - OrganCyberneticLungs
+  - OrganCyberneticLiver
+  - OrganCyberneticKidneys
+  - OrganCyberneticStomach
+  - OrganCyberneticEars
+  - OrganCyberneticEyes
+
+- type: latheRecipePack
+  id: Prosthetics
+  recipes:
+  - ProstheticArmLeft
+  - ProstheticArmRight
+  - ProstheticLegLeft
+  - ProstheticLegBudgetLeft
+  - ProstheticLegSpeedLeft
+  - ProstheticLegRight
+  - ProstheticLegBudgetRight
+  - ProstheticLegSpeedRight
+  - ProstheticArmReaperLeft
+  - ProstheticArmReaperRight
+  - ProstheticArmMechwrightLeft
+  - ProstheticArmMechwrightRight
+  - ProstheticArmEngineerLeft
+  - ProstheticArmEngineerRight
+  - ProstheticArmRipperLeft
+  - ProstheticArmRipperRight
+  - ProstheticArmPersephoneLeft
+  - ProstheticArmPersephoneRight
+  - ProstheticArmAngelLeft
+  - ProstheticArmAngelRight
+  - ProstheticArmSpacerLeft
+  - ProstheticArmSpacerRight
+  - ProstheticArmGorillaLeft
+  - ProstheticArmGorillaRight
+  - ProstheticArmBulwarkLeft
+  - ProstheticArmBulwarkRight
+  - ProstheticArmZeusLeft
+  - ProstheticArmZeusRight
+  - ProstheticArmHeraklesLeft
+  - ProstheticArmHeraklesRight
+  - ProstheticArmScribeLeft
+  - ProstheticArmScribeRight
+  - ProstheticArmInvestigatorLeft
+  - ProstheticArmInvestigatorRight
+  - ProstheticLegHydraulicLeft
+  - ProstheticLegHydraulicRight
+  - ProstheticLegPilebunkerLeft
+  - ProstheticLegPilebunkerRight
+  - ProstheticLegCargoLeft
+  - ProstheticLegCargoRight
+  - OmnimedTool

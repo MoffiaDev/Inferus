@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Speech.EntitySystems;
 using Robust.Shared.Random;
@@ -17,10 +18,13 @@ public sealed partial class DuneAccentSystem : RelayAccentSystem<DuneAccentCompo
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ReplacementAccentSystem _replacement = default!;
+    [Dependency] private NameModifierSystem _nameModifier = default!;
 
     private const string Vowels = "aeiouyAEIOUY";
 
     private static readonly Regex WordRegex = new(@"[A-Za-z]+(?:'[A-Za-z]+)?", RegexOptions.Compiled);
+    private static readonly Regex QuotedNameRegex = new("\"([^\"]+)\"", RegexOptions.Compiled);
+    private static readonly Regex SelfRegex = new(@"\bdune\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex SpacesRegex = new(@" {2,}", RegexOptions.Compiled);
     private static readonly Regex SpaceBeforePunctuationRegex = new(@" +([,.!?])", RegexOptions.Compiled);
     private static readonly Regex AfterPauseRegex = new(@"(?<=\.\.\. )[a-z]", RegexOptions.Compiled);
@@ -40,9 +44,8 @@ public sealed partial class DuneAccentSystem : RelayAccentSystem<DuneAccentCompo
         // "I" -> "Dune", "you" -> "friend", "don't" -> "not"...
         message = _replacement.ApplyReplacements(message, comp.Replacements);
 
-        // Dunes always capitalize their own name.
-        var self = Loc.GetString(comp.SelfName);
-        message = WordRegex.Replace(message, m => string.Equals(m.Value, self, StringComparison.OrdinalIgnoreCase) ? self : m.Value);
+        var self = GetSelfName(comp, ent?.Owner);
+        message = SelfRegex.Replace(message, m => !m.Value.Any(char.IsLower) ? self.ToUpperInvariant() : self);
 
         // Drop articles and other filler words.
         var dropped = Loc.GetString(comp.DroppedWords)
@@ -114,6 +117,25 @@ public sealed partial class DuneAccentSystem : RelayAccentSystem<DuneAccentCompo
         }
 
         return message;
+    }
+
+    /// <summary>
+    /// What this Dune calls themselves
+    /// </summary>
+    private string GetSelfName(DuneAccentComponent comp, EntityUid? uid)
+    {
+        if (uid is { } owner)
+        {
+            var match = QuotedNameRegex.Match(_nameModifier.GetBaseName(owner));
+            if (match.Success)
+            {
+                var name = match.Groups[1].Value.Trim();
+                if (name.Length > 0)
+                    return name;
+            }
+        }
+
+        return Loc.GetString(comp.SelfName);
     }
 
     /// <summary>

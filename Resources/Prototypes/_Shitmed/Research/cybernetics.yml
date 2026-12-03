@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Inferus - unlocks the cybernetic organ recipes of the medical techfab.
+- type: technology
+  id: CyberneticOrgans
+  name: research-technology-cybernetic-organs
+  icon:
+    sprite: Mobs/Species/Human/organs.rsi
+    state: heart-on
+  discipline: CivilianServices
+  tier: 3
+  cost: 15000
+  position: 5,5
+  technologyPrerequisites:
+  - MechanizedTreatment
+  recipeUnlocks:
+  - OrganCyberneticHeart
+  - OrganCyberneticLungs
+  - OrganCyberneticLiver
+  - OrganCyberneticKidneys
+  - OrganCyberneticStomach
+  - OrganCyberneticEars
+  - OrganCyberneticEyes
+
+- type: technology
+  id: Prosthetics
+  name: research-technology-prosthetics
+  icon:
+    sprite: _Shitmed/Objects/Augments/arm.rsi
+    state: base
+  discipline: CivilianServices
+  tier: 3
+  cost: 15000
+  position: 6,5
+  technologyPrerequisites:
+  - CyberneticOrgans
+  recipeUnlocks:
+  - ProstheticArmLeft
+  - ProstheticArmRight
+  - ProstheticLegLeft
+  - ProstheticLegBudgetLeft
+  - ProstheticLegSpeedLeft
+  - ProstheticLegRight
+  - ProstheticLegBudgetRight
+  - ProstheticLegSpeedRight
+  - ProstheticArmReaperLeft
+  - ProstheticArmReaperRight
+  - ProstheticArmMechwrightLeft
+  - ProstheticArmMechwrightRight
+  - ProstheticArmEngineerLeft
+  - ProstheticArmEngineerRight
+  - ProstheticArmRipperLeft
+  - ProstheticArmRipperRight
+  - ProstheticArmPersephoneLeft
+  - ProstheticArmPersephoneRight
+  - ProstheticArmAngelLeft
+  - ProstheticArmAngelRight
+  - ProstheticArmSpacerLeft
+  - ProstheticArmSpacerRight
+  - ProstheticArmGorillaLeft
+  - ProstheticArmGorillaRight
+  - ProstheticArmBulwarkLeft
+  - ProstheticArmBulwarkRight
+  - ProstheticArmBulwarkLeft
+  - ProstheticArmBulwarkRight
+  - ProstheticArmZeusLeft
+  - ProstheticArmZeusRight
+  - ProstheticArmHeraklesLeft
+  - ProstheticArmHeraklesRight
+  - ProstheticArmScribeLeft
+  - ProstheticArmScribeRight
+  - ProstheticArmInvestigatorLeft
+  - ProstheticArmInvestigatorRight
+  - ProstheticLegHydraulicLeft
+  - ProstheticLegHydraulicRight
+  - ProstheticLegPilebunkerLeft
+  - ProstheticLegPilebunkerRight
+  - ProstheticLegCargoLeft
+  - ProstheticLegCargoRight
+  - OmnimedTool

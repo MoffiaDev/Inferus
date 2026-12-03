@@ -405,6 +405,12 @@ public sealed partial class CrewletSystem : EntitySystem // Inferus
 
     public static string GetShortName(string fullName)
     {
+        // Inferus - sawian designations like #54125-"Rook" only use the quoted name
+        var open = fullName.IndexOf('"');
+        var close = open >= 0 ? fullName.IndexOf('"', open + 1) : -1;
+        if (close > open + 1)
+            return fullName.Substring(open + 1, close - open - 1).Trim();
+
         var words = fullName.Replace('-', ' ').Split((char[]?) null, StringSplitOptions.RemoveEmptyEntries);
         if (words.Length == 0)
             return fullName;

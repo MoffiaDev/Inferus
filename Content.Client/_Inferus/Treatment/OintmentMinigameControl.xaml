@@ -1,0 +1,75 @@
+<local:ViewportMinigameControl xmlns="https://spacestation14.io"
+                               xmlns:local="clr-namespace:Content.Client._Inferus.Treatment"
+                               DimAmount="0.45"
+                               FadeSeconds="0.25"
+                               DimColor="#000000">
+    <!-- everything inside Field is placed by the code behind -->
+    <LayoutContainer Name="Field" MouseFilter="Ignore">
+        <!-- the burned limb, FillColor is the burn and SalveColor the ointment worked into it -->
+        <local:OintmentLimbControl Name="Limb"
+                                   FillColor="#A0503AB0"
+                                   OutlineColor="#FFFFFFFF"
+                                   OutlineThickness="3"
+                                   SalveColor="#F4EFE2F0"
+                                   BlobSize="0.85" />
+        <!-- one segment for each ointment used, half of the limb each -->
+        <local:SegmentBarControl Name="CoverBar"
+                                 Segments="2"
+                                 Gap="4"
+                                 BackgroundColor="#00000099"
+                                 FillColor="#F4EFE2FF"
+                                 DoneColor="#7CFC7CFF"
+                                 DividerColor="#FFFFFFAA" />
+        <local:MinigameHand Name="Hand"
+                           FistOnPress="False"
+                           MaxOpacity="0.55"
+                           HandScale="2.5"
+                           FadeStart="0.15"
+                           BottomFade="160"
+                           SwayPivot="0.3"
+                           SwayPerSpeed="0.0007"
+                           MaxSway="0.1"
+                           SwayStiffness="38"
+                           SwayDamping="0.45" />
+    </LayoutContainer>
+    <BoxContainer Orientation="Vertical"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Top"
+                  Margin="0 60 0 0"
+                  SeparationOverride="4"
+                  MouseFilter="Ignore">
+        <local:OutlinedLabel Name="HintLabel"
+                             Text="{Loc 'treatment-ointment-hint'}"
+                             OutlineColor="#333333cb"
+                             FontSize="22"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+        <local:OutlinedLabel Name="ExitLabel"
+                             Text="{Loc 'treatment-minigame-exit-hint'}"
+                             OutlineColor="#333333cb"
+                             TextColor="#BBBBBB"
+                             FontSize="15"
+                             OutlineSize="1"
+                             HorizontalAlignment="Center" />
+    </BoxContainer>
+    <BoxContainer Orientation="Vertical"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Bottom"
+                  Margin="0 0 0 40"
+                  SeparationOverride="2"
+                  MouseFilter="Ignore">
+        <!-- the part picked on the targeting doll, it only shows for bodies with separate parts -->
+        <local:OutlinedLabel Name="PartLabel"
+                             Visible="False"
+                             OutlineColor="#333333cb"
+                             FontSize="20"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+        <local:OutlinedLabel Name="StackLabel"
+                             OutlineColor="#333333cb"
+                             TextColor="#DDDDDD"
+                             FontSize="16"
+                             OutlineSize="2"
+                             HorizontalAlignment="Center" />
+    </BoxContainer>
+</local:ViewportMinigameControl>

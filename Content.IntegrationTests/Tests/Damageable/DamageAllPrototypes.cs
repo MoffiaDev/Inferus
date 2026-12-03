@@ -6,6 +6,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Rejuvenate; // Inferus
 
 namespace Content.IntegrationTests.Tests.Damageable;
 
@@ -62,7 +63,10 @@ public sealed class DamageAllPrototypesTest : GameTest
                                 Is.EqualTo(FixedPoint2.Epsilon + previousDamage),
                                 $"{injurable} should take {type.ID} damage.");
 
-                            _damageableSystem.ClearAllDamage(entity);
+                            // Inferus - the wound damage model keeps its damage in BodyDamage and in wounds, which ClearAllDamage leaves behind.
+                            // Rejuvenate clears all of it, so one damage type does not carry over into the next.
+                            var rejuvenate = new RejuvenateEvent();
+                            SEntMan.EventBus.RaiseLocalEvent(entity, rejuvenate);
                         });
                     }
 
