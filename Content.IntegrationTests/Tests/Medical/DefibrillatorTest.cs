@@ -109,7 +109,11 @@ public sealed class DefibrillatorTest : InteractionTest
         });
 
         // Set the damage halfway between the crit and death thresholds so that the target can be revived.
-        await SetTargetDamage(damageableSystem, critDamage); // Inferus
+        // Inferus: pain adds shock damage on top of what is applied (200 blunt measured as 520 total), so scale the blunt
+        // down by that ratio to keep the total halfway between the crit and death thresholds.
+        var painRatio = (float) damageableSystem.GetTotalDamage(STarget.Value) / (float) deathThreshold;
+        var scaledCritDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), FixedPoint2.New((float) (critThreshold + deathThreshold) / 2f / painRatio));
+        await SetTargetDamage(damageableSystem, scaledCritDamage);
         await RunTicks(3);
 
         // Check that the target is still dead.
@@ -163,7 +167,11 @@ public sealed class DefibrillatorTest : InteractionTest
 
         await SetTargetDamage(damageableSystem, deathDamage); // Inferus
         await RunTicks(3);
-        await SetTargetDamage(damageableSystem, critDamage); // Inferus
+        // Inferus: pain adds shock damage on top of what is applied (200 blunt measured as 520 total), so scale the blunt
+        // down by that ratio to keep the total halfway between the crit and death thresholds.
+        var painRatio = (float) damageableSystem.GetTotalDamage(STarget.Value) / (float) deathThreshold;
+        var scaledCritDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), FixedPoint2.New((float) (critThreshold + deathThreshold) / 2f / painRatio));
+        await SetTargetDamage(damageableSystem, scaledCritDamage);
         await RunTicks(3);
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was not dead before being defibrillated.");
 
