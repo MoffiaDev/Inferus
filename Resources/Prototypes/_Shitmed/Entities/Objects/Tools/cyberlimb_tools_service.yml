@@ -89,6 +89,8 @@
     - state: dropper1
       map: [ "enum.SolutionContainerLayers.Fill" ]
       visible: false
+  - type: SolutionContainerVisuals # Inferus - the arm dropper has no in-hand fill sprites
+    inHandsMaxFillLevels: 0
   - type: Tag
     tags:
     - CyberHandItem
