@@ -2,6 +2,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepTendBruises
+  categories: [ HideSpawnMenu ]
   name: tend the bruises and cuts
   components:
   - type: SurgeryStep
@@ -19,6 +20,7 @@
 - type: entity
   parent: SurgeryBase
   id: SurgeryTendBruises
+  categories: [ HideSpawnMenu ]
   name: tend bruises and cuts
   components:
   - type: Surgery
@@ -35,6 +37,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepTendBurns
+  categories: [ HideSpawnMenu ]
   name: tend the burns
   components:
   - type: SurgeryStep
@@ -53,6 +56,7 @@
 - type: entity
   parent: SurgeryBase
   id: SurgeryTendBurns
+  categories: [ HideSpawnMenu ]
   name: tend burns
   components:
   - type: Surgery

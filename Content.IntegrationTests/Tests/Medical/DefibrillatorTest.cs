@@ -38,6 +38,16 @@ public sealed class DefibrillatorTest : InteractionTest
     private static readonly EntProtoId BedProtoId = "Bed";
     private static readonly ProtoId<DamageTypePrototype> BluntDamageTypeId = "Blunt";
 
+    // Inferus
+    private async Task SetTargetDamage(DamageableSystem damageableSystem, DamageSpecifier damage)
+    {
+        await Server.WaitPost(() =>
+        {
+            damageableSystem.ClearAllDamage(STarget!.Value);
+            damageableSystem.TryChangeDamage(STarget.Value, damage, ignoreResistances: true);
+        });
+    }
+
     /// <summary>
     /// Kills a target mob, heals them and then revives them with a defibrillator.
     /// </summary>
@@ -69,7 +79,7 @@ public sealed class DefibrillatorTest : InteractionTest
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
         // Kill the target by applying blunt damage.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await SetTargetDamage(damageableSystem, deathDamage); // Inferus
         await RunTicks(3);
 
         // Check that the target is dead.
@@ -98,7 +108,7 @@ public sealed class DefibrillatorTest : InteractionTest
         });
 
         // Set the damage halfway between the crit and death thresholds so that the target can be revived.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await SetTargetDamage(damageableSystem, critDamage); // Inferus
         await RunTicks(3);
 
         // Check that the target is still dead.
@@ -150,9 +160,9 @@ public sealed class DefibrillatorTest : InteractionTest
         var critDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), (critThreshold + deathThreshold) / 2);
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await SetTargetDamage(damageableSystem, deathDamage); // Inferus
         await RunTicks(3);
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await SetTargetDamage(damageableSystem, critDamage); // Inferus
         await RunTicks(3);
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was not dead before being defibrillated.");
 

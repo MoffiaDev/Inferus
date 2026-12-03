@@ -176,6 +176,7 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 6
     fillBaseName: cyber_vial-
+    inHandsMaxFillLevels: 0 # Inferus - the arm vial has no in-hand fill sprites
   # Inferus start - the arm vial has no lid sprites, so it stays open
   - type: Openable
     opened: true

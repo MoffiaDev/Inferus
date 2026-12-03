@@ -4,6 +4,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepSawBone
+  categories: [ HideSpawnMenu ]
   name: saw through the bone # IM GOING TO SAW THROUGH YOUR DICK
   components:
   - type: SurgeryStep
@@ -19,6 +20,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepAmputateLimb
+  categories: [ HideSpawnMenu ]
   name: cut the limb off
   components:
   - type: SurgeryStep
@@ -30,6 +32,7 @@
 - type: entity
   parent: SurgeryBase
   id: SurgeryAmputateLimb
+  categories: [ HideSpawnMenu ]
   name: amputate
   components:
   - type: Surgery
@@ -44,6 +47,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepAttachLimb
+  categories: [ HideSpawnMenu ]
   name: attach the limb
   components:
   - type: SurgeryStep
@@ -57,6 +61,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepSetLimbBone
+  categories: [ HideSpawnMenu ]
   name: set the bone of the limb
   components:
   - type: SurgeryStep
@@ -69,6 +74,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepGelLimb
+  categories: [ HideSpawnMenu ]
   name: seal the limb with bone gel
   components:
   - type: SurgeryStep
@@ -80,6 +86,7 @@
 - type: entity
   parent: SurgeryBase
   id: SurgeryReattachLimb
+  categories: [ HideSpawnMenu ]
   name: reattach a limb
   components:
   - type: Surgery

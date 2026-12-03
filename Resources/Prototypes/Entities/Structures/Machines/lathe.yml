@@ -273,6 +273,7 @@
     - MechBoards
     - ShuttleBoards
     - ReactorCircuitboards # FH edit
+    - AutodocBoards # Inferus
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards

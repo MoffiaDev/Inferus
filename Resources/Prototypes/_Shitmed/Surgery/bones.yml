@@ -2,6 +2,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepSetBone
+  categories: [ HideSpawnMenu ]
   name: set the bone
   components:
   - type: SurgeryStep
@@ -14,6 +15,7 @@
 - type: entity
   parent: SurgeryStepBase
   id: SurgeryStepGelBone
+  categories: [ HideSpawnMenu ]
   name: apply bone gel
   components:
   - type: SurgeryStep
@@ -28,6 +30,7 @@
 - type: entity
   parent: SurgeryBase
   id: SurgeryMendBone
+  categories: [ HideSpawnMenu ]
   name: mend the bone
   components:
   - type: Surgery

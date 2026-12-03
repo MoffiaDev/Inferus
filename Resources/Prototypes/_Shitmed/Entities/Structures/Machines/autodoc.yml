@@ -97,6 +97,11 @@
   name: autodoc surgical arm
   suffix: Unremoveable, Autodoc
   components:
+  - type: Sprite # Inferus - the item sprite test needs a visible sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/omnimed.rsi
+    state: omnimed
+  - type: Item
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/omnimed.rsi
   - type: Unremoveable
   - type: Scalpel
     speed: 2

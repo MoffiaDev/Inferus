@@ -107,6 +107,9 @@
     - state: autoinjector-fill-1
       map: [ "enum.SolutionContainerLayers.Fill" ]
       visible: false
+  - type: SolutionContainerVisuals # Inferus - the arm injector only has one fill sprite
+    maxFillLevels: 1
+    fillBaseName: autoinjector-fill-
   - type: Tag
     tags:
     - CyberHandItem

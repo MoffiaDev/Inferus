@@ -16,6 +16,7 @@
 
 - type: entity
   id: WoundBlunt
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -37,6 +38,7 @@
 
 - type: entity
   id: WoundPiercing
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -58,6 +60,7 @@
 
 - type: entity
   id: WoundSlash
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -79,6 +82,7 @@
 
 - type: entity
   id: WoundHeat
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -97,6 +101,7 @@
 
 - type: entity
   id: WoundCold
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -114,6 +119,7 @@
 
 - type: entity
   id: WoundShock
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -131,6 +137,7 @@
 
 - type: entity
   id: WoundCaustic
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -148,6 +155,7 @@
 
 - type: entity
   id: WoundCellular
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -166,6 +174,7 @@
 
 - type: entity
   id: WoundRadiation
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -185,6 +194,7 @@
 
 - type: entity
   id: WoundPoison
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
@@ -202,6 +212,7 @@
 
 - type: entity
   id: WoundHoly
+  categories: [ HideSpawnMenu ]
   parent: WoundBase
   components:
   - type: Wound
