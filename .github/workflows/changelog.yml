@@ -3,19 +3,33 @@ concurrency: commit_action
 on:
   pull_request_target:
     types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Number of a merged PR to generate the changelog for"
+        required: true
+        type: string
 
 env:
   GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
   CHANGELOG_DIR: ${{ vars.CHANGELOG_DIR }}
-  PR_NUMBER: ${{ github.event.number }}
+  PR_NUMBER: ${{ github.event.number || inputs.pr_number }}
 
 jobs:
   changelog:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.merged == true
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     permissions:
       contents: write
     steps:
+      - name: Validate PR number
+        run: |
+          if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "PR number must be numeric, got: $PR_NUMBER"
+            exit 1
+          fi
+        shell: bash
+
       - name: Checkout Main
         uses: actions/checkout@v4.2.2
         with:
@@ -50,7 +64,7 @@ jobs:
       - name: Commit Changelog
         run: |
           git add "$CHANGELOG_DIR"
-          git commit -m "${{ vars.CHANGELOG_MESSAGE }} (#${{ env.PR_NUMBER }})"
+          git commit -m "${{ vars.CHANGELOG_MESSAGE }} (#$PR_NUMBER)"
           git push
         shell: bash
         continue-on-error: true
