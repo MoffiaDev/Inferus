@@ -396,3 +396,17 @@ Entries:
       message: Crewlets now use only the quoted name, so `#12632-"Ray"` gives "Raylet"
   id: 24
   time: '2026-12-03T18:17:54.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added Experiments.
+    - type: Add
+      message: Added Milkies.
+    - type: Add
+      message: Added Dunes.
+    - type: Add
+      message: >-
+        Added a guidebook page for Sawians, detailing their history within the
+        Inferus sector.
+  id: 25
+  time: '2026-12-01T21:24:25.0000000+00:00'
