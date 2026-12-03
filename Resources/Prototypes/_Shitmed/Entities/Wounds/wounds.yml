@@ -13,6 +13,10 @@
   components:
   - type: Wound
     damageType: Blunt
+  - type: ContainerContainer # Inferus
+    containers:
+      Traumas: !type:Container
+        ents: []
 
 - type: entity
   id: WoundBlunt

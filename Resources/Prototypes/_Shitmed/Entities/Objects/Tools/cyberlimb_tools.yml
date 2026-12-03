@@ -241,16 +241,20 @@
       sprite:
         sprite: _Shitmed/Objects/Tools/cyberling.rsi
         state: drill_screw
-      useSound:
+      useSound: !type:SoundPathSpecifier # Inferus
         path: /Audio/Items/drill_use.ogg
+        params:
+          volume: -2.5
       changeSound:
         path: /Audio/Items/change_drill.ogg
     - behavior: [ Anchoring ]
       sprite:
         sprite: _Shitmed/Objects/Tools/cyberling.rsi
         state: drill_bolt
-      useSound:
+      useSound: !type:SoundPathSpecifier # Inferus
         path: /Audio/Items/drill_use.ogg
+        params:
+          volume: -2.5
       changeSound:
         path: /Audio/Items/change_drill.ogg
   - type: Tag
@@ -273,7 +277,10 @@
       sprite:
         sprite: _Shitmed/Objects/Tools/cyberling.rsi
         state: jaws_pry
-      useSound: /Audio/Items/jaws_pry.ogg
+      useSound: !type:SoundPathSpecifier # Inferus
+        path: /Audio/Items/jaws_pry.ogg
+        params:
+          volume: -2
       changeSound: /Audio/Items/change_jaws.ogg
     - behavior: [ Cutting ]
       sprite:

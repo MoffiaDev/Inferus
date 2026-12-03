@@ -669,6 +669,11 @@
   - type: ChildOrgan
   - type: DetachableOrgan
     detachedBody: DetachedBody
+  - type: Bone # Inferus
+  - type: ContainerContainer # Inferus
+    containers:
+      Wounds: !type:Container
+        ents: []
 
 - type: entity
   abstract: true
@@ -676,3 +681,4 @@
   components:
   - type: ChildOrgan
   - type: InternalChildOrgan
+  - type: OrganDamage # Inferus

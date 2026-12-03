@@ -109,6 +109,8 @@
       Severe: 38
       Critical: 15
       Mangled: 0
+  - type: Item # Inferus
+    size: Large
   - type: Storage
     grid:
     - 0,0,1,2
@@ -119,6 +121,8 @@
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
+        ents: []
+      Wounds: !type:Container # Inferus
         ents: []
   - type: UserInterface
     interfaces:
@@ -170,6 +174,8 @@
       Severe: 38
       Critical: 15
       Mangled: 0
+  - type: Item # Inferus
+    size: Large
   - type: Storage
     grid:
     - 0,0,1,2
@@ -180,6 +186,8 @@
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
+        ents: []
+      Wounds: !type:Container # Inferus
         ents: []
   - type: UserInterface
     interfaces:

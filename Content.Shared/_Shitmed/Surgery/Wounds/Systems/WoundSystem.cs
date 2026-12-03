@@ -60,6 +60,7 @@ public sealed partial class WoundSystem : EntitySystem
         SubscribeLocalEvent<WoundableComponent, ComponentInit>(OnWoundableInit);
         SubscribeLocalEvent<WoundComponent, WoundSeverityChangedEvent>(OnWoundSeverityChanged);
         SubscribeLocalEvent<WoundDamageModelComponent, DamageDealtEvent>(OnDamageDealt);
+        SubscribeLocalEvent<WoundDamageModelComponent, MapInitEvent>(OnDamageModelMapInit); // Inferus
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
     }
@@ -196,6 +197,24 @@ public sealed partial class WoundSystem : EntitySystem
     #endregion
 
     #region Damage model
+
+    // Inferus - a prototype can give a body damage on its Damageable component, like a corpse does. The wound model only knows the damage
+    // in BodyDamage and in wounds, so without this the first hit would rebuild the total and drop it.
+    private void OnDamageModelMapInit(Entity<WoundDamageModelComponent> ent, ref MapInitEvent args)
+    {
+        if (_net.IsClient || !_damageableQuery.TryComp(ent, out var damageable))
+            return;
+
+#pragma warning disable CS0618 // GetAllDamage is obsolete, but it is the only public way to read the tracked damage
+        var initial = _damageable.GetAllDamage((ent.Owner, damageable));
+#pragma warning restore CS0618
+
+        foreach (var (type, value) in initial.DamageDict)
+        {
+            if (value > 0)
+                ent.Comp.BodyDamage.DamageDict[type] = ent.Comp.BodyDamage.DamageDict.GetValueOrDefault(type) + value;
+        }
+    }
 
     private void OnDamageDealt(Entity<WoundDamageModelComponent> ent, ref DamageDealtEvent args)
     {
@@ -371,10 +390,20 @@ public sealed partial class WoundSystem : EntitySystem
 
                 var taken = FixedPoint2.Min(wound.Comp.WoundSeverityPoint, remaining);
                 if (taken <= 0)
+                {
+                    // Inferus - an emptied wound can be left behind when it never crossed a severity threshold
+                    if (wound.Comp.WoundSeverityPoint <= 0)
+                        RemoveWound(wound, wound.Comp);
+
                     continue;
+                }
 
                 ApplyWoundSeverity(wound, -taken, wound.Comp, limb.Comp2);
                 remaining -= taken;
+
+                // Inferus - a wound healed to nothing is gone even if no threshold event fired for it
+                if (wound.Comp.WoundSeverityPoint <= 0 && wound.Comp.HoldingWoundable.IsValid())
+                    RemoveWound(wound, wound.Comp);
             }
 
             UpdateWoundableIntegrity(limb, limb.Comp2);
