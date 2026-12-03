@@ -4,7 +4,6 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing;
 
 namespace Content.Client._Inferus.Sawians.Chip;
 
@@ -23,11 +22,6 @@ public sealed partial class SawianChipSystem : SharedSawianChipSystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-
-    private const bool DebugForceFull = false;
-
-    [Dependency] private IGameTiming _timing = default!;
-    private TimeSpan _nextDebugLog;
 
     private ShaderInstance _shader = default!;
     private readonly Dictionary<EntityUid, (ShaderInstance Shader, float Strength)> _fading = new();
@@ -64,7 +58,7 @@ public sealed partial class SawianChipSystem : SharedSawianChipSystem
                     continue;
 
                 var shader = _shader.Duplicate();
-                _fading[uid] = (shader, DebugForceFull ? 1f : 0f);
+                _fading[uid] = (shader, 0f);
                 _sprite.SetPostShader((uid, sprite), new SpriteComponent.PostShaderArgs(PostShaderId, shader));
             }
         }
