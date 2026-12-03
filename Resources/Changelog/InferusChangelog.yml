@@ -346,3 +346,53 @@ Entries:
       message: Updated RobustToolbox to v297.0.1
   id: 23
   time: '2026-12-01T00:23:15.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added Sawians!
+    - type: Add
+      message: INFMED PART ONE IS HERE
+    - type: Add
+      message: >-
+        Added a body-part targeting doll to the HUD, with per-limb status and
+        bleed indicators
+    - type: Add
+      message: >-
+        Added surgery! Incisions, bone work, wound repair and limb operations,
+        with sterility and surgery tools
+    - type: Add
+      message: Added limb bleeding and a surgery bleeding system
+    - type: Add
+      message: >-
+        Added organ damage and traumas: broken bones, bloodloss, brain death and
+        "debrained" states, plus an admin `AddTrauma` command
+    - type: Add
+      message: >-
+        A new damage type, shock damage, has been added. You can accumulate this
+        via how much pain you're in
+    - type: Add
+      message: Added Cyber organs, cyber legs, star limbs and prosthetic limbs
+    - type: Add
+      message: Lathe recipes and research for cybernetics
+    - type: Add
+      message: >-
+        Gauze and ointment now use an interactive treatment minigame. More to
+        come!
+    - type: Add
+      message: Added a "Skilled Hands" trait
+    - type: Add
+      message: >-
+        Added guidebook pages with demos for Gauze, Ointment and the general
+        minigame overview
+    - type: Add
+      message: >-
+        Added the **Chipped** trait for Experiments, Milkies, and Dunes, read
+        more in the guidebook
+    - type: Tweak
+      message: >-
+        Sawians get designation names like `#12345-"Rook"` from a dataset of 84
+        names
+    - type: Tweak
+      message: Crewlets now use only the quoted name, so `#12632-"Ray"` gives "Raylet"
+  id: 24
+  time: '2026-12-03T18:17:54.0000000+00:00'
