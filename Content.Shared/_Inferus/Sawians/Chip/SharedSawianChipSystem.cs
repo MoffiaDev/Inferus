@@ -1,8 +1,10 @@
 using Content.Shared._Inferus.Examine;
 using Content.Shared._Inferus.IdentityManagement;
+using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.Medical.HealthAnalyzer;
 using Content.Shared.Mindshield;
+using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -26,6 +28,7 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
         SubscribeLocalEvent<SawianChipComponent, SawianChipScanActionEvent>(OnScanAction);
         SubscribeLocalEvent<ChippedComponent, ObscureIdentityEvent>(OnObscureIdentity);
         SubscribeLocalEvent<ChippedComponent, ExamineObscuredEvent>(OnExamineObscured);
+        SubscribeLocalEvent<ChippedComponent, AddImplantAttemptEvent>(OnAddImplantAttempt);
     }
 
     /// <summary>
@@ -83,5 +86,14 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
             return;
 
         args.Name = Loc.GetString(ent.Comp.ObscuredName);
+    }
+
+    /// <summary>
+    /// A chipped sawian can't be mindshielded, an implanter fails the same way it does for any other refused implant.
+    /// </summary>
+    private void OnAddImplantAttempt(Entity<ChippedComponent> ent, AddImplantAttemptEvent args)
+    {
+        if (HasComp<MindShieldImplantComponent>(args.Implant))
+            args.Cancel();
     }
 }

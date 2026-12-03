@@ -32,7 +32,8 @@
 
   - It can report on the user's body condition, like a health analyzer, through an action.
   - It warns the user when an ion storm hits the station. The storm knocks the chip offline for a few minutes, and an offline chip does nothing at all.
-  - It can't make out anyone with a mindshield. The user sees them as static, and can't tell who they are on examine.
+  - It can't make out anyone with a mindshield. The user sees them as static, and can't tell who they are.
+  - You cannot implaned a chipped user with a mindshield implant.
   - Trying to pull the chip out with an implanter will cause detonation.
   - Aetheris won't put a chipped sawian in security or command. The chip answers to NanoTrasen, and neither side wants it near the station's locks or its secrets.
   - If the user is converted into a revolutionary or turned into a zombie, the chip may arm itself. A few seconds later it violently termintates its user. An ion storm can save them.

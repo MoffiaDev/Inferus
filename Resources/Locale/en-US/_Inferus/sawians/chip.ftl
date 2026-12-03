@@ -1,5 +1,5 @@
 trait-sawian-chipped-name = Chipped
-trait-sawian-chipped-desc = You carry a NanoTrasen control chip, leased to Aetheris Dynamics along with you. It can scan your health and warns you of ion storms, which knock it offline. It can't make out anyone with a mindshield, and it may detonate if you turn on your owners!
+trait-sawian-chipped-desc = You carry a NanoTrasen control chip, leased to Aetheris Dynamics along with you. It can scan your health and warns you of ion storms, which knock it offline. It can't make out anyone with a mindshield, and it may detonate if you turn on your owners! There is no room left in your skull for a mindshield, so you can't be implanted with one.
 
 sawian-chip-offline = Your chip doesn't respond...
 sawian-chip-disrupted = Your chip crackles and goes quiet...
