@@ -86,7 +86,8 @@ public sealed class DefibrillatorTest : InteractionTest
         Assert.Multiple(() =>
         {
             Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob did not die from deadly damage amount.");
-            Assert.That(damageableSystem.GetTotalDamage(STarget!.Value), Is.EqualTo(deathThreshold), "Target mob had the wrong total damage amount after being killed.");
+            // Inferus: pain turns into extra shock damage on its own now, so the total can be higher than what was applied
+            Assert.That(damageableSystem.GetTotalDamage(STarget!.Value), Is.GreaterThanOrEqualTo(deathThreshold), "Target mob had too little total damage after being killed.");
         });
 
         // Spawn a defib and activate it.
