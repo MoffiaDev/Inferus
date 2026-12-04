@@ -424,3 +424,9 @@ Entries:
       message: Removed crewlets.
   id: 27
   time: '2026-12-04T04:53:51.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Fix
+      message: Removed the ability to implant chipped sawians with a mindshield.
+  id: 28
+  time: '2026-12-04T05:04:08.0000000+00:00'
