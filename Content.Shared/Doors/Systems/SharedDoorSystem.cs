@@ -128,10 +128,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (_net.IsServer || TerminatingOrDeleted(ent))
             return;
 
-        var door = ent.Comp;
-        SetCollidable(ent, door.State == DoorState.Closed
-            || door.State == DoorState.Closing && door.Partial
-            || door.State == DoorState.Opening && !door.Partial, door);
+        // only repair the open case!! closed-ish states (Denying, Emagging, ...) must keep their collision and occluder
+        if (ent.Comp.State == DoorState.Open)
+            SetCollidable(ent, false, ent.Comp);
     }
     // End Inferus
 
@@ -165,10 +164,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         else
             _activeDoors.Add(ent);
 
-        // Inferus - re-sync collision with the received state; the client may have predicted a partial close the server rejected
-        SetCollidable(ent, door.State == DoorState.Closed
-            || door.State == DoorState.Closing && door.Partial
-            || door.State == DoorState.Opening && !door.Partial, door);
+        // Inferus - an open door must never stay solid after state arrives! only the Open case is touched
+        if (door.State == DoorState.Open)
+            SetCollidable(ent, false, door);
         // End Inferus
 
         RaiseLocalEvent(ent, new DoorStateChangedEvent(door.State));
