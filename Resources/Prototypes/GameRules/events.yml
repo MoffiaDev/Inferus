@@ -24,7 +24,6 @@
     - id: SpiderSpawnHorde
     - id: VendorMalfunction
     - id: VentClog
-    - id: CrewletOmen # Omu
 
 - type: entityTable
   id: BasicAntagEventsTable

@@ -89,17 +89,6 @@
     energy: 3.5
     color: "#cb5b7e"
     castShadows: false
-  # Omu start
-  - type: Extractable
-    grindableSolutionName: core
-  - type: SolutionContainerManager
-    solutions:
-      core:
-        maxVol: 10
-        reagents:
-        - ReagentId: Parthenol
-          Quantity: 10
-  # Omu end
 
 - type: entity
   parent: BaseAnomalyCore
@@ -277,17 +266,6 @@
     energy: 3.5
     color: "#cb5b7e"
     castShadows: false
-  # Omu start
-  - type: Extractable
-    grindableSolutionName: core
-  - type: SolutionContainerManager
-    solutions:
-      core:
-        maxVol: 10
-        reagents:
-        - ReagentId: Parthenol
-          Quantity: 10
-  # Omu end
 
 - type: entity
   parent: BaseAnomalyInertCore
