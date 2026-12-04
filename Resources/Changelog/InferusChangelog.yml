@@ -418,3 +418,9 @@ Entries:
         reloading them.
   id: 26
   time: '2026-12-04T04:16:01.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Remove
+      message: Removed crewlets.
+  id: 27
+  time: '2026-12-04T04:53:51.0000000+00:00'
