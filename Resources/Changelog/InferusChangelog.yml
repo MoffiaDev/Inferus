@@ -410,3 +410,11 @@ Entries:
         Inferus sector.
   id: 25
   time: '2026-12-01T21:24:25.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Fix
+      message: >-
+        Fixed open doors and firelocks blocking movement after unloading and
+        reloading them.
+  id: 26
+  time: '2026-12-04T04:16:01.0000000+00:00'
