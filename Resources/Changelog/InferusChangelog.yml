@@ -430,3 +430,9 @@ Entries:
       message: Removed the ability to implant chipped sawians with a mindshield.
   id: 28
   time: '2026-12-04T05:04:08.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Fix
+      message: Fixed doors, again.
+  id: 29
+  time: '2026-12-04T22:45:29.0000000+00:00'
