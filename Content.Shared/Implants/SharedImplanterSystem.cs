@@ -111,7 +111,7 @@ public abstract partial class SharedImplanterSystem : EntitySystem
         }
         else
         {
-            if (!CanImplant(args.User, target, ent, out var implant, out _))
+            if (!CanImplant(args.User, target, ent, out var implant, out _, out var failureMessage)) // Inferus - added failureMessage
             {
                 // no popup if implant doesn't exist
                 if (implant == null)
@@ -119,7 +119,10 @@ public abstract partial class SharedImplanterSystem : EntitySystem
 
                 // show popup to the user saying implant failed
                 var name = Identity.Name(target, EntityManager, args.User);
-                var msg = Loc.GetString("implanter-component-implant-failed", ("implant", implant), ("target", name));
+                // Inferus - whatever refused the implant can bring its own message
+                var msg = failureMessage is { } refused
+                    ? Loc.GetString(refused, ("target", target))
+                    : Loc.GetString("implanter-component-implant-failed", ("implant", implant), ("target", name));
                 _popup.PopupEntity(msg, target, args.User);
                 // prevent further interaction since popup was shown
                 args.Handled = true;
@@ -262,7 +265,7 @@ public abstract partial class SharedImplanterSystem : EntitySystem
     /// </summary>
     public void Implant(EntityUid user, EntityUid target, Entity<ImplanterComponent> ent)
     {
-        if (!CanImplant(user, target, ent, out var implant, out _))
+        if (!CanImplant(user, target, ent, out var implant, out _, out _)) // Inferus - added failureMessage
             return;
 
         // Check if we are trying to implant a implant which is already implanted
@@ -303,8 +306,10 @@ public abstract partial class SharedImplanterSystem : EntitySystem
         EntityUid target,
         Entity<ImplanterComponent> ent,
         [NotNullWhen(true)] out EntityUid? implant,
-        [NotNullWhen(true)] out SubdermalImplantComponent? implantComp)
+        [NotNullWhen(true)] out SubdermalImplantComponent? implantComp,
+        out LocId? failureMessage) // Inferus - the message of whatever refused the implant, if it has one
     {
+        failureMessage = null; // Inferus
         implant = ent.Comp.ImplanterSlot.ContainerSlot?.ContainedEntities.FirstOrNull();
         if (!TryComp(implant, out implantComp))
             return false;
@@ -317,6 +322,7 @@ public abstract partial class SharedImplanterSystem : EntitySystem
 
         var ev = new AddImplantAttemptEvent(user, target, implant.Value, ent.Owner);
         RaiseLocalEvent(target, ev);
+        failureMessage = ev.FailureMessage; // Inferus
         return !ev.Cancelled;
     }
 
@@ -543,6 +549,11 @@ public sealed class AddImplantAttemptEvent(EntityUid user, EntityUid target, Ent
     public readonly EntityUid Target = target;
     public readonly EntityUid Implant = implant;
     public readonly EntityUid Implanter = implanter;
+
+    /// <summary>
+    /// Inferus - shown to the user, with the target as $target, instead of the generic failure message when the implant is refused.
+    /// </summary>
+    public LocId? FailureMessage;
 }
 
 /// <summary>

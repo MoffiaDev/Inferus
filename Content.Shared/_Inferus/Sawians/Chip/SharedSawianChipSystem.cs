@@ -1,8 +1,10 @@
 using Content.Shared._Inferus.Examine;
 using Content.Shared._Inferus.IdentityManagement;
+using Content.Shared.Implants;
 using Content.Shared.Implants.Components;
 using Content.Shared.Medical.HealthAnalyzer;
 using Content.Shared.Mindshield;
+using Content.Shared.Mindshield.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -18,6 +20,7 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private HealthAnalyzerSystem _analyzer = default!;
     [Dependency] private MindShieldSystem _mindShield = default!;
+    [Dependency] private IComponentFactory _factory = default!;
 
     public override void Initialize()
     {
@@ -26,6 +29,8 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
         SubscribeLocalEvent<SawianChipComponent, SawianChipScanActionEvent>(OnScanAction);
         SubscribeLocalEvent<ChippedComponent, ObscureIdentityEvent>(OnObscureIdentity);
         SubscribeLocalEvent<ChippedComponent, ExamineObscuredEvent>(OnExamineObscured);
+        SubscribeLocalEvent<ChippedComponent, AddImplantAttemptEvent>(OnAddImplantAttempt);
+        SubscribeLocalEvent<MindShieldComponent, AddImplantAttemptEvent>(OnMindshieldedAddImplantAttempt);
     }
 
     /// <summary>
@@ -83,5 +88,41 @@ public abstract partial class SharedSawianChipSystem : EntitySystem
             return;
 
         args.Name = Loc.GetString(ent.Comp.ObscuredName);
+    }
+
+    /// <summary>
+    /// A chipped sawian can't be mindshielded, whatever kind of mindshield implant it is. The user is told why.
+    /// </summary>
+    private void OnAddImplantAttempt(Entity<ChippedComponent> ent, ref AddImplantAttemptEvent args)
+    {
+        if (!GrantsMindshield(args.Implant))
+            return;
+
+        args.FailureMessage = "sawian-chip-rejects-mindshield";
+        args.Cancel();
+    }
+
+    /// <summary>
+    /// Someone who already holds a mindshield can't take the chip. The user is told why.
+    /// </summary>
+    private void OnMindshieldedAddImplantAttempt(Entity<MindShieldComponent> ent, ref AddImplantAttemptEvent args)
+    {
+        if (!HasComp<SawianChipComponent>(args.Implant))
+            return;
+
+        args.FailureMessage = "sawian-chip-blocked-by-mindshield";
+        args.Cancel();
+    }
+
+    /// <summary>
+    /// Whether an implant gives a mindshield, by being a mindshield implant or by adding the mindshield to its host.
+    /// </summary>
+    private bool GrantsMindshield(EntityUid implant)
+    {
+        if (HasComp<MindShieldImplantComponent>(implant))
+            return true;
+
+        return TryComp<SubdermalImplantComponent>(implant, out var comp)
+            && comp.ImplantComponents.ContainsKey(_factory.GetComponentName<MindShieldComponent>());
     }
 }
