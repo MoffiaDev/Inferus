@@ -1,0 +1,241 @@
+- type: guideEntry
+  id: InferusRules
+  name: guide-entry-inferus-rules
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/InferusRules.xml"
+  children:
+  - InferusCoreRules
+  - InferusRoleplayRules
+  - InferusErpRules
+  - InferusCommandRules
+
+- type: guideEntry
+  id: InferusCoreRules
+  name: guide-entry-inferus-corerules
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CoreRules/CoreRules.xml"
+  children:
+  - InferusRuleC1AdminsFinalSay
+  - InferusRuleC2AgeLimit
+  - InferusRuleC3DontBeAnAsshole
+  - InferusRuleC4Metacomming
+  - InferusRuleC5NoRuleLawyering
+
+- type: guideEntry
+  id: InferusRuleC1AdminsFinalSay
+  name: guide-entry-inferus-rulec1adminsfinalsay
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CoreRules/RuleC1AdminsFinalSay.xml"
+
+- type: guideEntry
+  id: InferusRuleC2AgeLimit
+  name: guide-entry-inferus-rulec2agelimit
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CoreRules/RuleC2AgeLimit.xml"
+
+- type: guideEntry
+  id: InferusRuleC3DontBeAnAsshole
+  name: guide-entry-inferus-rulec3dontbeanasshole
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CoreRules/RuleC3DontBeAnAsshole.xml"
+
+- type: guideEntry
+  id: InferusRuleC4Metacomming
+  name: guide-entry-inferus-rulec4metacomming
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CoreRules/RuleC4Metacomming.xml"
+
+- type: guideEntry
+  id: InferusRuleC5NoRuleLawyering
+  name: guide-entry-inferus-rulec5norulelawyering
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CoreRules/RuleC5NoRuleLawyering.xml"
+
+- type: guideEntry
+  id: InferusRoleplayRules
+  name: guide-entry-inferus-roleplayrules
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RoleplayRules.xml"
+  children:
+  - InferusRuleR1BelievableCharacter
+  - InferusRuleR2NoMetagaming
+  - InferusRuleR3DontAbandonRole
+  - InferusRuleR4StickToRole
+  - InferusRuleR5SafeZones
+  - InferusRuleR6NoFamiliarNames
+  - InferusRuleR7SiliconLaws
+  - InferusRuleR8UnwantedAntag
+  - InferusRuleR9FreeAgents
+  - InferusRuleR10NoSelfAntagging
+  - InferusRuleR11SecurityArePeople
+  - InferusRuleR12NoMetashields
+  - InferusRuleR13SuicideRoleplay
+
+- type: guideEntry
+  id: InferusRuleR1BelievableCharacter
+  name: guide-entry-inferus-ruler1believablecharacter
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR1BelievableCharacter.xml"
+
+- type: guideEntry
+  id: InferusRuleR2NoMetagaming
+  name: guide-entry-inferus-ruler2nometagaming
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR2NoMetagaming.xml"
+
+- type: guideEntry
+  id: InferusRuleR3DontAbandonRole
+  name: guide-entry-inferus-ruler3dontabandonrole
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR3DontAbandonRole.xml"
+
+- type: guideEntry
+  id: InferusRuleR4StickToRole
+  name: guide-entry-inferus-ruler4sticktorole
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR4StickToRole.xml"
+
+- type: guideEntry
+  id: InferusRuleR5SafeZones
+  name: guide-entry-inferus-ruler5safezones
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR5SafeZones.xml"
+
+- type: guideEntry
+  id: InferusRuleR6NoFamiliarNames
+  name: guide-entry-inferus-ruler6nofamiliarnames
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR6NoFamiliarNames.xml"
+
+- type: guideEntry
+  id: InferusRuleR7SiliconLaws
+  name: guide-entry-inferus-ruler7siliconlaws
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR7SiliconLaws.xml"
+
+- type: guideEntry
+  id: InferusRuleR8UnwantedAntag
+  name: guide-entry-inferus-ruler8unwantedantag
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR8UnwantedAntag.xml"
+
+- type: guideEntry
+  id: InferusRuleR9FreeAgents
+  name: guide-entry-inferus-ruler9freeagents
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR9FreeAgents.xml"
+
+- type: guideEntry
+  id: InferusRuleR10NoSelfAntagging
+  name: guide-entry-inferus-ruler10noselfantagging
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR10NoSelfAntagging.xml"
+
+- type: guideEntry
+  id: InferusRuleR11SecurityArePeople
+  name: guide-entry-inferus-ruler11securityarepeople
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR11SecurityArePeople.xml"
+
+- type: guideEntry
+  id: InferusRuleR12NoMetashields
+  name: guide-entry-inferus-ruler12nometashields
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR12NoMetashields.xml"
+
+- type: guideEntry
+  id: InferusRuleR13SuicideRoleplay
+  name: guide-entry-inferus-ruler13suicideroleplay
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/RoleplayRules/RuleR13SuicideRoleplay.xml"
+
+- type: guideEntry
+  id: InferusErpRules
+  name: guide-entry-inferus-erprules
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/ErpRules.xml"
+  children:
+  - InferusRuleE1ConsentFirst
+  - InferusRuleE2PublicSex
+  - InferusRuleE3NoKinkshaming
+  - InferusRuleE4ExtremeKinks
+  - InferusRuleE5NoSafeZoneAbuse
+  - InferusRuleE6AntaggingAndErp
+  - InferusRuleE7HeadsetsOn
+  - InferusRuleE8NoBestiality
+
+- type: guideEntry
+  id: InferusRuleE1ConsentFirst
+  name: guide-entry-inferus-rulee1consentfirst
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE1ConsentFirst.xml"
+
+- type: guideEntry
+  id: InferusRuleE2PublicSex
+  name: guide-entry-inferus-rulee2publicsex
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE2PublicSex.xml"
+
+- type: guideEntry
+  id: InferusRuleE3NoKinkshaming
+  name: guide-entry-inferus-rulee3nokinkshaming
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE3NoKinkshaming.xml"
+
+- type: guideEntry
+  id: InferusRuleE4ExtremeKinks
+  name: guide-entry-inferus-rulee4extremekinks
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE4ExtremeKinks.xml"
+
+- type: guideEntry
+  id: InferusRuleE5NoSafeZoneAbuse
+  name: guide-entry-inferus-rulee5nosafezoneabuse
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE5NoSafeZoneAbuse.xml"
+
+- type: guideEntry
+  id: InferusRuleE6AntaggingAndErp
+  name: guide-entry-inferus-rulee6antagginganderp
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE6AntaggingAndErp.xml"
+
+- type: guideEntry
+  id: InferusRuleE7HeadsetsOn
+  name: guide-entry-inferus-rulee7headsetson
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE7HeadsetsOn.xml"
+
+- type: guideEntry
+  id: InferusRuleE8NoBestiality
+  name: guide-entry-inferus-rulee8nobestiality
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/ErpRules/RuleE8NoBestiality.xml"
+
+- type: guideEntry
+  id: InferusCommandRules
+  name: guide-entry-inferus-commandrules
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CommandRules/CommandRules.xml"
+  children:
+  - InferusRuleS1HigherStandards
+  - InferusRuleS2AlwaysAvailable
+  - InferusRuleS3Demotions
+
+- type: guideEntry
+  id: InferusRuleS1HigherStandards
+  name: guide-entry-inferus-rules1higherstandards
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CommandRules/RuleS1HigherStandards.xml"
+
+- type: guideEntry
+  id: InferusRuleS2AlwaysAvailable
+  name: guide-entry-inferus-rules2alwaysavailable
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CommandRules/RuleS2AlwaysAvailable.xml"
+
+- type: guideEntry
+  id: InferusRuleS3Demotions
+  name: guide-entry-inferus-rules3demotions
+  ruleEntry: true
+  text: "/ServerInfo/_Inferus/Guidebook/ServerRules/CommandRules/RuleS3Demotions.xml"
