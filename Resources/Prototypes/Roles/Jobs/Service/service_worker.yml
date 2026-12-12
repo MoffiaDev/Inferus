@@ -19,6 +19,14 @@
   extendedAccess:
   - Hydroponics
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ServiceWorkerWaiter # Inferus
+  - ServiceWorkerJuniorCook # Inferus
+  - ServiceWorkerBartenderApprentice # Inferus
+  - ServiceWorkerCroupier # Inferus
+  - ServiceWorkerSteward # Inferus
+
 - type: startingGear
   id: ServiceWorkerGear
   equipment:
@@ -39,3 +47,26 @@
     neck: ClothingNeckScarfStripedBrown
     outerClothing: ClothingOuterVest
     gloves: ClothingHandsGlovesColorBlack
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ServiceWorkerWaiter # Inferus
+  name: job-name-alt-serviceworker-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ServiceWorkerJuniorCook # Inferus
+  name: job-name-alt-serviceworker-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ServiceWorkerBartenderApprentice # Inferus
+  name: job-name-alt-serviceworker-3 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ServiceWorkerCroupier # Inferus
+  name: job-name-alt-serviceworker-4 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ServiceWorkerSteward # Inferus
+  name: job-name-alt-serviceworker-5 # Inferus
+
+# End Inferus

@@ -37,6 +37,10 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - QMLO
+  - QMBoxPuller
+  - QMCargoLead
 
 - type: startingGear
   id: QuartermasterGear
@@ -60,3 +64,16 @@
     outerClothing: ClothingOuterWinterQM
     neck: ClothingNeckCloakQm
     gloves: ClothingHandsKnuckleDustersQM
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: QMBoxPuller
+  name: job-name-alt-qm-1
+
+- type: jobAlternateTitle
+  id: QMLO
+  name: job-name-alt-qm-2
+
+- type: jobAlternateTitle
+  id: QMCargoLead
+  name: job-name-alt-qm-3

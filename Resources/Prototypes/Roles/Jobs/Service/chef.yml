@@ -24,6 +24,12 @@
       - type: GrantCqc # Goobstation - Martial Arts
         isBlocked: true # Goobstation - Martial Arts
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ChefSousChef # Inferus
+  - ChefLineCook # Inferus
+  - ChefLunchLady # Inferus
+
 - type: startingGear
   id: ChefGear
   equipment:
@@ -46,3 +52,18 @@
     outerClothing: ClothingOuterJacketChef
     gloves: ClothingHandsGlovesColorWhite
     shoes: ClothingShoesChef
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ChefSousChef # Inferus
+  name: job-name-alt-chef-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ChefLineCook # Inferus
+  name: job-name-alt-chef-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ChefLunchLady # Inferus
+  name: job-name-alt-chef-3 # Inferus
+
+# End Inferus

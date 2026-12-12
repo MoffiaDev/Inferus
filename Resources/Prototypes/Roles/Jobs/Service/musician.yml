@@ -15,6 +15,12 @@
     holiday: MikuDay
     prototype: BoxPerformer
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - MusicianRadioDJ # Inferus
+  - MusicianVisitingCelebrity # Inferus
+  - MusicianPerformer # Inferus
+
 - type: startingGear
   id: MusicianGear
   equipment:
@@ -35,3 +41,18 @@
     neck: ClothingMultipleHeadphones
     outerClothing: ClothingOuterWinterMusician
     gloves: ClothingHandsGlovesColorBlack
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: MusicianRadioDJ # Inferus
+  name: job-name-alt-musician-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: MusicianVisitingCelebrity # Inferus
+  name: job-name-alt-musician-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: MusicianPerformer # Inferus
+  name: job-name-alt-musician-3 # Inferus
+
+# End Inferus

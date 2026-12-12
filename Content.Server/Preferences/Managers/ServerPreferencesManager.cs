@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Content.Server.Afk;
 using Content.Server.Database;
 using Content.Shared._Inferus.Speech; // Inferus
+using Content.Shared._Funkystation.Roles; // Inferus
 using Content.Shared._Floof.Consent.Prototypes; // Floof - Consent toggles
 using Content.Shared.Body;
 using Content.Shared.Chat.Prototypes;
@@ -216,6 +217,19 @@ namespace Content.Server.Preferences.Managers
             // Inferus - Starlight character info and Cosmatic Drift record system ports
             humanoid = ServerDbBase.LoadStarlightCharacterInfo(humanoid, profile);
             humanoid = ServerDbBase.LoadCDProfile(humanoid, profile);
+            // Inferus - restore cosmetic job title
+            if (!string.IsNullOrWhiteSpace(profile.JobAlternateTitles))
+            {
+                var titles = JsonSerializer.Deserialize<Dictionary<string, string>>(profile.JobAlternateTitles);
+                if (titles != null)
+                {
+                    foreach (var (jobId, titleId) in titles)
+                        humanoid = humanoid.WithJobAltTitle(
+                            new ProtoId<JobPrototype>(jobId),
+                            new ProtoId<JobAlternateTitlePrototype>(titleId));
+                }
+            }
+            // End Inferus
             return humanoid;
             // End Inferus
         }

@@ -1,4 +1,5 @@
 using Content.Shared.Access.Components;
+using Content.Shared._Funkystation.Roles; // Inferus
 using Content.Shared.Access.Systems;
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
@@ -10,6 +11,8 @@ using Content.Shared.Station.Components;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Events;
 using Robust.Shared.Enums;
+using Robust.Shared.Configuration;
+using Content.Shared._Funkystation.CCVar; // Inferus
 using Robust.Shared.Timing;
 
 namespace Content.Shared.StationRecords.Systems;
@@ -36,6 +39,7 @@ namespace Content.Shared.StationRecords.Systems;
 public sealed partial class StationRecordsSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!; // Inferus
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private StationRecordKeyStorageSystem _keyStorage = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
@@ -167,11 +171,20 @@ public sealed partial class StationRecordsSystem : EntitySystem
             ? comparer.GetWeight(jobPrototype) ?? 0
             : 0;
 
+        // Inferus - reflect cosmetic titles in station records (Funky Station PR #2407).
+        var displayedJobTitle = jobPrototype.LocalizedName;
+        if (_configurationManager.GetCVar(AlternateJobTitleCVars.Enabled) &&
+            profile.JobAlternateTitles.TryGetValue(jobPrototype.ID, out var titleId) &&
+            jobPrototype.AlternateTitles.Contains(titleId) &&
+            ProtoMan.TryIndex(titleId, out JobAlternateTitlePrototype? alternateTitle))
+            displayedJobTitle = alternateTitle.LocalizedName;
+        // End Inferus
+
         var record = new GeneralStationRecord
         {
             Name = name,
             Age = age,
-            JobTitle = jobPrototype.LocalizedName,
+            JobTitle = displayedJobTitle,
             JobIcon = jobPrototype.Icon,
             JobPrototype = jobId,
             Species = species,

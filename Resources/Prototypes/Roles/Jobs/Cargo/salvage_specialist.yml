@@ -17,6 +17,10 @@
   - Maintenance
   - External
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - SalvageSpecialistShaftMiner # Inferus
+
 - type: startingGear
   id: SalvageSpecialistGear
   equipment:
@@ -38,3 +42,9 @@
     neck: ClothingNeckScarfStripedBrown
     gloves: ClothingHandsGlovesColorBlack
 
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: SalvageSpecialistShaftMiner # Inferus
+  name: job-name-alt-salvage-1 # Inferus
+
+# End Inferus

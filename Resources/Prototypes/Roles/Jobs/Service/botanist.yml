@@ -19,6 +19,11 @@
     holiday: FourTwenty
     prototype: CannabisSeeds
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - BotanistHydroponicsSpecialist # Inferus
+  - BotanistHerbologist # Inferus
+
 - type: startingGear
   id: BotanistGear
   equipment:
@@ -40,3 +45,14 @@
     neck: ClothingNeckScarfStripedGreen
     outerClothing: ClothingOuterApronBotanist
     gloves: ClothingHandsGlovesLeather
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: BotanistHydroponicsSpecialist # Inferus
+  name: job-name-alt-botanist-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: BotanistHerbologist # Inferus
+  name: job-name-alt-botanist-2 # Inferus
+
+# End Inferus

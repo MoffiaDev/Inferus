@@ -10,6 +10,12 @@
   access:
   - Maintenance
 
+  # Inferus - Cosmetic Passenger title choices
+  alternateTitles: # Inferus
+  - PassengerVisitor # Inferus
+  - PassengerEntrepreneur # Inferus
+  - PassengerOffDutyCrew # Inferus
+
 - type: startingGear
   id: PassengerGear
   equipment:
@@ -29,3 +35,18 @@
     neck: ClothingNeckMantle
     outerClothing: ClothingOuterWinterCoat
     gloves: ClothingHandsGlovesColorYellowBudget
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: PassengerVisitor # Inferus
+  name: job-name-alt-assistant-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: PassengerEntrepreneur # Inferus
+  name: job-name-alt-assistant-3 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: PassengerOffDutyCrew # Inferus
+  name: job-name-alt-assistant-4 # Inferus
+
+# End Inferus

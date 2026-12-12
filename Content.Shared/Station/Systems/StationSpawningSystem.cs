@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.Shared._Floof.Consent; // Floof
 using Content.Shared._Starlight.Character.Info; // Inferus: Starlight character info port
+using Content.Shared._Funkystation.CCVar; // Inferus
+using Content.Shared._Funkystation.Roles; // Inferus
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Body;
@@ -269,7 +271,8 @@ public sealed partial class StationSpawningSystem : EntitySystem
     public void SetPdaAndIdCardData(EntityUid entity,
         string characterName,
         JobPrototype jobPrototype,
-        EntityUid? station)
+        EntityUid? station,
+        JobAlternateTitlePrototype? alternateTitle = null) // Inferus
     {
         if (!_inventory.TryGetSlotEntity(entity, "id", out var idUid))
             return;
@@ -282,7 +285,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             return;
 
         _cardSystem.TryChangeFullName(cardId, characterName, card);
-        _cardSystem.TryChangeJobTitle(cardId, jobPrototype.LocalizedName, card);
+        _cardSystem.TryChangeJobTitle(cardId, alternateTitle?.LocalizedName ?? jobPrototype.LocalizedName, card); // Inferus
 
         if (ProtoMan.Resolve(jobPrototype.Icon, out var jobIcon))
             _cardSystem.TryChangeJobIcon(cardId, jobIcon, card);
@@ -402,7 +405,14 @@ public sealed partial class StationSpawningSystem : EntitySystem
 
         if (prototype != null && TryComp(entity.Value, out MetaDataComponent? metaData))
         {
-            SetPdaAndIdCardData(entity.Value, metaData.EntityName, prototype, station);
+            // Inferus - apply the profile's selected cosmetic title to the ID/PDA (Funky Station PR #2407).
+            JobAlternateTitlePrototype? alternateTitle = null;
+            if (_configurationManager.GetCVar(AlternateJobTitleCVars.Enabled) &&
+                profile?.JobAlternateTitles.TryGetValue(prototype.ID, out var alternateTitleId) == true &&
+                prototype.AlternateTitles.Contains(alternateTitleId))
+                ProtoMan.TryIndex(alternateTitleId, out alternateTitle);
+            SetPdaAndIdCardData(entity.Value, metaData.EntityName, prototype, station, alternateTitle);
+            // End Inferus
         }
 
         DoJobSpecials(job, entity.Value);

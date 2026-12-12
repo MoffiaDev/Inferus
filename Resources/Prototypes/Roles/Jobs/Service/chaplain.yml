@@ -15,6 +15,12 @@
     components:
     - type: BibleUser #Lets them heal with bibles
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ChaplainPreacher # Inferus
+  - ChaplainSpiritualAdvisor # Inferus
+  - ChaplainShrineGuardian # Inferus
+
 - type: startingGear
   id: ChaplainGear
   equipment:
@@ -35,3 +41,17 @@
     outerClothing: ClothingOuterPlagueSuit
     gloves: ClothingHandsGlovesColorBlack
 
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ChaplainPreacher # Inferus
+  name: job-name-alt-chaplain-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ChaplainSpiritualAdvisor # Inferus
+  name: job-name-alt-chaplain-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ChaplainShrineGuardian # Inferus
+  name: job-name-alt-chaplain-3 # Inferus
+
+# End Inferus

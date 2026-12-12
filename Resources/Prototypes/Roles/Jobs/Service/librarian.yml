@@ -11,6 +11,13 @@
   - Service
   - Maintenance
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - LibrarianClerk # Inferus
+  - LibrarianWriter # Inferus
+  - LibrarianProfessor # Inferus
+  - LibrarianCurator # Inferus
+
 - type: startingGear
   id: LibrarianGear
   equipment:
@@ -33,3 +40,22 @@
     neck: ClothingNeckScarfStripedGreen
     outerClothing: ClothingOuterWinterColorGreen
     gloves: ClothingHandsGlovesColorBlack
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: LibrarianClerk # Inferus
+  name: job-name-alt-librarian-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: LibrarianWriter # Inferus
+  name: job-name-alt-librarian-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: LibrarianProfessor # Inferus
+  name: job-name-alt-librarian-3 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: LibrarianCurator # Inferus
+  name: job-name-alt-librarian-4 # Inferus
+
+# End Inferus

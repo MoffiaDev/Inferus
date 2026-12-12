@@ -236,6 +236,9 @@ namespace Content.Server.Database
             profile.Voice = humanoid.Voice.ToString();
             profile.SpeechBlip = humanoid.SpeechBlip.ToString(); // Inferus
             profile.SpeechBlipPitch = humanoid.SpeechBlipPitch; // Inferus
+            // Inferus - Cosmetic job title preferences
+            profile.JobAlternateTitles = JsonSerializer.Serialize(humanoid.JobAlternateTitles
+                .ToDictionary(pair => pair.Key.Id, pair => pair.Value.Id));
             profile.Gender = humanoid.Gender.ToString();
             profile.EyeColor = appearance.EyeColor.ToHex();
             profile.SkinColor = appearance.SkinColor.ToHex();

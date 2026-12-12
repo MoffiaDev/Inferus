@@ -37,6 +37,10 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - CEArchitect
+  - CEHeadEngi
+  - CEHeadOfEngi
 
 - type: startingGear
   id: ChiefEngineerGear
@@ -60,3 +64,16 @@
     outerClothing: ClothingOuterWinterCE
     gloves: ClothingHandsGlovesColorYellow
     shoes: ClothingShoesBootsMagAdv
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: CEHeadOfEngi
+  name: job-name-alt-ce-1
+
+- type: jobAlternateTitle
+  id: CEArchitect # I AM A FUCKING ARCHITECT
+  name: job-name-alt-ce-2
+
+- type: jobAlternateTitle
+  id: CEHeadEngi
+  name: job-name-alt-ce-3

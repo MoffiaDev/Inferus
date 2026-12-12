@@ -5,6 +5,7 @@ using Content.Shared.Players.JobWhitelist;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Content.Shared._Funkystation.Roles; // Inferus
 using Robust.Client;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
@@ -154,6 +155,16 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 
         return true;
     }
+
+    // Inferus - validate cosmetic title requirements without weakening the existing job/antag overrides.
+    public bool IsAllowed(
+        JobAlternateTitlePrototype title,
+        HumanoidCharacterProfile? profile,
+        [NotNullWhen(false)] out FormattedMessage? reason)
+    {
+        return CheckRoleRequirements(title.Requirements, profile, out reason);
+    }
+    // End Inferus
 
     /// <summary>
     /// Check the antag prototype against the current player, for requirements and bans
