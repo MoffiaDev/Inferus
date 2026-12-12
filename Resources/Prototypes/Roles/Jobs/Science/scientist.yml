@@ -15,6 +15,12 @@
   - Research
   - Maintenance
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ScientistXenoarchaeologist # Inferus
+  - ScientistAnomalyResearcher # Inferus
+  - ScientistHardwareTechnician # Inferus
+
 - type: startingGear
   id: ScientistGear
   equipment:
@@ -33,3 +39,18 @@
     neck: ClothingNeckTieSci
     outerClothing: ClothingOuterCoatRnd
     gloves: ClothingHandsGlovesLatex
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ScientistXenoarchaeologist # Inferus
+  name: job-name-alt-scientist-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ScientistAnomalyResearcher # Inferus
+  name: job-name-alt-scientist-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ScientistHardwareTechnician # Inferus
+  name: job-name-alt-scientist-3 # Inferus
+
+# End Inferus

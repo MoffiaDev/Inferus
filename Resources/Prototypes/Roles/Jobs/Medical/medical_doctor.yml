@@ -21,6 +21,12 @@
     holiday: DoctorDay
     prototype: WehMedipen
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - MedicalDoctorSurgeon # Inferus
+  - MedicalDoctorNurse # Inferus
+  - MedicalDoctorPhysician # Inferus
+
 - type: startingGear
   id: DoctorGear
   equipment:
@@ -36,3 +42,18 @@
     neck: ClothingNeckStethoscope
     outerClothing: ClothingOuterCoatLab
     gloves: ClothingHandsGlovesLatex
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: MedicalDoctorSurgeon # Inferus
+  name: job-name-alt-medical-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: MedicalDoctorNurse # Inferus
+  name: job-name-alt-medical-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: MedicalDoctorPhysician # Inferus
+  name: job-name-alt-medical-3 # Inferus
+
+# End Inferus

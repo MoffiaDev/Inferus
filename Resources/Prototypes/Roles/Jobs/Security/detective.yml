@@ -27,6 +27,10 @@
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - DetectiveForensicInvestigator # Inferus
+
 - type: startingGear
   id: DetectiveGear
   equipment:
@@ -49,3 +53,10 @@
     mask: ClothingMaskGasSecurity
     neck: ClothingNeckTieDet
     gloves: ClothingHandsGlovesForensic
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: DetectiveForensicInvestigator # Inferus
+  name: job-name-alt-detective-1 # Inferus
+
+# End Inferus

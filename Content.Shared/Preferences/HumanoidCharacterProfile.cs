@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared._Floof.Consent.Prototypes; // Floof - Consent toggles
 using Content.Shared._Inferus.Speech; // Inferus
+using Content.Shared._Funkystation.Roles; // Inferus
 using Content.Shared.CCVar;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.EntityEffects.Effects;
@@ -50,6 +51,11 @@ namespace Content.Shared.Preferences
                 GameTicker.FallbackOverflowJob, JobPriority.High
             }
         };
+
+        // Inferus - Cosmetic job title preferences
+        [DataField]
+        public Dictionary<ProtoId<JobPrototype>, ProtoId<JobAlternateTitlePrototype>> JobAlternateTitles = new();
+        // End Inferus
 
         /// <summary>
         /// Antags we have opted in to.
@@ -219,6 +225,7 @@ namespace Content.Shared.Preferences
             _consentToggles = new(other._consentToggles); // Floof - Consent toggles
             CopyStarlightCharacterInfo(other); // Inferus: Starlight character info port
             CopyCDCharacterRecords(other); // Inferus: Cosmatic Drift record system port
+            JobAlternateTitles = new(other.JobAlternateTitles); // Inferus: Cosmetic job titles, Funky Station PR #2407
         }
 
         /// <summary>
@@ -513,6 +520,21 @@ namespace Content.Shared.Preferences
             return new(this) { SpawnPriority = spawnPriority };
         }
 
+        // Inferus - Cosmetic job title preferences
+        public HumanoidCharacterProfile WithJobAltTitle(
+            ProtoId<JobPrototype> jobId,
+            ProtoId<JobAlternateTitlePrototype>? titleId)
+        {
+            var titles = new Dictionary<ProtoId<JobPrototype>, ProtoId<JobAlternateTitlePrototype>>(JobAlternateTitles);
+            if (titleId is null)
+                titles.Remove(jobId);
+            else
+                titles[jobId] = titleId.Value;
+
+            return new(this) { JobAlternateTitles = titles };
+        }
+        // End Inferus
+
         public HumanoidCharacterProfile WithJobPriorities(IEnumerable<KeyValuePair<ProtoId<JobPrototype>, JobPriority>> jobPriorities)
         {
             var dictionary = new Dictionary<ProtoId<JobPrototype>, JobPriority>(jobPriorities);
@@ -707,6 +729,7 @@ namespace Content.Shared.Preferences
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
+            if (!JobAlternateTitles.SequenceEqual(other.JobAlternateTitles)) return false; // Inferus
             if (!_antagPreferences.SequenceEqual(other._antagPreferences)) return false;
             if (!_traitPreferences.SequenceEqual(other._traitPreferences)) return false;
             if (!Loadouts.SequenceEqual(other.Loadouts)) return false;
@@ -841,6 +864,15 @@ namespace Content.Shared.Preferences
                 hasHighPrio = true;
             }
 
+            // Inferus - retain only title preferences that still belong to an available job prototype.
+            var validJobTitles = new Dictionary<ProtoId<JobPrototype>, ProtoId<JobAlternateTitlePrototype>>();
+            foreach (var (jobId, titleId) in JobAlternateTitles)
+            {
+                if (prototypeManager.TryIndex(jobId, out var job) && job.AlternateTitles.Contains(titleId) && prototypeManager.HasIndex(titleId))
+                    validJobTitles[jobId] = titleId;
+            }
+            // End Inferus
+
             var antags = AntagPreferences
                 .Where(id => prototypeManager.TryIndex(id, out var antag) && antag.SetPreference)
                 .ToList();
@@ -868,6 +900,7 @@ namespace Content.Shared.Preferences
                 _jobPriorities.Add(job, priority);
             }
 
+            JobAlternateTitles = validJobTitles; // Inferus
             PreferenceUnavailable = prefsUnavailableMode;
 
             _antagPreferences.Clear();
@@ -975,6 +1008,7 @@ namespace Content.Shared.Preferences
         {
             var hashCode = new HashCode();
             hashCode.Add(_jobPriorities);
+            hashCode.Add(JobAlternateTitles); // Inferus
             hashCode.Add(_antagPreferences);
             hashCode.Add(_traitPreferences);
             hashCode.Add(_loadouts);

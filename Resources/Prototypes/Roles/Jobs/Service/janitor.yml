@@ -16,6 +16,12 @@
     holiday: GarbageDay
     prototype: WeaponRevolverInspector
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - JanitorMaid # Inferus
+  - JanitorMaintenanceWorker # Inferus
+  - JanitorCustodialTechnician # Inferus
+
 - type: startingGear
   id: JanitorGear
   equipment:
@@ -47,3 +53,18 @@
     neck: ClothingNeckScarfStripedPurple
     outerClothing: ClothingOuterWinterJani
     gloves: ClothingHandsGlovesJanitor
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: JanitorMaid # Inferus
+  name: job-name-alt-janitor-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: JanitorMaintenanceWorker # Inferus
+  name: job-name-alt-janitor-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: JanitorCustodialTechnician # Inferus
+  name: job-name-alt-janitor-3 # Inferus
+
+# End Inferus

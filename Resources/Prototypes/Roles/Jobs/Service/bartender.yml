@@ -19,6 +19,12 @@
   - Kitchen
   - Hydroponics
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - BartenderMixologist # Inferus
+  - BartenderHydrationEquipmentOperator # Inferus
+  - BartenderBarista # Inferus
+
 - type: startingGear
   id: BartenderGear
   equipment:
@@ -40,3 +46,17 @@
     outerClothing: ClothingOuterArmorBasicSlim
     gloves: ClothingHandsGlovesColorBlack
 
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: BartenderMixologist # Inferus
+  name: job-name-alt-bartender-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: BartenderHydrationEquipmentOperator # Inferus
+  name: job-name-alt-bartender-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: BartenderBarista # Inferus
+  name: job-name-alt-bartender-3 # Inferus
+
+# End Inferus

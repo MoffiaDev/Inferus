@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Funkystation.Roles; // Inferus
 using Content.Shared.Access;
 using Content.Shared.Guidebook;
 using Content.Shared.Players.PlayTimeTracking;
@@ -34,6 +35,11 @@ public sealed partial class JobPrototype : IPrototype
 
     [ViewVariables(VVAccess.ReadOnly)]
     public string LocalizedName => Loc.GetString(Name);
+
+    // Inferus - Cosmetic job titles
+    [DataField]
+    public HashSet<ProtoId<JobAlternateTitlePrototype>> AlternateTitles { get; private set; } = new();
+    // End Inferus
 
     /// <summary>
     /// The name of this job as displayed to players.

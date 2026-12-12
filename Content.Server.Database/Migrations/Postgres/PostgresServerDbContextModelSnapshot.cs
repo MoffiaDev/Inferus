@@ -1383,6 +1383,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("real")
                         .HasColumnName("speech_blip_pitch");
 
+                    b.Property<string>("JobAlternateTitles") // Inferus
+                        .HasColumnType("text")
+                        .HasColumnName("job_alternate_titles");
+
                     b.Property<string>("Voice")
                         .HasColumnType("text")
                         .HasColumnName("voice");

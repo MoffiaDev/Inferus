@@ -3,6 +3,8 @@ using System.Numerics;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Client.Lobby.UI.Roles;
 using Content.Shared.Antag;
+using Content.Shared._Funkystation.CCVar; // Inferus
+using Content.Shared._Funkystation.Roles; // Inferus
 
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
@@ -219,7 +221,46 @@ public sealed partial class HumanoidProfileEditor
                 };
                 var jobIcon = _prototypeManager.Index(job.Icon);
                 icon.Texture = _sprite.Frame0(jobIcon.Icon);
-                selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides);
+
+                // Inferus - selectable cosmetic titles
+                var alternateTitlesEnabled = _cfgManager.GetCVar(AlternateJobTitleCVars.Enabled);
+                List<(ProtoId<JobAlternateTitlePrototype> Id, bool Locked)>? alternateTitles = null;
+                ProtoId<JobAlternateTitlePrototype>? selectedTitle = null;
+                if (alternateTitlesEnabled && job.AlternateTitles.Count > 0)
+                {
+                    alternateTitles = new List<(ProtoId<JobAlternateTitlePrototype>, bool)>();
+                    foreach (var titleId in job.AlternateTitles)
+                    {
+                        var locked = _prototypeManager.TryIndex(titleId, out JobAlternateTitlePrototype? titlePrototype) &&
+                                     !_requirements.IsAllowed(titlePrototype, Profile, out _);
+                        alternateTitles.Add((titleId, locked));
+                    }
+
+                    if (Profile?.JobAlternateTitles.TryGetValue(job.ID, out var savedTitle) == true)
+                    {
+                        var savedTitleIndex = alternateTitles.FindIndex(x => x.Id == savedTitle);
+                        if (savedTitleIndex < 0 || alternateTitles[savedTitleIndex].Locked)
+                        {
+                            Profile = Profile?.WithJobAltTitle(job.ID, null);
+                            SetDirty();
+                        }
+                        else
+                        {
+                            selectedTitle = savedTitle;
+                        }
+                    }
+                }
+
+                selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides,
+                    alternateTitles, selectedTitle, _prototypeManager);
+                selector.OnSelectedTitle += titleId =>
+                {
+                    if (!alternateTitlesEnabled)
+                        return;
+                    Profile = Profile?.WithJobAltTitle(job.ID, titleId);
+                    SetDirty();
+                };
+                // End Inferus
 
                 if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?)_preferencesManager.Preferences?.SelectedCharacter, out var reason))
                 {

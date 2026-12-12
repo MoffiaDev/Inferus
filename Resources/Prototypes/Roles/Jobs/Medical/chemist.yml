@@ -16,6 +16,11 @@
   - Chemistry
   - Maintenance
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ChemistPharmacist # Inferus
+  - ChemistLabTechnician # Inferus
+
 - type: startingGear
   id: ChemistGear
   equipment:
@@ -32,3 +37,14 @@
     neck: ClothingNeckStethoscope
     outerClothing: ClothingOuterCoatLabChem
     gloves: ClothingHandsGlovesLatex
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ChemistPharmacist # Inferus
+  name: job-name-alt-chemist-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ChemistLabTechnician # Inferus
+  name: job-name-alt-chemist-2 # Inferus
+
+# End Inferus

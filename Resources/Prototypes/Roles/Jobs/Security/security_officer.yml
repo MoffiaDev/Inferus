@@ -26,6 +26,10 @@
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - SecurityOfficerHallMonitor # Inferus
+
 - type: startingGear
   id: SecurityOfficerGear
   equipment:
@@ -46,3 +50,10 @@
     mask: ClothingMaskGasSecurity
     neck: Dinkystar
     gloves: ClothingHandsGlovesColorBlack
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: SecurityOfficerHallMonitor # Inferus
+  name: job-name-alt-secoff-1 # Inferus
+
+# End Inferus

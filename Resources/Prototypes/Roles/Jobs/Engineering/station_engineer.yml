@@ -18,6 +18,13 @@
   extendedAccess:
   - Atmospherics
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - StationEngineerMaintenanceTechnician # Inferus
+  - StationEngineerMechanic # Inferus
+  - StationEngineerElectrician # Inferus
+  - StationEngineerEngineOperator # Inferus
+
 - type: startingGear
   id: StationEngineerGear
   equipment:
@@ -38,3 +45,22 @@
     outerClothing: ClothingOuterWinterEngi
     gloves: ClothingHandsGlovesColorYellow
     shoes: ClothingShoesBootsMag
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: StationEngineerMaintenanceTechnician # Inferus
+  name: job-name-alt-engineer-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: StationEngineerMechanic # Inferus
+  name: job-name-alt-engineer-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: StationEngineerElectrician # Inferus
+  name: job-name-alt-engineer-3 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: StationEngineerEngineOperator # Inferus
+  name: job-name-alt-engineer-4 # Inferus
+
+# End Inferus

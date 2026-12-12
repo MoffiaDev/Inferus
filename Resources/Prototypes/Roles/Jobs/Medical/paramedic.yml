@@ -17,6 +17,11 @@
   extendedAccess:
   - Chemistry
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ParamedicTraumaSpecialist # Inferus
+  - ParamedicEmergencyMedicalTechnician # Inferus
+
 - type: startingGear
   id: ParamedicGear
   equipment:
@@ -33,3 +38,14 @@
     neck: ClothingNeckStethoscope
     outerClothing: ClothingOuterCoatParamedicWB
     gloves: ClothingHandsGlovesLatex
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ParamedicTraumaSpecialist # Inferus
+  name: job-name-alt-paramedic-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ParamedicEmergencyMedicalTechnician # Inferus
+  name: job-name-alt-paramedic-2 # Inferus
+
+# End Inferus

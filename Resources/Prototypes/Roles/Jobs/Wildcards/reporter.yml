@@ -11,6 +11,12 @@
   - Service
   - Maintenance
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - ReporterInfluencer # Inferus
+  - ReporterDocumentarian # Inferus
+  - ReporterMediaCoordinator # Inferus
+
 - type: startingGear
   id: ReporterGear
   equipment:
@@ -31,3 +37,18 @@
     outerClothing: ClothingOuterCoatTrench
     neck: ClothingNeckTieRed
     gloves: ClothingHandsGlovesFingerless
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: ReporterInfluencer # Inferus
+  name: job-name-alt-reporter-1 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ReporterDocumentarian # Inferus
+  name: job-name-alt-reporter-2 # Inferus
+
+- type: jobAlternateTitle # Inferus
+  id: ReporterMediaCoordinator # Inferus
+  name: job-name-alt-reporter-3 # Inferus
+
+# End Inferus

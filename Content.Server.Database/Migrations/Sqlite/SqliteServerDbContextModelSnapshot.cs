@@ -1307,6 +1307,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("REAL")
                         .HasColumnName("speech_blip_pitch");
 
+                    b.Property<string>("JobAlternateTitles") // Inferus
+                        .HasColumnType("TEXT")
+                        .HasColumnName("job_alternate_titles");
+
                     b.Property<string>("Voice")
                         .HasColumnType("TEXT")
                         .HasColumnName("voice");

@@ -33,6 +33,10 @@
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
 
+  # Inferus - Cosmetic title choices
+  alternateTitles: # Inferus
+  - WardenDispatch # Inferus
+
 - type: startingGear
   id: WardenGear
   equipment:
@@ -58,3 +62,10 @@
     belt: ClothingBeltSecurity
     gloves: ClothingHandsGlovesCombat
     shoes: ClothingShoesBootsJack
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle # Inferus
+  id: WardenDispatch # Inferus
+  name: job-name-alt-warden-1 # Inferus
+
+# End Inferus
