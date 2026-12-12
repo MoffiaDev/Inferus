@@ -436,3 +436,11 @@ Entries:
       message: Fixed doors, again.
   id: 29
   time: '2026-12-04T22:45:29.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: >-
+        Added the ability to change your job title. Do not use this as an excuse
+        to forego the duties that came with the original job name.
+  id: 30
+  time: '2026-12-12T06:12:20.0000000+00:00'
