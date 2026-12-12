@@ -32,6 +32,10 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - RDDirectorofScience
+  - RDMysta
+  - RDSciLead
 
 - type: startingGear
   id: ResearchDirectorGear
@@ -53,3 +57,16 @@
     neck: ClothingNeckCloakRd
     outerClothing: ClothingOuterCoatRD
     gloves: ClothingHandsGlovesColorPurple
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: RDMysta # hi delta-v we love you
+  name: job-name-alt-rd-1
+
+- type: jobAlternateTitle
+  id: RDDirectorofScience # hi quantum science from roblox i used to look up to yall really wish yall split away from that awful platform anyway back to job names
+  name: job-name-alt-rd-2
+
+- type: jobAlternateTitle
+  id: RDSciLead
+  name: job-name-alt-rd-3

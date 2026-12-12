@@ -43,6 +43,10 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - HoSSecDirector
+  - HoSSecLead
+  - HoSHoS2
 
 - type: startingGear
   id: HoSGear
@@ -65,3 +69,16 @@
     head: ClothingHeadHatBeretHoS
     mask: ClothingMaskGasSecurity
     neck: ClothingNeckCloakHos
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: HoSSecDirector
+  name: job-name-alt-hos-1
+
+- type: jobAlternateTitle
+  id: HoSSecLead
+  name: job-name-alt-hos-2
+
+- type: jobAlternateTitle
+  id: HoSHoS2
+  name: job-name-alt-hos-3

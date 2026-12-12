@@ -4,7 +4,7 @@
   description: job-description-hop
   playTimeTracker: JobHeadOfPersonnel
   requirements:
-    # Inferus
+
     - !type:TraitsRequirement
       inverted: true
       traits:
@@ -63,6 +63,10 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - HoPLeadPaperpusher
+  - HoPPersonnelManager
+  - HoPHoppy
 
 - type: startingGear
   id: HoPGear
@@ -88,3 +92,15 @@
     neck: ClothingNeckCloakHop
     outerClothing: ClothingOuterWinterHoP
 
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: HoPLeadPaperpusher
+  name: job-name-alt-hop-1
+
+- type: jobAlternateTitle
+  id: HoPPersonnelManager
+  name: job-name-alt-hop-2
+
+- type: jobAlternateTitle
+  id: HoPHoppy
+  name: job-name-alt-hop-3

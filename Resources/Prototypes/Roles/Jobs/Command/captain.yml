@@ -37,6 +37,11 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - CapDirector
+  - CapStationCommander
+  - CapOutpostLead
+  - CapSiteDirector
 
 - type: startingGear
   id: CaptainGear
@@ -60,3 +65,20 @@
     eyes: ClothingEyesGlassesCommand
     mask: ClothingMaskGasCaptain
     neck: ClothingNeckCloakCap
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: CapStationCommander
+  name: job-name-alt-captain-1
+
+- type: jobAlternateTitle
+  id: CapOutpostLead
+  name: job-name-alt-captain-2
+
+- type: jobAlternateTitle
+  id: CapDirector
+  name: job-name-alt-captain-3
+
+- type: jobAlternateTitle
+  id: CapSiteDirector
+  name: job-name-alt-captain-4

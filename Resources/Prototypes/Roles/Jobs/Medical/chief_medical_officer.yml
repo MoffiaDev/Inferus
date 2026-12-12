@@ -38,6 +38,10 @@
   - !type:AddComponentSpecial
     components:
       - type: CommandStaff
+  alternateTitles: # Inferus
+  - CMODeanOfMedicine
+  - CMOHeadOfDiagnostics
+  - CMOStationHealer
 
 - type: startingGear
   id: CMOGear
@@ -59,3 +63,16 @@
     neck: ClothingCloakCmo
     outerClothing: ClothingOuterCoatLabCmo
     gloves: ClothingHandsGlovesNitrile
+
+# Inferus - Cosmetic job title prototypes
+- type: jobAlternateTitle
+  id: CMOStationHealer
+  name: job-name-alt-cmo-1
+
+- type: jobAlternateTitle
+  id: CMODeanOfMedicine
+  name: job-name-alt-cmo-2
+
+- type: jobAlternateTitle
+  id: CMOHeadOfDiagnostics
+  name: job-name-alt-cmo-3
