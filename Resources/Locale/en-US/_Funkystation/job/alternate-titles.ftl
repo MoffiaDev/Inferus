@@ -1,4 +1,3 @@
-# Inferus - Cosmetic job title localization
 job-alt-title-reminder = Do not use your "{$altTitle}" title as an excuse to forego your duties as {$jobName}.
 
 job-name-alt-medical-1 = Surgeon

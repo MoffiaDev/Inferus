@@ -10,7 +10,7 @@ namespace Content.Shared._Funkystation.Roles;
 /// <summary>
 /// A selectable cosmetic specialization title for a job.
 /// </summary>
-[Prototype("jobAlternateTitle")]
+[Prototype]
 public sealed partial class JobAlternateTitlePrototype : IPrototype
 {
     [ViewVariables]

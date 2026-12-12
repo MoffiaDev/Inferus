@@ -129,7 +129,10 @@ public sealed partial class RequirementsSelector : BoxContainer
             titleOptions.OnItemSelected += args =>
             {
                 titleOptions.SelectId(args.Id);
-                OnSelectedTitle?.Invoke(args.Id == 0 ? null : _altTitles[args.Id - 1]);
+                if (args.Id == 0)
+                    OnSelectedTitle?.Invoke(null);
+                else
+                    OnSelectedTitle?.Invoke(_altTitles[args.Id - 1]);
             };
             TitleContent.AddChild(titleOptions);
         }

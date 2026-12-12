@@ -7,6 +7,7 @@ using Content.Shared._Funkystation.CCVar;
 using Content.Shared._Funkystation.Roles;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
+using Content.Shared.Roles;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
@@ -15,12 +16,12 @@ namespace Content.Server._Funkystation.Preferences;
 /// <summary>
 /// Reminds players that cosmetic job titles do not change the duties of their assigned job.
 /// </summary>
-public sealed class AlternateJobTitleReminderSystem : EntitySystem
+public sealed partial class AlternateJobTitleReminderSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly ILocalizationManager _localization = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private ILocalizationManager _localization = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {
