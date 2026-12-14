@@ -226,8 +226,8 @@
   parent: JobIcon
   id: LanguageIconCosmic
   icon:
-    sprite: /Textures/_Starlight/CosmicCult/Icons/antag_icons.rsi
-    state: CosmicCult
+    sprite: /Textures/_Starlight/Interface/language_icon.rsi
+    state: unknown
   allowSelection: false
 
 - type: jobIcon

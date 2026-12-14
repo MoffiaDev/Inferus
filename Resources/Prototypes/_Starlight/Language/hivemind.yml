@@ -7,7 +7,6 @@
     color: "#4cabb3"
     fontId: Cosmic
     obfuscationFont: true
-    radioChannel: CosmicRadio
     blockSpeech: true
   obfuscation:
     !type:RandomObfuscation
@@ -21,7 +20,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: AbductorRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -41,7 +39,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: NexusRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -61,7 +58,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: ChangelingRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -81,7 +77,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: DantalionRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -101,7 +96,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: EmpathyRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -121,7 +115,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: CarpRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -141,7 +134,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: XenoRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -161,7 +153,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: XenoCongressRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -181,7 +172,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: XenoQueenRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -201,7 +191,6 @@
     allowRadio: false
     requireSpeech: false
     requireSound: false
-    radioChannel: SporeRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2
@@ -210,4 +199,3 @@
     - chat-speech-verb-hivemind-5
     - chat-speech-verb-hivemind-6
     - chat-speech-verb-hivemind-7
-

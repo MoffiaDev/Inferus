@@ -1,0 +1,8 @@
+- type: language
+  id: Lagomorphian
+  icon: LanguageIconLagomorph
+  chatPrefix: lag
+  speech:
+    color: "#d9b38c"
+  obfuscation:
+    !type:RandomObfuscation

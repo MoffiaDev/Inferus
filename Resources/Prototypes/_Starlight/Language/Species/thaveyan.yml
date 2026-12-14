@@ -6,10 +6,6 @@
     color: "#0390fc"
     fontId: Thaveyan
     speechVerbOverrides:
-    - chat-speech-verb-thaven-1
-    - chat-speech-verb-thaven-2
-    - chat-speech-verb-thaven-3
-    - chat-speech-verb-thaven-4
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -51,4 +47,3 @@
     - bu
     - pe
     - le
-

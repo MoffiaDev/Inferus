@@ -1,0 +1,8 @@
+- type: language
+  id: Aielic
+  icon: LanguageIconAielic
+  chatPrefix: aie
+  speech:
+    color: "#c8a6ff"
+  obfuscation:
+    !type:RandomObfuscation
