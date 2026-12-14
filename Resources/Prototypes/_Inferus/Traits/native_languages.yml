@@ -1,0 +1,179 @@
+- type: trait
+  id: NativeGalacticCommon
+  name: trait-language-galacticcommon-name
+  description: trait-language-galacticcommon-desc
+  category: LanguageTraits
+  defaultForSpecies: [Human]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Human
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [GalacticCommon]
+    languagesUnderstood: [GalacticCommon]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeGrumbakul
+  name: trait-language-grumbakul-name
+  description: trait-language-grumbakul-desc
+  category: LanguageTraits
+  defaultForSpecies: [Dwarf]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Dwarf
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Grumbakul]
+    languagesUnderstood: [Grumbakul]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeChittin
+  name: trait-language-chittin-name
+  description: trait-language-chittin-desc
+  category: LanguageTraits
+  defaultForSpecies: [Arachnid]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Arachnid
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Chittin]
+    languagesUnderstood: [Chittin]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeSylvan
+  name: trait-language-sylvan-name
+  description: trait-language-sylvan-desc
+  category: LanguageTraits
+  defaultForSpecies: [Diona]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Diona
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Sylvan]
+    languagesUnderstood: [Sylvan]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeGingerbread
+  name: language-Gingerbread-name
+  description: language-Gingerbread-description
+  category: LanguageTraits
+  defaultForSpecies: [Gingerbread]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Gingerbread
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Gingerbread]
+    languagesUnderstood: [Gingerbread]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeHorror
+  name: language-Horror-name
+  description: language-Horror-description
+  category: LanguageTraits
+  defaultForSpecies: [Horror]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Horror
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Horror]
+    languagesUnderstood: [Horror]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeMoffic
+  name: trait-language-moffic-name
+  description: trait-language-moffic-desc
+  category: LanguageTraits
+  defaultForSpecies: [Moth]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Moth
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Moffic]
+    languagesUnderstood: [Moffic]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeDraconic
+  name: trait-language-draconic-name
+  description: trait-language-draconic-desc
+  category: LanguageTraits
+  defaultForSpecies: [Reptilian]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Reptilian
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Draconic]
+    languagesUnderstood: [Draconic]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeSkeleton
+  name: language-Skeleton-name
+  description: language-Skeleton-description
+  category: LanguageTraits
+  defaultForSpecies: [Skeleton]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Skeleton
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Skeleton]
+    languagesUnderstood: [Skeleton]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeBubblish
+  name: trait-language-bubblish-name
+  description: trait-language-bubblish-desc
+  category: LanguageTraits
+  defaultForSpecies: [SlimePerson]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: SlimePerson
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Bubblish]
+    languagesUnderstood: [Bubblish]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeVoxPidgin
+  name: trait-language-voxpidgin-name
+  description: trait-language-voxpidgin-desc
+  category: LanguageTraits
+  defaultForSpecies: [Vox]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Vox
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [VoxPidgin]
+    languagesUnderstood: [VoxPidgin]
+    setAsCurrent: true
+
+- type: trait
+  id: NativeCanilunzt
+  name: trait-language-canilunzt-name
+  description: trait-language-canilunzt-desc
+  category: LanguageTraits
+  defaultForSpecies: [Vulpkanin]
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Vulpkanin
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Canilunzt]
+    languagesUnderstood: [Canilunzt]
+    setAsCurrent: true

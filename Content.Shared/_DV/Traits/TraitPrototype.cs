@@ -1,5 +1,6 @@
 using Content.Shared._DV.Traits.Conditions;
 using Content.Shared._DV.Traits.Effects;
+using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._DV.Traits;
@@ -57,5 +58,13 @@ public sealed partial class TraitPrototype : IPrototype
     /// </summary>
     [DataField]
     public List<ProtoId<TraitPrototype>> Conflicts = new();
+
+    // Inferus - traits listed here are automatically selected when the profile uses that species.
+    [DataField]
+    public List<ProtoId<SpeciesPrototype>> DefaultForSpecies = new();
+
+    // Inferus - internal default traits should not appear as duplicate selectable traits in the editor.
+    [DataField]
+    public bool Hidden;
 }
 

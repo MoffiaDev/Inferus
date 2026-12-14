@@ -1,0 +1,35 @@
+- type: language
+  id: Moffic
+  icon: LanguageIconMoth
+  chatPrefix: mof
+  speech:
+    color: "#c7df2edd"
+    fontId: Copperplate
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 2
+    replacement:
+    - chk
+    - chrr
+    - sqrk
+    - pep
+    - chttrr
+    - sqree
+    - sqksqk
+    - chrrsquee
+    - squeaksqueak
+    - hssqrk
+    - hsshss
+    - hsSchrr
+    - chkchk
+    - chrrr
+    - chrrk
+    - sqksqksqk
+    - peep
+    - chrrchttr
+    - chrrrrrr
+    - squeakchrr
+    - chrrp
+    - sqrp
+    - chrrRrr

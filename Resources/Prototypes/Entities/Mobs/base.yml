@@ -47,6 +47,12 @@
   parent: BaseControllable
   id: BaseMob
   components:
+  - type: LanguageSpeaker # Inferus - Starlight language system
+  - type: LanguageKnowledge # Inferus - Starlight language system
+    speaks:
+    - GalacticCommon
+    understands:
+    - GalacticCommon
   - type: MobCollision
   - type: Physics
     bodyType: KinematicController

@@ -14,6 +14,9 @@ using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Speech.Components;
 using Content.Shared._DV.Traits; // Inferus: Moffstation PR #1485
+using Content.Shared._DV.Traits.Effects;
+using Content.Shared._Starlight.Language;
+using Content.Shared._Starlight.Traits.Effects;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -880,6 +883,33 @@ namespace Content.Shared.Preferences
             var traits = TraitPreferences
                          .Where(prototypeManager.HasIndex)
                          .ToList();
+
+            // Inferus - native languages are represented by default traits. A selected language-removal
+            // effect suppresses the matching native trait, allowing species to lose their native language.
+            foreach (var nativeTrait in prototypeManager.EnumeratePrototypes<TraitPrototype>()
+                         .Where(trait => trait.DefaultForSpecies.Contains(Species)))
+            {
+                var nativeLanguage = nativeTrait.Effects
+                    .OfType<LanguageEffect>()
+                    .SelectMany(effect => effect.LanguagesSpoken)
+                    .FirstOrDefault();
+
+                var removedBySelection = traits
+                    .Select(id => prototypeManager.TryIndex(id, out TraitPrototype? selected) ? selected : null)
+                    .Where(selected => selected != null)
+                    .SelectMany(selected => selected!.Effects.OfType<LanguageEffect>())
+                    .Any(effect => effect.RemoveLanguagesSpoken.Contains(nativeLanguage) ||
+                                   effect.RemoveLanguagesUnderstood.Contains(nativeLanguage));
+
+                if (removedBySelection)
+                {
+                    traits.Remove(nativeTrait.ID);
+                    continue;
+                }
+
+                if (!traits.Contains(nativeTrait.ID))
+                    traits.Add(nativeTrait.ID);
+            }
 
             Name = name;
             FlavorText = flavortext;

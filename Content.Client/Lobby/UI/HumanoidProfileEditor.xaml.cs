@@ -358,6 +358,9 @@ namespace Content.Client.Lobby.UI
             // Remove all existing traits - iterate directly over readonly collection
             foreach (var existingTrait in Profile.TraitPreferences)
             {
+                if (_prototypeManager.TryIndex(existingTrait, out TraitPrototype? existingProto) && existingProto.Hidden)
+                    continue; // Inferus - preserve hidden automatic native-language traits
+
                 Profile = Profile.WithoutTraitPreference(existingTrait, _prototypeManager);
             }
 

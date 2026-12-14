@@ -1,0 +1,14 @@
+- type: trait
+  id: Chittin
+  name: language-Chittin-name
+  description: language-Chittin-description
+  category: LanguageTraits
+  cost: 2
+  conditions:
+  - !type:IsSpeciesCondition
+    species: Arachnid
+    invert: true
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [Chittin]
+    languagesUnderstood: [Chittin]
