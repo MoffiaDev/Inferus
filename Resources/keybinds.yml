@@ -201,6 +201,9 @@ binds:
 - function: OpenCharacterMenu
   type: State
   key: U
+- function: OpenLanguageMenu # Inferus - Open the language menu with L
+  type: State
+  key: L
 - function: OpenEmotesMenu
   type: State
   key: Y

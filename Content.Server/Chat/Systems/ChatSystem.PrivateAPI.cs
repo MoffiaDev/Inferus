@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._RMC14.Chat;
+using Content.Shared._Starlight.Language;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.IdentityManagement;
@@ -21,7 +22,8 @@ public sealed partial class ChatSystem
         ChatTransmitRange range,
         string? nameOverride,
         bool hideLog = false,
-        bool ignoreActionBlocker = false
+        bool ignoreActionBlocker = false,
+        LanguagePrototype? language = null
         )
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
@@ -30,7 +32,8 @@ public sealed partial class ChatSystem
         if (TryComp<MobStateComponent>(source, out var mobState) && mobState.CurrentState == MobState.SoftCritical) // funky
             return;
 
-        var message = TransformSpeech(source, originalMessage);
+        language ??= _language.GetLanguage(source);
+        var message = TransformSpeech(source, originalMessage, language);
 
         if (message.Length == 0)
             return;
@@ -55,16 +58,40 @@ public sealed partial class ChatSystem
 
         var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
+        // Inferus - Starlight language system: show the spoken language icon beside the speaker.
+        var obfuscatedMessageName = messageName;
+        if (_language.GetLanguageIcon(language, obfuscated: false))
+            messageName = $"[languageicon=\"{language.Icon}\" tooltip=\"{FormattedMessage.EscapeStringParameter(language.Name)}\"/] {messageName}";
+        if (_language.GetLanguageIcon(language, obfuscated: true))
+            obfuscatedMessageName = $"[languageicon=\"{language.Icon}\" tooltip=\"{FormattedMessage.EscapeStringParameter(language.Name)}\"/] {obfuscatedMessageName}";
+
+        // Inferus - Starlight language system: apply language-specific speech styling.
+        // Inferus - understood speech uses the speaker's normal font (Tomorrow by default).
+        var understoodFontType = speech.FontId;
+        var obfuscatedFontType = language.Speech.ObfuscationFont == true
+            ? language.Speech.FontId ?? speech.FontId
+            : speech.FontId;
+        var formattedMessage = FormatLanguageMessage(message, language);
+
         var wrappedMessage = Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
             ("entityName", messageName),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-            ("fontType", speech.FontId),
+            ("fontType", understoodFontType),
             ("fontSize", speech.FontSize),
-            ("message", FormattedMessage.EscapeText(message)));
+            ("message", formattedMessage));
 
-        SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);
+        var obfuscatedMessage = _language.ObfuscateSpeech(message, language);
+        var formattedObfuscatedMessage = FormatLanguageMessage(obfuscatedMessage, language);
+        var obfuscatedWrappedMessage = Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
+            ("entityName", obfuscatedMessageName),
+            ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
+            ("fontType", obfuscatedFontType),
+            ("fontSize", speech.FontSize),
+            ("message", formattedObfuscatedMessage));
 
-        var ev = new EntitySpokeEvent(source, message, null, null);
+        SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range, language, obfuscatedMessage, obfuscatedWrappedMessage);
+
+        var ev = new EntitySpokeEvent(source, message, null, null, language);
         RaiseLocalEvent(source, ev, true);
 
         // To avoid logging any messages sent by entities that are not players, like vendors, cloning, etc.
@@ -90,6 +117,14 @@ public sealed partial class ChatSystem
         }
     }
 
+    private static string FormatLanguageMessage(string message, LanguagePrototype language)
+    {
+        var escaped = FormattedMessage.EscapeText(message);
+        return language.Speech.Color is { } color
+            ? $"[color={color.ToHex()}]{escaped}[/color]"
+            : escaped;
+    }
+
     private void SendEntityWhisper(
         EntityUid source,
         string originalMessage,
@@ -97,11 +132,14 @@ public sealed partial class ChatSystem
         RadioChannelPrototype? channel,
         string? nameOverride,
         bool hideLog = false,
-        bool ignoreActionBlocker = false
+        bool ignoreActionBlocker = false,
+        LanguagePrototype? language = null
         )
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
             return;
+
+        language ??= _language.GetLanguage(source);
 
         // funky start
         if (channel != null && TryComp<MobStateComponent>(source, out var mobState) && mobState.CurrentState == MobState.SoftCritical)
@@ -130,11 +168,18 @@ public sealed partial class ChatSystem
         }
         name = FormattedMessage.EscapeText(name);
 
+        // Inferus - Starlight language system: show the spoken language icon beside the speaker.
+        var obfuscatedName = name;
+        if (_language.GetLanguageIcon(language, obfuscated: false))
+            name = $"[languageicon=\"{language.Icon}\" tooltip=\"{FormattedMessage.EscapeStringParameter(language.Name)}\"/] {name}";
+        if (_language.GetLanguageIcon(language, obfuscated: true))
+            obfuscatedName = $"[languageicon=\"{language.Icon}\" tooltip=\"{FormattedMessage.EscapeStringParameter(language.Name)}\"/] {obfuscatedName}";
+
         var wrappedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
             ("entityName", name), ("message", FormattedMessage.EscapeText(message)));
 
         var wrappedobfuscatedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
-            ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
+            ("entityName", obfuscatedName), ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
         var wrappedUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
             ("message", FormattedMessage.EscapeText(obfuscatedMessage)));

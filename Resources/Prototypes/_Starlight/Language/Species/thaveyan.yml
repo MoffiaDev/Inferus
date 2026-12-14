@@ -1,0 +1,49 @@
+- type: language
+  id: Thaveyan
+  icon: LanguageIconThaveyan
+  chatPrefix: thv
+  speech:
+    color: "#0390fc"
+    fontId: Thaveyan
+    speechVerbOverrides:
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 5
+    replacement:
+    - blu
+    - ble
+    - blu
+    - plo
+    - ple
+    - pla
+    - yu
+    - ye
+    - ya
+    - he
+    - ha
+    - hu
+    - ma
+    - be
+    - mi
+    - so
+    - mu
+    - mo
+    - li
+    - ba
+    - be
+    - bo
+    - mo
+    - lu
+    - si
+    - sa
+    - ba
+    - be
+    - di
+    - do
+    - du
+    - su
+    - po
+    - bu
+    - pe
+    - le

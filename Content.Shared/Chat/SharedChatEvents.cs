@@ -33,11 +33,13 @@ public sealed class TransformSpeechEvent : CancellableEntityEventArgs, IInventor
     public SlotFlags TargetSlots { get; } = SlotFlags.WITHOUT_POCKET;
     public EntityUid Sender;
     public string Message;
+    public Content.Shared._Starlight.Language.LanguagePrototype? Language;
 
-    public TransformSpeechEvent(EntityUid sender, string message)
+    public TransformSpeechEvent(EntityUid sender, string message, Content.Shared._Starlight.Language.LanguagePrototype? language = null)
     {
         Sender = sender;
         Message = message;
+        Language = language;
     }
 }
 
@@ -61,6 +63,7 @@ public sealed class EntitySpokeEvent : EntityEventArgs
     public readonly EntityUid Source;
     public readonly string Message;
     public readonly string? ObfuscatedMessage; // not null if this was a whisper
+    public readonly Content.Shared._Starlight.Language.LanguagePrototype? Language;
 
     /// <summary>
     /// If the entity was trying to speak into a radio, this was the channel they were trying to access. If a radio
@@ -68,12 +71,13 @@ public sealed class EntitySpokeEvent : EntityEventArgs
     /// </summary>
     public RadioChannelPrototype? Channel;
 
-    public EntitySpokeEvent(EntityUid source, string message, RadioChannelPrototype? channel, string? obfuscatedMessage)
+    public EntitySpokeEvent(EntityUid source, string message, RadioChannelPrototype? channel, string? obfuscatedMessage, Content.Shared._Starlight.Language.LanguagePrototype? language = null)
     {
         Source = source;
         Message = message;
         Channel = channel;
         ObfuscatedMessage = obfuscatedMessage;
+        Language = language;
     }
 }
 

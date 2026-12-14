@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using Content.Shared._RMC14.Chat;
+using Content.Shared._Starlight.Language;
 using Content.Shared.Chat;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Players;
@@ -84,6 +85,27 @@ public sealed partial class ChatSystem
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range), repeatCheckSender: !HasComp<ChatRepeatIgnoreSenderComponent>(source)));
     }
 
+    private void SendInVoiceRange(ChatChannel channel, string message, string wrappedMessage, EntityUid source, ChatTransmitRange range,
+        LanguagePrototype language, string obfuscatedMessage, string obfuscatedWrappedMessage, NetUserId? author = null)
+    {
+        foreach (var (session, data) in GetRecipients(source, VoiceRange))
+        {
+            var entRange = MessageRangeCheck(session, data, range);
+            if (entRange == MessageRangeCheckResult.Disallowed)
+                continue;
+
+            var understood = session.AttachedEntity is { Valid: true } listener
+                && _language.CanUnderstand(listener, language.ID);
+            var clearMessage = understood ? message : obfuscatedMessage;
+            var clearWrapped = understood ? wrappedMessage : obfuscatedWrappedMessage;
+            var entHideChat = entRange == MessageRangeCheckResult.HideChat;
+            _chatManager.ChatMessageToOne(channel, clearMessage, clearWrapped, source, entHideChat, session.Channel, author: author);
+        }
+
+        _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null,
+            MessageRangeHideChatForReplay(range), repeatCheckSender: !HasComp<ChatRepeatIgnoreSenderComponent>(source)));
+    }
+
     /// <summary>
     ///     Returns true if the given player is 'allowed' to send the given message, false otherwise.
     /// </summary>
@@ -139,8 +161,11 @@ public sealed partial class ChatSystem
     }
 
     public string TransformSpeech(EntityUid sender, string message)
+        => TransformSpeech(sender, message, _language.GetLanguage(sender));
+
+    public string TransformSpeech(EntityUid sender, string message, LanguagePrototype language)
     {
-        var ev = new TransformSpeechEvent(sender, message);
+        var ev = new TransformSpeechEvent(sender, message, language);
         RaiseLocalEvent(sender, ev, true);
 
         return ev.Message;

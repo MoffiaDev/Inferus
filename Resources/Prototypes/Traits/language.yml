@@ -1,0 +1,268 @@
+# Inferus - Starlight language traits.
+- type: traitCategory
+  id: LanguageTraits
+  name: trait-category-languages
+
+- type: trait
+  id: SignLanguage
+  name: trait-language-signlanguage-name
+  description: trait-language-signlanguage-desc
+  category: LanguageTraits
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Sign]
+      languagesUnderstood: [Sign]
+
+- type: trait
+  id: ClassicalSignLanguage
+  name: trait-language-classicalsign-name
+  description: trait-language-classicalsign-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [ClassicalSign]
+      languagesUnderstood: [ClassicalSign]
+
+- type: trait
+  id: Classical
+  name: trait-language-classical-name
+  description: trait-language-classical-desc
+  category: LanguageTraits
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Classical]
+      languagesUnderstood: [Classical]
+
+- type: trait
+  id: CygniStandard
+  name: trait-language-cygnistandard-name
+  description: trait-language-cygnistandard-desc
+  category: LanguageTraits
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [CygniStandard]
+      languagesUnderstood: [CygniStandard]
+
+- type: trait
+  id: Felyaic
+  name: trait-language-felyaic-name
+  description: trait-language-felyaic-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Felyaic]
+      languagesUnderstood: [Felyaic]
+
+- type: trait
+  id: Nekomimetic
+  name: trait-language-nekomimetic-name
+  description: trait-language-nekomimetic-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Nekomimetic]
+      languagesUnderstood: [Nekomimetic, Cat]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Human
+      invert: true
+
+- type: trait
+  id: Canilunzt
+  name: trait-language-canilunzt-name
+  description: trait-language-canilunzt-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Canilunzt]
+      languagesUnderstood: [Canilunzt, Fox, Dog]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Vulpkanin
+      invert: true
+
+- type: trait
+  id: Scratch
+  name: trait-language-scratch-name
+  description: trait-language-scratch-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Scratch]
+      languagesUnderstood: [Scratch]
+
+- type: trait
+  id: Aielic
+  name: trait-language-aielic-name
+  description: trait-language-aielic-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Aielic]
+      languagesUnderstood: [Aielic]
+
+- type: trait
+  id: Grumbakul
+  name: trait-language-grumbakul-name
+  description: trait-language-grumbakul-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Grumbakul]
+      languagesUnderstood: [Grumbakul]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Dwarf
+      invert: true
+
+- type: trait
+  id: SolCommon
+  name: trait-language-solcommon-name
+  description: trait-language-solcommon-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [SolCommon]
+      languagesUnderstood: [SolCommon]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Human
+      invert: true
+
+- type: trait
+  id: VoxPidgin
+  name: trait-language-voxpidgin-name
+  description: trait-language-voxpidgin-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [VoxPidgin]
+      languagesUnderstood: [VoxPidgin]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Vox
+      invert: true
+
+- type: trait
+  id: Draconic
+  name: trait-language-draconic-name
+  description: trait-language-draconic-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Draconic]
+      languagesUnderstood: [Draconic]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Reptilian
+      invert: true
+
+- type: trait
+  id: Marish
+  name: trait-language-marish-name
+  description: trait-language-marish-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Marish]
+      languagesUnderstood: [Marish]
+
+- type: trait
+  id: Bubblish
+  name: trait-language-bubblish-name
+  description: trait-language-bubblish-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Bubblish]
+      languagesUnderstood: [Bubblish]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: SlimePerson
+      invert: true
+
+- type: trait
+  id: Terrum
+  name: trait-language-terrum-name
+  description: trait-language-terrum-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Terrum]
+      languagesUnderstood: [Terrum]
+
+- type: trait
+  id: Sylvan
+  name: trait-language-sylvan-name
+  description: trait-language-sylvan-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Sylvan]
+      languagesUnderstood: [Sylvan]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Diona
+      invert: true
+
+- type: trait
+  id: Moffic
+  name: trait-language-moffic-name
+  description: trait-language-moffic-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Moffic]
+      languagesUnderstood: [Moffic, Mothroach]
+  conditions:
+    - !type:IsSpeciesCondition
+      species: Moth
+      invert: true
+
+- type: trait
+  id: Thaveyan
+  name: trait-language-thaveyan-name
+  description: trait-language-thaveyan-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Thaveyan]
+      languagesUnderstood: [Thaveyan]
+
+- type: trait
+  id: Lagomorphian
+  name: trait-language-lagomorphian-name
+  description: trait-language-lagomorphian-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Lagomorphian]
+      languagesUnderstood: [Lagomorphian]
+
+- type: trait
+  id: Squeakish
+  name: trait-language-squeakish-name
+  description: trait-language-squeakish-desc
+  category: LanguageTraits
+  cost: 2
+  effects:
+    - !type:LanguageEffect
+      languagesSpoken: [Squeakish]
+      languagesUnderstood: [Squeakish]

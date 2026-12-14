@@ -92,6 +92,7 @@ public sealed partial class TraitsTab : BoxContainer
             .ToList();
 
         var traitsByCategory = _prototype.EnumeratePrototypes<TraitPrototype>()
+            .Where(t => !t.Hidden) // Inferus - hide automatic species-native language traits
             .GroupBy(t => t.Category)
             .ToDictionary(g => g.Key, g => g.OrderBy(t => Loc.GetString(t.Name)).ToList());
 

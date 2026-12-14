@@ -1,0 +1,47 @@
+- type: language
+  id: Gingerbread
+  icon: LanguageIconUnknown
+  chatPrefix: gin
+  speech:
+    color: "#c9825b"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 2
+    replacement:
+    - crmb
+    - crnch
+    - snAp
+    - crckl
+
+- type: language
+  id: Horror
+  icon: LanguageIconUnknown
+  chatPrefix: hor
+  speech:
+    color: "#b23a73"
+  obfuscation:
+    !type:ReplacementObfuscation
+    replacement:
+    - screech
+    - rasp
+    - howl
+    - shriek
+
+- type: language
+  id: Skeleton
+  icon: LanguageIconBrain
+  chatPrefix: skel
+  speech:
+    color: "#d8d1b5"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 2
+    replacement:
+    - clk
+    - rgggrg
+    - clik
+    - crrrr
+    - klkr
+    - rrk

@@ -1,0 +1,16 @@
+- type: language
+  id: Xeno
+  icon: LanguageIconXeno
+  chatPrefix: xno
+  speech:
+    color: "#8b32ff"
+    fontId: NotoSansDisplayBold
+    speechVerbOverrides:
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 5
+    replacement:
+    - sss
+    - sSs
+    - SSS
