@@ -9,7 +9,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Inferus.Ejaculation;
 
-public partial class EjaculationSystem : EntitySystem
+public sealed partial class EjaculationSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private IGameTiming _timing = default!;
