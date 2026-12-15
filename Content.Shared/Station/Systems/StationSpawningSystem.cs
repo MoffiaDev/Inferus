@@ -2,7 +2,8 @@ using System.Linq;
 using Content.Shared._Floof.Consent; // Floof
 using Content.Shared._Starlight.Character.Info; // Inferus: Starlight character info port
 using Content.Shared._Funkystation.CCVar; // Inferus
-using Content.Shared._Funkystation.Roles; // Inferus
+using Content.Shared._Funkystation.Roles;
+using Content.Shared._Inferus.Ejaculation; // Inferus
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Body;
@@ -378,6 +379,9 @@ public sealed partial class StationSpawningSystem : EntitySystem
             //     AddComp<DetailExaminableComponent>(entity.Value).Content = profile.FlavorText;
             // }
             _slCharacterInfo.ApplyCharacterInfo(entity.Value, profile);
+            
+            // Inferus - ejaculation
+            AddComp<EjaculationComponent>(entity.Value);
 
             // FLOOF: Added Consent.
             if (profile.ConsentText != "")
