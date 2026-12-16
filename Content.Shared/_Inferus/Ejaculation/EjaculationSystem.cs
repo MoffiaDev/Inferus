@@ -1,13 +1,18 @@
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
+using Content.Shared.Forensics.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 
@@ -24,18 +29,36 @@ public sealed partial class EjaculationSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
+    private const float EjaculationDelay = 1.5f;
+    
+    public static readonly FixedPoint2 DefaultProportion = 0.7f;
+    public static readonly FixedPoint2 MinimumProportion = 0.1f;
+    public static readonly FixedPoint2 MaximumProportion = 1f;
+    
+    public static readonly FixedPoint2 DefaultCapacity = 20f;
+    public static readonly FixedPoint2 MinimumCapacity = 5f;
+    public static readonly FixedPoint2 MaximumCapacity = 750f;
+    
+    public static readonly FixedPoint2 DefaultRecovery = 0.3f;
+    public static readonly FixedPoint2 MinimumRecovery = 0.1f;
+    public static readonly FixedPoint2 MaximumRecovery = 5f;
+
     public override void Update(float frameTime)
     {
-        var query = EntityQueryEnumerator<EjaculationComponent>();
-        while (query.MoveNext(out var ent, out var ejac))
+        var query = EntityQueryEnumerator<EjaculationComponent, DnaComponent>();
+        while (query.MoveNext(out var ent, out var ejac, out var dna))
         {
             if (ejac.NextUpdate > _timing.CurTime) continue;
 
             ejac.NextUpdate = _timing.CurTime + ejac.UpdateInterval;
 
             if (!ejac.Solution.HasValue && !_solution.ResolveSolution(ent, ejac.SolutionName, ref ejac.Solution)) continue;
-            _solution.SetCapacity(ejac.Solution.Value, ejac.SolutionCapacity);
-            _solution.AddSolution(ejac.Solution.Value, new(ejac.FillReagent.Prototype, ejac.RegenerationSpeed, ejac.FillReagent.Data));
+            _solution.SetCapacity(ejac.Solution.Value, ejac.EjaculationCapacity);
+            _solution.AddSolution(ejac.Solution.Value, new(
+                ejac.EjaculationReagent.Prototype(),
+                ejac.EjaculationRecovery,
+                new() { new DnaData { DNA = dna.DNA ?? "" } }
+            ));
         }
     }
 
@@ -46,7 +69,7 @@ public sealed partial class EjaculationSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnDelayedEjaculate(Entity<EjaculationComponent> ent, ref DelayedEjaculateEvent ev)
     {
-        if (ev.Target == ent) MakeEjaculate(ent);
+        if (!ev.Cancelled && ev.User == ent.Owner) MakeEjaculate(ent);
     }
 
     public void MakeEjaculate(Entity<EjaculationComponent> ent)
@@ -78,12 +101,10 @@ public sealed partial class EjaculationSystem : EntitySystem
         var userName = Identity.Entity(ent, EntityManager);
         _popup.PopupEntity(Loc.GetString("popup-ejaculate", ("name", userName)), ent, PopupType.Medium);
     }
-
-    private const float EjaculationDelay = 1.5f;
-
+    
     // TODO: Remove the verb when we have a more in-depth sex system in place
     [SubscribeLocalEvent]
-    private void OnEjaculate(Entity<EjaculationComponent> ent, ref GetVerbsEvent<Verb> ev)
+    private void OnGetVerbs(Entity<EjaculationComponent> ent, ref GetVerbsEvent<Verb> ev)
     {
         if (ev.Target != ent.Owner) return;
 
@@ -103,7 +124,48 @@ public sealed partial class EjaculationSystem : EntitySystem
         };
         ev.Verbs.Add(verb);
     }
+
+    public static EjaculationReagentType TypeFromPrototype(ProtoId<ReagentPrototype> proto)
+        => proto.Id switch
+        {
+            "INFCum" => EjaculationReagentType.Cum,
+            "Oil" => EjaculationReagentType.Oil,
+            "SpaceDrugs" => EjaculationReagentType.SpaceDrugs,
+            "Slime" => EjaculationReagentType.Slime,
+            "JuiceThatMakesYouWeh" => EjaculationReagentType.JuiceThatMakesYouWeh,
+            "Sap" => EjaculationReagentType.Sap,
+            "SpaceLube" => EjaculationReagentType.SpaceLube,
+            _ => EjaculationReagentType.Cum
+        };
 }
 
 [Serializable, NetSerializable]
 public sealed partial class DelayedEjaculateEvent : SimpleDoAfterEvent;
+
+public enum EjaculationReagentType
+{
+    Cum,
+    Oil,
+    SpaceDrugs,
+    Slime,
+    JuiceThatMakesYouWeh,
+    Sap,
+    SpaceLube,
+    _Max
+}
+
+public static class EjacReagentTypeExt
+{
+    public static ProtoId<ReagentPrototype> Prototype(this EjaculationReagentType self)
+        => self switch
+        {
+            EjaculationReagentType.Cum => "INFCum",
+            EjaculationReagentType.Oil => "Oil",
+            EjaculationReagentType.SpaceDrugs => "SpaceDrugs",
+            EjaculationReagentType.Slime => "Slime",
+            EjaculationReagentType.JuiceThatMakesYouWeh => "JuiceThatMakesYouWeh",
+            EjaculationReagentType.Sap => "Sap",
+            EjaculationReagentType.SpaceLube => "SpaceLube",
+            _ => "INFCum"
+        };
+}

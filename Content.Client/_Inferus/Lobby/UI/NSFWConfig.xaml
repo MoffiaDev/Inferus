@@ -1,0 +1,39 @@
+<Control Name="CFlavorText" xmlns="https://spacestation14.io">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+        <Collapsible HorizontalExpand="True">
+            <CollapsibleHeading Title="Ejaculation" MinHeight="35"/>
+            <CollapsibleBody Margin="20 0 0 0" HorizontalAlignment="Left">
+                <BoxContainer MaxWidth="600" HorizontalExpand="True" Orientation="Vertical">
+                    <BoxContainer HorizontalExpand="True">
+                        <Label SetWidth="240" Text="Enabled?" />
+                        <Control SetWidth="30" />
+                        <CheckBox Name="EjaculationEnabled"></CheckBox>
+                    </BoxContainer>
+                    <BoxContainer HorizontalExpand="True">
+                        <Label SetWidth="240" Text="Max Stored Volume" />
+                        <Control SetWidth="30" />
+                        <Slider SetWidth="300" Name="EjaculationCapacity" />
+                        <Label Text="20u" Name="EjacCapacityLabel" Margin="6 0 3 0"/>
+                    </BoxContainer>
+                    <BoxContainer HorizontalExpand="True">
+                        <Label SetWidth="240" Text="Regeneration Speed" />
+                        <Control SetWidth="30" />
+                        <Slider SetWidth="300" Name="EjaculationRecovery" />
+                        <Label Text="0.1 u/s" Name="EjacRecoveryLabel" Margin="6 0 3 0"/>
+                    </BoxContainer>
+                    <BoxContainer HorizontalExpand="True">
+                        <Label SetWidth="240" Text="Percent of Solution Ejected" />
+                        <Control SetWidth="30" />
+                        <Slider SetWidth="300" Name="EjaculationPercent" />
+                        <Label Text="70%" Name="EjacPercentLabel" Margin="6 0 3 0"/>
+                    </BoxContainer>
+                    <BoxContainer HorizontalExpand="True">
+                        <Label SetWidth="240" Text="Regenerated Reagent" />
+                        <Control SetWidth="30" />
+                        <OptionButton Name="EjaculationReagent" SetWidth="300"/>
+                    </BoxContainer>
+                </BoxContainer>
+            </CollapsibleBody>
+        </Collapsible>
+    </BoxContainer>
+</Control>

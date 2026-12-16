@@ -9,12 +9,9 @@ namespace Content.Shared.Station.Systems;
 
 public sealed partial class StationSpawningSystem
 {
-    [Dependency] private SharedConsentSystem _consent = default!; // Inferus
-    private static readonly ProtoId<ConsentTogglePrototype> EjaculationConsent = new("Ejaculation");
-
     private void HandleInferusConsent(EntityUid entity, HumanoidCharacterProfile profile)
     {
-        if (_consent.HasConsent(entity, EjaculationConsent))
+        if (profile.EjaculationEnabled)
             AddComp<EjaculationComponent>(entity);
     }
 }

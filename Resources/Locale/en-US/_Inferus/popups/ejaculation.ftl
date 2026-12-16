@@ -1,1 +1,1 @@
-popup-ejaculate = ${$name} ejaculates!
+popup-ejaculate = {$name} ejaculates!

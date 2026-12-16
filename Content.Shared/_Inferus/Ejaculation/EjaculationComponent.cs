@@ -14,11 +14,26 @@ namespace Content.Shared._Inferus.Ejaculation;
 public sealed partial class EjaculationComponent : Component
 {
     /// <summary>
-    /// Reagent to automatically fill the solution with.
+    /// The proportion of solution ejected upon ejaculation.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public ReagentId FillReagent = new("INFCum", null);
-    
+    public FixedPoint2 EjaculationProportion { get; set; } = EjaculationSystem.DefaultProportion;
+    /// <summary>
+    /// The reagent automatically regenerated for ejaculation.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EjaculationReagentType EjaculationReagent { get; set; } = EjaculationReagentType.Cum;
+    /// <summary>
+    /// The capacity of the solution store used for ejaculation.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 EjaculationCapacity { get; set; } = EjaculationSystem.DefaultCapacity;
+    /// <summary>
+    /// The amount of reagent refilled in the solution every second.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 EjaculationRecovery { get; set; } = EjaculationSystem.DefaultRecovery;
+
     /// <summary>
     /// How often the reagent should tick refilling.
     /// </summary>
@@ -32,29 +47,11 @@ public sealed partial class EjaculationComponent : Component
     public string SolutionName = "INFBalls";
 
     /// <summary>
-    /// The amount of solution regenerated per update, in units.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public FixedPoint2 RegenerationSpeed = 1.0f;
-    
-    /// <summary>
-    /// The amount of reagent that the solution can store in total.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public FixedPoint2 SolutionCapacity = 20.0f;
-
-    /// <summary>
-    /// The proportion of reagent ejected upon ejaculation.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public FixedPoint2 EjaculationProportion = 0.70f;
-
-    /// <summary>
     /// The sound to play upon ejaculation.
     /// </summary>
     [DataField, AutoNetworkedField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Effects/Fluids/splat.ogg");
-    
+
     public TimeSpan NextUpdate = TimeSpan.Zero;
     public Entity<SolutionComponent>? Solution = null;
 }

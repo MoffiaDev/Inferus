@@ -741,6 +741,7 @@ namespace Content.Shared.Preferences
             if (!_consentToggles.SetEquals(other._consentToggles)) return false; // Floof - Consent toggles
             if (!StarlightCharacterInfoEquals(other)) return false; // Inferus: Starlight character info port
             if (!CDCharacterRecordsEquals(other)) return false; // Inferus: Cosmatic Drift record system port
+            if (!EjaculationConfigEquals(other)) return false; // Inferus
             return Appearance.Equals(other.Appearance);
         }
 
@@ -921,6 +922,7 @@ namespace Content.Shared.Preferences
             Appearance = appearance;
             SpawnPriority = spawnPriority;
             EnsureValidSpeechBlip(prototypeManager); // Inferus
+            EnsureValidEjaculationReagent(prototypeManager); // Inferus
             EnsureValidHeightWidth(speciesPrototype); // Goobstation - port EE height/width sliders
 
             _jobPriorities.Clear();
