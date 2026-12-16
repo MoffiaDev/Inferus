@@ -317,6 +317,9 @@ namespace Content.Server.Database
                         profileGroup.Loadouts.Add(new ProfileLoadout()
                         {
                             LoadoutName = loadout.Prototype,
+                            NameOverride = SanitizeLoadoutMetadata(loadout.NameOverride, 96),
+                            DescriptionOverride = SanitizeLoadoutMetadata(loadout.DescriptionOverride, 512),
+                            ColorOverride = loadout.ColorOverride,
                         });
                     }
 
@@ -327,6 +330,15 @@ namespace Content.Server.Database
             }
 
             return profile;
+        }
+
+        private static string? SanitizeLoadoutMetadata(string? value, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return null;
+
+            var sanitized = FormattedMessage.RemoveMarkupPermissive(value).Trim();
+            return sanitized.Length == 0 ? null : sanitized[..Math.Min(sanitized.Length, maxLength)];
         }
         #endregion
 

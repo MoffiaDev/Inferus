@@ -11,6 +11,7 @@ using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.Station.Systems;
+using Content.Shared._Floof.Paint;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -130,9 +131,22 @@ public sealed partial class ProfilePreviewSpriteView
                 if (!_prototypeManager.Resolve(loadout.Prototype, out var loadoutProto))
                     continue;
 
-                spawnSys.EquipStartingGear(PreviewDummy, loadoutProto);
+                var spawned = spawnSys.EquipStartingGear(PreviewDummy, loadoutProto);
+                if (spawned.Count == 1 && spawned[0] is { Valid: true } spawnedEntity)
+                    ApplyLoadoutMetadata(spawnedEntity, loadout);
             }
         }
+    }
+
+    private void ApplyLoadoutMetadata(EntityUid entity, Loadout loadout)
+    {
+        var metadata = EntMan.System<MetaDataSystem>();
+        if (loadout.NameOverride is { } name)
+            metadata.SetEntityName(entity, name);
+        if (loadout.DescriptionOverride is { } description)
+            metadata.SetEntityDescription(entity, description);
+        if (loadout.ColorOverride is { } color)
+            EntMan.System<SharedColorPaintSystem>().Paint(entity, Color.FromHex(color, Color.White));
     }
 
     /// <summary>

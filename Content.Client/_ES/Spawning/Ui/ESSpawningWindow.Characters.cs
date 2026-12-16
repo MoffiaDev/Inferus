@@ -15,12 +15,14 @@ public sealed partial class ESSpawningWindow
     private void InitializeCharacterPicker()
     {
         RebuildCharacterPicker();
+        JobDisplay.SetCharacterProfile(GetSelectedCharacterProfile());
         _preferencesManager.OnServerDataLoaded += RefreshCharacterPicker;
     }
 
     private void RefreshCharacterPicker()
     {
         RebuildCharacterPicker();
+        JobDisplay.SetCharacterProfile(GetSelectedCharacterProfile());
         RebuildJobLists();
     }
 
@@ -61,6 +63,7 @@ public sealed partial class ESSpawningWindow
             button.OnPressed += _ =>
             {
                 _selectedCharacterSlot = slot;
+                JobDisplay.SetCharacterProfile(GetSelectedCharacterProfile());
                 RebuildJobLists();
             };
 

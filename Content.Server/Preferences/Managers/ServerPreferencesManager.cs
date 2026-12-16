@@ -178,6 +178,9 @@ namespace Content.Server.Preferences.Managers
                         groupLoadouts.Add(new Loadout()
                         {
                             Prototype = profLoadout.LoadoutName,
+                            NameOverride = profLoadout.NameOverride,
+                            DescriptionOverride = profLoadout.DescriptionOverride,
+                            ColorOverride = profLoadout.ColorOverride,
                         });
                     }
                 }

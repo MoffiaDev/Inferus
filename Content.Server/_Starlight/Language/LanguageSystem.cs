@@ -7,6 +7,7 @@ using Content.Shared._Starlight.Language.Events;
 using Content.Shared._Starlight.Language.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
+using Content.Shared.GameTicking;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Radio;
 using Robust.Shared.Network;
@@ -24,6 +25,7 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
         base.Initialize();
 
         SubscribeLocalEvent<LanguageSpeakerComponent, MapInitEvent>(OnInitLanguageSpeaker);
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<UniversalLanguageSpeakerComponent, DetermineEntityLanguagesEvent>(OnDetermineUniversalLanguages);
         SubscribeLocalEvent<GhostComponent, DetermineEntityLanguagesEvent>(OnDetermineGhostLanguages); // Inferus - observers and aghosts are universal
         SubscribeNetworkEvent<LanguagesSetMessage>(OnClientSetLanguage);
@@ -43,6 +45,12 @@ public sealed partial class LanguageSystem : SharedLanguageSystem
             ent.Comp.CurrentLanguage = ent.Comp.SpokenLanguages.FirstOrDefault(UniversalPrototype);
             Dirty(ent);
         }
+    }
+
+    private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
+    {
+        if (CanSpeak(args.Mob, FallbackLanguagePrototype))
+            SetLanguage(args.Mob, FallbackLanguagePrototype);
     }
 
     private void OnDetermineUniversalLanguages(Entity<UniversalLanguageSpeakerComponent> entity, ref DetermineEntityLanguagesEvent ev)

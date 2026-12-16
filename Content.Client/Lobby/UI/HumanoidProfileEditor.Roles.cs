@@ -97,6 +97,44 @@ public sealed partial class HumanoidProfileEditor
             ReloadPreview();
         };
 
+        _loadoutWindow.OnRequestLoadoutMetadataEdit += (loadoutGroup, loadoutProto) =>
+        {
+            if (!roleLoadout.SelectedLoadouts.TryGetValue(loadoutGroup, out var group)
+                || group.Find(item => item.Prototype == loadoutProto) is not { } selected)
+                return;
+
+            var dialog = new LoadoutMetadataEditorDialog(selected, loadoutProto, loadoutGroup);
+            dialog.OnSave += args =>
+            {
+                var updated = args.Loadout;
+                if (!roleLoadout.SelectedLoadouts.TryGetValue(loadoutGroup, out var currentGroup))
+                    return;
+                currentGroup.RemoveAll(item => item.Prototype == loadoutProto);
+                currentGroup.Add(updated);
+                Profile = Profile?.WithLoadout(roleLoadout);
+                if (args.CopyMetadata && Profile is not null)
+                {
+                    foreach (var otherRoleLoadout in Profile.Loadouts.Values)
+                    {
+                        foreach (var otherGroup in otherRoleLoadout.SelectedLoadouts.Values)
+                        {
+                            var matching = otherGroup.Where(item => item.Prototype == loadoutProto).ToList();
+                            if (matching.Count > 0 || args.CopyLoadout)
+                            {
+                                otherGroup.RemoveAll(item => item.Prototype == loadoutProto);
+                                if (matching.Count > 0 || args.CopyLoadout)
+                                    otherGroup.Add(new Loadout(updated));
+                            }
+                        }
+                    }
+                }
+                _loadoutWindow.RefreshLoadouts(roleLoadout, session, collection);
+                SetDirty();
+                ReloadPreview();
+            };
+            dialog.OpenCentered();
+        };
+
         JobOverride = jobProto;
         ReloadPreview();
 

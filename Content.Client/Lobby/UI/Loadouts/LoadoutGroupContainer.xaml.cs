@@ -25,6 +25,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutPressed;
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutUnpressed;
+    public event Action<ProtoId<LoadoutPrototype>>? OnRequestLoadoutMetadataEdit;
 
     public LoadoutGroupContainer(HumanoidCharacterProfile profile, RoleLoadout loadout, LoadoutGroupPrototype groupProto, ICommonSession session, IDependencyCollection collection)
     {
@@ -220,9 +221,10 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
         var enabled = loadout.IsValid(profile, session, proto.ID, collection, out var reason);
 
-        var cont = new LoadoutContainer(proto, !enabled, reason);
-
-        cont.Text = loadoutSystem.GetName(proto);
+        var loadoutPrefs = selected.Find(it => it.Prototype == proto.ID);
+        var cont = new LoadoutContainer(proto, !enabled, reason, loadoutPrefs);
+        cont.Text = loadoutPrefs?.NameOverride ?? loadoutSystem.GetName(proto);
+        cont.ConfigureButton.Visible = pressed;
 
         cont.Select.Pressed = pressed;
 
@@ -233,6 +235,10 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             else
                 OnLoadoutUnpressed?.Invoke(proto.ID);
         };
+
+        OnLoadoutPressed += _ => cont.ConfigureButton.Visible = true;
+        OnLoadoutUnpressed += _ => cont.ConfigureButton.Visible = false;
+        cont.ConfigureButton.OnPressed += _ => OnRequestLoadoutMetadataEdit?.Invoke(proto.ID);
 
         return cont;
     }
