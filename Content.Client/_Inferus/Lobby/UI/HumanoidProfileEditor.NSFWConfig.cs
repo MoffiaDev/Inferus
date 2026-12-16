@@ -14,7 +14,12 @@ public sealed partial class HumanoidProfileEditor
         _nsfwConfig = new NSFWConfig();
         TabContainer.AddChild(_nsfwConfig);
         TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-nsfw-tab"));
-
+        
+        _nsfwConfig.OnEjaculationEnabledChanged += v =>
+        {
+            Profile = Profile?.WithEjaculationEnabled(v);
+            SetDirty();
+        };
         _nsfwConfig.OnEjaculationProportionChanged += v =>
         {
             Profile = Profile?.WithEjaculationProportion(v);

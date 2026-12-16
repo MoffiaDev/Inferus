@@ -3,7 +3,13 @@
         <Collapsible HorizontalExpand="True">
             <CollapsibleHeading Title="Ejaculation" MinHeight="35"/>
             <CollapsibleBody Margin="20 0 0 0" HorizontalAlignment="Left">
-                <BoxContainer MaxWidth="600" HorizontalExpand="True" Orientation="Vertical">
+                <BoxContainer SetWidth="600" Orientation="Vertical">
+                    <RichTextLabel
+                        Text="{Loc 'humanoid-profile-editor-nsfw-ejaculation-description'}"
+                        HorizontalExpand="False"
+                        VerticalExpand="True" MaxWidth="425"
+                        HorizontalAlignment="Left"
+                    />
                     <BoxContainer HorizontalExpand="True">
                         <Label SetWidth="240" Text="Enabled?" />
                         <Control SetWidth="30" />

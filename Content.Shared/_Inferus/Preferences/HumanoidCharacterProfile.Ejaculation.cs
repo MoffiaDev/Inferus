@@ -42,6 +42,8 @@ public sealed partial class HumanoidCharacterProfile
         => new(this) { EjaculationCapacity = v };
     public HumanoidCharacterProfile WithEjaculationRecovery(FixedPoint2 v)
         => new(this) { EjaculationRecovery = v };
+    public HumanoidCharacterProfile WithEjaculationEnabled(bool v)
+        => new(this) { EjaculationEnabled = v };
     private void EnsureValidEjaculationReagent(IPrototypeManager prototypeManager)
     {
         if ((int)EjaculationReagent < 0 || EjaculationReagent >= EjaculationReagentType._Max)

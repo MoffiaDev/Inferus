@@ -423,7 +423,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             if (profile.ConsentToggles.Count > 0) // Floof - Consent toggles
                 EnsureComp<ConsentTogglesComponent>(entity.Value).Toggles = new(profile.ConsentToggles);
 
-            HandleInferusConsent(entity.Value, profile); // Inferus
+            HandleInferusNSFW(entity.Value, profile); // Inferus
         }
 
         if (loadout != null)

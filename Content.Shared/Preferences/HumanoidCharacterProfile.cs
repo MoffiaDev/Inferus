@@ -221,8 +221,15 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
-            SpeechBlip = other.SpeechBlip; // Inferus
-            SpeechBlipPitch = other.SpeechBlipPitch; // Inferus
+            // Inferus start
+            SpeechBlip = other.SpeechBlip;
+            SpeechBlipPitch = other.SpeechBlipPitch;
+            EjaculationEnabled = other.EjaculationEnabled;
+            EjaculationProportion = other.EjaculationProportion;
+            EjaculationReagent = other.EjaculationReagent;
+            EjaculationCapacity = other.EjaculationCapacity;
+            EjaculationRecovery = other.EjaculationRecovery;
+            // Inferus end
             Height = other.Height; // Goobstation - port EE height/width sliders
             Width = other.Width; // Goobstation - port EE height/width sliders
             _consentToggles = new(other._consentToggles); // Floof - Consent toggles

@@ -1,4 +1,5 @@
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
@@ -8,6 +9,7 @@ using Content.Shared.Forensics.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
@@ -28,6 +30,7 @@ public sealed partial class EjaculationSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PullingSystem _pull = default!;
 
     private const float EjaculationDelay = 1.5f;
     
@@ -37,11 +40,11 @@ public sealed partial class EjaculationSystem : EntitySystem
     
     public static readonly FixedPoint2 DefaultCapacity = 20f;
     public static readonly FixedPoint2 MinimumCapacity = 5f;
-    public static readonly FixedPoint2 MaximumCapacity = 750f;
+    public static readonly FixedPoint2 MaximumCapacity = 7500f;
     
     public static readonly FixedPoint2 DefaultRecovery = 0.3f;
     public static readonly FixedPoint2 MinimumRecovery = 0.1f;
-    public static readonly FixedPoint2 MaximumRecovery = 5f;
+    public static readonly FixedPoint2 MaximumRecovery = 50f;
 
     public override void Update(float frameTime)
     {
@@ -85,7 +88,21 @@ public sealed partial class EjaculationSystem : EntitySystem
         var sourceSolution = ent.Comp.Solution.Value;
         var splitSolution =
             _solution.SplitSolution(sourceSolution, sourceSolution.Comp.Solution.Volume * ent.Comp.EjaculationProportion);
+
         if (
+            splitSolution.Volume > 0 &&
+            _pull.GetPulling(ent) is { } pulledEnt &&
+            TryComp<SolutionManagerComponent>(pulledEnt, out var solMan) &&
+            _solution.TryGetSolution(
+                new Entity<SolutionManagerComponent?>(pulledEnt, solMan),
+                "metabolites",
+                out var stomach
+            )
+        )
+            _solution.TryTransferSolution(stomach.Value, splitSolution, splitSolution.Volume);
+
+        if (
+            splitSolution.Volume > 0 &&
             _hands.TryGetActiveItem(ent.Owner, out var item) &&
             TryComp<SolutionComponent>(item.Value, out var targetSol) &&
             HasComp<RefillableSolutionComponent>(item)
