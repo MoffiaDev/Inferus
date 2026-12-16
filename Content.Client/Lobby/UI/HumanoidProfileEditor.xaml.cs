@@ -316,7 +316,6 @@ namespace Content.Client.Lobby.UI
             // RefreshFlavorText(); // Inferus: replaced by the Starlight IC info tab
             RefreshStarlightCharacterInfo(); // Inferus: Starlight character info and CD records tabs
             RefreshConsentText();
-            InitializeNSFWEditor(); // Inferus
 
             #region Dummy
 
@@ -593,7 +592,6 @@ namespace Content.Client.Lobby.UI
             // UpdateFlavorTextEdit(); // Inferus: replaced by the Starlight IC info tab
             UpdateStarlightCharacterInfoEdit(); // Inferus: Starlight character info and CD records tabs
             UpdateConsentTextEdit(); // Floof: Added consent.
-            UpdateNSFWControls();
             UpdateSexControls();
             UpdateVoiceControls();
             UpdateSpeechBlipControls(); // Inferus
@@ -616,7 +614,6 @@ namespace Content.Client.Lobby.UI
             // RefreshFlavorText(); // Inferus: replaced by the Starlight IC info tab
             RefreshStarlightCharacterInfo(); // Inferus: Starlight character info and CD records tabs
             RefreshConsentText(); // Floof: Added consent.
-            InitializeNSFWEditor(); // Inferus
             ReloadPreview();
 
             if (Profile != null)
