@@ -7,7 +7,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net;
 using System.Text.Json;
-using Content.Shared._Inferus.Ejaculation;
 using Content.Shared.Database;
 using Microsoft.EntityFrameworkCore;
 
@@ -347,19 +346,9 @@ namespace Content.Server.Database
         public int Age { get; set; }
         public string Sex { get; set; } = null!;
         public string? Voice { get; set; } = null!; // If null, the voice gets defaulted to the sex associated value
-
-        // Inferus start
-        public string? SpeechBlip { get; set; }
-        public float SpeechBlipPitch { get; set; }
-        public string? JobAlternateTitles { get; set; }
-
-        public float EjaculationProportion { get; set; }
-        public float EjaculationRecovery { get; set; }
-        public float EjaculationCapacity { get; set; }
-        public string EjaculationReagent { get; set; } = null!;
-        public bool EjaculationEnabled { get; set; }
-        // Inferus end
-        
+        public string? SpeechBlip { get; set; } // Inferus
+        public float SpeechBlipPitch { get; set; } = 1f; // Inferus
+        public string? JobAlternateTitles { get; set; } // Inferus
         public string Gender { get; set; } = null!;
         public string Species { get; set; } = null!;
         public float Height { get; set; } = 1f; // Goobstation - port EE height/width sliders
