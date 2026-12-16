@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Floof.Paint;
 using Content.Shared._Floof.Consent; // Floof
 using Content.Shared._Starlight.Character.Info; // Inferus: Starlight character info port
 using Content.Shared._Funkystation.CCVar; // Inferus
@@ -43,6 +44,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
     [Dependency] private IdentitySystem _identity = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private SharedColorPaintSystem _colorPaint = default!;
     [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] private SharedMindSystem _mindSystem = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
@@ -74,11 +76,37 @@ public sealed partial class StationSpawningSystem : EntitySystem
                     continue;
                 }
 
-                EquipStartingGear(entity, loadoutProto, raiseEvent: false);
+                var spawned = EquipStartingGear(entity, loadoutProto, raiseEvent: false);
+                if (spawned.Count == 1 && spawned[0] is { Valid: true } spawnedEntity)
+                    ApplyCustomLoadoutMetadata(spawnedEntity, items);
             }
         }
 
         EquipRoleName(entity, loadout, roleProto);
+    }
+
+    private void ApplyCustomLoadoutMetadata(EntityUid spawnedEntity, Loadout loadout)
+    {
+        if (!Exists(spawnedEntity) || Deleted(spawnedEntity))
+            return;
+
+        var metadata = MetaData(spawnedEntity);
+        if (loadout.NameOverride is { } name)
+        {
+            var sanitized = FormattedMessage.RemoveMarkupPermissive(name);
+            _metadata.SetEntityName(spawnedEntity, sanitized[..Math.Min(sanitized.Length, 96)], metadata);
+        }
+        if (loadout.DescriptionOverride is { } description)
+        {
+            var sanitized = FormattedMessage.RemoveMarkupPermissive(description);
+            _metadata.SetEntityDescription(spawnedEntity, sanitized[..Math.Min(sanitized.Length, 512)], metadata);
+        }
+        if (loadout.ColorOverride is { } color)
+        {
+            var parsedColor = Color.FromHex(color, Color.White);
+            if (parsedColor.A >= 1f)
+                _colorPaint.Paint(spawnedEntity, SharedColorPaintSystem.ClampBrightness(parsedColor, 0.25f, 1f));
+        }
     }
 
     /// <summary>
@@ -105,10 +133,10 @@ public sealed partial class StationSpawningSystem : EntitySystem
         }
     }
 
-    public void EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true)
+    public List<EntityUid> EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true)
     {
         EquipStartingGear(entity, loadout.StartingGear, raiseEvent);
-        EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent);
+        return EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent);
     }
 
     /// <summary>
@@ -137,10 +165,11 @@ public sealed partial class StationSpawningSystem : EntitySystem
     /// <param name="startingGear">Starting gear to use.</param>
     /// <param name="raiseEvent">Should we raise the event for equipped. Set to false if you will call this manually</param>
     [PublicAPI]
-    public void EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true)
+    public List<EntityUid> EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true)
     {
+        var spawnedEntities = new List<EntityUid>();
         if (startingGear == null)
-            return;
+            return spawnedEntities;
 
         var xform = _xformQuery.GetComponent(entity);
 
@@ -152,6 +181,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
                 if (!string.IsNullOrEmpty(equipmentStr))
                 {
                     var equipmentEntity = Spawn(equipmentStr, xform.Coordinates);
+                    spawnedEntities.Add(equipmentEntity);
                     _inventory.TryEquip(entity, equipmentEntity, slot.Name, silent: true, force: true);
                 }
             }
@@ -164,6 +194,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
             foreach (var prototype in inhand)
             {
                 var inhandEntity = Spawn(prototype, coords);
+                spawnedEntities.Add(inhandEntity);
 
                 if (_handsSystem.TryGetEmptyHand((entity, handsComponent), out var emptyHand))
                 {
@@ -190,6 +221,7 @@ public sealed partial class StationSpawningSystem : EntitySystem
                     foreach (var entProto in entProtos)
                     {
                         var spawnedEntity = Spawn(entProto, coords);
+                        spawnedEntities.Add(spawnedEntity);
 
                         _storage.Insert(slotEnt.Value, spawnedEntity, out _, storageComp: storage, playSound: false);
                     }
@@ -202,6 +234,8 @@ public sealed partial class StationSpawningSystem : EntitySystem
             var ev = new StartingGearEquippedEvent(entity);
             RaiseLocalEvent(entity, ref ev);
         }
+
+        return spawnedEntities;
     }
 
     /// <summary>

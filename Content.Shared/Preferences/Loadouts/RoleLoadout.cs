@@ -47,7 +47,7 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
 
         foreach (var selected in SelectedLoadouts)
         {
-            weh.SelectedLoadouts.Add(selected.Key, new List<Loadout>(selected.Value));
+            weh.SelectedLoadouts.Add(selected.Key, selected.Value.Select(loadout => new Loadout(loadout)).ToList());
         }
 
         weh.EntityName = EntityName;
