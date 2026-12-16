@@ -18,7 +18,8 @@ using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
-using Content.Shared._DV.Traits; // Inferus: Moffstation PR #1485
+using Content.Shared._DV.Traits;
+using Content.Shared._Inferus.Ejaculation; // Inferus: Moffstation PR #1485
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -211,8 +212,15 @@ namespace Content.Server.Preferences.Managers
                 loadouts
             )
             {
-                SpeechBlip = speechBlip, // Inferus
-                SpeechBlipPitch = SpeechBlipSystem.ClampPitch(profile.SpeechBlipPitch), // Inferus
+                // Inferus start
+                EjaculationEnabled = profile.EjaculationEnabled,
+                EjaculationReagent = EjaculationSystem.TypeFromPrototype(profile.EjaculationReagent),
+                EjaculationRecovery = profile.EjaculationRecovery,
+                EjaculationCapacity = profile.EjaculationCapacity,
+                EjaculationProportion = profile.EjaculationProportion,
+                SpeechBlip = speechBlip,
+                SpeechBlipPitch = SpeechBlipSystem.ClampPitch(profile.SpeechBlipPitch),
+                // Inferus end
                 Height = profile.Height, // Goobstation - port EE height/width sliders
                 Width = profile.Width, // Goobstation - port EE height/width sliders
             }.WithConsentToggles(profile.ConsentToggles.Select(t => new ProtoId<ConsentTogglePrototype>(t.ToggleId))); // Floof - Consent toggles

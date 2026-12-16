@@ -221,8 +221,15 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts))
         {
-            SpeechBlip = other.SpeechBlip; // Inferus
-            SpeechBlipPitch = other.SpeechBlipPitch; // Inferus
+            // Inferus start
+            SpeechBlip = other.SpeechBlip;
+            SpeechBlipPitch = other.SpeechBlipPitch;
+            EjaculationEnabled = other.EjaculationEnabled;
+            EjaculationProportion = other.EjaculationProportion;
+            EjaculationReagent = other.EjaculationReagent;
+            EjaculationCapacity = other.EjaculationCapacity;
+            EjaculationRecovery = other.EjaculationRecovery;
+            // Inferus end
             Height = other.Height; // Goobstation - port EE height/width sliders
             Width = other.Width; // Goobstation - port EE height/width sliders
             _consentToggles = new(other._consentToggles); // Floof - Consent toggles
@@ -741,6 +748,7 @@ namespace Content.Shared.Preferences
             if (!_consentToggles.SetEquals(other._consentToggles)) return false; // Floof - Consent toggles
             if (!StarlightCharacterInfoEquals(other)) return false; // Inferus: Starlight character info port
             if (!CDCharacterRecordsEquals(other)) return false; // Inferus: Cosmatic Drift record system port
+            if (!EjaculationConfigEquals(other)) return false; // Inferus
             return Appearance.Equals(other.Appearance);
         }
 
@@ -921,6 +929,7 @@ namespace Content.Shared.Preferences
             Appearance = appearance;
             SpawnPriority = spawnPriority;
             EnsureValidSpeechBlip(prototypeManager); // Inferus
+            EnsureValidEjaculationReagent(prototypeManager); // Inferus
             EnsureValidHeightWidth(speciesPrototype); // Goobstation - port EE height/width sliders
 
             _jobPriorities.Clear();
