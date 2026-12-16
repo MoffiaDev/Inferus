@@ -452,3 +452,17 @@ Entries:
         changes in the future.
   id: 31
   time: '2026-12-14T21:29:29.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added the ability to customize items within loadouts.
+    - type: Tweak
+      message: >-
+        Made the late-join spawn menu show your character and the selected job's
+        loadout rather than a default human.
+    - type: Fix
+      message: >-
+        You should now have GalCom selected by default if you have it when
+        joining.
+  id: 32
+  time: '2026-12-16T05:50:36.0000000+00:00'
