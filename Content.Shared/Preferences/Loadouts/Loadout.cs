@@ -12,11 +12,29 @@ public sealed partial class Loadout : IEquatable<Loadout>
     [DataField]
     public ProtoId<LoadoutPrototype> Prototype;
 
+    [DataField]
+    public string? NameOverride, DescriptionOverride, ColorOverride;
+
+    public bool HasCustomMetadata => NameOverride != null || DescriptionOverride != null || ColorOverride != null;
+
+    public Loadout() { }
+
+    public Loadout(Loadout copy)
+    {
+        Prototype = copy.Prototype;
+        NameOverride = copy.NameOverride;
+        DescriptionOverride = copy.DescriptionOverride;
+        ColorOverride = copy.ColorOverride;
+    }
+
     public bool Equals(Loadout? other)
     {
         if (ReferenceEquals(null, other)) return false;
         if (ReferenceEquals(this, other)) return true;
-        return Prototype.Equals(other.Prototype);
+        return Prototype.Equals(other.Prototype)
+            && NameOverride == other.NameOverride
+            && DescriptionOverride == other.DescriptionOverride
+            && ColorOverride == other.ColorOverride;
     }
 
     public override bool Equals(object? obj)
@@ -26,6 +44,6 @@ public sealed partial class Loadout : IEquatable<Loadout>
 
     public override int GetHashCode()
     {
-        return Prototype.GetHashCode();
+        return HashCode.Combine(Prototype, NameOverride, DescriptionOverride, ColorOverride);
     }
 }

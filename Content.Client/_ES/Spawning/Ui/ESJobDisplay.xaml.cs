@@ -1,4 +1,5 @@
 using Content.Shared.Clothing;
+using Content.Shared.Body;
 using Content.Shared.GameTicking;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
@@ -22,6 +23,8 @@ public sealed partial class ESJobDisplay : BoxContainer
     private readonly StationSpawningSystem _stationSpawning;
 
     private EntityUid _doll;
+    private HumanoidCharacterProfile? _characterProfile;
+    private ProtoId<JobPrototype> _currentJob = GameTicker.FallbackOverflowJob;
 
     public ESJobDisplay()
     {
@@ -33,10 +36,18 @@ public sealed partial class ESJobDisplay : BoxContainer
         SetJob(GameTicker.FallbackOverflowJob);
     }
 
+    public void SetCharacterProfile(HumanoidCharacterProfile? profile)
+    {
+        _characterProfile = profile;
+        SetJob(_currentJob);
+    }
+
     public void SetJob(ProtoId<JobPrototype> job)
     {
         if (!_prototypeManager.TryIndex(job, out var jobProto))
             return;
+
+        _currentJob = job;
 
         NameLabel.Text = jobProto.LocalizedName;
         DescriptionLabel.Text = jobProto.LocalizedDescription ?? string.Empty;
@@ -51,15 +62,24 @@ public sealed partial class ESJobDisplay : BoxContainer
             return;
         }
 
-        var species = _prototypeManager.Index(HumanoidCharacterProfile.DefaultSpecies);
+        var species = _prototypeManager.Index(_characterProfile?.Species ?? HumanoidCharacterProfile.DefaultSpecies);
         _doll = _entityManager.SpawnEntity(species.DollPrototype, MapCoordinates.Nullspace);
         JobView.SetEntity(_doll);
+
+        if (_characterProfile != null)
+            _entityManager.System<SharedVisualBodySystem>().ApplyProfileTo(_doll, _characterProfile);
 
         var jobLoadout = LoadoutSystem.GetJobPrototype(job.Id);
         if (_prototypeManager.TryIndex(jobLoadout, out RoleLoadoutPrototype? roleProto))
         {
-            var loadout = new RoleLoadout(jobLoadout);
-            loadout.SetDefault(new HumanoidCharacterProfile(), null, _prototypeManager);
+            var loadout = _characterProfile?.GetLoadoutOrDefault(
+                jobLoadout,
+                null,
+                _characterProfile.Species,
+                _entityManager,
+                _prototypeManager) ?? new RoleLoadout(jobLoadout);
+            if (_characterProfile == null)
+                loadout.SetDefault(new HumanoidCharacterProfile(), null, _prototypeManager);
             _stationSpawning.EquipRoleLoadout(_doll, loadout, roleProto);
         }
 
