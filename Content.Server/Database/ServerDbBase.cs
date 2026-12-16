@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
+using Content.Shared._Inferus.Ejaculation;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
@@ -244,6 +245,13 @@ namespace Content.Server.Database
             profile.SkinColor = appearance.SkinColor.ToHex();
             profile.SpawnPriority = (int) humanoid.SpawnPriority;
             profile.OrganMarkings = JsonSerializer.SerializeToDocument(dataNode.ToJsonNode());
+            // Inferus start - Ejaculation
+            profile.EjaculationReagent = humanoid.EjaculationReagent.Prototype().Id;
+            profile.EjaculationEnabled = humanoid.EjaculationEnabled;
+            profile.EjaculationRecovery = (float) humanoid.EjaculationRecovery;
+            profile.EjaculationCapacity = (float) humanoid.EjaculationCapacity;
+            profile.EjaculationProportion = (float) humanoid.EjaculationProportion;
+            // Inferus end
 
             // support for downgrades - at some point this should be removed
             var legacyMarkings = appearance.Markings
