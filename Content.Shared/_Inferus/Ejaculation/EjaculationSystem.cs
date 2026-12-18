@@ -145,7 +145,7 @@ public sealed partial class EjaculationSystem : EntitySystem
     public static EjaculationReagentType TypeFromPrototype(ProtoId<ReagentPrototype> proto)
         => proto.Id switch
         {
-            "INFCum" => EjaculationReagentType.Cum,
+            "Cum" => EjaculationReagentType.Cum,
             "Oil" => EjaculationReagentType.Oil,
             "SpaceDrugs" => EjaculationReagentType.SpaceDrugs,
             "Slime" => EjaculationReagentType.Slime,
@@ -176,13 +176,13 @@ public static class EjacReagentTypeExt
     public static ProtoId<ReagentPrototype> Prototype(this EjaculationReagentType self)
         => self switch
         {
-            EjaculationReagentType.Cum => "INFCum",
+            EjaculationReagentType.Cum => "Cum",
             EjaculationReagentType.Oil => "Oil",
             EjaculationReagentType.SpaceDrugs => "SpaceDrugs",
             EjaculationReagentType.Slime => "Slime",
             EjaculationReagentType.JuiceThatMakesYouWeh => "JuiceThatMakesYouWeh",
             EjaculationReagentType.Sap => "Sap",
             EjaculationReagentType.SpaceLube => "SpaceLube",
-            _ => "INFCum"
+            _ => "Cum"
         };
 }
