@@ -1,0 +1,10 @@
+- type: reagent
+  id: Cum
+  name: reagent-name-cum
+  group: Foods
+  desc: reagent-desc-cum
+  physicalDesc: reagent-physical-desc-salty
+  flavor: salty
+  puddleSpriteSet: Splotchy
+  color: white
+  recognizable: true
