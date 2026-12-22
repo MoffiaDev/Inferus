@@ -57,6 +57,14 @@
           - !type:MaxRuleOccurenceCondition
           - !type:PlayerCountCondition
             min: 35
+        # Inferus
+        - id: CosmicCult
+          weight: 5
+          conditions:
+          - !type:HasBudgetCondition
+          - !type:MaxRuleOccurenceCondition
+          - !type:PlayerCountCondition
+            min: 25
       # Roundstart Minor Rules
       - !type:GroupSelector
         conditions:

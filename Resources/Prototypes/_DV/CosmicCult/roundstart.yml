@@ -18,6 +18,7 @@
     - CosmicEntropyObjective
   # Inferus: converted from AntagSelection definitions to antagSpecifier + AntagCountSelector format
   - type: AntagSelection
+    lateJoinAdditional: true # Inferus
     antags:
     - !type:LinearAntagCount
       proto: CosmicAntagCultist
@@ -25,3 +26,5 @@
       range:
         min: 2
         max: 6
+  - type: DynamicRuleCost # Inferus
+    cost: 200
