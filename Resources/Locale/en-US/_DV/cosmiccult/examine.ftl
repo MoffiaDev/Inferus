@@ -17,9 +17,9 @@ cosmic-examine-text-injector = [color=#4cabb3]You feel like injecting this into 
 cosmic-examine-text-forthecult = [color=#4cabb3]This is our doing. As things should be.[/color]
 cosmic-examine-text-cultentity = [color=#4cabb3]A powerful ally.[/color]
 cosmic-examine-text-culteffigy = [color=#4cabb3]This may prove useful.[/color]
-cosmic-examine-transmutable = This can be transmuted into [color=#4cabb3]{$result}[/color] by using [color=#4cabb3]{$glyph}[/color].
-cosmic-examine-transmutable-verb-text = Transmutability.
-cosmic-examine-transmutable-error = This item should be transmutable, but it doesn't seem to work.
+cosmic-examine-transmutable = This can be transmuted into [color=#4cabb3]{$result}[/color] by using [color=#4cabb3]{$glyph}[/color]!
+cosmic-examine-transmutable-verb-text = Transmutability
+cosmic-examine-transmutable-error = This item should be transmutable, but it doesn't seem to work...
 cosmic-examine-text-injector-cult = [color=#4cabb3]A powerful dose of stimulants... or a poison for our enemies.[/color]
 
 ## GLYPH EXAMINES

@@ -68,8 +68,9 @@ cosmiccult-elimination-announcement = Based on scans from our long-range sensors
 
 ## BRIEFINGS
 
+# Inferus - Inferus stations belong to Aetheris Dynamics
 cosmiccult-role-roundstart-fluff =
-    As you ready yourself for yet another shift aboard yet another NanoTrasen station, untold knowledge suddenly floods your mind!
+    As you ready yourself for yet another shift aboard yet another Aetheris Dynamics station, untold knowledge suddenly floods your mind!
     A revelation beyond compare. An end to cyclic, sisyphean suffering.
     A gentle curtain call.
 
@@ -178,10 +179,10 @@ cosmiccult-radio-tier1-progress = The Monument is beckoned unto the station...
 cosmiccult-announce-tier3-progress = An unnerving numbness prickles your senses.
 cosmiccult-announce-tier3-warning = Scanners detect an abnormal increase in Λ-CDM! Report any unnatural phenomena to security.
 
-cosmiccult-announce-pre-finale-progress = Arcs of noospheric energy crackle across the station's groaning structure. The end draws near.
+cosmiccult-announce-pre-finale-progress = Arcs of otherworldly energy crackle across the station's groaning structure... The end draws near.
 cosmiccult-announce-pre-finale-warning = Critical increase in Λ-CDM detected! We are monitoring the situation. Await further instructions.
 
-cosmiccult-announce-finale-warning = All station crew. The Λ-CDM anomaly is going supercritical, instruments failing; noospheric-to-real transitional event horizon IMMINENT. If you are not already on counter-protocol, immediately sortie and intervene. Repeat: Intervene immediately or die.
+cosmiccult-announce-finale-warning = All station crew. The Λ-CDM anomaly is going supercritical, instruments failing; otherworld-to-real transitional event IMMINENT. If you are not already on counter-protocol, immediately sortie and intervene. Repeat: Intervene immediately or die.
 
 cosmiccult-announce-victory-summon = A FRACTION OF COSMIC POWER IS CALLED FORTH.
 

@@ -61,5 +61,5 @@ alert-level-epsilon-instructions = Consider all contracts terminated.
 
 # DeltaV - Cosmic Cult
 alert-level-octarine = Octarine
-alert-level-octarine-announcement = A cataclysmic noospheric event threatens to envelop realspace. Station crew are to contain the event if possible, or else evacuate.
+alert-level-octarine-announcement = A cataclysmic extradimensional event threatens to envelop realspace! Station crew are to contain the event if possible, or else evacuate.
 alert-level-octarine-instructions = Crewmembers are advised to listen to heads of staff for more information.
