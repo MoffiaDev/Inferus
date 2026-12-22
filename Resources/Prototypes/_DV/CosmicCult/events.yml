@@ -1,0 +1,24 @@
+- type: entity
+  parent: BaseGameRule
+  id: ColossusSpawn
+  components:
+  - type: GameRule # Goobstation, same as dragon? Inferus: dropped chaosScore field (Omu GameRuleComponent addition)
+  - type: StationEvent
+    weight: 2 # Mald Pr for Mason 4.5 --> 2
+    earliestStart: 30
+    reoccurrenceDelay: 20
+    minimumPlayers: 25
+    duration: null
+  - type: SpaceSpawnRule
+  - type: AntagSpawner
+    prototype: MobCosmicColossusLone
+  - type: AntagObjectives
+    objectives:
+    - ColossusSurviveObjective
+    - ColossusEffigyObjective
+  - type: AntagSelection
+    agentName: role-subtype-colossus
+    antags: # Inferus: Omu "definitions" converted to Inferus antag format; see the CosmicAntagColossus antagSpecifier in antagonists.yml
+    - !type:FixedAntagCount
+      proto: CosmicAntagColossus
+      count: 1

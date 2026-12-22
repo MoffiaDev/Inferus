@@ -263,6 +263,7 @@
   - type: StunVisuals
   - type: ESPainFlash # Funky, ES port
   - type: FootprintOwner # Funky change
+  - type: CosmicCenserTarget # DeltaV - Cosmic Cult
 
 - type: entity
   abstract: true

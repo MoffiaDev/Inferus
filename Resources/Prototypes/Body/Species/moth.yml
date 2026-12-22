@@ -210,6 +210,8 @@
       289: 0.9
       275: 0.8
       250: 0.7
+  - type: CosmicMarkVisuals # DeltaV - cosmic cult
+    subtleState: moth
 
 - type: entity
   parent: OrganBaseOrganic

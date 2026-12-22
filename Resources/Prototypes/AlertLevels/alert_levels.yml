@@ -109,6 +109,22 @@
   forceEnableEmergencyLights: true
   shuttleTime: 1200
 
+# DeltaV - Cosmic Cult: finale alert level
+- type: alertLevel
+  id: Octarine
+  name: alert-level-octarine
+  announcement: alert-level-octarine-announcement
+  instructions: alert-level-octarine-instructions
+  selectable: false
+  sound:
+    stereoSound: /Audio/Announcements/Alerts/code_octarine.ogg
+    monoSound: /Audio/Announcements/Alerts/code_octarine.ogg # Inferus: no separate mono mix available; reuse the stereo file (AlertLevel sounds are Funkystation MonoSoundSpecifiers requiring both)
+  disableSelection: true
+  color: CadetBlue
+  emergencyLightColor: CadetBlue
+  forceEnableEmergencyLights: true
+  shuttleTime: 600
+
 - type: alertLevel
   id: Gamma
   name: alert-level-gamma

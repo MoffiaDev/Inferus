@@ -67,6 +67,8 @@
       base: water
   - type: PlacementReplacement
     key: tileOverlay
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: FloorCosmicDecay
 
 - type: entity
   parent: FloorWaterEntity

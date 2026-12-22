@@ -24,8 +24,13 @@ health-examinable-carbon-Piercing-75 = [color=#D3CA5B]{ CAPITALIZE(SUBJECT($targ
 health-examinable-carbon-Piercing-100 = [color=#D1C848]{ CAPITALIZE(POSS-ADJ($target)) } body is completely covered in massive, gaping holes.[/color]
 health-examinable-carbon-Piercing-200 = [color=#d6c800]{ CAPITALIZE(POSS-ADJ($target)) } body looks torn apart![/color]
 
+health-examinable-carbon-Asphyxiation-8 = [color=#A8D8E8]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } a slight catch in { POSS-ADJ($target) } breathing.[/color]
+health-examinable-carbon-Asphyxiation-15 = [color=#93CBE0]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } labored breathing.[/color]
 health-examinable-carbon-Asphyxiation-30 = [color=#7DBACE]{ CAPITALIZE(POSS-ADJ($target)) } lips are turning blue.[/color]
+health-examinable-carbon-Asphyxiation-50 = [color=#4CB3D6]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } difficulty catching { POSS-ADJ($target) } breath.[/color]
 health-examinable-carbon-Asphyxiation-75 = [color=#189FCC]{ CAPITALIZE(POSS-ADJ($target)) } face is turning blue.[/color]
+health-examinable-carbon-Asphyxiation-100 = [color=#0F93C2]{ CAPITALIZE(POSS-ADJ($target)) } chest is heaving and starved for air.[/color]
+health-examinable-carbon-Asphyxiation-200 = [color=#0680AC]{ CAPITALIZE(POSS-ADJ($target)) } body shows textbook signs of asphyxiation![/color]
 
 health-examinable-carbon-Heat-8 = [color=#C8917A]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } a superficial burn.[/color]
 health-examinable-carbon-Heat-15 = [color=#D38664]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } a few first-degree burns.[/color]
@@ -35,6 +40,8 @@ health-examinable-carbon-Heat-75 = [color=#F4682D]{ CAPITALIZE(POSS-ADJ($target)
 health-examinable-carbon-Heat-100 = [color=#FC611E]{ CAPITALIZE(POSS-ADJ($target)) } body is extensively covered in fourth-degree burns.[/color]
 health-examinable-carbon-Heat-200 = [color=#CF5825]{ CAPITALIZE(POSS-ADJ($target)) } body is completely burnt to a crisp![/color]
 
+# Inferus
+health-examinable-carbon-Shock-8 = [color=#F3EFC7]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } the faintest burn mark on { POSS-ADJ($target) } skin.[/color]
 health-examinable-carbon-Shock-15 = [color=#F0EBC0]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } mild charring on { POSS-ADJ($target) } skin.[/color]
 health-examinable-carbon-Shock-30 = [color=#F3E892]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } charring across { POSS-ADJ($target) } body.[/color]
 health-examinable-carbon-Shock-50 = [color=#F6E669]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } serious charring across { POSS-ADJ($target) } body.[/color]
@@ -58,5 +65,11 @@ health-examinable-carbon-Caustic-75 = [color=#FF7CC0]{ CAPITALIZE(POSS-ADJ($targ
 health-examinable-carbon-Caustic-100 = [color=#FF6FBA]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } extreme chemical burns across { POSS-ADJ($target) } body.[/color]
 health-examinable-carbon-Caustic-200 = [color=#FF5993]Most of { POSS-ADJ($target) } body is completely melted![/color]
 
+# Inferus
+health-examinable-carbon-Radiation-8 = [color=#D9AB80]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } skin that is warm and tight.[/color]
+health-examinable-carbon-Radiation-15 = [color=#D39F6B]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } reddened, irritated skin.[/color]
+health-examinable-carbon-Radiation-30 = [color=#CD9456]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } a sunburn-like rash spreading across { POSS-ADJ($target) } skin.[/color]
 health-examinable-carbon-Radiation-50 = [color=#C6834B]{ CAPITALIZE(POSS-ADJ($target)) } skin has formed large blisters.[/color]
+health-examinable-carbon-Radiation-75 = [color=#D4762A]{ CAPITALIZE(POSS-ADJ($target)) } skin is blistered and weeping clear fluid.[/color]
 health-examinable-carbon-Radiation-100 = [color=#E26804]{ CAPITALIZE(POSS-ADJ($target)) } skin is covered in lesions and is peeling off in chunks.[/color]
+health-examinable-carbon-Radiation-200 = [color=#A34400]{ CAPITALIZE(POSS-ADJ($target)) } body is an irradiated, decaying husk![/color]

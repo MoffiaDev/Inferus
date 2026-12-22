@@ -177,6 +177,8 @@ public sealed partial class TemperatureSystem
 
     private void EnqueueDamage(Entity<TemperatureDamageComponent> ent, ref TemperatureChangedEvent args)
     {
+        if (_immuneQuery.HasComp(ent)) // DeltaV - Cosmic Cult: cult monuments and friends ignore temperature damage
+            return;
         if (ShouldUpdateDamage.Add(ent) && !ent.Comp.TakingDamage)
             ent.Comp.LastUpdate = _gameTiming.CurTime;
     }

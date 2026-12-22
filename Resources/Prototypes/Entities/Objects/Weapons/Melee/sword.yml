@@ -42,6 +42,10 @@
     - Slicing
 
 #Shortswords
+  - type: CosmicTransmutable # DeltaV
+    transmutesTo: SwordCosmicCult
+    requiredGlyphType: CosmicGlyphBlades
+
 - type: entity
   name: cutlass
   parent: [ BaseSword, BaseMajorContraband ]

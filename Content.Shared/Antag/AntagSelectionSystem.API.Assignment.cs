@@ -458,6 +458,24 @@ public abstract partial class AntagSelectionSystem
             PreSelectSession(rule, proto, player);
             if (TryInitializeAntag(rule, proto, player))
                 return;
+
+            // Inferus - the definition existed but assignment failed; report the exact failed check
+            // instead of guessing (upstream just logs "does not exist" here)
+            string reason;
+            if (player.AttachedEntity is not { } failEnt)
+                reason = "player has no attached entity (in lobby?)";
+            else if (HasComp<GhostComponent>(failEnt))
+                reason = "target is a ghost";
+            else if (!Whitelist.CheckBoth(failEnt, proto.Blacklist, proto.Whitelist))
+                reason = "target is blacklisted by component (CommandStaff/AntagImmune/BibleUser?)";
+            else if (_arrivals.IsOnArrivals((failEnt, null)))
+                reason = "target is on the arrivals shuttle";
+            else if (!proto.AllowNonHumans && !HasComp<HumanoidProfileComponent>(failEnt))
+                reason = "target is non-human and allowNonHumans is false";
+            else
+                reason = "unknown (entity resolved but antag init failed)";
+            Log.Error($"Antag Prototype {proto.ID} matched a definition in {ToPrettyString(rule)} but assignment failed for {player.Name}: {reason}");
+            return;
         }
 
         Log.Error($"Antag Prototype {proto.ID} does not exist in {ToPrettyString(rule)}, {ruleProto}");

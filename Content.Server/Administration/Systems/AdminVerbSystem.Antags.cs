@@ -1,4 +1,5 @@
 using Content.Server.GameTicking;
+using Content.Server._DV.CosmicCult.Components; // DeltaV
 using Content.Server.Zombies;
 using Content.Shared.Administration;
 using Content.Server.Clothing.Systems;
@@ -45,6 +46,8 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId NinjaRule = "NinjaSpawn";
     private static readonly ProtoId<AntagSpecifierPrototype> NinjaSpec = "SpaceNinja";
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
+    private static readonly EntProtoId CosmicCultRule = "CosmicCult"; // DeltaV - Cosmic Cult
+    private static readonly ProtoId<AntagSpecifierPrototype> CosmicCultSpec = "CosmicAntagCultist"; // DeltaV - Cosmic Cult
 
     // All antag verbs have names so invokeverb works.
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
@@ -226,6 +229,23 @@ public sealed partial class AdminVerbSystem
             Message = string.Join(": ", wizardName, Loc.GetString("admin-verb-make-wizard")),
         };
         args.Verbs.Add(wizard);
+
+        // Begin DeltaV - Cosmic Cult
+        var cosmicCultName = Loc.GetString("admin-verb-text-make-cosmiccultist");
+        Verb cosmiccult = new()
+        {
+            Text = cosmicCultName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_DV/CosmicCult/Icons/antag_icons.rsi"), "CosmicCult"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<CosmicCultRuleComponent>(targetPlayer, CosmicCultRule, CosmicCultSpec);
+            },
+            Impact = LogImpact.High,
+            Message = string.Join(": ", cosmicCultName, Loc.GetString("admin-verb-make-cosmiccultist")),
+        };
+        args.Verbs.Add(cosmiccult);
+        // End DeltaV - Cosmic Cult
 
         var ninjaName = Loc.GetString("admin-verb-text-make-space-ninja");
         Verb ninja = new()
