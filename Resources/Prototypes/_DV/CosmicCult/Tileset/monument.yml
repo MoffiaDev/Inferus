@@ -7,7 +7,8 @@
   abstract: true
   parent: BaseStructure
   id: MonumentCosmicCultBase
-  name: cosmic-cult-monument-name # Inferus: was literal "The Monument"; names are locale keys here
+  name: The Monument # Inferus: raw fallback name
+  localizationId: cosmic-cult-monument-name # Inferus: in-game name resolves via the localization layer
   description: A great slab of unknowledge, only visible to those aware of it. Built of a thousand little nothings, its surface reflects a starless emptiness...
   placement:
     mode: AlignTileAny
@@ -117,7 +118,8 @@
 - type: entity
   categories: [ HideSpawnMenu ]
   id: MonumentCosmicCultSpawnIn
-  name: cosmic-cult-monument-name # Inferus: was literal "The Monument"; names are locale keys here
+  name: The Monument # Inferus: raw fallback name
+  localizationId: cosmic-cult-monument-name # Inferus: in-game name resolves via the localization layer
   parent: BaseStructure
   suffix: Spawn, DO NOT MAP
   components:
@@ -175,7 +177,8 @@
 - type: entity
   categories: [ HideSpawnMenu ]
   id: MonumentCosmicCultMoveStart
-  name: cosmic-cult-monument-name # Inferus: was literal "The Monument"; names are locale keys here
+  name: The Monument # Inferus: raw fallback name
+  localizationId: cosmic-cult-monument-name # Inferus: in-game name resolves via the localization layer
   parent: BaseStructure
   suffix: Spawn, DO NOT MAP
   components:
@@ -230,7 +233,8 @@
 - type: entity
   categories: [ HideSpawnMenu ]
   id: MonumentCosmicCultMoveEnd
-  name: cosmic-cult-monument-name # Inferus: was literal "The Monument"; names are locale keys here
+  name: The Monument # Inferus: raw fallback name
+  localizationId: cosmic-cult-monument-name # Inferus: in-game name resolves via the localization layer
   parent: BaseStructure
   suffix: Spawn, DO NOT MAP
   components:

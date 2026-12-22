@@ -5,7 +5,6 @@ using Content.Shared.Antag;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 using Content.Shared.GameTicking;
-using Content.Shared.Gibbing;
 using Content.Shared.GameTicking.Rules;
 using Content.Shared.Station.Systems;
 using Content.Server.Actions;
@@ -101,12 +100,12 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
     [Dependency] private IVoteManager _votes = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private MobThresholdSystem _threshold = default!; // Inferus: cult win now kills the discarded bodies via the Dead damage threshold instead of gibbing them
     [Dependency] private MonumentSystem _monument = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;
     [Dependency] private ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private GibbingSystem _gibbing = default!; // Inferus: was SharedBodySystem (Goob), adapted to Inferus GibbingSystem;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -192,19 +191,25 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             component.PrepareFinaleTimer = null;
 
             var sender = Loc.GetString("cosmiccult-announcement-sender");
-            var mapData = _map.GetMap(_transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()));
-            component.CultMap = _transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()); // Omu -- Setting map ID so we can check it later; See function EndRoundVoid
+            var monumentMapId = _transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates());
+            component.CultMap = monumentMapId; // Omu -- Setting map ID so we can check it later; See function EndRoundVoid
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-pre-finale-progress"), sender, false, null, Color.FromHex("#4cabb3"));
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-pre-finale-warning"), null, false, null, Color.FromHex("#cae8e8"));
             _audio.PlayGlobal(_tier3Sound, Filter.Broadcast(), false, AudioParams.Default);
 
-            EnsureComp<ParallaxComponent>(mapData, out var parallax);
-            parallax.Parallax = "CosmicFinaleParallax";
-            Dirty(mapData, parallax);
+            // Inferus - the Monument can be deleted or end up in nullspace; GetMap throws on MapId 0.
+            if (_map.MapExists(monumentMapId))
+            {
+                var mapData = _map.GetMap(monumentMapId);
 
-            EnsureComp<MapLightComponent>(mapData, out var mapLight);
-            mapLight.AmbientLightColor = Color.FromHex("#210746");
-            Dirty(mapData, mapLight);
+                EnsureComp<ParallaxComponent>(mapData, out var parallax);
+                parallax.Parallax = "CosmicFinaleParallax";
+                Dirty(mapData, parallax);
+
+                EnsureComp<MapLightComponent>(mapData, out var mapLight);
+                mapLight.AmbientLightColor = Color.FromHex("#210746");
+                Dirty(mapData, mapLight);
+            }
 
             var lights = EntityQueryEnumerator<PoweredLightComponent>();
             while (lights.MoveNext(out var light, out _))
@@ -233,7 +238,7 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
             }
 
             var sender = Loc.GetString("cosmiccult-announcement-sender");
-            var mapData = _map.GetMap(_transform.GetMapId(component.MonumentInGame.Owner.ToCoordinates()));
+            // Inferus - removed an unused GetMap call here; it crashed when the Monument was in nullspace (MapId 0).
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-tier3-progress"), sender, false, null, Color.FromHex("#4cabb3"));
             _chatSystem.DispatchStationAnnouncement(component.MonumentInGame, Loc.GetString("cosmiccult-announce-tier3-warning"), null, false, null, Color.FromHex("#cae8e8"));
             _audio.PlayGlobal(_tier2Sound, Filter.Broadcast(), false, AudioParams.Default);
@@ -464,7 +469,14 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         Spawn(cultRule.WarpVFX, spawnTgt);
         Spawn(cultRule.WarpVFX, Transform(player).Coordinates);
         _audio.PlayPvs(cultRule.WarpSFX, spawnTgt, AudioParams.Default.WithVolume(3f));
-        _gibbing.Gib(player); // you don't need that body anymore
+
+        // Inferus - instantly kill the discarded body instead of gibbing it; you don't need that body anymore
+        if (_threshold.TryGetThresholdForState(player, MobState.Dead, out var deathDamage))
+        {
+            DamageSpecifier dspec = new();
+            dspec.DamageDict.Add("Heat", deathDamage.Value);
+            _damage.TryChangeDamage(player, dspec, ignoreResistances: true);
+        }
     }
 
     private static void SetWinType(Entity<CosmicCultRuleComponent> ent, WinType type)

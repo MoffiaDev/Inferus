@@ -21,7 +21,7 @@
   - type: IconSmooth # Inferus: Omu-style key/base converted to Inferus states (was: key cultwalls, base cult)
     key: cultwalls
     states:
-    - !type:CornerSpriteSmoothing
+    - !type:CosmicCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
       mask: [cultwalls]
       base: cult
 
@@ -38,10 +38,15 @@
     sprite: _DV/CosmicCult/Tileset/cosmicwall.rsi
     layers:
       - state: full
-      # Inferus: removed the enum.EdgeLayer.South/East/North/West trim layers; Omu's SmoothEdge system
-      # (which filled them at runtime) does not exist here and the enum references crash the client.
-  - type: IconSmooth # Inferus: corner smoothing disabled on the trimmed variant; Omu managed this via SmoothEdge
-    enabled: false
+  - type: IconSmooth # Inferus: restored Omu's SmoothEdge trims via Inferus' EdgeSpriteSmoothing (was: enum.EdgeLayer trim layers + SmoothEdge)
+    key: cultwalls
+    states:
+    - !type:CosmicCornerSpriteSmoothing
+      mask: [cultwalls]
+      base: cult
+    - !type:EdgeSpriteSmoothing
+      mask: [cultwalls]
+      base: trim_
 
 - type: entity
   id: WindowCosmicCult
@@ -78,7 +83,7 @@
   - type: IconSmooth # Inferus: was keyless Omu-style smoothing; cult windows now smooth with each other
     key: cultwindows
     states:
-    - !type:CornerSpriteSmoothing
+    - !type:CosmicCornerSpriteSmoothing
       mask: [cultwindows]
       base: coswindow
   - type: Appearance
@@ -106,7 +111,7 @@
   - type: IconSmooth # Inferus: was keyless Omu-style smoothing (was: base cosDwindow)
     key: cultwindows
     states:
-    - !type:CornerSpriteSmoothing
+    - !type:CosmicCornerSpriteSmoothing
       mask: [cultwindows]
       base: cosDwindow
 
@@ -130,7 +135,7 @@
   - type: IconSmooth # Inferus: Omu mode: Diagonal converted to Inferus states
     key: cultwindows
     states:
-    - !type:DiagonalSpriteSmoothing
+    - !type:CosmicDiagonalSpriteSmoothing
       mask: [cultwindows]
       base: coswindow
   - type: Icon
@@ -164,7 +169,7 @@
   - type: IconSmooth # Inferus: Omu mode: Diagonal converted to Inferus states
     key: cultwindows
     states:
-    - !type:DiagonalSpriteSmoothing
+    - !type:CosmicDiagonalSpriteSmoothing
       mask: [cultwindows]
       base: cosDwindow
   - type: Icon

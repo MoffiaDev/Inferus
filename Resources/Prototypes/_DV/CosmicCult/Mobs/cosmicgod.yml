@@ -1,7 +1,8 @@
 - type: entity
   abstract: true
   id: MobCosmicGodBase
-  name: cosmic-cult-god-name # Inferus: was literal "The Unknown"; names are locale keys here
+  name: The Unknown # Inferus: raw fallback name
+  localizationId: cosmic-cult-god-name # Inferus: in-game name resolves via the localization layer
   description: Your mind begins to fracture and break as it fails to comprehend what looms before you.
   components:
   - type: Sprite
