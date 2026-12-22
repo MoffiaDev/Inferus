@@ -56,3 +56,5 @@
     - HideContextMenu
   - type: PlacementReplacement
     key: tileOverlay
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: FloorCosmicDecay

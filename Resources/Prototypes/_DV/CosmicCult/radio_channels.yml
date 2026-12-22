@@ -1,0 +1,7 @@
+- type: radioChannel
+  id: CosmicRadio
+  name: chat-radio-cosmiccult
+  keycode: 'a'
+  frequency: 17777 # Inferus: was 77777; Inferus DeviceFrequency must fit a ushort (or prototype id)
+  color: "#4cabb3"
+  longRange: true

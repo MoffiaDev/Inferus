@@ -221,6 +221,8 @@
       types:
         Blunt: 8
     bonkTime: 3
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurnitureWeak ]
@@ -267,6 +269,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepTile
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurnitureWeak ]
@@ -359,6 +363,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepTile
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurnitureWeak ]
@@ -406,6 +412,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepTile
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
@@ -439,6 +447,8 @@
   - type: Construction
     graph: Table
     node: TableBrass
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
@@ -475,6 +485,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepWood
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurnitureWeak ]
@@ -517,6 +529,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepCarpet
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
@@ -546,6 +560,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepFloor
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
@@ -586,6 +602,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepCarpet
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   parent: [ TableBase, StructureHealthFurniture ]
@@ -641,6 +659,8 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepCarpet
+  - type: CosmicCorruptible # DeltaV - Cosmic Cult
+    convertTo: CosmicTable
 
 - type: entity
   id: TableFancyBlue

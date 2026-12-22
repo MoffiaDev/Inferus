@@ -231,6 +231,8 @@
       types:
         Slash: 5 # Reduce?
   - type: Wagging
+  - type: CosmicMarkVisuals # DeltaV - cosmic cult
+    subtleState: vox
 
 - type: entity
   parent: OrganBaseOrganic

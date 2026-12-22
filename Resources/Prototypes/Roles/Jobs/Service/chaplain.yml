@@ -29,6 +29,7 @@
   storage:
     back:
     - RubberStampChaplain
+    - CosmicCenser # DeltaV - Cosmic Cult
 
 - type: chameleonOutfit
   id: ChaplainChameleonOutfit

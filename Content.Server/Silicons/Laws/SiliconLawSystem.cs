@@ -320,6 +320,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
                 Dirty(update, crewIconComp);
             }
             SetLaws(lawset.Laws, update, provider.LawUploadSound);
+            RaiseLocalEvent(update, new Content.Server._DV.Objectives.Events.AILawUpdatedEvent(update, provider.Laws)); // DeltaV - Cosmic Cult
         }
     }
 

@@ -124,4 +124,15 @@ public sealed partial class VocalSystem : EntitySystem
         ent.Comp.EmoteSounds = protoId;
         Dirty(ent);
     }
+
+    /// <summary>
+    /// Lets equipment override a mob's active emote sounds at runtime.
+    /// Upstream keeps VocalComponent.EmoteSounds writes inside this class.
+    /// </summary>
+    [PublicAPI]
+    public void SetEmoteSounds(Entity<VocalComponent> ent, ProtoId<EmoteSoundsPrototype>? sounds)
+    {
+        ent.Comp.EmoteSounds = sounds;
+        Dirty(ent);
+    }
 }

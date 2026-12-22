@@ -232,6 +232,9 @@
     price: 75 # These are limited supply items.
   - type: TrashOnSolutionEmpty
     solution: hypospray
+  - type: CosmicTransmutable # DeltaV - cosmic cult
+    transmutesTo: CosmicMedipen
+    requiredGlyphType: CosmicGlyphBlades # Well I mean it DOES have a needle in it
 
 - type: entity
   parent: ChemicalMedipen

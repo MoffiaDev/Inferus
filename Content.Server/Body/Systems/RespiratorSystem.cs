@@ -2,6 +2,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Chat.Systems;
+using Content.Shared._DV.CosmicCult.Components; // DeltaV - Cosmic Cult
 using Content.Shared._Shitmed.Surgery.Traumas; // Inferus
 using Content.Shared._Shitmed.Surgery.Wounds.Components; // Inferus
 using Content.Shared._Goobstation.Grab; // Goobstation - Grab Intent
@@ -116,6 +117,14 @@ public sealed partial class RespiratorSystem : EntitySystem
                 || HasComp<KravMagaBlockedBreathingComponent>(uid)) // Goobstation - Martial Arts
             // Goobstation end
             {
+                // Begin DeltaV - Cosmic Cult
+                // Makes cultists without respiration not asphyxiate in space.
+                if (TryComp<CosmicCultComponent>(uid, out var cultComponent)
+                    && !cultComponent.Respiration
+                    && !_mobState.IsIncapacitated(uid))
+                    continue;
+                // End DeltaV - Cosmic Cult
+
                 if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown)
                 {
                     respirator.LastGaspEmoteTime = _gameTiming.CurTime;

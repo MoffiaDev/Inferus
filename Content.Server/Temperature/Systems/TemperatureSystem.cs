@@ -1,4 +1,5 @@
 using Content.Server.Atmos.EntitySystems;
+using Content.Shared._DV.CosmicCult.Components; // DeltaV - Cosmic Cult
 using Content.Server.Temperature.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Inventory;
@@ -14,10 +15,13 @@ namespace Content.Server.Temperature.Systems;
 public sealed partial class TemperatureSystem : SharedTemperatureSystem
 {
     [Dependency] private AtmosphereSystem _atmosphere = default!;
+    private EntityQuery<TemperatureImmunityComponent> _immuneQuery; // DeltaV - Cosmic Cult
 
     public override void Initialize()
     {
         base.Initialize();
+
+        _immuneQuery = GetEntityQuery<TemperatureImmunityComponent>(); // DeltaV - Cosmic Cult
 
         SubscribeLocalEvent<TemperatureComponent, AtmosExposedUpdateEvent>(OnAtmosExposedUpdate);
         SubscribeLocalEvent<TemperatureComponent, RejuvenateEvent>(OnRejuvenate);

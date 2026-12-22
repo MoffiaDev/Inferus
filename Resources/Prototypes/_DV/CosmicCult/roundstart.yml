@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseGameRule
+  id: CosmicCult
+  components:
+  - type: CosmicCultRule
+  - type: GameRule
+    minPlayers: 25 # Inferus: dropped chaosScore field (not a GameRuleComponent field in Inferus)
+    delay:
+      min: 60
+      max: 120
+  - type: AntagObjectives
+    objectives:
+    - CosmicFinalityObjective
+    - CosmicMonumentObjective
+    - CosmicConversionObjective
+    - CosmicEntropyObjective
+  # Inferus: converted from AntagSelection definitions to antagSpecifier + AntagCountSelector format
+  - type: AntagSelection
+    antags:
+    - !type:LinearAntagCount
+      proto: CosmicAntagCultist
+      playerRatio: 10
+      range:
+        min: 2
+        max: 6

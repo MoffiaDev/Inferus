@@ -466,6 +466,11 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
         _consoleAccumulator = ConfigManager.GetCVar(CCVars.EmergencyShuttleDockTime);
         EmergencyShuttleArrived = true;
 
+        // DeltaV - Cosmic Cult. Inferus: raised per-station since the single-entity RaiseLocalEvent overload from the source fork's engine does not exist here.
+        var evacQuery = AllEntityQuery<StationEmergencyShuttleComponent>(); // Inferus: uid-based enumeration
+        while (evacQuery.MoveNext(out var stationEnt, out _))
+            RaiseLocalEvent(stationEnt, new Content.Server._DV.Shuttles.Events.EvacShuttleDockedEvent());
+
         var query = AllEntityQuery<StationEmergencyShuttleComponent>();
 
         var dockResults = new List<ShuttleDockResult>();

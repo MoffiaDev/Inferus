@@ -4,6 +4,8 @@
   text: "/ServerInfo/Guidebook/Antagonist/Antagonists.xml"
   children:
   - Changelings
+  - CosmicCult # DeltaV - Cosmic Cult
+  - CosmicColossus # DeltaV - Entropic Colossus
   - NuclearOperatives
   - Revolutionaries
   - SpaceNinja

@@ -424,6 +424,22 @@ public abstract partial class SharedMindSystem : EntitySystem
     }
 
     /// <summary>
+    /// Removes all objectives from a mind. Used by the DeltaV Cosmic Cult deconversion.
+    /// </summary>
+    public void ClearObjectives(EntityUid mind, MindComponent? comp = null)
+    {
+        if (!Resolve(mind, ref comp))
+            return;
+
+        foreach (var obj in comp.Objectives)
+        {
+            QueueDel(obj);
+        }
+        comp.Objectives.Clear();
+        Dirty(mind, comp);
+    }
+
+    /// <summary>
     /// Copies objectives from one mind to another, so that they are shared between two players.
     /// </summary>
     /// <remarks>

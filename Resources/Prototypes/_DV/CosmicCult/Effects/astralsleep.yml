@@ -1,0 +1,6 @@
+- type: statusIcon # Inferus: DeltaV used factionIcon/ssdIcon prototype types
+  id: CosmicSSDIcon
+  icon:
+    sprite: /Textures/_DV/CosmicCult/Effects/astralsleep.rsi
+    state: icon
+  locationPreference: Right
