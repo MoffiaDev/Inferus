@@ -746,8 +746,12 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
 
         associatedComp.CultGamerule = rule;
 
-        _role.MindAddRole(mindId, "MindRoleCosmicCult", mind, true);
-        _role.MindHasRole<CosmicCultRoleComponent>(mindId, out var cosmicRole);
+        // Inferus - the antag specifier's mindRoles already granted this role through the generic assignment path
+        if (!_role.MindHasRole<CosmicCultRoleComponent>(mindId, out var cosmicRole))
+        {
+            _role.MindAddRole(mindId, "MindRoleCosmicCult", mind, true);
+            _role.MindHasRole<CosmicCultRoleComponent>(mindId, out cosmicRole);
+        }
 
         if (cosmicRole is not null)
         {
@@ -821,8 +825,12 @@ public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRule
         if (!_mind.TryGetMind(uid, out var mindId, out var mind))
             return;
 
-        _role.MindAddRole(mindId, "MindRoleCosmicCult", mind, true);
-        _role.MindHasRole<CosmicCultRoleComponent>(mindId, out var cosmicRole);
+        // Inferus - avoid duplicating the role granted by the antag specifier's mindRoles
+        if (!_role.MindHasRole<CosmicCultRoleComponent>(mindId, out var cosmicRole))
+        {
+            _role.MindAddRole(mindId, "MindRoleCosmicCult", mind, true);
+            _role.MindHasRole<CosmicCultRoleComponent>(mindId, out cosmicRole);
+        }
 
         if (cosmicRole is not null)
         {

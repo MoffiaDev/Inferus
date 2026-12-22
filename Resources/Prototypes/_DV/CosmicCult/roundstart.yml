@@ -19,6 +19,7 @@
   # Inferus: converted from AntagSelection definitions to antagSpecifier + AntagCountSelector format
   - type: AntagSelection
     lateJoinAdditional: true # Inferus
+    selectionTime: PrePlayerSpawn # Inferus
     antags:
     - !type:LinearAntagCount
       proto: CosmicAntagCultist

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Audio;
 using Content.Shared.Damage;
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -60,7 +61,8 @@ public sealed partial class CosmicFinaleComponent : Component
     [DataField]
     public TimeSpan InteractionTime = TimeSpan.FromSeconds(30);
 
-    [DataField]
+    // Inferus - finale music is played globally, stereo is intended
+    [DataField, AllowStereo]
     public SoundSpecifier FinaleMusic = new SoundPathSpecifier("/Audio/_DV/CosmicCult/finale.ogg");
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]

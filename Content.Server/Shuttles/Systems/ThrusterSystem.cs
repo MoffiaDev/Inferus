@@ -177,7 +177,9 @@ public sealed partial class ThrusterSystem : EntitySystem
 
     private void UpdatePowerLoad(Entity<ThrusterComponent> ent, ApcPowerReceiverComponent? apcPowerReceiver = null)
     {
-        if (!Resolve(ent, ref apcPowerReceiver))
+        // Inferus - ApcPowerReceiver is optional on thrusters (IsPowered treats a missing receiver as always powered);
+        // powerless thrusters (e.g. the Cosmic Cult engine) must not spam resolve errors.
+        if (!Resolve(ent, ref apcPowerReceiver, false))
             return;
 
         apcPowerReceiver.Load = ent.Comp.BasePowerLoad * GetInertiaThresholdScale(ent);
