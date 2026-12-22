@@ -472,3 +472,12 @@ Entries:
       message: Cum.
   id: 33
   time: '2026-12-16T20:10:16.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: >-
+        An otherworldly presence tickles the back of your mind... It doesn't
+        seem like Aetheris is the only one around. The Cosmic Cult has entered
+        the picture.
+  id: 34
+  time: '2026-12-22T17:12:07.0000000+00:00'
