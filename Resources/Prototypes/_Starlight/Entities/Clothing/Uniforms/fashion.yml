@@ -1,0 +1,77 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: FlamboyantUniformSuit
+  name: flamboyant outfit
+  description: You must really like vampires.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/flamboyant.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/flamboyant.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: FlyCaptainUniformSuit
+  name: fly captains uniform
+  description: People born in the 2480s think this is really cool. It has a certain retro appeal.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/fly_captain.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/fly_captain.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LilacDressUniformSuit
+  name: lilac dress
+  description: An elaborate dress that seems woven from lilac petals at a glance.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/lilac_dress.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/lilac_dress.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: PunkJeansUniformSuit
+  name: punk jeans
+  description: Slightly goth, very metal.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/punk_jeans.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/punk_jeans.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: RefereeUniformSuit
+  name: referee uniform
+  description: If theyre holding a red card you might as well shoot them. The time in genpop would be less painful.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/referee.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/referee.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: SailorUniformSuit
+  name: sailor uniform
+  description: Worn by the saltiest seamen. Wait what?
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/sailor.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/sailor.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: TogaUniformSuit
+  name: toga
+  description: TO-GA TO-GA TO-GA!
+  components:
+  - type: Sprite
+    sprite: _Starlight/Clothing/Uniforms/toga.rsi
+  - type: Clothing
+    sprite: _Starlight/Clothing/Uniforms/toga.rsi
+

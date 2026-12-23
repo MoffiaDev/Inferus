@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (MovementBodyPart, MovementBodyPartHinderedByShoes) // Inferus
 // Inferus - what a cybernetic leg does to the speed of the body.
 namespace Content.Shared._Shitmed.Surgery.Organs;
 

@@ -1,0 +1,35 @@
+- type: entity
+  parent: BasePortal
+  id: PortalShadekinHub
+  name: dark hub
+  description: This portal is used by shadekins to go nearly anywhere in the universe!
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Starlight/Structures/Specific/Anomalies/dark.rsi
+    layers:
+    - state: hub_portal
+  - type: PointLight
+    color: "#793a80dd"
+    radius: 3
+    energy: 1
+  - type: AmbientSound
+    range: 5
+    volume: -5
+    sound:
+      path: /Audio/Ambience/Objects/gravity_gen_hum.ogg
+  - type: Portal
+    arrivalSound: /Audio/Items/hiss.ogg
+    departureSound: /Audio/Items/hiss.ogg
+    canTeleportToOtherMaps: true
+    randomTeleport: false
+  - type: WarpPoint
+    location: location-the-dark # Inferus: Starlight used the raw string "The Dark"; Inferus WarpPoints use a LocId
+    blacklist:
+      tags:
+      - GhostOnlyWarp
+  - type: GuideHelp
+    guides:
+    - Shadekin

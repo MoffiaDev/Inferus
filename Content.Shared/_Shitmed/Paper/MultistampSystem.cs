@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Shared/_Starlight/Paper/MultistampSystem.cs) // Inferus
 // Inferus - one shared system instead of a shared and a server one, and the stamp list can no longer hold an entity twice
 // or point past its end when a stamp comes out.
 using Content.Shared.Interaction;

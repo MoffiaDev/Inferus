@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (the FootstepModifier of the cybernetic leg parts) // Inferus
 // Inferus - the mover controller asks the body for a footstep sound. The steps go left, right, left, and so on, and each leg
 // answers with its own FootstepModifier unless an EMP has it off. A step of a leg without one is left to the shoes and the floor.
 using Content.Shared.Body;

@@ -1,0 +1,17 @@
+- type: entity
+  parent: WallWood
+  id: WallDarkWood
+  name: dark wood wall
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/gray_wood.rsi
+    color: "#795382"
+  - type: Icon
+    sprite: _Starlight/Structures/Walls/gray_wood.rsi
+
+# Starlight start - reinforced plastitanium/shuttle wall variants
+# Workaround: instead of buffing base wall HP (which cascades into xenoborg walls),
+# these are separate high-HP variants intended for shuttle/naval combat scenarios.
+
+# Reinforced Plastitanium Walls (2x HP: 1000 → 2000)
+

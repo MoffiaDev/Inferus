@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Shared/_Starlight/Paper/MultistampComponent.cs) // Inferus
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 

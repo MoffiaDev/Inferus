@@ -1,0 +1,58 @@
+- type: entity
+  parent: ClothingHeadHatHairFlowerBase
+  id: ClothingHeadHatHairFlowerWhite
+  name: blank white hairflower
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+  - type: ChameleonClothing
+    default: ClothingHeadHatHairFlowerWhite
+
+- type: entity
+  parent: ClothingHeadHatHairFlowerBase
+  id: ClothingHeadHatHairFlowerBlack
+  name: void black hairflower
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#242424"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#242424"
+  - type: ChameleonClothing
+    default: ClothingHeadHatHairFlowerBlack
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHairFlowerBase # Moffstation - Color Changing Hairflower
+  name: hairflower
+  description: A beautiful hairflower that can be inserted between locks of hair.
+  # Moffstation - Begin - Color Changing Hairflower
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Clothing/Head/Misc/hairflower.rsi
+  - type: ChameleonClothing
+    slot: HEAD
+#    default: idfk
+    requireTag: HairFlower
+    affectedByEmp: false
+  - type: UserInterface
+    interfaces:
+      enum.ChameleonUiKey.Key:
+        type: ChameleonBoundUserInterface
+  - type: Tag
+    tags:
+    - ClothMade #idk man its on the parent
+    - WhitelistChameleon
+    - HairFlower
+# Moffstation - Color Changing Hairflower End
+

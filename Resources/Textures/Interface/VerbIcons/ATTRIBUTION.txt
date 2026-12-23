@@ -18,3 +18,6 @@ scissors.svg by Icons8 under Good Boy License https://github.com/icons8/WPF-UI-F
 https://github.com/icons8/WPF-UI-Framework/blob/master/Windows%20Icons/Cut.svg
 
 vault.svg as Traceur by Gan Khoon Lay from Noun Project (CC BY 3.0) edited by SlamBamActionman (github) (CC BY 3.0)
+
+# Inferus - ported from Starlight (MIT, see LICENSE-Starlight.txt):
+rollup.png by GentleButter https://github.com/GentleButter under CC BY 3.0

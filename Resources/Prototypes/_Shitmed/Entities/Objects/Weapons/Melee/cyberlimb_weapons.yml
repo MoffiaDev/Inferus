@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Weapons/Melee/cyberlimb.yml and .../Shields/cyberlimb.yml: bulwark and mantis blade) // Inferus
 # The bulwark shield extends the energy shield of Inferus. The chainsword and the mantis blade are the Starlight definitions, without the parts Inferus lacks.
 # The chainsword is also a bone saw, five times as fast as an ordinary one (Starlight had 0.2 as a duration multiplier).
 

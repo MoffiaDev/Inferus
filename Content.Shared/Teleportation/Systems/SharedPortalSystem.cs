@@ -97,7 +97,13 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
-                if (HasComp<PortalBlacklistComponent>(subject)) // Inferus: do not teleport spark particles.
+        if (HasComp<PortalBlacklistComponent>(subject)) // Inferus: do not teleport spark particles.
+            return;
+
+        // Inferus - lets systems (e.g. the Shadekin dark portals) veto portal traversal.
+        var attemptPortalEvent = new OnAttemptPortalEvent(subject);
+        RaiseLocalEvent(ent.Owner, attemptPortalEvent);
+        if (attemptPortalEvent.Cancelled)
             return;
 
 

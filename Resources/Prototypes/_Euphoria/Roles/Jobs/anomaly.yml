@@ -1,0 +1,10 @@
+- type: job
+  id: Anomaly
+  name: role-name-anomaly
+  description: role-description-anomaly
+  playTimeTracker: JobAnomaly
+  icon: JobIconUnknown
+  whitelisted: true
+  requireAdminNotify: true
+  access:
+  - Maintenance

@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Shared/_Starlight/Storage/StrippingInternalStorageButtonPressed.cs and PrivateStorageDoAfterEvent.cs) // Inferus
 using Content.Shared.DoAfter;
 using Robust.Shared.Serialization;
 

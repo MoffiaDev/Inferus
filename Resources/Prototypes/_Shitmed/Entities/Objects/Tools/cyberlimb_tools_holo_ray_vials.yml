@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Tools/cyberlimb.yml and .../Weapons/Guns/cyberlimb.yml) // Inferus
 # The holorestrainer, the radcaster, the freeze ray and the vials of the cybernetic hands.
 # Starlight draws the freeze ray as a hitscan, here it is a laser bolt that does cold damage, since Inferus has no such hitscan prototype.
 

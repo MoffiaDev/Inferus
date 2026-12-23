@@ -1,0 +1,75 @@
+- type: entity
+  parent: BluespaceCrystal
+  id: BluespaceCrystal1
+  suffix: Single
+  components:
+    - type: Stack
+      count: 1
+
+- type: entity
+  parent: [IngotBase, BaseScienceContraband]
+  id: BluespaceCrystal
+  name: bluespace crystal
+  description: A glowing bluespace crystal, not much is known about how they work. It looks very delicate.
+  suffix: Full
+  components:
+    - type: BluespaceCrystal
+    - type: Material
+    - type: PhysicalComposition
+      materialComposition:
+        BluespaceCrystal: 100
+    - type: Stack
+      count: 10
+      stackType: BluespaceCrystal
+      baseLayer: base
+      layerStates:
+        - refined_bluespace_crystal
+        - refined_bluespace_crystal_2
+        - refined_bluespace_crystal_3
+    - type: Sprite
+      sprite: _Starlight/Objects/Materials/materials.rsi
+      state: refined_bluespace_crystal_3
+      layers:
+        - state: refined_bluespace_crystal_3
+          map: ["base"]
+    - type: Item
+      heldPrefix: bluespace
+    - type: Appearance
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape: !type:PhysShapeCircle
+            radius: 0.2
+          density: 20
+          mask:
+            - ItemMask
+          restitution: 0.3
+          friction: 0.2
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: null
+    - type: DamageOnLand
+      damage:
+        types:
+          Blunt: 5
+    - type: Destructible
+      thresholds:
+        - trigger: !type:DamageTrigger
+            damage: 5
+          behaviors:
+            - !type:PlaySoundBehavior
+              sound:
+                collection: GlassBreak
+                params:
+                  volume: -8
+            - !type:DoActsBehavior
+              acts: ["Destruction"]
+
+- type: entity
+  parent: BluespaceCrystal
+  id: BluespaceCrystal3
+  suffix: 3
+  components:
+    - type: Stack
+      count: 1
+

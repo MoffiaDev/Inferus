@@ -18,6 +18,7 @@
   - Ovinia # macro - uncomment to enable
   - Reptilian
   - Sawians # Inferus
+  - Shadekin # Inferus
   - SlimePerson
   - Ungu # macro - uncomment to enable
   - Vox
@@ -53,6 +54,11 @@
   id: Reptilian
   name: species-name-reptilian
   text: "/ServerInfo/Guidebook/Mobs/Reptilian.xml"
+
+- type: guideEntry
+  id: Shadekin
+  name: species-name-shadekin
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Shadekin.xml"
 
 - type: guideEntry
   id: SlimePerson

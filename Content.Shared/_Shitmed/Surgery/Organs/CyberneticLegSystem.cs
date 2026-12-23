@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (SharedBodySystem.UpdateMovementSpeed, MovementHinderedByShoesSystem) // Inferus
 // Inferus - the speed of a body with cybernetic legs. Every leg counts for its share, a leg without the component is an organic one and counts
 // as normal speed, like in Starlight where the speed of the body is the average of its legs. Wearing shoes takes sprint speed away,
 // depending on the legs.

@@ -1,5 +1,6 @@
 using Content.Shared.GridPreloader.Prototypes;
 using Content.Shared.Maps;
+using Content.Shared.Tag; // Inferus - MapTag support
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -40,4 +41,8 @@ public sealed partial class LoadMapRuleComponent : Component
     /// </summary>
     [DataField, Obsolete("Do not pre-load grids. This causes the server to have to keep that grid loaded in memory during the entire round, even if that grid is never summoned to the playspace.")]
     public ProtoId<PreloadedGridPrototype>? PreloadedGrid;
+
+    // Inferus
+    [DataField]
+    public ProtoId<TagPrototype>? MapTag;
 }

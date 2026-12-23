@@ -1,0 +1,5 @@
+- type: entity
+  parent: ActionSmoke
+  id: ActionAnomSmoke
+  name: anomaly-smoke-action-name
+  description: anomaly-smoke-action-description

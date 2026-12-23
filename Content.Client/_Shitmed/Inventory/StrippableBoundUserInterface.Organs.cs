@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Client/_Starlight/Inventory/StrippableBoundUserInterface.Starlight.cs) // Inferus
 // Inferus - the storage organs of the body, like the cargo legs, get a button in the strip menu below the slots.
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Shitmed.Surgery.Organs;

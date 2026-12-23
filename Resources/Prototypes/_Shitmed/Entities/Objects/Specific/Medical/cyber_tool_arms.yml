@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Body/Parts/cyberlimbs.yml: reaper, mechwright and engineer) // Inferus
 # Cybernetic arms whose hand keeps tools. The hand toggles them out with its action (LimbItemDeployer). The organs are 1.5 times as tough as flesh.
 
 - type: entity

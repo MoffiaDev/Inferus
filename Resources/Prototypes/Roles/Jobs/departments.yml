@@ -78,6 +78,7 @@
   - ResearchDirector
   - Scientist
   - ResearchAssistant
+  - Anomaly # Inferus
 
 - type: department
   id: Security

@@ -1,31 +1,35 @@
 {
-    "version": 1,
-    "license": "CC-BY-SA-4.0",
-    "copyright": "By AftrLite (GitHub)",
-    "size": {
-        "x": 32,
-        "y": 32
-    },
-    "states": [
-        {
-            "name": "caution",
-            "directions": 4
-        },
-        {
-            "name": "caution-security",
-            "directions": 4
-        },
-        {
-            "name": "white",
-            "directions": 4
-        },
-        {
-            "name": "grey",
-            "directions": 4
-        },
-        {
-            "name": "janitor",
-            "directions": 4
-        }
-    ]
+ "version": 1,
+ "license": "CC-BY-SA-4.0",
+ "copyright": "By AftrLite (GitHub); exit state from Starlight (github.com/ss14Starlight/space-station-14), Made by rosieposieeee (github), CC-BY-SA-3.0",
+ "size": {
+  "x": 32,
+  "y": 32
+ },
+ "states": [
+  {
+   "name": "caution",
+   "directions": 4
+  },
+  {
+   "name": "caution-security",
+   "directions": 4
+  },
+  {
+   "name": "white",
+   "directions": 4
+  },
+  {
+   "name": "grey",
+   "directions": 4
+  },
+  {
+   "name": "janitor",
+   "directions": 4
+  },
+  {
+   "name": "exit",
+   "directions": 4
+  }
+ ]
 }

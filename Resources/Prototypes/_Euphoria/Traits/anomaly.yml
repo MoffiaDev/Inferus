@@ -1,0 +1,40 @@
+- type: trait
+  id: TraitAnomalyJaunt
+  name: trait-anomaly-jaunt-name
+  description: trait-anomaly-jaunt-desc
+  category: Anomaly
+  cost: 5
+  conditions:
+  - !type:HasJobCondition
+    job: Anomaly
+  effects:
+  - !type:AddCompsEffect
+    components:
+    - type: Jaunt
+      jauntAction: ActionPolymorphJaunt
+
+- type: trait
+  id: TraitAnomalySmoke
+  name: trait-anomaly-smoke-name
+  description: trait-anomaly-smoke-desc
+  category: Anomaly
+  cost: 10
+  conditions:
+  - !type:HasJobCondition
+    job: Anomaly
+  effects:
+  - !type:AddActionTraitEffect
+    action: ActionAnomSmoke
+
+- type: trait
+  id: TraitAnomalyInvisible
+  name: trait-anomaly-invisible-name
+  description: trait-anomaly-invisible-desc
+  category: Anomaly
+  cost: 20
+  conditions:
+  - !type:HasJobCondition
+    job: Anomaly
+  effects:
+  - !type:AddActionTraitEffect
+    action: ActionTogglePhaseCloak

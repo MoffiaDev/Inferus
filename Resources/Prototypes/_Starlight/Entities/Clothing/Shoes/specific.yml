@@ -1,0 +1,11 @@
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesAerostatic
+  name: aerostatic boots
+  description: A crisp, clean set of boots for working long hours on the beat.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Shoes/Specific/kim.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Shoes/Specific/kim.rsi
+

@@ -1,0 +1,7 @@
+# Ported from Starlight: https://github.com/ss14Starlight/space-station-14 (starlight-dev branch)
+# Starlight's repository carries no per-file attribution for these sounds, so the Starlight repository
+# license applies (see LICENSE.TXT at its root).
+- files: ["chisel.ogg", "stones_falling.ogg"]
+  license: "MIT"
+  copyright: "Starlight"
+  source: "https://github.com/ss14Starlight/space-station-14"

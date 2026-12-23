@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Shared/_Starlight/Medical/Limbs) // Inferus
 // Inferus - a cybernetic hand that keeps tools inside it. The action of the hand takes them out into their own hands of the body and puts them back.
 using Content.Shared.Actions;
 using Content.Shared.Body;

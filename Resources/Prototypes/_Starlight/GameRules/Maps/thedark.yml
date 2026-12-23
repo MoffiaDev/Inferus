@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseGameRule
+  id: TheDarkMap
+  components:
+  - type: StationEvent
+  - type: SubRule
+    table: !type:GroupSelector
+      children:
+      - id: TheDarkHideoutSpawn
+      - id: TheDarkGardenSpawn
+
+# Dark Maps
+# Inferus: LoadMapRule's mapTag field is a Starlight addition (ported here); the tag lets a second rule reuse
+# an already-loaded dark map instead of loading another copy.
+- type: entity
+  parent: BaseGameRule
+  id: TheDarkHideoutSpawn
+  components:
+  - type: LoadMapRule
+    mapPath: /Maps/_Starlight/TheDark/Hideout.yml
+    mapTag: TheDark
+
+- type: entity
+  parent: BaseGameRule
+  id: TheDarkGardenSpawn
+  components:
+  - type: LoadMapRule
+    mapPath: /Maps/_Starlight/TheDark/Garden.yml
+    mapTag: TheDark
