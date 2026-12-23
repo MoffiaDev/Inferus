@@ -36,4 +36,4 @@
     job: Anomaly
   effects:
   - !type:AddActionTraitEffect
-    action: ActionTogglePhaseCloak
+    action: ActionAnomalyPhaseCloak

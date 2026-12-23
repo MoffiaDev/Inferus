@@ -95,7 +95,9 @@ public sealed partial class TraitEntry : PanelContainer
     /// <summary>
     /// Updates whether conditions are met based on current job/species.
     /// </summary>
-    public void UpdateConditionsMet(ProtoId<JobPrototype>? jobId, ProtoId<SpeciesPrototype>? speciesId)
+    /// <param name="enabledJobs">Inferus - all jobs the character has enabled (non-Never priorities)</param>
+    public void UpdateConditionsMet(ProtoId<JobPrototype>? jobId, ProtoId<SpeciesPrototype>? speciesId,
+        IReadOnlySet<ProtoId<JobPrototype>>? enabledJobs = null)
     {
         _failedConditionTooltips.Clear();
         MeetsConditions = true;
@@ -106,10 +108,10 @@ public sealed partial class TraitEntry : PanelContainer
             var result = condition switch
             {
                 IsSpeciesCondition speciesCond => CheckSpeciesCondition(speciesCond, speciesId),
-                HasJobCondition jobCond => CheckJobCondition(jobCond, jobId),
+                HasJobCondition jobCond => CheckJobCondition(jobCond, jobId, enabledJobs),
                 InDepartmentCondition deptCond => CheckDepartmentCondition(deptCond, jobId),
                 HasCompCondition compCond => !compCond.Invert, // can't check in lobby but screws with the inversion logic
-                AnyOfCondition anyOfCond => CheckAnyOfCondition(anyOfCond, jobId, speciesId),
+                AnyOfCondition anyOfCond => CheckAnyOfCondition(anyOfCond, jobId, speciesId, enabledJobs),
                 _ => true,
             };
 
@@ -141,8 +143,13 @@ public sealed partial class TraitEntry : PanelContainer
         return species == condition.Species;
     }
 
-    private bool CheckJobCondition(HasJobCondition condition, ProtoId<JobPrototype>? jobId)
+    private bool CheckJobCondition(HasJobCondition condition, ProtoId<JobPrototype>? jobId,
+        IReadOnlySet<ProtoId<JobPrototype>>? enabledJobs) // Inferus
     {
+        // Inferus - pass if the character has this role enabled at all, not only as their selected job
+        if (enabledJobs?.Contains(condition.Job) == true)
+            return true;
+
         if (!_prototype.TryIndex(jobId, out var job))
             return false;
 
@@ -160,7 +167,8 @@ public sealed partial class TraitEntry : PanelContainer
         return department.Roles.Contains(job);
     }
 
-    private bool CheckAnyOfCondition(AnyOfCondition condition, ProtoId<JobPrototype>? jobId, ProtoId<SpeciesPrototype>? speciesId)
+    private bool CheckAnyOfCondition(AnyOfCondition condition, ProtoId<JobPrototype>? jobId, ProtoId<SpeciesPrototype>? speciesId,
+        IReadOnlySet<ProtoId<JobPrototype>>? enabledJobs) // Inferus
     {
         if (condition.Conditions.Count == 0)
             return false;
@@ -171,10 +179,10 @@ public sealed partial class TraitEntry : PanelContainer
             var result = childCondition switch
             {
                 IsSpeciesCondition speciesCond => CheckSpeciesCondition(speciesCond, speciesId),
-                HasJobCondition jobCond => CheckJobCondition(jobCond, jobId),
+                HasJobCondition jobCond => CheckJobCondition(jobCond, jobId, enabledJobs),
                 InDepartmentCondition deptCond => CheckDepartmentCondition(deptCond, jobId),
                 HasCompCondition compCond => !compCond.Invert, // can't check in lobby
-                AnyOfCondition nestedAnyOf => CheckAnyOfCondition(nestedAnyOf, jobId, speciesId), // Recursive!
+                AnyOfCondition nestedAnyOf => CheckAnyOfCondition(nestedAnyOf, jobId, speciesId, enabledJobs), // Recursive!
                 _ => true,
             };
 

@@ -2,3 +2,8 @@
   id: NullSpaceShader
   kind: source
   path: "/Textures/_Starlight/Shaders/nullspace.swsl"
+
+- type: shader
+  id: ShadekinPhaseShader
+  kind: source
+  path: "/Textures/_Starlight/Shaders/shadekin_phase.swsl"

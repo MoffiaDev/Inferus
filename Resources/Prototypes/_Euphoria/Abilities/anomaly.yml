@@ -3,3 +3,22 @@
   id: ActionAnomSmoke
   name: anomaly-smoke-action-name
   description: anomaly-smoke-action-description
+
+# Inferus
+- type: entity
+  parent: BaseAction
+  id: ActionAnomalyPhaseCloak
+  name: anomaly-phase-cloak-action-name
+  description: anomaly-phase-cloak-action-description
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: BigItem
+  - type: Sprite
+    sprite: Actions/Implants/implants.rsi
+    layers:
+    - state: chameleon
+  - type: InstantAction
+    event: !type:AnomalyPhaseCloakToggleEvent
+

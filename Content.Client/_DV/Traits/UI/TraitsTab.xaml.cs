@@ -38,6 +38,7 @@ public sealed partial class TraitsTab : BoxContainer
 
     private ProtoId<JobPrototype>? _currentJobId; // Inferus - job-gated trait conditions (e.g. the Anomaly traits)
     private ProtoId<SpeciesPrototype>? _currentSpeciesId;
+    private IReadOnlySet<ProtoId<JobPrototype>>? _currentEnabledJobs; // Inferus - all roles enabled on the character
 
     public TraitsTab()
     {
@@ -274,10 +275,13 @@ public sealed partial class TraitsTab : BoxContainer
     /// Call this when job or species changes in the character creator.
     /// </summary>
     /// <param name="speciesId">Current species ID, or null if none selected</param>
-    public void UpdateConditions(ProtoId<JobPrototype>? jobId, ProtoId<SpeciesPrototype>? speciesId)
+    /// <param name="enabledJobs">Inferus - all jobs the character has enabled (non-Never priorities)</param>
+    public void UpdateConditions(ProtoId<JobPrototype>? jobId, ProtoId<SpeciesPrototype>? speciesId,
+        IReadOnlySet<ProtoId<JobPrototype>>? enabledJobs = null)
     {
         _currentJobId = jobId;
         _currentSpeciesId = speciesId;
+        _currentEnabledJobs = enabledJobs;
         UpdateAllConditions();
     }
 
@@ -285,7 +289,7 @@ public sealed partial class TraitsTab : BoxContainer
     {
         foreach (var (_, categoryUi) in _categoryUis)
         {
-            categoryUi.UpdateConditions(_currentJobId, _currentSpeciesId);
+            categoryUi.UpdateConditions(_currentJobId, _currentSpeciesId, _currentEnabledJobs);
         }
 
         RecalculateStats();

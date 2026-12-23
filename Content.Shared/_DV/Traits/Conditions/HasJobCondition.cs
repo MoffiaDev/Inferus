@@ -17,10 +17,14 @@ public sealed partial class HasJobCondition : BaseTraitCondition
 
     protected override bool EvaluateImplementation(TraitConditionContext ctx)
     {
-        if (string.IsNullOrEmpty(ctx.JobId))
+        if (string.IsNullOrEmpty(ctx.JobId) && ctx.EnabledJobIds is null)
             return false;
 
-        return ctx.JobId == Job;
+        // Inferus - pass if the character has this role enabled at all, not only as their selected job
+        if (ctx.EnabledJobIds?.Contains(Job.Id) == true)
+            return true;
+
+        return ctx.JobId == Job.Id;
     }
 
     public override string GetTooltip(IPrototypeManager proto, ILocalizationManager loc)

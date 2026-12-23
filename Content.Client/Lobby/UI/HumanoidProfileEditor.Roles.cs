@@ -317,7 +317,7 @@ public sealed partial class HumanoidProfileEditor
 
                     Profile = Profile?.WithJobPriority(job.ID, selectedJobPrio);
                     // Inferus - job-gated trait conditions (e.g. the Anomaly traits) depend on the top job priority
-                    Traits.UpdateConditions(GetSelectedJobId(), Profile?.Species);
+                    Traits.UpdateConditions(GetSelectedJobId(), Profile?.Species, GetEnabledJobIds()); // Inferus
 
                     foreach (var (jobId, other) in _jobPriorities)
                     {

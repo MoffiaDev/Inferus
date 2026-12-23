@@ -37,33 +37,20 @@
       - options: ReducedMotion
         data: { state: spookysmoke_static }
 
+# A blank entity whose sprite is duplicated from the phasing entity client-side and
+# rendered through the phase shader as a fading afterimage.
 - type: entity
-  id: ShadekinPhaseInEffect
-  name: Shadekin Phase in
+  id: ShadekinPhaseAfterimage
+  name: shadekin phase afterimage
   components:
-  - type: TimedDespawn
-    lifetime: 0.5
+  - type: Transform
+    anchored: true
   - type: Sprite
-    layers:
-    - sprite: _Starlight/Effects/shadekin.rsi
-      state: tp_in
-      shader: unshaded
     netsync: false
     drawdepth: Effects
-
-- type: entity
-  id: ShadekinPhaseOutEffect
-  name: Shadekin Phase out
-  components:
-  - type: TimedDespawn
-    lifetime: 0.5
-  - type: Sprite
-    layers:
-    - sprite: _Starlight/Effects/shadekin.rsi
-      state: tp_out
-      shader: unshaded
-    netsync: false
-    drawdepth: Effects
+  - type: Tag
+    tags:
+    - HideContextMenu
 
 - type: entity
   id: ShadekinShadegen

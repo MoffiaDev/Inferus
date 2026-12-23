@@ -56,8 +56,14 @@ public sealed partial class TraitSystem : EntitySystem
         // Track disabled traits and reasons
         var disabledTraits = new Dictionary<ProtoId<TraitPrototype>, List<string>>();
 
+        // Inferus - traits should be enabled for any role the character set to yes, not just the selected job
+        var enabledJobIds = new HashSet<string>();
+        foreach (var (jobId, priority) in args.Profile.JobPriorities)
+            if (priority != JobPriority.Never)
+                enabledJobIds.Add(jobId.Id);
+
         // Validate and collect valid traits
-        var validTraits = ValidateTraits(args.Mob, args.Profile.TraitPreferences, args.Player, args.JobId, speciesId, disabledTraits);
+        var validTraits = ValidateTraits(args.Mob, args.Profile.TraitPreferences, args.Player, args.JobId, speciesId, disabledTraits, enabledJobIds);
 
         // Apply valid traits
         foreach (var traitId in validTraits)
@@ -84,7 +90,8 @@ public sealed partial class TraitSystem : EntitySystem
         ICommonSession? session,
         string? jobId,
         string? speciesId,
-        Dictionary<ProtoId<TraitPrototype>, List<string>> disabledTraits)
+        Dictionary<ProtoId<TraitPrototype>, List<string>> disabledTraits,
+        IReadOnlySet<string>? enabledJobIds = null) // Inferus
     {
         var validTraits = new HashSet<ProtoId<TraitPrototype>>();
         var totalPoints = 0;
@@ -103,6 +110,7 @@ public sealed partial class TraitSystem : EntitySystem
             LogMan = _log,
             JobId = jobId,
             SpeciesId = speciesId,
+            EnabledJobIds = enabledJobIds, // Inferus
         };
 
         foreach (var traitId in selectedTraits)

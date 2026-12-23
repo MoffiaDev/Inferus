@@ -28,6 +28,7 @@
   roles:
   - Passenger
   - Visitor
+  - Anomaly # Inferus
 
 - type: department
   id: Command
@@ -78,7 +79,6 @@
   - ResearchDirector
   - Scientist
   - ResearchAssistant
-  - Anomaly # Inferus
 
 - type: department
   id: Security

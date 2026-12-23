@@ -1,4 +1,3 @@
-// Ported from Starlight (Keer-Sar/Starlight), adapted to Inferus.
 using System.Linq;
 using Content.Server.Ghost;
 using Content.Shared._Starlight;
@@ -32,8 +31,6 @@ public sealed partial class NullSpacePhaseSystem : EntitySystem
     [Dependency] private InventorySystem _inventorySystem = default!;
 
     private readonly EntProtoId _shadekinShadow = "ShadekinShadow";
-    private readonly EntProtoId _shadekinPhaseInEffect = "ShadekinPhaseInEffect";
-    private readonly EntProtoId _shadekinPhaseOutEffect = "ShadekinPhaseOutEffect";
 
     public override void Initialize()
     {
@@ -155,11 +152,7 @@ public sealed partial class NullSpacePhaseSystem : EntitySystem
         if (TryComp<NullSpaceComponent>(uid, out _))
         {
             // Phase back into realspace.
-            if (TryComp<ShadekinComponent>(uid, out var shadekin) && shadekin.DoLightFlicker)
-                FlickerNearbyLights(uid);
-
-            var effect = SpawnAtPosition(_shadekinPhaseInEffect, Transform(uid).Coordinates);
-            Transform(effect).LocalRotation = Transform(uid).LocalRotation;
+            FlickerNearbyLights(uid);
 
             RemComp<NullSpaceComponent>(uid);
         }
@@ -168,16 +161,12 @@ public sealed partial class NullSpacePhaseSystem : EntitySystem
             // Phase out of realspace.
             EnsureComp<NullSpaceComponent>(uid);
 
-            if (TryComp<ShadekinComponent>(uid, out var shadekin) && shadekin.DoLightFlicker)
-                FlickerNearbyLights(uid);
-
-            var effect = SpawnAtPosition(_shadekinPhaseOutEffect, Transform(uid).Coordinates);
-            Transform(effect).LocalRotation = Transform(uid).LocalRotation;
+            FlickerNearbyLights(uid);
         }
     }
 
     /// <summary>
-    /// Starlight: shadekins flicker the lights around them when they phase.
+    /// Flickers the lights around the phasing entity.
     /// </summary>
     private void FlickerNearbyLights(EntityUid uid)
     {

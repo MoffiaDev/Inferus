@@ -397,7 +397,7 @@ namespace Content.Client.Lobby.UI
             }
 
             Traits.SetSelectedTraits(selectedTraits);
-            Traits.UpdateConditions(GetSelectedJobId(), Profile.Species);
+            Traits.UpdateConditions(GetSelectedJobId(), Profile.Species, GetEnabledJobIds()); // Inferus
         }
 
         /// <summary>
@@ -430,6 +430,21 @@ namespace Content.Client.Lobby.UI
                 return null;
 
             return new ProtoId<JobPrototype>(bestJob);
+        }
+
+        /// <summary>
+        /// Inferus - all jobs the character has enabled (any non-Never priority), so job-gated trait
+        /// conditions pass when the role is set to yes even if another role outranks it.
+        /// </summary>
+        private IReadOnlySet<ProtoId<JobPrototype>> GetEnabledJobIds()
+        {
+            var enabled = new HashSet<ProtoId<JobPrototype>>();
+            if (Profile is { } profile)
+                foreach (var (jobId, priority) in profile.JobPriorities)
+                    if (priority != JobPriority.Never)
+                        enabled.Add(jobId);
+
+            return enabled;
         }
 
         /// <summary>

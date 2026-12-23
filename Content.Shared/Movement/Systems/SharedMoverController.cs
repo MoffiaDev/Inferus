@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._ES.Viewcone;
+using Content.Shared._Starlight.NullSpace; // Inferus - nullspace silence
 using Content.Shared._Funkystation.CCVar; // Funky
 using Robust.Shared.Configuration; // Funky
 using Content.Shared.ActionBlocker;
@@ -557,6 +558,10 @@ public abstract partial class SharedMoverController : VirtualController
         surfaceSound = false; // Inferus
 
         if (!CanSound() || !_tags.HasTag(uid, FootstepSoundTag))
+            return false;
+
+        // Inferus
+        if (HasComp<NullSpaceComponent>(uid))
             return false;
 
         var coordinates = xform.Coordinates;

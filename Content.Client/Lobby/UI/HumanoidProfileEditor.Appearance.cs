@@ -212,7 +212,7 @@ public sealed partial class HumanoidProfileEditor
     {
         Profile = Profile?.WithSpecies(newSpecies);
         // Inferus - species-gated trait conditions (e.g. NativeSylvan hiding for non-Diona) need a refresh on species change
-        Traits.UpdateConditions(GetSelectedJobId(), Profile?.Species);
+        Traits.UpdateConditions(GetSelectedJobId(), Profile?.Species, GetEnabledJobIds()); // Inferus
         // Inferus: species with a signature look start from it, so switching to them shows the intended default
         if (Profile != null
             && _prototypeManager.Index<SpeciesPrototype>(newSpecies) is { } newSpeciesProto

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._ST.Interaction; // Inferus
+using Content.Shared._Starlight.NullSpace; // Inferus
 using Robust.Shared.Network; // Inferus
 
 using Content.Shared.ActionBlocker;
@@ -1486,6 +1487,10 @@ namespace Content.Shared.Interaction
 
             // Begin Stellar/ES Additions - Interaction particles
             if (!interactionParticles || HasComp<VirtualItemComponent>(uidB))
+                return;
+
+            // Inferus
+            if (HasComp<NullSpaceComponent>(uidA) || HasComp<NullSpaceComponent>(uidB.Value))
                 return;
 
             if (_net.IsServer)
