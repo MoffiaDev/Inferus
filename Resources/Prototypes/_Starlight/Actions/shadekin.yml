@@ -1,0 +1,16 @@
+- type: entity
+  parent: BaseAction
+  id: NullPhaseAction
+  name: shadekin-phase-action-name
+  description: shadekin-phase-action-desc
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    useDelay: 1
+    itemIconStyle: BigItem
+  - type: Sprite
+    sprite: _Starlight/Interface/Actions/actions_shadekin32.rsi
+    layers:
+    - state: phase_shift
+  - type: InstantAction
+    event: !type:NullPhaseActionEvent

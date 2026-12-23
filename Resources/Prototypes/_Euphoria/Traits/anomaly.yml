@@ -1,7 +1,7 @@
 - type: trait
-  id: TraitAnomalyJaunt
-  name: trait-anomaly-jaunt-name
-  description: trait-anomaly-jaunt-desc
+  id: TraitAnomalyPhase
+  name: trait-anomaly-phase-name
+  description: trait-anomaly-phase-desc
   category: Anomaly
   cost: 5
   conditions:
@@ -10,8 +10,7 @@
   effects:
   - !type:AddCompsEffect
     components:
-    - type: Jaunt
-      jauntAction: ActionPolymorphJaunt
+    - type: NullPhase
 
 - type: trait
   id: TraitAnomalySmoke
