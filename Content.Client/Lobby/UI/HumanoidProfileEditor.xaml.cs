@@ -397,7 +397,39 @@ namespace Content.Client.Lobby.UI
             }
 
             Traits.SetSelectedTraits(selectedTraits);
-            Traits.UpdateConditions(Profile.Species);
+            Traits.UpdateConditions(GetSelectedJobId(), Profile.Species);
+        }
+
+        /// <summary>
+        /// Inferus - the job this character would currently spawn as (highest non-Never priority),
+        /// used so job-gated trait conditions (e.g. the Anomaly traits) evaluate in the setup UI.
+        /// </summary>
+        private ProtoId<JobPrototype>? GetSelectedJobId()
+        {
+            if (Profile is not { } profile)
+                return null;
+
+            var bestJob = string.Empty;
+            var bestPriority = JobPriority.Never;
+            var found = false;
+            foreach (var (jobId, priority) in profile.JobPriorities)
+            {
+                if (priority == JobPriority.Never)
+                    continue;
+
+                if (!found || priority > bestPriority
+                    || (priority == bestPriority && string.Compare(jobId.Id, bestJob, StringComparison.Ordinal) < 0))
+                {
+                    bestJob = jobId.Id;
+                    bestPriority = priority;
+                    found = true;
+                }
+            }
+
+            if (!found)
+                return null;
+
+            return new ProtoId<JobPrototype>(bestJob);
         }
 
         /// <summary>

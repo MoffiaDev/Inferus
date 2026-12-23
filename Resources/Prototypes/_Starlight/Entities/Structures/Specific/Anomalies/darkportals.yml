@@ -30,6 +30,7 @@
     blacklist:
       tags:
       - GhostOnlyWarp
+  - type: DarkHub # Inferus
   - type: GuideHelp
     guides:
     - Shadekin

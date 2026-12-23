@@ -13,32 +13,50 @@ public sealed partial class AnomalyGlowEyesVisualSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 
-    private const float RetryTimeout = 10f;
+    private const float RetryTimeout = 15f;
 
-    /// <summary>Mobs awaiting their eyes layer, mapped to the time left to keep retrying.</summary>
+    /// <summary>Mobs whose eyes layer has already been marked unshaded.</summary>
+    private readonly HashSet<EntityUid> _glowed = new();
+
+    /// <summary>Mobs still waiting for their eyes layer, mapped to the time left to keep retrying.</summary>
     private readonly Dictionary<EntityUid, float> _pending = new();
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<AnomalyGlowEyesComponent, MapInitEvent>(OnMarkerMapInit);
+        // The component is usually added long after the mob itself initialised (Anomaly routing),
+        // so MapInitEvent never fires for it; poll for un-glowed mobs instead and only use the
+        // component event for cleanup.
+        SubscribeLocalEvent<AnomalyGlowEyesComponent, ComponentShutdown>(OnShutdown);
     }
 
-    private void OnMarkerMapInit(Entity<AnomalyGlowEyesComponent> ent, ref MapInitEvent args)
+    private void OnShutdown(Entity<AnomalyGlowEyesComponent> ent, ref ComponentShutdown args)
     {
-        if (!TryGlow(ent.Owner))
-            _pending[ent.Owner] = RetryTimeout;
+        _glowed.Remove(ent.Owner);
+        _pending.Remove(ent.Owner);
     }
 
     public override void Update(float frameTime)
     {
+        var query = EntityQueryEnumerator<AnomalyGlowEyesComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            if (_glowed.Contains(uid))
+                continue;
+
+            if (TryGlow(uid))
+                _glowed.Add(uid);
+            else if (!_pending.ContainsKey(uid))
+                _pending[uid] = RetryTimeout;
+        }
+
         if (_pending.Count == 0)
             return;
 
         foreach (var mob in _pending.Keys.ToArray())
         {
-            if (TryGlow(mob))
+            if (_glowed.Contains(mob))
             {
                 _pending.Remove(mob);
                 continue;

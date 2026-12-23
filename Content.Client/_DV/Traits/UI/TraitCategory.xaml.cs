@@ -18,6 +18,7 @@ public sealed partial class TraitCategory : BoxContainer
     private readonly TraitCategoryPrototype _category;
     private readonly List<TraitPrototype> _allTraits;
     private readonly Dictionary<ProtoId<TraitPrototype>, TraitEntry> _traitEntries = new();
+    private string _lastSearchText = string.Empty; // Inferus - so UpdateConditions can re-apply the search filter
 
     private bool _isExpanded;
 
@@ -146,6 +147,7 @@ public sealed partial class TraitCategory : BoxContainer
     public void FilterTraits(string searchText)
     {
         var hasVisibleTraits = false;
+        _lastSearchText = searchText;
 
         foreach (var (traitId, entry) in _traitEntries)
         {
@@ -157,7 +159,8 @@ public sealed partial class TraitCategory : BoxContainer
                                 name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
                                 description.Contains(searchText, StringComparison.OrdinalIgnoreCase);
 
-            entry.Visible = matchesSearch;
+            // Inferus - species-blocked traits stay hidden even when they match the search
+            entry.Visible = matchesSearch && !entry.SpeciesBlocked;
 
             if (entry.Visible)
                 hasVisibleTraits = true;
@@ -177,6 +180,9 @@ public sealed partial class TraitCategory : BoxContainer
         {
             entry.UpdateConditionsMet(jobId, speciesId);
         }
+
+        // Inferus - re-apply visibility so species-blocked traits hide/show with the current species
+        FilterTraits(_lastSearchText);
 
         // Update stats since some traits may have been deselected
         UpdateStats();

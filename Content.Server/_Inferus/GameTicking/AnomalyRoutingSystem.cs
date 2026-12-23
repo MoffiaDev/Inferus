@@ -13,6 +13,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
+using Content.Shared.Overlays;
 using Content.Shared.Players;
 using Content.Shared.Roles;
 using Content.Shared.Spawners.Components;
@@ -112,6 +113,10 @@ public sealed partial class AnomalyRoutingSystem : EntitySystem
 
         // Glowing eyes for the darkness.
         AddComp<AnomalyGlowEyesComponent>(mob);
+
+        // Inferus
+        var nightVision = EnsureComp<NightVisionComponent>(mob);
+        nightVision.Action ??= "ActionToggleNightVision";
 
         // The ticker skips PlayerSpawnCompleteEvent for handled spawns; re-raise it (directed and
         // broadcast, exactly like the ticker does) so traits and other spawn consumers still apply.

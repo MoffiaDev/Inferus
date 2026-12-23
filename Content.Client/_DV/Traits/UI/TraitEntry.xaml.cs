@@ -23,6 +23,10 @@ public sealed partial class TraitEntry : PanelContainer
     public readonly int TraitCost;
     public bool MeetsConditions { get; private set; } = true;
 
+    // Inferus - true when a top-level species condition failed (post-invert); such traits are hidden
+    // for species they don't apply to instead of showing up locked (e.g. NativeSylvan for non-Diona).
+    public bool SpeciesBlocked { get; private set; }
+
     private readonly TraitPrototype _trait;
     private bool _isUpdating;
     private readonly List<string> _failedConditionTooltips = new();
@@ -95,6 +99,7 @@ public sealed partial class TraitEntry : PanelContainer
     {
         _failedConditionTooltips.Clear();
         MeetsConditions = true;
+        SpeciesBlocked = false;
 
         foreach (var condition in _trait.Conditions)
         {
@@ -114,6 +119,11 @@ public sealed partial class TraitEntry : PanelContainer
             if (!result)
             {
                 MeetsConditions = false;
+
+                // Inferus - remember species-locked traits so the category can hide them entirely
+                if (condition is IsSpeciesCondition)
+                    SpeciesBlocked = true;
+
                 var tooltip = condition.GetTooltip(_prototype, _loc);
                 if (!string.IsNullOrEmpty(tooltip))
                     _failedConditionTooltips.Add(tooltip);

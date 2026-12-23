@@ -252,6 +252,7 @@ public sealed partial class ShadekinSystem : EntitySystem
             var nightVisionComponent = EnsureComp<NightVisionComponent>(uid);
             // DeltaV tinted the nightvision grey here (#808080); Inferus' NightVisionComponent has no Color field,
             // so the engine's default nightvision coloring is kept.
+            nightVisionComponent.Action ??= "ActionToggleNightVision"; // Inferus - manual toggle while the shadekin can see in the dark
         }
         else
         {

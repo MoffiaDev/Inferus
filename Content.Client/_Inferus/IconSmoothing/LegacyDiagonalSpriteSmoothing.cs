@@ -6,16 +6,12 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using static Robust.Client.GameObjects.SpriteComponent;
 
-namespace Content.Client._DV.CosmicCult.IconSmoothing;
+namespace Content.Client._Inferus.IconSmoothing;
 
 /// <summary>
-/// Inferus - port of OmuStation's Diagonal IconSmooth mode for the Cosmic Cult tileset.
-/// Omu checked the east/north-east/north neighbours rotated by the entity's LocalRotation;
-/// Inferus' sealed DiagonalSpriteSmoothing instead checks a fixed south/south-east/east
-/// quadrant, which is the same three directions rotated by 90 degrees. Rotating the check
-/// by the entity's facing reproduces Omu's behaviour for the diagonally-placed malign panes.
+/// Diagonal smoothing for sprite sets made with Bay-12 rotation in mind
 /// </summary>
-public sealed partial class CosmicDiagonalSpriteSmoothing : CornerSpriteSmoothing
+public sealed partial class LegacyDiagonalSpriteSmoothing : CornerSpriteSmoothing
 {
     public override void InitializeStates(Entity<SpriteComponent> entity, SpriteSystem sprite)
     {
@@ -27,9 +23,6 @@ public sealed partial class CosmicDiagonalSpriteSmoothing : CornerSpriteSmoothin
     {
         var xform = IoCManager.Resolve<IEntityManager>().GetComponent<TransformComponent>(entity);
 
-        // Positive rotation is clockwise; each clockwise quadrant shifts the checked
-        // directions two index steps counter-clockwise. Unrotated, Omu checked
-        // east/north-east/north = direction indices 2/3/4.
         var quadrant = (((int)Math.Round(xform.LocalRotation.Theta / Math.PI * 2.0)) % 4 + 4) % 4;
         var shift = (8 - 2 * quadrant) % 8;
 

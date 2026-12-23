@@ -54,7 +54,11 @@ entities:
         volume: 2500
         immutable: True
         temperature: 293.2
-        moles: {}
+        # Inferus - The Dark has no atmosphere; empty moles made it a vacuum, which harms all species.
+        # Breathable mix matching the nukie planet / wizardsden maps.
+        moles:
+          Oxygen: 21.824879
+          Nitrogen: 82.10312
     # Inferus - removed Starlight's WorldController/BiomeSelection components: they belong to Starlight's
     # procedural worldgen subsystem, which was not ported. The static grid tiles below are unaffected;
     # only the ambient procedurally-placed debris around the map is missing.

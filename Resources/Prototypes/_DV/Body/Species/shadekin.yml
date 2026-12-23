@@ -100,6 +100,15 @@
   - type: Speech
     allowedEmotes: ["Marr", "Wurble", "Hiss", "Growl", "Purr"]
     speechSounds: Shadekin
+  # Inferus
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Marish
+    understands:
+    - GalacticCommon
+    - Marish
+    - Empathy
   - type: Vocal
     sounds:
       Male: MaleShadowkin
@@ -263,6 +272,11 @@
 - type: entity
   parent: [ OrganShadekinVisual, OrganSpriteHumanInternal, OrganBaseEyes, OrganShadekinInternal ]
   id: OrganShadekinEyes
+  components: # Inferus - give the eyes layer an actual state so it renders (and can glow); same pattern as Reptilian/Vulpkanin eyes
+  - type: VisualOrgan
+    data:
+      sprite: _Starlight/Mobs/Species/Shadekin/parts.rsi
+      state: eyes # Inferus - without this the Eyes layer rendered empty
 
 - type: entity
   parent: [ OrganBaseTongue, OrganShadekinInternal ]

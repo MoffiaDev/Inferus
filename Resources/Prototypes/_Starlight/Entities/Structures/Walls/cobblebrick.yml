@@ -34,4 +34,11 @@
   - type: Icon
     sprite: Structures/Walls/cobblebrick_chromite.rsi
     state: full
+  # Inferus
+  - type: IconSmooth
+    key: cobblebricks
+    states:
+    - !type:LegacyCornerSpriteSmoothing
+      mask: [ cobblebricks ]
+      base: cobblebrick
 

@@ -448,6 +448,6 @@
   - type: IconSmooth # Inferus: Omu-style key/base converted to Inferus states (was: key cosmictable, base state_)
     key: cosmictable
     states:
-    - !type:CosmicCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
+    - !type:LegacyCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
       mask: [cosmictable]
       base: state_

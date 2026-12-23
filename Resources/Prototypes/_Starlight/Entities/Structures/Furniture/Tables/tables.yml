@@ -8,6 +8,13 @@
     sprite: _Starlight/Structures/Furniture/Tables/abductor_table.rsi
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Tables/abductor_table.rsi
+  # Inferus
+  - type: IconSmooth
+    key: table
+    states:
+    - !type:LegacyCornerSpriteSmoothing
+      mask: [ table ]
+      base: state_
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepFloor
