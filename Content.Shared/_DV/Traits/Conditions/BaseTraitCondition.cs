@@ -54,6 +54,12 @@ public sealed class TraitConditionContext
     public string? JobId { get; init; }
 
     /// <summary>
+    /// Inferus - all job IDs the character has enabled (any non-Never priority), so job conditions
+    /// pass for any role set to yes instead of only the selected job.
+    /// </summary>
+    public IReadOnlySet<string>? EnabledJobIds { get; init; }
+
+    /// <summary>
     /// The species ID of the player, if available.
     /// </summary>
     public string? SpeciesId { get; init; }

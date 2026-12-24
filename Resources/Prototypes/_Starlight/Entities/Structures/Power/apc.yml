@@ -1,0 +1,26 @@
+- type: entity
+  parent: APCBasic
+  id: APCShadekin
+  suffix: Shadekin, 50kJ
+  components:
+  - type: StationAiWhitelist
+    enabled: false
+  - type: AccessReader
+    access: []
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: Structures/Wallmounts/apc.rsi # Inferus: was Structures/Power/apc.rsi
+    offset: 0, -0.25
+    layers:
+    - state: base
+      color: "#795382"
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+    - state: display-charging
+      shader: unshaded
+      map: ["enum.ApcVisualLayers.ChargeState"]
+    - state: channel-on
+      shader: unshaded
+      map: ["enum.ApcVisualLayers.Equipment"]
+      visible: false

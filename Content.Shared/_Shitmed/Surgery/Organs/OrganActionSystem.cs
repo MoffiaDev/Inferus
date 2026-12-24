@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (SharedJumpSystem, the storage organ code of SharedStorageSystem and SharedPrivateStorageSystem) // Inferus
 // Inferus - the actions of the pilebunker and cargo legs. The server does the jump and opens the storage, both only for the body that owns the organ.
 using System.Numerics;
 using Content.Shared.Body;

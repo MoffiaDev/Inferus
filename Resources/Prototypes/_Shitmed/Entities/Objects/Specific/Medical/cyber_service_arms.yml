@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Body/Parts/cyberlimbs.yml: persephone and angel) // Inferus
 # The tool lists are Starlight's minus the items that are not ported yet (see cyberlimb_tools_service.yml).
 
 - type: entity

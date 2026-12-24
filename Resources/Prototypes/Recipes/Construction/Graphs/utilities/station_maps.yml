@@ -46,7 +46,10 @@
     edges:
     - to: electronics
       steps:
-      - tag: StationMapElectronics
+      # Inferus - was: tag: StationMapElectronics; also accepts the Starlight mass scanner board
+      - anyTags:
+        - StationMapElectronics
+        - WallmountMassScannerElectronics
         doAfter: 1
         store: &Container board
         name: construction-graph-tag-station-map-electronics
@@ -101,6 +104,14 @@
       completed:
       - !type:PlaySound
         sound: /Audio/Machines/light_tube_on.ogg
+    # Inferus - Starlight's wallmount mass scanner builds off the same graph
+    - to: mass_scanner
+      steps:
+      - tool: Screwing
+        doAfter: 2
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Machines/light_tube_on.ogg
     - to: electronics
       conditions: # Safety condition. Should never be false but surfaces something went wrong
       - !type:ContainerNotEmpty
@@ -117,6 +128,15 @@
   # Final destination
   - node: station_map
     entity: StationMap
+    edges:
+    - to: screen
+      steps:
+      - tool: Screwing
+        doAfter: 2
+
+  # Inferus - Starlight's wallmount mass scanner
+  - node: mass_scanner
+    entity: WallmountMassScanner
     edges:
     - to: screen
       steps:

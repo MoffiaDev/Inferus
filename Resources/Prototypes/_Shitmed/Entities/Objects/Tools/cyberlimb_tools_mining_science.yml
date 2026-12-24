@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Tools/cyberlimb.yml: spacer and gorilla) // Inferus
 # These extend the normal items of Inferus and change the sprite and the tag, so the weapons behave as the normal ones do.
 # Starlight also tuned the accuracy of the accelerator and the fire rate of the gun, that is not ported.
 

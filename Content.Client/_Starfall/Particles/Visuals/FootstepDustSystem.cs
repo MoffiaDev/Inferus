@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Starlight.NullSpace; // Inferus - nullspace particles
 using Content.Shared._Starfall.Particles;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
@@ -40,6 +41,10 @@ public sealed partial class FootstepDustSystem : EntitySystem
         {
             // Only spawn dust when sprinting (holding Walk key), actively moving, and alive
             if (!mover.Sprinting || !mover.HasDirectionalMovement || mobState.CurrentState != Shared.Mobs.MobState.Alive)
+                continue;
+
+            // Inferus - Starlight: entities phased into nullspace create no particles
+            if (HasComp<NullSpaceComponent>(uid))
                 continue;
 
             var pos = _transform.GetMapCoordinates(uid, xform);

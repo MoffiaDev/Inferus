@@ -1,0 +1,55 @@
+// Client-side shockwave distortion. Each wave is driven by its own progress uniform
+// (0 at spawn, 1 when it expires) computed in C#, so a wave plays exactly once and
+// never re-triggers on a wall-clock boundary.
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform lowp int count;
+uniform highp vec2[10] position;
+uniform highp float[10] progress;
+
+// Ring geometry and strength, in screen-normalized units (y scaled by aspect ratio).
+const highp float MaxRadius = 0.22;  // ring radius when the wave expires
+const highp float Band = 0.04;       // ring half-thickness
+const highp float Distort = 0.35;    // lens distortion strength
+const highp float Glow = 0.4;        // additive brightening at the ring peak
+
+void fragment() {
+    highp vec2 coord = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.xy;
+    highp float ratio = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x * 0.6;
+    highp vec4 Color = texture(SCREEN_TEXTURE, UV);
+
+    for (int i = 0; i < count; ++i) {
+        highp float t = progress[i];
+
+        if (t < 1.0) {
+            highp vec2 WaveCentre = position[i];
+            highp float radius = t * MaxRadius;
+            highp float fade = 1.0 - t;
+
+            highp float Dist = distance(
+                vec2(coord.x, coord.y * ratio),
+                vec2(WaveCentre.x, WaveCentre.y * ratio)
+            );
+
+            highp float Diff = Dist - radius;
+
+            if (abs(Diff) < Band) {
+                // Parabolic profile: strongest at the ring center, zero at its edges.
+                highp float ScaleDiff = 1.0 - (Diff * Diff) / (Band * Band);
+
+                highp vec2 offset = coord - WaveCentre;
+                highp float len = length(offset);
+                highp vec2 Dir = len > 0.0001 ? offset / len : vec2(0.0);
+
+                // Bounded lens distortion, fading out as the wave expands.
+                coord += Dir * Diff * ScaleDiff * Distort * fade;
+                Color = texture(SCREEN_TEXTURE, coord);
+
+                // Soft glow at the ring, preserving the scene's hues.
+                Color.rgb += Color.rgb * ScaleDiff * Glow * fade;
+            }
+        }
+    }
+
+    COLOR = Color;
+}

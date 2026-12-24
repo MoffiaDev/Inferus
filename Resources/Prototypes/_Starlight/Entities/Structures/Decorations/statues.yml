@@ -1,0 +1,39 @@
+- type: entity
+  id: Phoronic
+  parent: BaseStructure
+  name: phoronic cascade
+  description: A huge structure made of pure plasma. Dark energy roils and bursts within it.
+  components:
+    - type: StationAnchor
+    - type: Transform
+      anchored: true
+    - type: Sprite
+      noRot: true
+      drawdepth: Mobs
+      offset: "0.0,0.5"
+      sprite: _Starlight/Structures/Decorations/Phoronic.rsi
+      state: phoronic
+    - type: SpriteFade
+    - type: TheDarkImmune
+      ranged: true
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape: !type:PhysShapeAabb
+            bounds: "-0.45,-0.45,0.45,0.45"
+          density: 60
+          mask:
+            - MachineMask
+          layer:
+            - MidImpassable
+            - LowImpassable
+        fix2:
+          shape: !type:PhysShapeCircle
+            radius: 5
+          density: 0
+          hard: false
+          mask:
+            - None
+          layer:
+            - MidImpassable
+

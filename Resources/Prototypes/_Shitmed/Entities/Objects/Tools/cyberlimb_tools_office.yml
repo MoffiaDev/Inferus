@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Tools/cyberlimb.yml: scribe and investigator) // Inferus
 # Only the items that Inferus has the parents for. Left out: the multistamp, the printer (it needs a document lathe pack), the holorestrainer
 # (needs HoloItem), the vials (the solution syntax differs), the radcaster and the freeze ray (their projectiles do not exist in Inferus).
 

@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Shared/_Starlight/Storage/SharedPrivateStorageSystem.cs) // Inferus
 // Inferus - others open the storage organ of a body, like a cargo leg, from the strip menu. They wait first, and the owner is told who it is.
 // The owner uses the action of the organ and needs none of this.
 using Content.Shared.Administration.Logs;

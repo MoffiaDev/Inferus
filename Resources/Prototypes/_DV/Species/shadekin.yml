@@ -1,0 +1,27 @@
+- type: species
+  id: Shadekin
+  name: species-name-shadekin
+  roundStart: true
+  prototype: MobShadekin
+  dollPrototype: AppearanceShadekin
+  defaultSkinTone: "#ffffff"
+  skinColoration: Hues
+  # eyeColoration: Shadekin
+  maleFirstNames: names_shadekin
+  femaleFirstNames: names_shadekin
+  naming: First
+  # DeltaV had baseScale: "0.9, 0.9" here; Inferus' SpeciesPrototype has no baseScale field, dropped.
+  # Inferus binds voices on the species proto (DeltaV bound them on the mob's Vocal component, which is kept).
+  defaultSoundsBySex:
+  - MaleShadowkin
+  - FemaleShadowkin
+  - MaleShadowkin
+  voices:
+  - MaleShadowkin
+  - FemaleShadowkin
+  # Delta V - Comment out
+  # minAge: 18
+  # maxAge: 300
+  # youngAge: 30
+  # oldAge: 250
+  # customName: true

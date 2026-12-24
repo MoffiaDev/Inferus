@@ -46,6 +46,7 @@
             #science (5)
             Scientist: [ 5, 5 ]
             ResearchAssistant: [ 6, 6 ] #intern, not counted
+            Anomaly: [ 1, 1 ] # Inferus
             #security (14)
             Warden: [ 1, 1 ]
             SecurityOfficer: [ 10, 10 ]

@@ -1,0 +1,44 @@
+- type: entity
+  parent: BaseWall
+  id: WallCobblebrick
+  name: cobblestone brick wall
+  description: Stone by stone, perfectly fitted together to form a wall.
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/cobblebrick.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Walls/cobblebrick.rsi
+    state: full
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: WallCobblebrick
+  id: WallChromiteCobblebrick
+  name: chromite brick wall
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/cobblebrick_chromite.rsi
+    state: full
+  - type: Icon
+    sprite: Structures/Walls/cobblebrick_chromite.rsi
+    state: full
+  # Inferus
+  - type: IconSmooth
+    key: cobblebricks
+    states:
+    - !type:LegacyCornerSpriteSmoothing
+      mask: [ cobblebricks ]
+      base: cobblebrick
+

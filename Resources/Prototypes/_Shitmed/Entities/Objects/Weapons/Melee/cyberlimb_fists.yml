@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Weapons/Melee/cyberlimb.yml: zeus and herakles) // Inferus
 # The stun fist extends the stun baton of Inferus. The zeus fist is the Starlight definition with the EMP pulse done by EmpOnMeleeHit.
 # The Herakles fist is the Starlight one without the door-prying sounds, and the holographic restrainer is not ported yet.
 

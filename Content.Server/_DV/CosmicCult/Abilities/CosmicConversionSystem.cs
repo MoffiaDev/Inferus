@@ -2,6 +2,7 @@
 
 using Content.Shared.Bible.Components;
 using Content.Server._DV.CosmicCult.Components;
+using Content.Server._Inferus.GameTicking; // Inferus
 using Content.Shared.Ghost.Components;
 using Content.Shared.Damage.Systems;
 using Content.Server.Popups;
@@ -103,6 +104,11 @@ public sealed partial class CosmicConversionSystem : EntitySystem
                 args.Cancel();
             }
             // Omu end
+            else if (HasComp<AnomalyConversionImmuneComponent>(target)) // Inferus - anomalies cannot become cosmic cultists
+            {
+                _popup.PopupEntity(Loc.GetString("conversion-blocked", ("target", target)), uid, args.User);
+                args.Cancel();
+            }
             else if (uid.Comp.NegateProtection == false && HasComp<MindShieldComponent>(target))
             {
                 _popup.PopupEntity(Loc.GetString("cult-glyph-target-mindshield"), uid, args.User);

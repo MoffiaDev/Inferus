@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Server/_Starlight/HoloItem/HoloItemSystem.cs) // Inferus
 using Content.Shared._Shitmed.HoloItem;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;

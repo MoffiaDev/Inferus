@@ -1,0 +1,11 @@
+- type: entity
+  abstract: true
+  parent: ClothingHeadBase
+  id: ClothingHeadBaseSummer
+  components:
+  - type: TemperatureProtection
+    coefficient: 0.80 # Inferus: was heatingCoefficient: 0.80 / coolingCoefficient: 1.00 in Starlight
+  - type: Armor
+    modifiers:
+      coefficients:
+        Heat: 0.95

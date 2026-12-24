@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Tools/cyberlimb.yml: persephone and angel) // Inferus
 # Botany tools and medical tools for the cybernetic hands. They extend the normal items, only the sprite and the tag change.
 # Left out for now: the integrated reagent grinder, the autoinjectors (the injector modes differ in Inferus) and the bigger solution of the dropper.
 

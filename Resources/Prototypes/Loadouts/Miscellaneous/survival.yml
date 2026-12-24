@@ -28,6 +28,7 @@
     - Experiment
     - Milky
     - Dune
+    - Shadekin
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox

@@ -30,7 +30,7 @@
                 - /Maps/Shuttles/trading_outpost.yml
         - type: StationJobs
           availableJobs:
-            # TOTAL: 31 job slots
+            # TOTAL: 32 job slots
             # Command (6)
             Captain: [ 1, 1 ]
             HeadOfPersonnel: [ 1, 1 ]
@@ -52,6 +52,7 @@
             # Science (3-4)
             Scientist: [ 1, 2 ]
             ResearchAssistant: [ 0, 2 ]
+            Anomaly: [ 1, 1 ] # Inferus
             # Security (6-7)
             Warden: [ 1, 1 ]
             SecurityOfficer: [ 1, 2 ]

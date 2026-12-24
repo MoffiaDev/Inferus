@@ -1,0 +1,53 @@
+light_mode unshaded;
+
+uniform highp float dissolve;
+
+const highp float FallSign = -1.0;
+
+const highp float Cells = 32.0;     // collapse chunk grid density
+const highp float MaxFall = 0.5;    // furthest a chunk falls, in UV units
+const highp float MaxDrift = 0.05;  // horizontal scatter per chunk
+
+highp float hash12(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+void fragment()
+{
+    // Sample the sprite per pixel; no quantization, so the effect follows the
+    // character's actual shape rather than a tile grid
+    highp vec4 col = zTexture(UV);
+    if (col.a < 0.02)
+        discard;
+
+    // Negative effect: invert the sprite's own pixel colors.
+    highp vec3 inverted = vec3(1.0) - col.rgb;
+
+    highp vec2 grid = floor(UV * Cells);
+    highp float threshold = hash12(grid + 17.0);
+    highp float melt = smoothstep(threshold * 0.55, threshold * 0.55 + 0.45, dissolve);
+
+    if (melt <= 0.0)
+    {
+        COLOR = vec4(inverted * col.a, col.a);
+        return;
+    }
+
+    highp float speed = 0.6 + 0.4 * hash12(grid + 31.0);
+    highp float fall = melt * melt * MaxFall * speed;
+    highp float drift = (hash12(grid + 53.0) - 0.5) * 2.0 * MaxDrift * melt;
+
+    highp vec2 sampleUV = UV - vec2(drift, FallSign * fall);
+    if (any(lessThan(sampleUV, vec2(0.0))) || any(greaterThan(sampleUV, vec2(1.0))))
+        discard;
+
+    highp vec4 fallen = zTexture(sampleUV);
+    if (fallen.a < 0.02)
+        discard;
+
+    highp float alpha = fallen.a * (1.0 - melt);
+    COLOR = vec4((vec3(1.0) - fallen.rgb) * alpha, alpha);
+}

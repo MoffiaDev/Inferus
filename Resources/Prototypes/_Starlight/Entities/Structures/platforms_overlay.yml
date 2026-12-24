@@ -1,0 +1,39 @@
+- type: entity
+  id: OverlayCMPlatformDark
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/platforms_overlay.rsi
+    state: platform_dark
+    drawdepth: Items
+    noRot: false
+  - type: Tag
+    tags:
+      - HideContextMenu
+
+- type: entity
+  id: OverlayCMPlatformCornerDark
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/platforms_overlay.rsi
+    state: platform_corner_dark
+    drawdepth: Items
+    noRot: false
+  - type: Tag
+    tags:
+      - HideContextMenu
+
+- type: entity
+  id: OverlayRMCPlatformCornerSmallDark
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/platforms_overlay.rsi
+    state: platform_deco_dark
+    drawdepth: Items
+    noRot: false
+  - type: Tag
+    tags:
+      - HideContextMenu
+

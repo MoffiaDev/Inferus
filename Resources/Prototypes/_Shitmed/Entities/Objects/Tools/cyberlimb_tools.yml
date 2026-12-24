@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Tools/cyberlimb.yml and .../Medical/surgery.yml) // Inferus
 # The tools of the cybernetic hands. They have the tag the hands accept and cannot be dropped while they are out (the deployer system makes them unremovable).
 # The speed of a surgical tool here is how many times faster than a normal one it is. Starlight had it the other way round (0.2 = five times faster).
 

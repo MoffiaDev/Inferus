@@ -1,7 +1,18 @@
 round-intro-prefix = You are...
-round-intro-job = the {$job}
-round-intro-antag-role = a {$antag}.
-round-intro-antag-hidden = You are secretly a {$antag}.
+# Inferus - "the" for a role only one player holds, "a(n)" otherwise
+round-intro-job = {$count ->
+    [1] the {$job}
+   *[other] {INDEFINITE($job)} {$job}
+}
+# Inferus - "the" for a role only one player holds, "a(n)" otherwise
+round-intro-antag-role = {$count ->
+    [1] the {$antag}.
+   *[other] {INDEFINITE($antag)} {$antag}.
+}
+round-intro-antag-hidden = You are secretly {$count ->
+    [1] the {$antag}.
+   *[other] {INDEFINITE($antag)} {$antag}.
+}
 round-intro-station = aboard {$station}.
 round-intro-coworkers = Your coworkers:
 round-intro-teammates = Your teammates:

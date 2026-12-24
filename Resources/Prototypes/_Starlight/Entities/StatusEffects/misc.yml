@@ -1,0 +1,23 @@
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectTheDark
+  name: the dark
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+    blacklist:
+      components:
+      - Shadekin
+  - type: DrunkStatusEffect
+  - type: DrowsinessStatusEffect
+  - type: StatusEffectAlert
+    alert: ShadekinTheDarkAlert
+
+- type: entity
+  parent: StatusEffectTheDark
+  id: StatusEffectTheDarkMap
+  components:
+  - type: StatusEffectAlert
+    alert: ShadekinTheDarkAlert

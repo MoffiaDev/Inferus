@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Body/Parts/cyberlimbs.yml: bulwark and mantis blade) // Inferus
 
 - type: entity
   id: OrganProstheticArmBulwarkLeft

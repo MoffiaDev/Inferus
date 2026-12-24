@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Entities/Objects/Specific/Medical/surgery.yml, the *Ripper tools) // Inferus
 # The ripperdoc tools: slower than the reaper ones, a little slower than a normal one in fact (Starlight had 1.2 as a duration multiplier, so 0.83 here),
 # and they weigh on the arm (sprint 10% slower while they are out). The weapons of the tools do no damage.
 

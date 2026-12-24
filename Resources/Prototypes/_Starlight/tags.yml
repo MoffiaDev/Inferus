@@ -1,2 +1,6 @@
 - type: Tag
   id: Stairs
+- type: Tag
+  id: TheDark
+- type: Tag
+  id: GhostOnlyWarp

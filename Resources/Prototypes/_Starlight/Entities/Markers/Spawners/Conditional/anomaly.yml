@@ -1,0 +1,11 @@
+- type: entity
+  id: SpawnPointAnomaly
+  parent: MarkerBase
+  name: anomaly
+  components:
+  - type: SpawnPoint
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Starlight/Mobs/Species/Shadekin/parts.rsi
+      state: full

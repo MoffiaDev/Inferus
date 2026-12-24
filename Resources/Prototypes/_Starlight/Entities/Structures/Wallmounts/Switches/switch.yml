@@ -1,0 +1,10 @@
+- type: entity
+  id: ButtonFrameExit
+  parent: ButtonFrame
+  suffix: exit
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: Structures/Wallmounts/switch-frame.rsi # Inferus: was switch_frame.rsi
+    state: exit
+

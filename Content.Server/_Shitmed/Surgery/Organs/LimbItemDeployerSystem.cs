@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Server/_Starlight/Medical/Limbs/CyberLimbSystem.LimbWithItems.cs, LimbItemStorageSystem.cs) // Inferus
 // Inferus - the tools of a cybernetic hand. They live in a container of the hand organ. Toggling gives the body one extra hand for each tool and
 // puts the tool in it, toggling again puts the tools back. An EMP or losing the hand puts them back as well.
 using Content.Shared._Shitmed.Surgery.Organs;

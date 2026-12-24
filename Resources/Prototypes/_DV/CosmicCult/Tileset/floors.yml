@@ -137,7 +137,7 @@
   - type: IconSmooth # Inferus: Omu-style key/base converted to Inferus states (was: key decay, base decay)
     key: decay
     states:
-    - !type:CosmicCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
+    - !type:LegacyCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
       mask: [decay]
       base: decay
   - type: Tag
@@ -170,7 +170,7 @@
   - type: IconSmooth # Inferus: Omu-style key/base converted to Inferus states (was: key floor, base void)
     key: floor
     states:
-    - !type:CosmicCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
+    - !type:LegacyCornerSpriteSmoothing # Inferus: Bay12 winding order used by the ported malign sprites
       mask: [floor]
       base: void
   - type: Tag

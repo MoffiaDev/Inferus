@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (LimbWithAction, StorageOrgan, JumpActionEvent) // Inferus
 // Inferus - actions that an organ gives its body, for the pilebunker leg (jump) and the cargo leg (storage).
 using Content.Shared.Actions;
 using Content.Shared.Body;

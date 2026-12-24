@@ -1,0 +1,49 @@
+- type: entity
+  parent: ActionSmoke
+  id: ActionAnomSmoke
+  name: Anomalous Smoke
+  description: Summons a burst of anomalous smoke around you.
+
+# Inferus
+- type: entity
+  parent: BaseAction
+  id: ActionAnomalySkip
+  name: Void Step
+  description: Teleports you to a nearby location.
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    useDelay: 30
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/Eldritch/voidblink.ogg
+  - type: Sprite
+    sprite: _Starlight/Interface/Actions/actions_shadekin.rsi
+    layers:
+    - state: shadeskip
+  - type: TargetAction
+    range: 6
+    repeat: false
+    checkCanAccess: false
+    checkCanSee: true
+  - type: WorldTargetAction
+    event: !type:TeleportActionEvent
+
+# Inferus
+- type: entity
+  parent: BaseAction
+  id: ActionAnomalyDarkPulse
+  name: Dark Pulse
+  description: Makes nearby lights flicker and stutter.
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    useDelay: 30
+    itemIconStyle: BigItem
+  - type: Sprite
+    sprite: _Starlight/Interface/Actions/actions_shadekin32.rsi
+    layers:
+    - state: darktrap
+  - type: InstantAction
+    event: !type:AnomalyDarkPulseEvent
+

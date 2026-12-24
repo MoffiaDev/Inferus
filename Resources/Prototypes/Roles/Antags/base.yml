@@ -11,6 +11,7 @@
   - ERTMedical
   - ERTJanitor
   - CBURN
+  - Anomaly # Inferus - anomalies cannot become antagonists
   blacklist:
     components:
     - AntagImmune

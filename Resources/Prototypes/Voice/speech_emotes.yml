@@ -308,6 +308,25 @@
   - growled
   - growling
 
+- type: emote
+  id: Purr
+  name: chat-emote-name-purr
+  icon: _DV/Interface/Emotes/purr.png
+  category: Vocal
+  available: false
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["chat-emote-msg-purr"]
+  chatTriggers:
+  - purr
+  - purrs
+  - purring
+  - purred
+
 #vox
 - type: emote
   id: Caw

@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Body/Parts/cyberlimbs.yml: pilebunker and cargo legs) // Inferus
 # Pilebunker: a normal speed leg that gives the jump action (5 tiles, 15 second cooldown, off while an EMP has the leg).
 # Cargo: sprints at 0.9 of normal and has a storage of 2x3 that only the body can open. The footstep sounds of Starlight are not ported.
 

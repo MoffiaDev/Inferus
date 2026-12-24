@@ -1,0 +1,67 @@
+- type: entity
+  name: Shadekin Haze
+  id: ShadekinShadow
+  parent: BaseShadow
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: Appearance
+  - type: Transform
+    anchored: true
+  # - type: EmitSoundOnSpawn
+  #   sound:
+  #     path: null # Delta-V commented out, as file misisng for nullphase.ogg
+  - type: TimedDespawn
+    lifetime: 30
+  - type: Physics
+    canCollide: false
+  - type: Occluder
+  - type: Sprite
+    drawdepth: Effects
+    sprite: Effects/spookysmoke.rsi
+    layers:
+    - state: spookysmoke
+      color: "#793a80dd"
+      map: [base]
+  - type: Tag
+    tags:
+    - HideContextMenu
+    - SpookyFog
+  - type: OptionsVisualizer
+    visuals:
+      base:
+      - options: Default
+        data: { state: spookysmoke }
+      - options: ReducedMotion
+        data: { state: spookysmoke_static }
+
+# A blank entity whose sprite is duplicated from the phasing entity client-side and
+# rendered through the phase shader as a fading afterimage.
+- type: entity
+  id: ShadekinPhaseAfterimage
+  name: shadekin phase afterimage
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    netsync: false
+    drawdepth: Effects
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ShadekinShadegen
+  categories: [HideSpawnMenu]
+  components:
+  - type: Shadegen
+    destroyLights: true
+  - type: Physics
+    canCollide: false
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_Starlight/Effects/Shadekin/nullphase.ogg
+  - type: TimedDespawn
+    lifetime: 20

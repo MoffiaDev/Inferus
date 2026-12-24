@@ -28,6 +28,7 @@
   roles:
   - Passenger
   - Visitor
+  - Anomaly # Inferus
 
 - type: department
   id: Command

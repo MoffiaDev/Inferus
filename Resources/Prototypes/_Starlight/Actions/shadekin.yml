@@ -1,0 +1,16 @@
+- type: entity
+  parent: BaseAction
+  id: NullPhaseAction
+  name: Phase Shift
+  description: Shift yourself out of alignment with realspace, becoming invisible and untouchable in the Dark.
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    useDelay: 45
+    itemIconStyle: BigItem
+  - type: Sprite
+    sprite: _Starlight/Interface/Actions/actions_shadekin32.rsi
+    layers:
+    - state: phase_shift
+  - type: InstantAction
+    event: !type:NullPhaseActionEvent

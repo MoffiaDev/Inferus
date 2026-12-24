@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Actions/jump.yml and common.yml) // Inferus
 # The jump of the pilebunker leg and the storage of the cargo leg. Both are raised on the body, the storage one tells which leg it is.
 - type: entity
   parent: BaseAction

@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Ported from Starlight (Resources/Prototypes/_Starlight/Body/Parts/cyberlimbs.yml: hydraulic legs) // Inferus
 # The hydraulic leg sprints at 3.4 against the normal 4.5 (0.756 of it), walks at the normal speed and is not hindered by shoes.
 # Starlight lets it carry heavy loads without slowing down (maxDensity 10000), Inferus has no such weight rule so only the speed is ported.
 # The cargo leg (storage) and the pilebunker leg (jump) are not ported.

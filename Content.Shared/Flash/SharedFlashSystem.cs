@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Goobstation.Flashbang; // FlashDurationMultiplierEvent
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Clothing.Components;
@@ -223,6 +224,11 @@ public abstract partial class SharedFlashSystem : EntitySystem
 
         if (attempt.Cancelled)
             return;
+
+        // DeltaV - flash duration multiplier, used by the Shadekin flash modifier
+        var multiplierEv = new FlashDurationMultiplierEvent();
+        RaiseLocalEvent(target, multiplierEv);
+        flashDuration *= multiplierEv.Multiplier;
 
         // don't paralyze, slowdown or convert to rev if the target is immune to flashes
         if (!_statusEffectsSystem.TryAddStatusEffectDuration(target, FlashedKey, flashDuration))

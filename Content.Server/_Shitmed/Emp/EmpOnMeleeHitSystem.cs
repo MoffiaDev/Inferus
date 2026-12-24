@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Server/Emp/EmpSystem.cs, HandleMeleeHitTrigger) // Inferus
 using Content.Shared._Shitmed.Emp;
 using Content.Shared.Emp;
 using Content.Shared.Item.ItemToggle.Components;

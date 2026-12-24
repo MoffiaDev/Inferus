@@ -1,0 +1,51 @@
+- type: entity
+  id: WallRockDark
+  name: darkstone
+  parent: WallRock
+  components:
+  - type: IconSmooth # Inferus: was Starlight's edge-layer sprite map; same visual result via IconSmooth
+    key: stone
+    states:
+    - !type:EdgeSpriteSmoothing
+      mask: [ stone, doors ]
+      base: rock_dark_
+  - type: Icon
+    sprite: _Starlight/Structures/Walls/rock.rsi
+    state: rock_dark
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/rock.rsi
+    layers:
+    - state: rock_dark
+
+- type: entity
+  id: WallRockDarkBluespace
+  parent: WallRockDark
+  description: An ore vein rich with bluespace.
+  suffix: Bluespace
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreBluespace
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/rock.rsi
+    layers:
+    - state: rock_dark
+    - state: rock_bluespace
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]
+
+- type: entity
+  id: WallRockDarkPasma
+  parent: WallRockDark
+  description: An ore vein rich with plasma.
+  suffix: Plasma
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OrePlasma
+  - type: Sprite
+    sprite: _Starlight/Structures/Walls/rock.rsi
+    layers:
+    - state: rock_dark
+    - state: rock_phoron
+      sprite: _Starlight/Structures/Walls/rock.rsi # Inferus: was Structures/Walls/rock.rsi; the state was merged into the ported _Starlight atlas
+      map: [ "enum.MiningScannerVisualLayers.Overlay" ]

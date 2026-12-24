@@ -1,0 +1,15 @@
+- type: entity
+  parent: ClothingHeadBaseSummer
+  id: ClothingHeadHatBrimHat
+  name: wide brimmed hat
+  description: Keep that bloody sun out of your eyes.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Clothing/Head/Hats/brim_hat.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Head/Hats/brim_hat.rsi
+    - type: Tag
+      tags:
+        - ClothMade
+        - WhitelistChameleon
+

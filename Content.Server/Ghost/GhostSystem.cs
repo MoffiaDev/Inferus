@@ -118,6 +118,7 @@ namespace Content.Server.Ghost
             {
                 args.VisibilityMask |= (int)VisibilityFlags.Ghost;
                 args.VisibilityMask |= (int)VisibilityFlags.CosmicCultMonument; // DeltaV - Cosmic Cult
+                args.VisibilityMask |= (int)VisibilityFlags.NullSpace; // ghosts see nullphased entities
             }
         }
 

@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: Anomaly
+  name: guide-entry-anomaly
+  text: "/ServerInfo/Guidebook/_Euphoria/Anomaly.xml"

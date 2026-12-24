@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Server/_Starlight/Emp/EmpOnMeleeHitComponent.cs) // Inferus
 // Inferus - a melee weapon that sends out an EMP pulse at whatever it hits. The weapon has to be on if it can be toggled.
 namespace Content.Shared._Shitmed.Emp;
 

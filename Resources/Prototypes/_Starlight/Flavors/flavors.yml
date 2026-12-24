@@ -1,0 +1,5 @@
+- type: flavor
+  id: thaslop
+  flavorType: Complex # Inferus: Inferus FlavorType enum is capitalized
+  description: flavor-complex-tha-slop
+

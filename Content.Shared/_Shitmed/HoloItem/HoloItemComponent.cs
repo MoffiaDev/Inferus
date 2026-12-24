@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Ported from Starlight (Content.Server/_Starlight/HoloItem/HoloItemComponent.cs) // Inferus
 // Inferus - the component is shared so that the client knows it, the system is on the server.
 using Robust.Shared.Prototypes;
 
