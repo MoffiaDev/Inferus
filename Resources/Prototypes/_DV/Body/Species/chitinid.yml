@@ -282,6 +282,9 @@
     data:
       sprite: _DV/Mobs/Species/Chitinid/parts.rsi # Delta V - Using DV Eyes
       state: eyes
+  # Inferus - let chitinids blink
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/_DV/Mobs/Species/Chitinid/eyelids.rsi
 
 - type: entity
   parent: [ OrganAnimalStomach, OrganChitinidInternal, OrganChitinidMetabolizer ]
