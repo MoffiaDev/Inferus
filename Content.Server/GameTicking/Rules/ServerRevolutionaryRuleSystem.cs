@@ -142,6 +142,10 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
         var attemptConvertEv = new AttemptConvertRevolutionaryEvent();
         RaiseLocalEvent(ev.Target, ref attemptConvertEv);
 
+        // Inferus - anomalies cannot become revolutionaries; let the converter know why
+        if (attemptConvertEv.Cancelled && HasComp<RevolutionaryImmuneComponent>(ev.Target))
+            _popup.PopupEntity(Loc.GetString("conversion-blocked", ("target", ev.Target)), ev.Target, ev.User);
+
         _mindShield.GetMindshieldStatus(ev.Target, out var isMindshielded, out _);
         if (attemptConvertEv.Cancelled || isMindshielded)
             return;

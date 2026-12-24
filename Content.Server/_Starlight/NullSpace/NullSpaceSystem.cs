@@ -85,8 +85,12 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
         if (TryComp<EyeComponent>(uid, out var eye))
             _eye.SetVisibilityMask(uid, eye.VisibilityMask | (int)VisibilityFlags.NullSpace, eye);
 
+        // Preserve pre-existing stealth from other sources: only add the shimmer
+        // for entities that had none, and never remove someone else's stealth on unphase.
+        component.HadStealth = TryComp<StealthComponent>(uid, out _);
         var stealth = EnsureComp<StealthComponent>(uid);
-        _stealth.SetVisibility(uid, 0.8f, stealth);
+        if (!component.HadStealth)
+            _stealth.SetVisibility(uid, 0.8f, stealth);
 
         SuppressFactions(uid, component, true);
 
@@ -147,7 +151,8 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
 
         SuppressFactions(uid, component, false);
 
-        RemComp<StealthComponent>(uid);
+        if (!component.HadStealth)
+            RemComp<StealthComponent>(uid);
         RemComp<PressureImmunityComponent>(uid);
         RemComp<FTLSmashImmuneComponent>(uid);
 

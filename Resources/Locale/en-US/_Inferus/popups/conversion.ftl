@@ -1,0 +1,1 @@
+conversion-blocked = Something prevents you from converting {OBJECT($target)}!

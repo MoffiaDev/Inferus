@@ -7,18 +7,43 @@
 # Inferus
 - type: entity
   parent: BaseAction
-  id: ActionAnomalyPhaseCloak
-  name: anomaly-phase-cloak-action-name
-  description: anomaly-phase-cloak-action-description
+  id: ActionAnomalySkip
+  name: anomaly-skip-action-name
+  description: anomaly-skip-action-description
   categories: [HideSpawnMenu]
   components:
   - type: Action
-    useDelay: 5
+    useDelay: 15
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/Eldritch/voidblink.ogg
+  - type: Sprite
+    sprite: _Starlight/Interface/Actions/actions_shadekin.rsi
+    layers:
+    - state: shadeskip
+  - type: TargetAction
+    range: 6
+    repeat: false
+    checkCanAccess: false
+    checkCanSee: true
+  - type: WorldTargetAction
+    event: !type:TeleportActionEvent
+
+# Inferus
+- type: entity
+  parent: BaseAction
+  id: ActionAnomalyDarkPulse
+  name: anomaly-dark-pulse-action-name
+  description: anomaly-dark-pulse-action-description
+  categories: [HideSpawnMenu]
+  components:
+  - type: Action
+    useDelay: 30
     itemIconStyle: BigItem
   - type: Sprite
-    sprite: Actions/Implants/implants.rsi
+    sprite: _Starlight/Interface/Actions/actions_shadekin32.rsi
     layers:
-    - state: chameleon
+    - state: darktrap
   - type: InstantAction
-    event: !type:AnomalyPhaseCloakToggleEvent
+    event: !type:AnomalyDarkPulseEvent
 

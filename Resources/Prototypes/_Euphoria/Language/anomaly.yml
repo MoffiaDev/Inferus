@@ -1,0 +1,25 @@
+- type: language
+  id: VoidTongue
+  icon: LanguageIconUnknown
+  chatPrefix: void
+  speech:
+    color: "#9f27f5"
+    fontId: Octatrax
+    obfuscationFont: true
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 4
+    replacement:
+    - cos
+    - sin
+    - tan
+    - mra
+    - mat
+    - tun
+    - ski
+    - sku
+    - plu
+    - mot
+    - jru
+    - rem

@@ -106,6 +106,7 @@ public sealed partial class CosmicConversionSystem : EntitySystem
             // Omu end
             else if (HasComp<AntagImmuneComponent>(target)) // Inferus - anomalies cannot become cosmic cultists
             {
+                _popup.PopupEntity(Loc.GetString("conversion-blocked", ("target", target)), uid, args.User);
                 args.Cancel();
             }
             else if (uid.Comp.NegateProtection == false && HasComp<MindShieldComponent>(target))

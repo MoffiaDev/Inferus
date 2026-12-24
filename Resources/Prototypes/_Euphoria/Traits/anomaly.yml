@@ -3,7 +3,7 @@
   name: trait-anomaly-phase-name
   description: trait-anomaly-phase-desc
   category: Anomaly
-  cost: 5
+  cost: 8
   conditions:
   - !type:HasJobCondition
     job: Anomaly
@@ -17,7 +17,7 @@
   name: trait-anomaly-smoke-name
   description: trait-anomaly-smoke-desc
   category: Anomaly
-  cost: 10
+  cost: 5
   conditions:
   - !type:HasJobCondition
     job: Anomaly
@@ -25,15 +25,46 @@
   - !type:AddActionTraitEffect
     action: ActionAnomSmoke
 
+# Inferus
 - type: trait
-  id: TraitAnomalyInvisible
-  name: trait-anomaly-invisible-name
-  description: trait-anomaly-invisible-desc
+  id: TraitAnomalyTongue
+  name: trait-anomaly-tongue-name
+  description: trait-anomaly-tongue-desc
   category: Anomaly
-  cost: 20
+  cost: 1
+  conditions:
+  - !type:HasJobCondition
+    job: Anomaly
+  effects:
+  - !type:LanguageEffect
+    languagesSpoken: [VoidTongue]
+    languagesUnderstood: [VoidTongue]
+    setAsCurrent: true
+
+# Inferus
+- type: trait
+  id: TraitAnomalySkip
+  name: trait-anomaly-skip-name
+  description: trait-anomaly-skip-desc
+  category: Anomaly
+  cost: 8
   conditions:
   - !type:HasJobCondition
     job: Anomaly
   effects:
   - !type:AddActionTraitEffect
-    action: ActionAnomalyPhaseCloak
+    action: ActionAnomalySkip
+
+# Inferus
+- type: trait
+  id: TraitAnomalyDarkPulse
+  name: trait-anomaly-dark-pulse-name
+  description: trait-anomaly-dark-pulse-desc
+  category: Anomaly
+  cost: 4
+  conditions:
+  - !type:HasJobCondition
+    job: Anomaly
+  effects:
+  - !type:AddActionTraitEffect
+    action: ActionAnomalyDarkPulse
