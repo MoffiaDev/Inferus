@@ -4,7 +4,7 @@
   onlyGroupWhitelisted: true
   limits:
     enum.HumanoidVisualLayers.Hair:
-      limit: 0
+      limit: 1
       required: false
     enum.HumanoidVisualLayers.FacialHair:
       limit: 0
@@ -73,6 +73,64 @@
     species: Chitinid
   - type: Inventory
     speciesId: moth #same eyes
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: jumpsuit
+      back:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: back
+      head:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: head
+      neck:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: neck
+      ears:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: ears
+      eyes:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: eyes
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: shoes
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: outerclothing
+      gloves:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: gloves
+  # Inferus - hand displacements, gloves-based
+  - type: Hands
+    leftHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+          state: gloves
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+          state: gloves
 
 - type: entity
   parent:
@@ -211,6 +269,20 @@
   parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganChitinidExternal ]
   id: OrganChitinidHead
   components:
+  - type: VisualOrgan
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: head_m
+    sexStateOverrides:
+      Male: head_m
+      Female: head_f
+  - type: VisualOrganMarkings
+    markingsDisplacement:
+      Hair:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Chitinid/displacement.rsi
+            state: head
   - type: Extractable
     juiceSolution:
       reagents:
@@ -223,6 +295,13 @@
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganChitinidExternal ]
   id: OrganChitinidTorso
   components:
+  - type: VisualOrgan
+    data:
+      sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+      state: torso_m
+    sexStateOverrides:
+      Male: torso_m
+      Female: torso_f
   - type: Extractable
     juiceSolution:
       reagents:
