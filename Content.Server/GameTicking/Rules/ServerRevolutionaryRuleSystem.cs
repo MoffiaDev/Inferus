@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.EUI;
+using Content.Server._Inferus.GameTicking; // Inferus
 using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Server.Revolutionary;
@@ -143,7 +144,7 @@ public sealed partial class ServerRevolutionaryRuleSystem : RevolutionaryRuleSys
         RaiseLocalEvent(ev.Target, ref attemptConvertEv);
 
         // Inferus - anomalies cannot become revolutionaries; let the converter know why
-        if (attemptConvertEv.Cancelled && HasComp<RevolutionaryImmuneComponent>(ev.Target))
+        if (attemptConvertEv.Cancelled && HasComp<AnomalyConversionImmuneComponent>(ev.Target))
             _popup.PopupEntity(Loc.GetString("conversion-blocked", ("target", ev.Target)), ev.Target, ev.User);
 
         _mindShield.GetMindshieldStatus(ev.Target, out var isMindshielded, out _);

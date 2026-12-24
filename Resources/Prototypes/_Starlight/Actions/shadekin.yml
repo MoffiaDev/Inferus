@@ -6,7 +6,7 @@
   categories: [HideSpawnMenu]
   components:
   - type: Action
-    useDelay: 1
+    useDelay: 45
     itemIconStyle: BigItem
   - type: Sprite
     sprite: _Starlight/Interface/Actions/actions_shadekin32.rsi

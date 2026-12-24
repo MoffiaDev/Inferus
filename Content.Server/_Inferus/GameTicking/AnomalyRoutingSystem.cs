@@ -119,6 +119,7 @@ public sealed partial class AnomalyRoutingSystem : EntitySystem
         // Inferus - anomalies are not valid antagonists
         AddComp<AntagImmuneComponent>(mob);
         AddComp<RevolutionaryImmuneComponent>(mob);
+        AddComp<AnomalyConversionImmuneComponent>(mob);
 
         // Inferus
         var nightVision = EnsureComp<NightVisionComponent>(mob);

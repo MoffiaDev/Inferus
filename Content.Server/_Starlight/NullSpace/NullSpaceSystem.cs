@@ -21,9 +21,11 @@ using Content.Shared.Stealth.Components;
 using Content.Shared.Stunnable;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Starlight.NullSpace;
 
@@ -135,6 +137,10 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
             if (pullable2.Puller is not { } puller || !HasComp<NullSpaceComponent>(puller))
                 _pulling.TryStopPull(uid, pullable2);
         }
+
+        // Inferus - the visibility system culls the phased entity from other clients' views, so they
+        // never see its component events; relay the effect through a network event instead.
+        RelayPhaseEffect(uid);
     }
 
     public void OnShutdown(EntityUid uid, NullSpaceComponent component, ComponentShutdown args)
@@ -157,6 +163,30 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
         RemComp<FTLSmashImmuneComponent>(uid);
 
         _virtualItem.DeleteInHandsMatching(uid, uid);
+
+        // Inferus - see OnStartup; observers never see the unphase component event either.
+        RelayPhaseEffect(uid);
+    }
+
+    /// <summary>
+    /// Relays the phase effect to clients watching the position. Phased entities are culled from
+    /// those clients by the visibility system, so they cannot play the effect from component events.
+    /// </summary>
+    private void RelayPhaseEffect(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        EntProtoId? prototype = null;
+        if (TryComp<MetaDataComponent>(uid, out var meta) && meta.EntityPrototype is { } proto)
+            prototype = new EntProtoId(proto.ID);
+
+        RaiseNetworkEvent(new NullSpacePhaseEffectEvent(
+            GetNetEntity(uid),
+            prototype,
+            GetNetEntity(xform.Coordinates.EntityId),
+            xform.Coordinates.Position,
+            xform.WorldPosition,
+            (float)xform.LocalRotation.Theta),
+            Filter.Pvs(xform.Coordinates, entityMan: EntityManager));
     }
 
     public void OnRemove(EntityUid uid, NullSpaceComponent component, ComponentRemove args)
