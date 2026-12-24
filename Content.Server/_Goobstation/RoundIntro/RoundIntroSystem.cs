@@ -93,9 +93,49 @@ public sealed partial class RoundIntroSystem : EntitySystem
 
         var endTime = _timing.CurTime + OverrideDuration;
 
+        // Inferus - count players per role so the intro lines can pick "the" vs "a(n)"
+        var jobCounts = new Dictionary<string, int>();
+        var antagCounts = new Dictionary<string, int>();
+        foreach (var intro in _resolved)
+        {
+            if (intro.Pending.Job is { } job)
+                jobCounts[job.Id] = jobCounts.GetValueOrDefault(job.Id) + 1;
+
+            if (intro.Antag is { } batchAntag)
+                antagCounts[batchAntag.Id] = antagCounts.GetValueOrDefault(batchAntag.Id) + 1;
+        }
+
+        var batchMinds = new HashSet<EntityUid>();
+        foreach (var intro in _resolved)
+        {
+            if (intro.Mind is { } mind)
+                batchMinds.Add(mind);
+        }
+
+        // Late-join intros are sent alone, so also count players already in-game.
+        var mindQuery = EntityQueryEnumerator<MindComponent>();
+        while (mindQuery.MoveNext(out var mindId, out _))
+        {
+            if (batchMinds.Contains(mindId))
+                continue;
+
+            foreach (var role in _role.MindGetAllRoleInfo(mindId))
+            {
+                if (role.Prototype is not { } prototype)
+                    continue;
+
+                if (role.Antagonist && _proto.HasIndex<AntagPrototype>(prototype))
+                    antagCounts[prototype] = antagCounts.GetValueOrDefault(prototype) + 1;
+                else if (_proto.HasIndex<JobPrototype>(prototype))
+                    jobCounts[prototype] = jobCounts.GetValueOrDefault(prototype) + 1;
+            }
+        }
+
         foreach (var intro in _resolved)
         {
             var pending = intro.Pending;
+            var jobCount = pending.Job is { } job ? jobCounts.GetValueOrDefault(job.Id) : 0;
+            var antagCount = intro.Antag is { } antag ? antagCounts.GetValueOrDefault(antag.Id) : 0;
 
             if (intro.AntagBody)
             {
@@ -105,7 +145,9 @@ public sealed partial class RoundIntroSystem : EntitySystem
                         intro.Antag,
                         true,
                         GetLocation(intro.Entity),
-                        pending.LateJoin),
+                        pending.LateJoin,
+                        0,
+                        antagCount),
                     pending.Session.Channel);
 
                 if (intro.Mind is { } mindId)
@@ -120,7 +162,9 @@ public sealed partial class RoundIntroSystem : EntitySystem
                     intro.Antag,
                     false,
                     Name(pending.Station),
-                    pending.LateJoin),
+                    pending.LateJoin,
+                    jobCount,
+                    antagCount),
                 pending.Session.Channel);
 
             if (!pending.LateJoin)

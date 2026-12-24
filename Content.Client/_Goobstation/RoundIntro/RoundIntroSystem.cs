@@ -94,16 +94,19 @@ public sealed partial class RoundIntroSystem : EntitySystem
         if (ev.AntagBody)
         {
             if (antagName != null)
-                job = Loc.GetString("round-intro-antag-role", ("antag", antagName));
+                // Inferus - article depends on how many players hold the antag role
+                job = Loc.GetString("round-intro-antag-role", ("antag", antagName), ("count", ev.AntagCount));
             jobColor = AntagColor;
         }
         else
         {
             if (ev.Job is { } jobId && _proto.TryIndex(jobId, out var jobProto))
-                job = Loc.GetString("round-intro-job", ("job", jobProto.LocalizedName));
+                // Inferus - article depends on how many players hold the job
+                job = Loc.GetString("round-intro-job", ("job", jobProto.LocalizedName), ("count", ev.JobCount));
 
             if (antagName != null)
-                antagLine = Loc.GetString("round-intro-antag-hidden", ("antag", antagName));
+                // Inferus - article depends on how many players hold the antag role
+                antagLine = Loc.GetString("round-intro-antag-hidden", ("antag", antagName), ("count", ev.AntagCount));
         }
 
         _overlay.SetText(ev.Entity,

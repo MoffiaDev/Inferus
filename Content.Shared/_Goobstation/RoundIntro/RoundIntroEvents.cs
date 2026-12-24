@@ -12,7 +12,9 @@ public sealed class RoundIntroEvent(
     ProtoId<AntagPrototype>? antag,
     bool antagBody,
     string? location,
-    bool lateJoin) : EntityEventArgs
+    bool lateJoin,
+    int jobCount,
+    int antagCount) : EntityEventArgs
 {
     public NetEntity Entity = entity;
     public string Name = name;
@@ -21,6 +23,10 @@ public sealed class RoundIntroEvent(
     public bool AntagBody = antagBody;
     public string? Location = location;
     public bool LateJoin = lateJoin;
+    // Inferus - how many players hold this job
+    public int JobCount = jobCount;
+    // Inferus - how many players hold this antag role
+    public int AntagCount = antagCount;
 }
 
 [Serializable, NetSerializable]
