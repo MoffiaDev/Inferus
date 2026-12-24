@@ -11,6 +11,8 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -29,8 +31,10 @@ public sealed partial class NullSpacePhaseSystem : EntitySystem
     [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     private readonly EntProtoId _shadekinShadow = "ShadekinShadow";
+    private const string PhaseSound = "/Audio/_Starlight/Effects/Shadekin/nullphase.ogg";
 
     public override void Initialize()
     {
@@ -163,6 +167,10 @@ public sealed partial class NullSpacePhaseSystem : EntitySystem
 
             FlickerNearbyLights(uid);
         }
+
+        // The phase shockwave is a client-side effect triggered by the nullspace component sync
+        // (see the client NullSpaceSystem), so no server entity is spawned for it.
+        _audio.PlayPvs(new SoundPathSpecifier(PhaseSound), uid);
     }
 
     /// <summary>

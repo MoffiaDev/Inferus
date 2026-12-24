@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
+using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server.Mind;
@@ -15,6 +16,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Overlays;
 using Content.Shared.Players;
+using Content.Shared.Revolutionary.Components;
 using Content.Shared.Roles;
 using Content.Shared.Spawners.Components;
 using Content.Shared.Station.Systems;
@@ -113,6 +115,10 @@ public sealed partial class AnomalyRoutingSystem : EntitySystem
 
         // Glowing eyes for the darkness.
         AddComp<AnomalyGlowEyesComponent>(mob);
+
+        // Inferus - anomalies are not valid antagonists
+        AddComp<AntagImmuneComponent>(mob);
+        AddComp<RevolutionaryImmuneComponent>(mob);
 
         // Inferus
         var nightVision = EnsureComp<NightVisionComponent>(mob);

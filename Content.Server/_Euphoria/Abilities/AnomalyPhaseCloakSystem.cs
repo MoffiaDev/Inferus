@@ -12,6 +12,8 @@ public sealed partial class AnomalyPhaseCloakSystem : EntitySystem
 {
     [Dependency] private SharedStealthSystem _stealth = default!;
 
+    private const float CloakVisibility = 0.1f;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -23,8 +25,13 @@ public sealed partial class AnomalyPhaseCloakSystem : EntitySystem
     {
         var uid = args.Performer;
 
-        // Default stealth values already fully hide the entity with a shimmer.
+        var fresh = !HasComp<StealthComponent>(uid);
         var stealth = EnsureComp<StealthComponent>(uid);
+
+        if (fresh)
+            _stealth.SetEnabled(uid, false, stealth);
+
+        _stealth.SetVisibility(uid, CloakVisibility, stealth);
 
         _stealth.SetEnabled(uid, !stealth.Enabled, stealth);
         args.Handled = true;
