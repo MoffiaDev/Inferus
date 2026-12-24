@@ -176,7 +176,7 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
     {
         var xform = Transform(uid);
         EntProtoId? prototype = null;
-        if (TryComp<MetaDataComponent>(uid, out var meta) && meta.EntityPrototype is { } proto)
+        if (TryComp(uid, typeof(MetaDataComponent), out var metaData) && metaData is MetaDataComponent meta && meta.EntityPrototype is { } proto)
             prototype = new EntProtoId(proto.ID);
 
         RaiseNetworkEvent(new NullSpacePhaseEffectEvent(

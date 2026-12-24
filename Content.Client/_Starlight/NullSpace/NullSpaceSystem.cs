@@ -141,11 +141,11 @@ public sealed partial class NullSpaceSystem : SharedNullSpaceSystem
     {
         // Entity coordinates keep subtile precision, so the effect sits on the character
         // rather than snapping to a tile.
-        var coords = new EntityCoordinates(EntityManager.GetEntity(args.CoordinatesParent), args.LocalPosition);
+        var coords = new EntityCoordinates(GetEntity(args.CoordinatesParent), args.LocalPosition);
 
         EntityUid ghost;
         SpriteComponent? ghostSprite;
-        if (EntityManager.TryGetEntity(args.Phasee, out var phasee) && phasee is { } phaseeUid && TryComp<SpriteComponent>(phaseeUid, out var sourceSprite))
+        if (TryGetEntity(args.Phasee, out var phasee) && phasee is { } phaseeUid && TryComp<SpriteComponent>(phaseeUid, out var sourceSprite))
         {
             ghost = Spawn(AfterimagePrototype, coords);
             if (!TryComp<SpriteComponent>(ghost, out ghostSprite))
