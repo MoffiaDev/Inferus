@@ -481,3 +481,17 @@ Entries:
         the picture.
   id: 34
   time: '2026-12-22T17:12:07.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added the Anomaly role.
+    - type: Add
+      message: Added shadekins! Marr!
+    - type: Fix
+      message: Fixed the guidebook species page.
+    - type: Fix
+      message: Fixed round-intro grammar for job and antagonist announcements.
+    - type: Remove
+      message: Removed the death black-out thing.
+  id: 35
+  time: '2026-12-24T16:13:42.0000000+00:00'
