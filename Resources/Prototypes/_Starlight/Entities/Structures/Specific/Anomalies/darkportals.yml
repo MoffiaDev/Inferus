@@ -35,18 +35,11 @@
     guides:
     - Shadekin
 
-# Inferus
-- type: entity
-  id: MarkerDarkPortalExit
-  parent: MarkerBase
-  components:
-  - type: DarkPortalExit
-
 - type: entity
   parent: BasePortal
   id: PortalShadekinReturn
-  name: portal-shadekin-return-name
-  description: portal-shadekin-return-description
+  name: Dark Portal
+  description: An odd, pulsating tear in space. Are you sure you should be standing this close to it?
   placement:
     mode: SnapgridCenter
   components:

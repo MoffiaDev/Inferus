@@ -6,6 +6,7 @@ using Content.Shared.Tag;
 using Content.Shared.Teleportation.Components;
 using Content.Shared.Warps;
 using Content.Shared.Whitelist;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
@@ -31,6 +32,8 @@ public sealed partial class DarkHubSystem : EntitySystem
     /// <summary>Tag on "The Dark" maps; excluded from fallback arrival points.</summary>
     private static readonly ProtoId<TagPrototype> DarkMapTag = "TheDark";
 
+    private const string ReturnPortalProtoId = "PortalShadekinReturn";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -53,7 +56,7 @@ public sealed partial class DarkHubSystem : EntitySystem
         // No links? Warp the subject back to a safe arrival point instead.
         EntityCoordinates? coords = null;
 
-        // Inferus - hubs on station maps (spawned from mapper-placed exit markers at map init) send
+        // Inferus - hubs on station maps (mapper-placed return portals) send
         // their subject home to "The Dark" instead of forwarding them onward.
         if (!IsOnDarkMap(ent))
         {
@@ -61,19 +64,21 @@ public sealed partial class DarkHubSystem : EntitySystem
         }
         else
         {
-            // Inferus - mapper-placed dark portal exit points win when any exist.
+            // Inferus - mapper-placed return portals win when any exist.
             var exits = new List<EntityCoordinates>();
-            var exitQuery = EntityQueryEnumerator<DarkPortalExitComponent, TransformComponent>();
-            while (exitQuery.MoveNext(out _, out _, out var xform))
+            var exitQuery = EntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+            while (exitQuery.MoveNext(out var exitUid, out var exitMeta, out var xform))
             {
-                if (xform.GridUid is { })
-                    exits.Add(xform.Coordinates);
+                if (exitMeta.EntityPrototype?.ID != ReturnPortalProtoId || xform.GridUid is null)
+                    continue;
+
+                exits.Add(xform.Coordinates);
             }
 
             if (exits.Count != 0)
                 coords = _random.Pick(exits);
             else
-                // Inferus - no exit markers? Land on a walkable tile off "The Dark" instead of a
+                // Inferus - no return portals placed? Land on a walkable tile off "The Dark" instead of a
                 // possibly hazardous warp point.
                 coords = FindPublicArrivalPoint();
         }

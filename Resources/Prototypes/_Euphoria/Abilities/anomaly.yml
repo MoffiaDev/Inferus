@@ -1,15 +1,15 @@
 - type: entity
   parent: ActionSmoke
   id: ActionAnomSmoke
-  name: anomaly-smoke-action-name
-  description: anomaly-smoke-action-description
+  name: Anomalous Smoke
+  description: Summons a burst of anomalous smoke around you.
 
 # Inferus
 - type: entity
   parent: BaseAction
   id: ActionAnomalySkip
-  name: anomaly-skip-action-name
-  description: anomaly-skip-action-description
+  name: Void Step
+  description: Teleports you to a nearby location.
   categories: [HideSpawnMenu]
   components:
   - type: Action
@@ -33,8 +33,8 @@
 - type: entity
   parent: BaseAction
   id: ActionAnomalyDarkPulse
-  name: anomaly-dark-pulse-action-name
-  description: anomaly-dark-pulse-action-description
+  name: Dark Pulse
+  description: Makes nearby lights flicker and stutter.
   categories: [HideSpawnMenu]
   components:
   - type: Action

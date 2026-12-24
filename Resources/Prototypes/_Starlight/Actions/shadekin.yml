@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseAction
   id: NullPhaseAction
-  name: shadekin-phase-action-name
-  description: shadekin-phase-action-desc
+  name: Phase Shift
+  description: Shift yourself out of alignment with realspace, becoming invisible and untouchable in the Dark.
   categories: [HideSpawnMenu]
   components:
   - type: Action
