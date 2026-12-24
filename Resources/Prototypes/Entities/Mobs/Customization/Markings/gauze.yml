@@ -210,7 +210,7 @@
 - type: marking
   id: GauzeHead
   bodyPart: Head
-  groupWhitelist: [Human, Reptilian, Arachnid, Moth]
+  groupWhitelist: [Human, Reptilian, Arachnid, Moth, Chitinid] # DeltaV - Chitinid
   coloring:
     default:
       type:
@@ -290,7 +290,7 @@
 - type: marking
   id: GauzeMothBlindfold
   bodyPart: OverEyes
-  groupWhitelist: [Moth]
+  groupWhitelist: [Moth, Chitinid] # DeltaV - Chitinid
   coloring:
     default:
       type:
@@ -303,7 +303,7 @@
 - type: marking
   id: GauzeMothShoulder
   bodyPart: Chest
-  groupWhitelist: [Moth]
+  groupWhitelist: [Moth, Chitinid] # DeltaV - Chitinid
   coloring:
     default:
       type:

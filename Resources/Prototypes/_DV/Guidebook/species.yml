@@ -1,0 +1,7 @@
+# DeltaV guidebook entries, ported for the Chitinid species.
+# Ported from DeltaV Station (DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin.
+
+- type: guideEntry
+  id: Chitinid
+  name: species-name-chitinid
+  text: "/ServerInfo/_DV/Guidebook/Mobs/Chitinid.xml"

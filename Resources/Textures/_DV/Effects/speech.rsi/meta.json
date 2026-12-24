@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Chitinid typing indicator sprites ported from DeltaV Station (https://github.com/DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin",
+  "states": [
+    {
+      "name": "chitinid0",
+      "delays": [
+        [
+          0.2,
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "chitinid1"
+    },
+    {
+      "name": "chitinid2"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# DeltaV sound collections, ported for the Chitinid species.
+# Ported from DeltaV Station (DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin.
+
+- type: soundCollection
+  id: ChitinidPlushieSounds
+  files:
+  - /Audio/Voice/Arachnid/arachnid_chitter.ogg

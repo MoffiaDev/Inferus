@@ -1,0 +1,9 @@
+# DeltaV typing indicators, ported for the Chitinid species.
+# Ported from DeltaV Station (DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin.
+
+- type: typingIndicator
+  id: Chitinid
+  spritePath: /Textures/_DV/Effects/speech.rsi
+  typingState: chitinid0
+  idleState: chitinid0
+  offset: -0.2, 0.1

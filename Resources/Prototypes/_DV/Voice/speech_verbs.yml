@@ -1,0 +1,11 @@
+# DeltaV speech verbs, ported for the Chitinid species.
+# Ported from DeltaV Station (DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin.
+
+- type: speechVerb
+  id: Chitinid
+  name: chat-speech-verb-name-chitinid
+  speechVerbStrings:
+  - chat-speech-verb-chitinid-1
+  - chat-speech-verb-chitinid-2
+  - chat-speech-verb-chitinid-3
+  - chat-speech-verb-chitinid-4

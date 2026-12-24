@@ -24,5 +24,6 @@
     <GuideEntityEmbed Entity="MobMilky" Caption="Milky"/> <!--Inferus-->
     <GuideEntityEmbed Entity="MobDune" Caption="Dune"/> <!--Inferus-->
     <GuideEntityEmbed Entity="MobShadekin" Caption="Shadekin"/> <!--Inferus-->
+    <GuideEntityEmbed Entity="MobChitinid" Caption="Chitinid"/> <!--DeltaV-->
   </Box>
 </Document>

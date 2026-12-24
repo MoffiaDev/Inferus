@@ -29,6 +29,7 @@
     - Milky
     - Dune
     - Shadekin
+    - Chitinid # DeltaV
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox

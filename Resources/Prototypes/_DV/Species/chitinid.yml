@@ -1,0 +1,19 @@
+- type: species
+  id: Chitinid
+  name: species-name-chitinid
+  roundStart: true
+  prototype: MobChitinid
+  defaultSkinTone: "#ffda93"
+  dollPrototype: AppearanceChitinid
+  skinColoration: Hues
+  maleFirstNames: NamesChitinidFirstMale
+  femaleFirstNames: NamesChitinidFirstFemale
+  naming: First
+  # Inferus: voices are bound on the species proto so they show up in the voice menu
+  # (DeltaV only bound them on the mob's Vocal component, which is kept).
+  defaultSoundsBySex:
+  - UnisexChitinid
+  - UnisexChitinid
+  - UnisexChitinid
+  voices:
+  - UnisexChitinid
