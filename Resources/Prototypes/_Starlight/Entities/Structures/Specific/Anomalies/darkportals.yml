@@ -2,7 +2,7 @@
   parent: BasePortal
   id: PortalShadekinHub
   name: dark hub
-  description: This portal is used by shadekins to go nearly anywhere in the universe!
+  description: This portal is used by anomalies to go nearly anywhere in the universe!
   placement:
     mode: SnapgridCenter
   components:
@@ -34,3 +34,32 @@
   - type: GuideHelp
     guides:
     - Shadekin
+
+# Inferus
+- type: entity
+  id: MarkerDarkPortalExit
+  parent: MarkerBase
+  components:
+  - type: DarkPortalExit
+
+- type: entity
+  parent: BasePortal
+  id: PortalShadekinReturn
+  name: portal-shadekin-return-name
+  description: portal-shadekin-return-description
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _Starlight/Structures/Specific/Anomalies/dark.rsi
+    layers:
+    - state: portal
+  - type: PointLight
+    color: "#793a80dd"
+    radius: 3
+    energy: 1
+  - type: Portal
+    arrivalSound: /Audio/Items/hiss.ogg
+    departureSound: /Audio/Items/hiss.ogg
+  - type: DarkHub
