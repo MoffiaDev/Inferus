@@ -2,6 +2,7 @@ using Content.Server.Atmos.Components;
 using Content.Server._DV.CosmicCult.Components;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._Floof.Vore;
+using Content.Shared._Funkystation.Viewcone;
 using Content.Shared.Flash.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Medical.SuitSensors;
@@ -66,6 +67,11 @@ public sealed class PreySystem : EntitySystem
         var prey = args.Entity;
         // Inferus - no Leash system in this fork; nothing to detach
 
+        // Inferus - inside a pred the prey's viewcone drops to zero
+        var blindness = EnsureComp<ViewconeBlindnessComponent>(prey);
+        blindness.IsBlind = true;
+        blindness.Reason |= ViewconeBlindnessReason.Vore;
+
         EnsureComp<DevouredComponent>(prey);
         if(TryComp<DevouredComponent>(prey, out var devouredComp) 
             && _playerManager.TryGetSessionByEntity(prey, out var session)
@@ -78,6 +84,11 @@ public sealed class PreySystem : EntitySystem
     /// </summary>
     private void OnPreyRemovedFromContainer(EntityUid uid, PredComponent comp, EntRemovedFromContainerMessage args){
         var prey = args.Entity;
+        // Inferus - restore the viewcone once outside
+        if (TryComp<ViewconeBlindnessComponent>(prey, out var blindness)){
+            blindness.IsBlind = false;
+            blindness.Reason &= ~ViewconeBlindnessReason.Vore;
+        }
         if (TryComp<DevouredComponent>(prey, out var devouredComp)){
             _pendingImmunityUpdates.Add(prey);
 

@@ -254,8 +254,7 @@ public sealed class PredSystem : EntitySystem
     /// handling changes to component values 
     /// </summary>
     private void OnVoreSettingsChanged(EntityUid uid, PredComponent comp, VoreSettingsChangedEvent ev){
-        // Inferus - custom color toggle off means darker blood color
-        comp.StomachColor = ev.CustomColor ? ev.StomachColor : GetBloodStomachColor(uid);
+        comp.StomachColor = ev.StomachColor;
         Dirty(uid, comp);
     }
 

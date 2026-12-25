@@ -48,27 +48,6 @@ public sealed partial class VoreMenu : DefaultWindow
         };
         RgbStomachColorContainer.AddChild(_stomachColorSelector);
         _stomachColorSelector.OnColorChanged += _ => UnsavedChanges();
-        CustomStomachColor.OnToggled += _ =>
-        {
-            UpdateColorSelectorEnabled();
-            UnsavedChanges();
-        };
-        UpdateColorSelectorEnabled();
-    }
-
-    // Inferus - color picker only applies while the custom color toggle is on;
-    // grey out its sliders and buttons when the toggle is off
-    private void UpdateColorSelectorEnabled(){
-        SetPickerDisabled(_stomachColorSelector, !CustomStomachColor.Pressed);
-    }
-
-    private static void SetPickerDisabled(Control control, bool disabled){
-        if (control is Slider slider)
-            slider.Disabled = disabled;
-        else if (control is BaseButton button)
-            button.Disabled = disabled;
-        foreach (var child in control.Children)
-            SetPickerDisabled(child, disabled);
     }
 
     /// <summary>
@@ -95,7 +74,6 @@ public sealed partial class VoreMenu : DefaultWindow
         _cfg.SetCVar(VoreCVars.AllowSound, AllowSound.Pressed);
         _cfg.SetCVar(VoreCVars.DigestSpeed, DigestSpeed.Value);
         _cfg.SetCVar(VoreCVars.StomachColor, _stomachColorSelector.Color.ToHex());
-        _cfg.SetCVar(VoreCVars.CustomStomachColor, CustomStomachColor.Pressed);
         _cfg.SaveToFile();
         SendSettingsChangedEvent();
         SaveVoreSettings.Disabled = true;
@@ -108,7 +86,6 @@ public sealed partial class VoreMenu : DefaultWindow
         _entityManager.EntityNetManager.SendSystemNetworkMessage(new VoreSettingsChangedEvent
         {
             StomachColor = _stomachColorSelector.Color,
-            CustomColor = CustomStomachColor.Pressed,
         });
     }
 
@@ -119,8 +96,6 @@ public sealed partial class VoreMenu : DefaultWindow
         AllowSound.Pressed = false;
         DigestSpeed.Value = DefaultDigestSpeed;
         _stomachColorSelector.Color = DefaultStomachColor;
-        CustomStomachColor.Pressed = false;
-        UpdateColorSelectorEnabled();
         UnsavedChanges();
     }
 
@@ -133,8 +108,6 @@ public sealed partial class VoreMenu : DefaultWindow
             AllowSound.Pressed = _cfg.GetCVar(VoreCVars.AllowSound);
             DigestSpeed.Value = Math.Clamp(_cfg.GetCVar(VoreCVars.DigestSpeed), 10f, 300f);
             _stomachColorSelector.Color = Color.FromHex(_cfg.GetCVar(VoreCVars.StomachColor), DefaultStomachColor);
-            CustomStomachColor.Pressed = _cfg.GetCVar(VoreCVars.CustomStomachColor);
-            UpdateColorSelectorEnabled();
             UpdateDigestSpeedLabel();
         }
         finally{

@@ -21,6 +21,7 @@ public enum ViewconeBlindnessReason : byte
 {
     None = 0,
     Storage = 1 << 0,
+    Vore = 1 << 1, // Inferus
 }
 
 /// <summary>

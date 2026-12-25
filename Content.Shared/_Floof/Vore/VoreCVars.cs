@@ -23,10 +23,4 @@ public sealed class VoreCVars
         CVarDef.Create("vore.vore_digest_speed", 100f, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
     public static readonly CVarDef<string> StomachColor =
         CVarDef.Create("vore.vore_stomach_color", "#59030F", CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
-    /// <summary>
-    /// Whether the pred uses a custom stomach color. When disabled the stomach uses a
-    /// darker version of the pred's blood color instead.
-    /// </summary>
-    public static readonly CVarDef<bool> CustomStomachColor =
-        CVarDef.Create("vore.vore_custom_stomach_color", false, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
 }

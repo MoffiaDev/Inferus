@@ -34,7 +34,6 @@
             </BoxContainer>
             
             <BoxContainer Name="Customization" Orientation="Vertical" SeparationOverride="8">
-                <CheckBox Name="CustomStomachColor" Text="Custom stomach color" />
                 <BoxContainer Orientation="Vertical" SeparationOverride="6">
                     <Label Text="Stomach rgb" VerticalAlignment="Center" />
                     <BoxContainer 
