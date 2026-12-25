@@ -20,31 +20,23 @@ public abstract partial class SharedMartialArtsSystem
 
         SubscribeLocalEvent<GrantKungFuDragonComponent, UseInHandEvent>(OnGrantCQCUse);
 
-        SubscribeLocalEvent<DragonKungFuTimerComponent, AttackedEvent>(OnAttacked); // Inferus - buff is now a status effect
+        SubscribeLocalEvent<DragonPowerBuffComponent, AttackedEvent>(OnAttacked);
     }
 
-    private void OnAttacked(Entity<DragonKungFuTimerComponent> ent, ref AttackedEvent args)
+    private void OnAttacked(Entity<DragonPowerBuffComponent> ent, ref AttackedEvent args)
     {
-        // Inferus - the buff lives on a status effect entity now
-        if (!_newStatus.TryEffectsWithComp<DragonPowerBuffComponent>(ent, out var effects))
-            return;
-
         if (_hands.TryGetActiveItem(ent.Owner, out _) // Only unarmed
             || !_blocker.CanInteract(ent, null)) // Should be able to interact
             return;
 
-        foreach (var effect in effects)
-        {
-            var buff = effect.Comp1;
-            args.ModifiersList.Add(buff.ModifierSet);
+        args.ModifiersList.Add(ent.Comp.ModifierSet);
 
-            // Works for both armed and unarmed attacks
-            ApplyMultiplier(ent,
-                buff.DamageMultiplier,
-                0f,
-                buff.AttackDamageBuffDuration,
-                MartialArtModifierType.Damage);
-        }
+        // Works for both armed and unarmed attacks
+        ApplyMultiplier(ent,
+            ent.Comp.DamageMultiplier,
+            0f,
+            ent.Comp.AttackDamageBuffDuration,
+            MartialArtModifierType.Damage);
     }
 
     private void OnDragonStrike(Entity<CanPerformComboComponent> ent, ref DragonStrikePerformedEvent args)

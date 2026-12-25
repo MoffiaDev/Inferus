@@ -3,8 +3,6 @@ using Content.Server._Inferus.StationEvents;
 using Content.Server.Administration.Logs;
 using Content.Shared._Inferus.Implants;
 using Content.Shared._Inferus.Sawians.Chip;
-using Content.Shared._Shitmed.Surgery.Wounds.Components;
-using Content.Shared._Shitmed.Surgery.Wounds.Systems;
 using Content.Shared.Body;
 using Content.Shared.Database;
 using Content.Shared.Explosion.EntitySystems;
@@ -35,7 +33,6 @@ public sealed partial class SawianChipSystem : SharedSawianChipSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedExplosionSystem _explosion = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private WoundSystem _wound = default!;
 
     public override void Initialize()
     {
@@ -180,14 +177,8 @@ public sealed partial class SawianChipSystem : SharedSawianChipSystem
 
         var chips = GetChips(ent).ToList();
 
-        foreach (var limb in _body.EnumerateOrgans<WoundableComponent>(ent.Owner))
-        {
-            if (limb.Comp1.Category != HeadCategory)
-                continue;
-
-            _wound.TryAmputate(limb.Owner, force: true);
-            break;
-        }
+        // Inferus - the amputation came from the old wound system; the head stays on until the
+        // new surgery system can replace it
 
         _explosion.QueueExplosion(ent,
             ent.Comp.ExplosionType,

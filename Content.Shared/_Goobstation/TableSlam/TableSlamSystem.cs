@@ -66,7 +66,8 @@ public sealed partial class TableSlamSystem : EntitySystem
 
     private void OnDisarmAttempt(Entity<PostTabledComponent> ent, ref DisarmAttemptEvent args)
     {
-        if (!SharedRandomExtensions.PredictedProb(_gameTiming, ent.Comp.ParalyzeChance, GetNetEntity(ent)) || !TryComp<GrabbableComponent>(ent, out var grabbable))
+        var rand = new System.Random(SharedRandomExtensions.HashCodeCombine(new List<int> { (int) _gameTiming.CurTick.Value, GetNetEntity(ent).Id }));
+        if (!rand.Prob(ent.Comp.ParalyzeChance) || !TryComp<GrabbableComponent>(ent, out var grabbable))
             return;
 
         _stunSystem.TryUpdateParalyzeDuration(ent, TimeSpan.FromSeconds(grabbable.PostTabledDuration));
@@ -87,7 +88,8 @@ public sealed partial class TableSlamSystem : EntitySystem
 
         var massRatio = _contestsSystem.MassContest(ent.Owner, puller.Pulling.Value, bypassClamp: true);
         var chance = Math.Clamp(massRatio, 0f, 1f);
-        if (SharedRandomExtensions.PredictedProb(_gameTiming, chance, GetNetEntity(ent)))
+        var rand = new System.Random(SharedRandomExtensions.HashCodeCombine(new List<int> { (int) _gameTiming.CurTick.Value, GetNetEntity(ent).Id }));
+        if (rand.Prob(chance))
             TryTableSlam(puller.Pulling.Value, ent.Owner, target);
     }
 

@@ -95,7 +95,7 @@ public partial class SharedMartialArtsSystem
         if (comp.SpawnedProto == null)
             return;
 
-        SpawnAtPosition(comp.SpawnedProto, coords);
+        Spawn(comp.SpawnedProto, coords);
     }
 
     private void OnCQCAttackPerformed(Entity<MartialArtsKnowledgeComponent> ent, ref ComboAttackPerformedEvent args)
