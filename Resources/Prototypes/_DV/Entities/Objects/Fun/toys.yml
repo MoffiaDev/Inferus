@@ -1,0 +1,31 @@
+# DeltaV toys, ported for the Chitinid species.
+# Ported from DeltaV Station (DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin.
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieChitinid
+  name: chitinid plushie
+  description: A stuffed toy that resembles a chitinid. Fits right in your palm.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Fun/Toys/plushies.rsi
+    state: chitinid
+  - type: EmitSoundOnUse
+    sound:
+      collection: ChitinidPlushieSounds
+  - type: EmitSoundOnLand
+    sound:
+      collection: ToySqueak
+  - type: EmitSoundOnActivate
+    sound:
+      collection: ChitinidPlushieSounds
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: ChitinidPlushieSounds
+  - type: MeleeWeapon
+    soundHit:
+      collection: ToySqueak
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      collection: ToySqueak

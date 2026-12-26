@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Shared._Inferus.Examine; // Inferus
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Interaction;
@@ -359,13 +358,6 @@ namespace Content.Shared.Examine
             {
                 return message;
             }
-
-            // Inferus start - some examiners can't make out their target at all, like a sawian chip looking at a mindshield
-            var obscured = new ExamineObscuredEvent(entity);
-            RaiseLocalEvent(examiner.Value, ref obscured);
-            if (obscured.Message != null)
-                return obscured.Message;
-            // Inferus end
 
             var hasDescription = false;
             var metadata = MetaData(entity);

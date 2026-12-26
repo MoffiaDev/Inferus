@@ -4,11 +4,6 @@
   description: job-description-captain
   playTimeTracker: JobCaptain
   requirements:
-    # Inferus
-    - !type:TraitsRequirement
-      inverted: true
-      traits:
-      - SawianChipped
     - !type:DepartmentTimeRequirement
       department: Engineering
       time: 4h

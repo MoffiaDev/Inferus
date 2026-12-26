@@ -7,8 +7,6 @@
     - Toxin
     - Airloss
     - Genetic
-  supportedTypes: # Inferus
-    - OrganShock # Inferus
 
 # "Living" things that are predominantly static, like walls of meat
 - type: damageContainer

@@ -74,7 +74,10 @@ public sealed partial class GrabIntentSystem
             || !TryComp<GrabbableComponent>(args.User, out var grabbable))
             return;
 
-        if (SharedRandomExtensions.PredictedProb(_timing, grabbable.GrabEscapeChance, GetNetEntity(uid)))
+        var seedArray = new List<int> { (int) _timing.CurTick.Value, GetNetEntity(uid).Id };
+        var seed = SharedRandomExtensions.HashCodeCombine(seedArray);
+        var rand = new System.Random(seed);
+        if (rand.Prob(grabbable.GrabEscapeChance))
             TryLowerGrabStage(args.User, uid, true);
     }
 
@@ -170,7 +173,7 @@ public sealed partial class GrabIntentSystem
         PopupType popupType)
     {
         var grabStageString = puller.Comp2.GrabStage.ToString().ToLower();
-        _popup.PopupEntity(Loc.GetString($"popup-grab-{grabStageString}-self",
+        _popup.PopupPredicted(Loc.GetString($"popup-grab-{grabStageString}-self",
                 ("target", Identity.Entity(pullable.Owner, EntityManager))),
             Loc.GetString($"popup-grab-{grabStageString}-others",
                 ("target", Identity.Entity(pullable.Owner, EntityManager)),
@@ -178,9 +181,10 @@ public sealed partial class GrabIntentSystem
             pullable.Owner,
             puller.Owner,
             PopupType.Medium);
-        _popup.PopupEntity(
+        _popup.PopupPredicted(
             Loc.GetString($"popup-grab-{grabStageString}-target",
                 ("puller", Identity.Entity(puller.Owner, EntityManager))),
+            null,
             pullable.Owner,
             pullable.Owner,
             popupType);
@@ -353,7 +357,7 @@ public sealed partial class GrabIntentSystem
                 if (_handsSystem.TryGetEmptyHand(puller.Owner, out _)
                     && _virtualSystem.TrySpawnVirtualItemInHand(pullable.Owner, puller.Owner, out _, true))
                     continue;
-                _popup.PopupEntity(Loc.GetString("popup-grab-need-hand"), puller.Owner, puller.Owner, PopupType.Medium);
+                _popup.PopupPredicted(Loc.GetString("popup-grab-need-hand"), puller.Owner, puller.Owner, PopupType.Medium);
                 return false;
             }
         }

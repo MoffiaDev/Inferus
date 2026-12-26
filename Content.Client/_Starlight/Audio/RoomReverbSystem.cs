@@ -160,10 +160,8 @@ public sealed partial class RoomReverbSystem : EntitySystem
         if (!EnsureSlot())
             return;
 
-        // Inferus - the reverb is rebuilt when the ears are lost or put back
-        var muffled = HasLostEars();
-        if (wanted != _current || muffled != _muffled)
-            Apply(wanted.Value, muffled);
+        if (wanted != _current)
+            Apply(wanted.Value);
 
         if (!TryComp(_auxiliary, out AudioAuxiliaryComponent? slot))
             return;
@@ -298,19 +296,18 @@ public sealed partial class RoomReverbSystem : EntitySystem
         return true;
     }
 
-    private void Apply(ReverbSettings settings, bool muffled = false) // Inferus
+    private void Apply(ReverbSettings settings)
     {
         if (!_proto.TryIndex<AudioPresetPrototype>(settings.Preset, out var preset) ||
             !TryComp(_effect, out AudioEffectComponent? effect) ||
             !TryComp(_auxiliary, out AudioAuxiliaryComponent? auxiliary))
             return;
 
-        _audio.SetEffectPreset(_effect.Value, effect, Scale(preset, settings, muffled)); // Inferus
+        _audio.SetEffectPreset(_effect.Value, effect, Scale(preset, settings));
 
         // EFX copies the effect into the slot on assignment, so assign again after changing it.
         _audio.SetEffect(_auxiliary.Value, auxiliary, _effect.Value);
         _current = settings;
-        _muffled = muffled; // Inferus
         _applyCalls++;
     }
 
@@ -344,12 +341,12 @@ public sealed partial class RoomReverbSystem : EntitySystem
             Del(effect.Value);
     }
 
-    private static ReverbProperties Scale(AudioPresetPrototype preset, ReverbSettings settings, bool muffled) => new() // Inferus
+    private static ReverbProperties Scale(AudioPresetPrototype preset, ReverbSettings settings) => new()
     {
         Density = preset.Density,
         Diffusion = MathF.Max(preset.Diffusion, MinDiffusion),
         Gain = preset.Gain * settings.Amount,
-        GainHF = muffled ? MathF.Max(preset.GainHF * DeafReverbGainHF, 0.0001f) : preset.GainHF, // Inferus
+        GainHF = preset.GainHF,
         GainLF = preset.GainLF,
         DecayTime = Math.Clamp(preset.DecayTime * settings.DecayScale, 0.1f, 20f),
         DecayHFRatio = preset.DecayHFRatio,

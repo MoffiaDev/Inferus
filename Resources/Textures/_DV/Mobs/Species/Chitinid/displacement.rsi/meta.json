@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "displacement maps made by Tarazicon (GitHub) for Inferus; jumpsuit, back, shoes and gloves traced from the DeltaV chitinid body sprites; head, neck, ears and eyes full-frame like the Moth shoes displacement (those clothing layers draw at their own layer offsets)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "load": {
+    "srgb": false
+  },
+  "states": [
+    {
+      "name": "jumpsuit",
+      "directions": 4
+    },
+    {
+      "name": "back",
+      "directions": 4
+    },
+    {
+      "name": "head",
+      "directions": 4
+    },
+    {
+      "name": "neck",
+      "directions": 4
+    },
+    {
+      "name": "ears",
+      "directions": 4
+    },
+    {
+      "name": "eyes",
+      "directions": 4
+    },
+    {
+      "name": "shoes",
+      "directions": 4
+    },
+    {
+      "name": "gloves",
+      "directions": 4
+    },
+    {
+      "name": "outerclothing",
+      "directions": 4
+    }
+  ]
+}

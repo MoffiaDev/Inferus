@@ -5,7 +5,6 @@ using Robust.Shared.Timing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Robust.Shared.Random;
-using Content.Shared._Shitmed.Targeting; // Shitmed Change
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
 /// <summary>

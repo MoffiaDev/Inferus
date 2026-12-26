@@ -1,0 +1,63 @@
+using Content.Shared._ES.Viewcone.Components;
+using Content.Shared._Floof.Vore;
+using Robust.Client.Graphics;
+using Robust.Client.Player;
+using Robust.Shared.GameObjects;
+using Content.Shared.GameTicking;
+using Robust.Shared.Player;
+
+namespace Content.Client._Floof.Vore;
+
+public sealed partial class DevouredBlindSystem : EntitySystem
+{
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
+
+    private DevouredOverlay _overlay = default!;
+
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<DevouredComponent, ComponentInit>(OnVoreInit);
+        SubscribeLocalEvent<DevouredComponent, ComponentShutdown>(OnVoreShutdown);
+        SubscribeLocalEvent<DevouredComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<DevouredComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
+        _overlay = new DevouredOverlay();
+    }
+
+    private void OnPlayerAttached(EntityUid uid, DevouredComponent component, LocalPlayerAttachedEvent args)
+    {
+        _overlayMan.AddOverlay(_overlay);
+        // Inferus - drop the viewcone to zero immediately; the server's
+        // ViewconeBlindnessComponent reconciles it
+        if (TryComp<ESViewconeComponent>(uid, out var viewcone))
+            viewcone.IsBlind = true;
+    }
+
+    private void OnPlayerDetached(EntityUid uid, DevouredComponent component, LocalPlayerDetachedEvent args)
+    {
+        _overlayMan.RemoveOverlay(_overlay);
+        // Inferus - restore the viewcone immediately
+        if (TryComp<ESViewconeComponent>(uid, out var viewcone))
+            viewcone.IsBlind = false;
+    }
+
+    private void OnVoreInit(EntityUid uid, DevouredComponent component, ComponentInit args)
+    {
+        if (_player.LocalEntity == uid){
+            _overlayMan.AddOverlay(_overlay);
+            // Inferus - drop the viewcone to zero immediately
+            if (TryComp<ESViewconeComponent>(uid, out var viewcone))
+                viewcone.IsBlind = true;
+        }
+    }
+
+    private void OnVoreShutdown(EntityUid uid, DevouredComponent component, ComponentShutdown args)
+    {
+        if (_player.LocalEntity == uid){
+            _overlayMan.RemoveOverlay(_overlay);
+            // Inferus - restore the viewcone immediately
+            if (TryComp<ESViewconeComponent>(uid, out var viewcone))
+                viewcone.IsBlind = false;
+        }
+    }
+}

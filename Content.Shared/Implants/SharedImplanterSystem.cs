@@ -5,7 +5,6 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Forensics;
-using Content.Shared._Inferus.Implants; // Inferus
 using Content.Shared.Forensics.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Implants.Components;
@@ -433,10 +432,6 @@ public abstract partial class SharedImplanterSystem : EntitySystem
             ("implant", implantName),
             ("target", targetName));
         _popup.PopupEntity(failedPermanentMessage, target, user);
-
-        // Inferus: let the implant react to someone trying to pull it out
-        var ev = new PermanentImplantDrawAttemptEvent(target, user);
-        RaiseLocalEvent(implant, ref ev);
     }
 
     /// <summary>

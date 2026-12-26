@@ -98,6 +98,8 @@
         orGroup: GiftPool
       - id: PlushieArachnid
         orGroup: GiftPool
+      - id: PlushieChitinid # DeltaV
+        orGroup: GiftPool
       - id: PlushieSheep
         orGroup: GiftPool
       - id: PlushieSpaceSheep

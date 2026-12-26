@@ -126,12 +126,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             return;
 
         // Total Damage
-        // Inferus - shock has its own line under the total, and is not counted in it
-        var shock = _damageable.GetAllDamage(target.Value).DamageDict.GetValueOrDefault(new ProtoId<DamageTypePrototype>("OrganShock"));
-        DamageLabel.Text = (_damageable.GetTotalDamage(target.Value) - shock).ToString();
-        ShockTextLabel.Visible = shock > 0;
-        ShockLabel.Visible = shock > 0;
-        ShockLabel.Text = shock.ToString();
+        DamageLabel.Text = _damageable.GetTotalDamage(target.Value).ToString();
 
         // Alerts
         var showAlerts = unrevivable || bleeding;
@@ -170,8 +165,6 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         var damagePerType = _damageable.GetAllDamage(target.Value).DamageDict;
 
         DrawDiagnosticGroups(damageSortedGroups, damagePerType);
-        DrawLimbStatus(target.Value); // Inferus
-        DrawOrganStatus(target.Value); // Inferus
     }
 
     /// <summary>

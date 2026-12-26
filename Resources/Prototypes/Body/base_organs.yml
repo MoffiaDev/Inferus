@@ -63,16 +63,6 @@
   components:
   - type: Organ
     category: Torso
-  - type: Woundable # Inferus - Shitmed
-    integrity: 600
-    integrityCap: 600
-    canRemove: false
-    thresholds:
-      Minor: 180
-      Moderate: 120
-      Severe: 60
-      Critical: 30
-      Mangled: 0
   - type: Sprite
     state: torso
   - type: VisualOrgan
@@ -102,16 +92,6 @@
   components:
   - type: Organ
     category: Head
-  - type: Woundable # Inferus - Shitmed
-    integrity: 125
-    integrityCap: 125
-    canRemove: false
-    thresholds:
-      Minor: 110
-      Moderate: 70
-      Severe: 50
-      Critical: 20
-      Mangled: 0
   - type: Sprite
     state: head
   - type: VisualOrgan
@@ -145,15 +125,6 @@
   components:
   - type: Organ
     category: ArmLeft
-  - type: Woundable # Inferus - Shitmed
-    integrity: 80
-    integrityCap: 80
-    thresholds:
-      Minor: 70
-      Moderate: 50
-      Severe: 25
-      Critical: 10
-      Mangled: 0
   - type: Sprite
     state: l_arm
   - type: VisualOrgan
@@ -176,15 +147,6 @@
   components:
   - type: Organ
     category: ArmRight
-  - type: Woundable # Inferus - Shitmed
-    integrity: 80
-    integrityCap: 80
-    thresholds:
-      Minor: 70
-      Moderate: 50
-      Severe: 25
-      Critical: 10
-      Mangled: 0
   - type: Sprite
     state: r_arm
   - type: VisualOrgan
@@ -210,15 +172,6 @@
     handID: left
     data:
       location: Left
-  - type: Woundable # Inferus - Shitmed
-    integrity: 60
-    integrityCap: 60
-    thresholds:
-      Minor: 50
-      Moderate: 40
-      Severe: 30
-      Critical: 18
-      Mangled: 0
   - type: Sprite
     state: l_hand
   - type: VisualOrgan
@@ -244,15 +197,6 @@
     handID: right
     data:
       location: Right
-  - type: Woundable # Inferus - Shitmed
-    integrity: 60
-    integrityCap: 60
-    thresholds:
-      Minor: 50
-      Moderate: 40
-      Severe: 30
-      Critical: 18
-      Mangled: 0
   - type: Sprite
     state: r_hand
   - type: VisualOrgan
@@ -275,15 +219,6 @@
   components:
   - type: Organ
     category: LegLeft
-  - type: Woundable # Inferus - Shitmed
-    integrity: 80
-    integrityCap: 80
-    thresholds:
-      Minor: 70
-      Moderate: 50
-      Severe: 25
-      Critical: 10
-      Mangled: 0
   - type: Sprite
     state: l_leg
   - type: VisualOrgan
@@ -306,15 +241,6 @@
   components:
   - type: Organ
     category: LegRight
-  - type: Woundable # Inferus - Shitmed
-    integrity: 80
-    integrityCap: 80
-    thresholds:
-      Minor: 70
-      Moderate: 50
-      Severe: 25
-      Critical: 10
-      Mangled: 0
   - type: Sprite
     state: r_leg
   - type: VisualOrgan
@@ -336,15 +262,6 @@
   components:
   - type: Organ
     category: FootLeft
-  - type: Woundable # Inferus - Shitmed
-    integrity: 60
-    integrityCap: 60
-    thresholds:
-      Minor: 50
-      Moderate: 40
-      Severe: 30
-      Critical: 18
-      Mangled: 0
   - type: Sprite
     state: l_foot
   - type: VisualOrgan
@@ -366,15 +283,6 @@
   components:
   - type: Organ
     category: FootRight
-  - type: Woundable # Inferus - Shitmed
-    integrity: 60
-    integrityCap: 60
-    thresholds:
-      Minor: 50
-      Moderate: 40
-      Severe: 30
-      Critical: 18
-      Mangled: 0
   - type: Sprite
     state: r_foot
   - type: VisualOrgan
@@ -405,8 +313,6 @@
   - type: Input
     context: "ghost"
   - type: Brain
-  - type: OrganDeathTrauma # Inferus
-    trauma: Braindeath # Inferus - a brain that fails causes brain death
   - type: InputMover
   - type: Examiner
   - type: BlockMovement
@@ -669,11 +575,6 @@
   - type: ChildOrgan
   - type: DetachableOrgan
     detachedBody: DetachedBody
-  - type: Bone # Inferus
-  - type: ContainerContainer # Inferus
-    containers:
-      Wounds: !type:Container
-        ents: []
 
 - type: entity
   abstract: true
@@ -681,4 +582,3 @@
   components:
   - type: ChildOrgan
   - type: InternalChildOrgan
-  - type: OrganDamage # Inferus

@@ -1,0 +1,20 @@
+# DeltaV action prototypes ported for the Chitinid species.
+# Ported from DeltaV Station (DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin.
+# Inferus renders action icons from a Sprite component on the action entity,
+# so the DeltaV Action.icon field was translated into a Sprite component.
+
+- type: entity
+  parent: BaseAction
+  id: ActionChitzite
+  name: Cough Up Chitzite
+  description: Purge the excess radiation build-up from your body, and gain a cool danger rock.
+  components:
+  - type: Action
+    enabled: false
+    useDelay: 300
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Species/chitinid.rsi
+    layers:
+    - state: chitzite
+  - type: InstantAction
+    event: !type:CoughItemActionEvent

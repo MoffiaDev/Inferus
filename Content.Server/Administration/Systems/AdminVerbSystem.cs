@@ -24,6 +24,8 @@ using Content.Shared.Popups;
 using Content.Shared.Silicons.Laws.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Verbs;
+using Content.Server.Bed.Cryostorage;
+using Content.Shared.Bed.Cryostorage;
 using Robust.Server.Console;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
@@ -67,6 +69,7 @@ namespace Content.Server.Administration.Systems
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private SiliconLawSystem _siliconLawSystem = default!;
         [Dependency] private AfkConfirmSystem _afkConfirm = default!;
+        [Dependency] private CryostorageSystem _cryo = default!;
         [Dependency] private SharedTransformSystem _transformSystem = default!;
 
         private readonly Dictionary<ICommonSession, List<EditSolutionsEui>> _openSolutionUis = new();
@@ -634,6 +637,45 @@ namespace Content.Server.Administration.Systems
                     Impact = LogImpact.Medium // maybe high depending on WHAT reagents they add...
                 };
                 args.Verbs.Add(verb);
+            }
+
+            // Cryo - Instantly cryo's the target.
+            if (_groupController.CanCommand(player, "respawn")
+                && HasComp<MindContainerComponent>(args.Target))
+            {
+                args.Verbs.Add(new Verb()
+                {
+                    Text = Loc.GetString("admin-verbs-send-to-cryo"),
+                    Category = VerbCategory.Admin,
+                    Act = () =>
+                    {
+                        // find any cryostorage machine and pick the first one
+                        var query = EntityQueryEnumerator<CryostorageComponent>();
+                        EntityUid? cryoUnit = null;
+                        while (query.MoveNext(out var uid, out _))
+                        {
+                            cryoUnit = uid;
+                            break;
+                        }
+
+                        //in rare case there is no cryostorage machine, show a failure message and break out
+                        if (cryoUnit == null)
+                        {
+                            _popup.PopupEntity(Loc.GetString("admin-verbs-cant-send-to-cryo"), args.User);
+                            return;
+                        }
+
+                        // put the person in cryostorage and apply the required effects
+                        var contained = EnsureComp<CryostorageContainedComponent>(args.Target);
+                        contained.Cryostorage = cryoUnit.Value;
+                        _mindSystem.TryGetMind(args.Target, out var mindId, out var mindComp);
+                        var userId = mindComp?.UserId;
+                        _cryo.HandleEnterCryostorage((args.Target, contained), userId);
+
+                    },
+                    ConfirmationPopup = true,
+                    Impact = LogImpact.High,
+                });
             }
         }
 

@@ -50,8 +50,9 @@ public sealed partial class TraitSystem : EntitySystem
             return;
 
         // Get species ID for condition checking
-        // Inferus: the profile's species is what the character editor and species conditions mean. InventoryComponent.SpeciesId is only a clothing override.
-        string? speciesId = args.Profile.Species;
+        string? speciesId = null;
+        if (TryComp<InventoryComponent>(args.Mob, out var humanoid))
+            speciesId = humanoid.SpeciesId;
 
         // Track disabled traits and reasons
         var disabledTraits = new Dictionary<ProtoId<TraitPrototype>, List<string>>();

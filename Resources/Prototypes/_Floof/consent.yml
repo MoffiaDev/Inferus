@@ -1,0 +1,14 @@
+- type: consentToggle
+  id: PreyVore
+  name: vore-consent-prey-name
+  description: vore-consent-prey-description
+
+- type: consentToggle
+  id: PredVore
+  name: vore-consent-pred-name
+  description: vore-consent-pred-description
+
+- type: consentToggle
+  id: Digestable
+  name: vore-consent-digestable-name
+  description: vore-consent-digestable-description
