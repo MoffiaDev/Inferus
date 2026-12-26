@@ -1,0 +1,13 @@
+light_mode unshaded;
+
+void fragment() {
+    highp vec4 tex = zTexture(UV);
+    highp vec3 color = tex.rgb;
+
+    highp float hue = TIME;
+
+    const vec3 k = vec3(0.57735, 0.57735, 0.57735); // unit vector (1,1,1)/sqrt(3) which is the grey axis. i.e. sliding along that vector gets you from black (0,0,0) to white (1,1,1)
+    highp float cosAngle = cos(hue);
+
+    COLOR = vec4(color * cosAngle + cross(k, color) * sin(hue) + k * dot(k, color) * (1.0 - cosAngle), tex.a); // https://en.wikipedia.org/wiki/Rodrigues%27_rotation_formula
+}

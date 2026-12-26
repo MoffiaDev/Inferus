@@ -1,6 +1,6 @@
 namespace Content.Client.Graphics;
 
-public static class ContentPostShaderIds
+public static partial class ContentPostShaderIds // DEN - ApplyShaderToEntity port, made partial
 {
     public const string Stealth = "stealth";
     public const string FloorOcclusion = "floor-occlusion";

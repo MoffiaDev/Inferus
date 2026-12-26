@@ -1,0 +1,22 @@
+- type: shader
+  id: AlienGoo
+  kind: source
+  path: "/Textures/_DEN/Shaders/alien_goo.swsl"
+  params:
+    spill_intensity: 1.0
+    scale: 0.1
+    speed: 0.2
+    inline_width: 30.0
+
+- type: shader
+  id: SphereProjection
+  kind: source
+  path: "/Textures/_DEN/Shaders/sphere_projection.swsl"
+  params:
+    radius: 0.4
+    rotation_speed_x: 0.3
+    rotation_speed_y: 0.3
+    rotation_speed_z: 0.3
+    rotation_offset_x: 0.0
+    rotation_offset_y: 0.0
+    rotation_offset_z: 0.0

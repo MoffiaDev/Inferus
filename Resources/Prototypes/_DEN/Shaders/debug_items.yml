@@ -1,0 +1,77 @@
+- type: entity
+  parent: BaseAction
+  id: ActionApplyShader
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TargetAction
+  - type: EntityTargetAction
+    event: !type:ChangeComponentsSpellEvent
+      toAdd:
+      - type: ApplyShaderToEntity
+        shaderProto: PositionalHueShift
+
+- type: entity
+  parent: BaseAction
+  id: ActionRemoveShader
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TargetAction
+  - type: EntityTargetAction
+    event: !type:ChangeComponentsSpellEvent
+      toRemove:
+      - ApplyShaderToEntity
+
+- type: entity
+  parent: BaseAction
+  id: ActionApplySphereProjectionShader
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TargetAction
+  - type: EntityTargetAction
+    event: !type:ChangeComponentsSpellEvent
+      toAdd:
+      - type: ApplyShaderToEntity
+        shaderProto: SphereProjection
+
+
+- type: entity
+  id: ShaderStaff
+  parent: BaseItem
+  name: shader staff
+  categories: [ Debug ]
+  description: Helps fix the underabundance of shaders on station.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Basic/staves.rsi
+    layers:
+    - state: nothing
+      shader: TimeHueShift
+    - state: nothing-unshaded
+      shader: TimeHueShift
+  - type: ApplyShaderToEntity
+    shaderProto: GlitchChromatic
+  - type: ActionOnInteract
+    actions:
+    - ActionApplyShader
+  - type: Item
+    size: Tiny
+
+- type: entity
+  id: ShaderStaffRemove
+  parent: ShaderStaff
+  name: shader removal staff
+  description: Helps make the underabundance of shaders on station worse.
+  components:
+  - type: ActionOnInteract
+    actions:
+    - ActionRemoveShader
+
+- type: entity
+  id: ShaderStaffSphere
+  parent: ShaderStaff
+  name: spherification wand
+  description: Helps make the underabundance of spheres on station better.
+  components:
+  - type: ActionOnInteract
+    actions:
+    - ActionApplySphereProjectionShader

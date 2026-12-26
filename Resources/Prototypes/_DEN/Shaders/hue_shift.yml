@@ -1,0 +1,16 @@
+- type: shader
+  id: SimpleHueShift
+  kind: source
+  path: "/Textures/_DEN/Shaders/simple_hue_shift.swsl"
+  params:
+    hue: 0.0
+
+- type: shader
+  id: PositionalHueShift
+  kind: source
+  path: "/Textures/_DEN/Shaders/positional_hue_shift.swsl"
+
+- type: shader
+  id: TimeHueShift
+  kind: source
+  path: "/Textures/_DEN/Shaders/time_hue_shift.swsl"

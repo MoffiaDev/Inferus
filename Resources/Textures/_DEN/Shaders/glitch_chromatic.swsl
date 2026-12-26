@@ -1,0 +1,55 @@
+//Taken from: https://godotshaders.com/shader/glitch-double-vision/ and ported to SWSL
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D noise_texture;
+
+uniform highp vec2 world_pos;
+
+uniform lowp float pixel_size;
+uniform lowp float vhs_intensity;
+uniform lowp float opacity;
+uniform lowp float double_vision_split;
+
+highp float random(highp vec2 uv) {
+	lowp float n1 = texture(noise_texture, mod(uv + TIME * vec2(0.03, 0.01) + fract(sin(dot(world_pos, vec2(12.9898, 78.233))) * 43758.5453), vec2(1.0))).x;
+	lowp float n2 = texture(noise_texture, mod(uv * 2.37 + TIME * vec2(-0.02, 0.04) + 0.5 + fract(sin(dot(world_pos, vec2(12.9898, 78.233))) * 43758.5453), vec2(1.0))).x;
+	return n1 + n2;
+}
+
+
+void fragment() {
+    highp vec4 original_color = texture(TEXTURE, UV);
+    highp vec2 screen_res = vec2(textureSize(TEXTURE, 0));
+    highp vec2 grid_uv = round(UV * (screen_res / pixel_size)) / (screen_res / pixel_size);
+    
+    highp float time_step = floor(TIME * 15.0); 
+    highp float glitch = (random(vec2(time_step, floor(grid_uv.y * 30.0))) - 0.5) * 0.005 * vhs_intensity;
+    
+    highp vec2 uv = grid_uv;
+    uv.x += glitch;
+
+    highp vec2 uv_red = uv + vec2(double_vision_split, 0.0);
+    highp vec2 uv_blue = uv - vec2(double_vision_split, 0.0);
+    
+    highp vec4 tex_red = texture(TEXTURE, uv_red);
+    highp vec4 tex_blue = texture(TEXTURE, uv_blue);
+    
+    highp vec3 red_vision = vec3(tex_red.r, 0.0, 0.0);
+    highp vec3 blue_vision = vec3(0.0, tex_blue.g, tex_blue.b); 
+    highp vec3 vhs_color = red_vision + blue_vision;
+
+    highp vec3 final_color = mix(original_color.rgb, vhs_color, opacity);
+
+    highp vec4 tex = zTexture(uv);
+
+    highp float a_orig = original_color.a;
+    highp float a_red  = tex_red.a;
+    highp float a_blue = tex_blue.a;
+
+    highp float vhs_alpha = max(a_red, a_blue);
+
+    highp float final_alpha = mix(a_orig, vhs_alpha, opacity);
+
+    COLOR = vec4(final_color, final_alpha);
+}
