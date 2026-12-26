@@ -1,0 +1,1 @@
+status-effect-examine-zoomies = [color=MediumSpringGreen]{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BASIC($target, "look", "looks")} hyperactive![/color]

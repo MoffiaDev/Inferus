@@ -22,24 +22,49 @@ public sealed partial class PopupMessageEntityEffectSystem : EntityEffectSystem<
         if (_net.IsClient)
             return;
 
-        var msg = Loc.GetString(_random.Pick(args.Effect.Messages), ("entity", entity));
+        // Begin The Den: move this to a public method (used by the popup message status effects)
+        PopupMessage(entity,
+            args.Effect.Messages,
+            args.Effect.VisualType,
+            args.Effect.Method,
+            args.Effect.Type);
+        // End The Den
+    }
 
-        switch (args.Effect.Method, args.Effect.Type)
+    // Begin The Den: move this to a public method
+
+    /// <summary>
+    ///     Spawns a random popup message on the given entity with the given parameters.
+    /// </summary>
+    /// <param name="entity">The entity to spawn a popup message on.</param>
+    /// <param name="messages">An array of possible random messages.</param>
+    /// <param name="popupType">The visual type of the popup.</param>
+    /// <param name="method">The popup API type to use.</param>
+    /// <param name="recipients">Whether this popup only shows for the entity, or for everyone.</param>
+    public void PopupMessage(Entity<TransformComponent> entity,
+        string[] messages,
+        PopupType popupType,
+        PopupMethod method,
+        PopupRecipients recipients)
+    {
+        var msg = Loc.GetString(_random.Pick(messages), ("entity", entity));
+
+        switch ((method, recipients))
         {
             case (PopupMethod.PopupEntity, PopupRecipients.Local):
-                _popup.PopupEntity(msg, entity, entity, args.Effect.VisualType);
+                _popup.PopupEntity(msg, entity, entity, popupType);
                 break;
             case (PopupMethod.PopupEntity, PopupRecipients.Pvs):
-                _popup.PopupEntity(msg, entity, args.Effect.VisualType);
+                _popup.PopupEntity(msg, entity, popupType);
                 break;
             case (PopupMethod.PopupCoordinates, PopupRecipients.Local):
-                _popup.PopupCoordinates(msg, Transform(entity).Coordinates, entity, args.Effect.VisualType);
+                _popup.PopupCoordinates(msg, Transform(entity).Coordinates, entity, popupType);
                 break;
             case (PopupMethod.PopupCoordinates, PopupRecipients.Pvs):
-                _popup.PopupCoordinates(msg, Transform(entity).Coordinates, args.Effect.VisualType);
+                _popup.PopupCoordinates(msg, Transform(entity).Coordinates, popupType);
                 break;
             case (PopupMethod.PopupEntity, PopupRecipients.PvsExceptTarget):
-                _popup.PopupEntity(msg, entity, Filter.PvsExcept(entity), true, args.Effect.VisualType);
+                _popup.PopupEntity(msg, entity, Filter.PvsExcept(entity), true, popupType);
                 break;
             case (PopupMethod.PopupCoordinates, PopupRecipients.PvsExceptTarget):
                 _popup.PopupCoordinates(
@@ -47,10 +72,12 @@ public sealed partial class PopupMessageEntityEffectSystem : EntityEffectSystem<
                     Transform(entity).Coordinates,
                     Filter.PvsExcept(entity),
                     true,
-                    args.Effect.VisualType);
+                    popupType);
                 break;
         }
     }
+
+    // End The Den
 }
 
 /// <inheritdoc cref="EntityEffect"/>

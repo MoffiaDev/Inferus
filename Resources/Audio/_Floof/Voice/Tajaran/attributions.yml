@@ -1,0 +1,7 @@
+# Ported from Panta-Rhei (Euphoria-Station/Panta-Rhei), _Floof/Voice/Tajaran/attributions.yml.
+# Inferus edit: only the SoftTrills entry is included; the FelineTrills audio already lives in
+# Inferus under _Euphoria/Voice/FelineTrills with its own attribution (CC0-1.0, jsbarrett).
+- files: ["SoftTrills-01", "SoftTrills-02", "SoftTrills-03", "SoftTrills-04", "SoftTrills-05", "SoftTrills-06", "SoftTrills-07"]
+  license: "CC-BY-4.0"
+  copyright: "Cat Bird Chirp by theshaggyfreak"
+  source: "https://freesound.org/s/274990/"

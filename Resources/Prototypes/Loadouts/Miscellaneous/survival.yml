@@ -30,6 +30,7 @@
     - Dune
     - Shadekin
     - Chitinid # DeltaV
+    - Tajaran # Panta-Rhei
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox

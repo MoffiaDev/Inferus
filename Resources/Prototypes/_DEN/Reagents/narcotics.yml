@@ -1,0 +1,30 @@
+# Stimulant for cats. Derived from catnip plants, a species of mint.
+# Tastes minty.
+- type: reagent
+  id: CatnipExtract
+  name: reagent-name-catnip-extract
+  desc: reagent-desc-catnip-extract
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-oily
+  flavor: minty
+  color: "#57c45c"
+  metabolisms:
+    Digestion:
+      # this is hacky, but it ensures the ingested reagent doesn't get hitched on the stomach's
+      # 0.12u/sec transfer rate, because bloodstream metabolizes faster than the stomach transfers
+      # (which causes popup spam)
+      metabolismRate: 0.5
+      metabolites:
+        CatnipExtract: 1.0
+    Bloodstream:
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectCatnipZoomies
+        type: Add
+        time: 2
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Feline ]
+        - !type:StatusEffectDurationCondition
+          effectProto: StatusEffectCatnipZoomies
+          max: 30

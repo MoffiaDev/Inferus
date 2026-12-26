@@ -1,0 +1,25 @@
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ChemistryBottleCatnipExtract
+  suffix: catnip extract
+  components:
+  - type: Label
+    localizedLabel: reagent-name-catnip-extract
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CatnipExtract
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ChemistryBottleMenthol
+  suffix: menthol
+  components:
+  - type: Label
+    localizedLabel: reagent-name-menthol
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Menthol
+        Quantity: 30

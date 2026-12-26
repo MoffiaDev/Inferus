@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Chitinid typing indicator sprites ported from DeltaV Station (https://github.com/DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin",
+  "copyright": "Chitinid typing indicator sprites ported from DeltaV Station (https://github.com/DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin. Felinid typing indicator sprites made by Adrian16199 (Github), ported from Panta-Rhei (Euphoria-Station/Panta-Rhei)",
   "states": [
     {
       "name": "chitinid0",
@@ -23,6 +23,23 @@
     },
     {
       "name": "chitinid2"
+    },
+    {
+      "name": "felinid0",
+      "delays": [
+        [
+          0.2,
+          0.3,
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "felinid1"
+    },
+    {
+      "name": "felinid2"
     }
   ]
 }

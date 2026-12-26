@@ -1,0 +1,13 @@
+# Ported from Panta-Rhei (Euphoria-Station/Panta-Rhei), _Floof/Voice/SoundCollections/tajaran.yml.
+# Inferus edit: only the SoftTrills collection is defined here; the FelineTrills collection
+# already exists in Inferus as _Euphoria/SoundCollections/feline_trills.yml (same audio source).
+- type: soundCollection
+  id: SoftTrills
+  files:
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-01.ogg
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-02.ogg
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-03.ogg
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-04.ogg
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-05.ogg
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-06.ogg
+  - /Audio/_Floof/Voice/Tajaran/SoftTrills-07.ogg

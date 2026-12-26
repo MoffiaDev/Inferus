@@ -13,6 +13,7 @@
     <GuideEntityEmbed Entity="MobDwarf" Caption="Dwarf"/>
   </Box>
   <Box>
+    <GuideEntityEmbed Entity="MobTajaran" Caption="Tajaran"/> <!--Inferus-->
     <GuideEntityEmbed Entity="MobUngu" Caption="Ungu"/> <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobApid" Caption="Apid"/> <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobOvinia" Caption="Ovinia"/> <!--Macrocosm-->

@@ -23,6 +23,7 @@
   - Sawians # Inferus
   - Shadekin # Inferus
   - SlimePerson
+  - Tajaran # Panta-Rhei
   - Ungu # macro - uncomment to enable
   - Vox
   - Vulpkanin
@@ -42,6 +43,11 @@
   id: Resomi
   name: species-name-resomi
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/Resomi.xml"
+
+- type: guideEntry # Panta-Rhei
+  id: Tajaran
+  name: species-name-tajaran
+  text: "/ServerInfo/_Floof/Guidebook/Mobs/Tajaran.xml"
 
 - type: guideEntry
   id: Diona

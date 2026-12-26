@@ -1,0 +1,17 @@
+- type: foodSequenceElement
+  id: Catnip
+  name: food-sequence-content-catnip
+  sprites:
+  - sprite: _DEN/Objects/Specific/Hydroponics/catnip.rsi
+    state: produce
+  tags:
+  - Vegetable
+
+- type: foodSequenceElement
+  id: Mint
+  name: food-sequence-content-mint
+  sprites:
+  - sprite: _DEN/Objects/Specific/Hydroponics/mint.rsi
+    state: produce
+  tags:
+  - Vegetable

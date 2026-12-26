@@ -1,0 +1,26 @@
+# Chemical derived from mint plants, used as an ingredient in cocktails.
+# Tastes minty.
+- type: reagent
+  id: Menthol
+  name: reagent-name-menthol
+  desc: reagent-desc-menthol
+  group: Foods
+  physicalDesc: reagent-physical-desc-waxy
+  flavor: minty
+  color: "#29e094"
+  metabolisms:
+    Digestion:
+      metabolismRate: 0.25
+      effects: &mentholEffects
+      - !type:AdjustTemperature
+        amount: -12500
+        # thermal energy, not temperature
+        # this SEEMS like a lot but it's a really tiny amount, tenth of a kelvin every couple seconds
+        # even on small mammals like mice and the like, the effect is minimal
+      - !type:PopupMessage
+        type: Local
+        messages: [ "reagent-effect-menthol1" ]
+        probability: 0.2
+    Bloodstream:
+      metabolismRate: 0.25
+      effects: *mentholEffects
