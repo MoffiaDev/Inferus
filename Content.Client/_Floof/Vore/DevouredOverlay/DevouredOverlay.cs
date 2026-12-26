@@ -9,12 +9,12 @@ using Content.Shared._Floof.Vore;
 
 namespace Content.Client._Floof.Vore;
 
-public sealed class DevouredOverlay : Overlay
+public sealed partial class DevouredOverlay : Overlay
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
     private readonly SharedContainerSystem _containerSystem;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;

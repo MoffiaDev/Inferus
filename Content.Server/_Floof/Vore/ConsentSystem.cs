@@ -7,7 +7,7 @@ using Content.Shared._Floof.Consent.Systems;
 using Content.Shared._Floof.Vore;
 namespace Content.Server._Floof.Vore;
 
-public sealed class ConsentSystem : EntitySystem
+public sealed partial class ConsentSystem : EntitySystem
 {
     [Dependency] private SharedConsentSystem _consentSystem = default!;
     [Dependency] private SharedContainerSystem _containerSystem = default!;

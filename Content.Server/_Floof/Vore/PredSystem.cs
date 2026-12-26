@@ -23,7 +23,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Floof.Vore;
 
-public sealed class PredSystem : EntitySystem
+public sealed partial class PredSystem : EntitySystem
 {
     [Dependency] private SharedConsentSystem _consentSystem = default!;
     [Dependency] private SharedContainerSystem _containerSystem = default!;

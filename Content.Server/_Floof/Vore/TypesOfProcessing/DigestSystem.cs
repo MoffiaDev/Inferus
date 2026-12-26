@@ -22,7 +22,7 @@ using Robust.Server.Player;
 using System.Linq;
 namespace Content.Server._Floof.Vore;
 
-public sealed class DigestSystem : EntitySystem
+public sealed partial class DigestSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _containerSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;

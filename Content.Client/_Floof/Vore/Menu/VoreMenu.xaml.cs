@@ -19,8 +19,8 @@ public sealed partial class VoreMenu : DefaultWindow
     private const float DefaultDigestSpeed = 100f;
     private static readonly Color DefaultStomachColor = new(0.35f, 0.01f, 0.06f);
 
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
     
     private ColorSelectorSliders _stomachColorSelector; 
     private bool _loadingSettings;

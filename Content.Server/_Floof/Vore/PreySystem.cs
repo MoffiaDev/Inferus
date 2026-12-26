@@ -20,7 +20,7 @@ using Robust.Server.Player;
 using Robust.Shared.Configuration;
 namespace Content.Server._Floof.Vore;
 
-public sealed class PreySystem : EntitySystem
+public sealed partial class PreySystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _containerSystem = default!;
     [Dependency] private SharedSuitSensorSystem _suitSensorSystem = default!;
