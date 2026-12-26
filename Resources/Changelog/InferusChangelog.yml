@@ -495,3 +495,13 @@ Entries:
       message: Removed the death black-out thing.
   id: 35
   time: '2026-12-24T16:13:42.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added chitinids.
+    - type: Add
+      message: Added vore.
+    - type: Remove
+      message: Removed all shitmed content.
+  id: 36
+  time: '2026-12-26T01:12:07.0000000+00:00'
