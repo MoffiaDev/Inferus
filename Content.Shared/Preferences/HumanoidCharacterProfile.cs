@@ -489,8 +489,13 @@ namespace Content.Shared.Preferences
 
         public static string SanitizeConsentText(string text, int maxLength)
         {
-            text = FormattedMessage.RemoveMarkupPermissive(text).Trim();
-            return text.Length > maxLength ? text[..maxLength] : text;
+            text = text.Trim();
+
+            // Floof: keep formatting markup so the consent text renders formatted where it is shown
+            // (the examine tooltip renders with AddMarkupPermissive). The character limit is measured
+            // against the plain text, so markup can't be used to bypass it.
+            var plain = FormattedMessage.RemoveMarkupPermissive(text);
+            return plain.Length > maxLength ? plain[..maxLength] : text;
         }
         // Floof Section End - Consent toggles
 

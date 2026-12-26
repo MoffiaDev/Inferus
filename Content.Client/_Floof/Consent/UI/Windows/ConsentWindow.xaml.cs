@@ -9,6 +9,7 @@ using Robust.Client.Player;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Client._Floof.Consent.UI.Windows;
 
@@ -41,7 +42,8 @@ public sealed partial class ConsentWindow : FancyWindow
     private void UnsavedChanges()
     {
         var maxLength = _configManager.GetCVar(CCVars.MaxConsentTextLength);
-        var length = ConsentEditor.Text.Length;
+        // Measure against the plain text: formatting markup is preserved for rendering but shouldn't count toward the limit.
+        var length = FormattedMessage.RemoveMarkupPermissive(ConsentEditor.Text).Trim().Length;
 
         if (length > maxLength)
         {
