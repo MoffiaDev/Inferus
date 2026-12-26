@@ -10,7 +10,7 @@ namespace Content.Shared._DV.Abilities.Felinid;
 /// Makes eating <see cref="FelinidFoodComponent"/> enable a felinids hairball action.
 /// Other interactions are in the server system.
 /// </summary>
-public abstract class SharedFelinidSystem : EntitySystem
+public abstract partial class SharedFelinidSystem : EntitySystem
 {
     // Inferus: Panta-Rhei's felinids used the Hunger system; Inferus uses Satiation instead.
     [Dependency] private SatiationSystem _satiation = default!;
