@@ -513,3 +513,19 @@ Entries:
         through a component.
   id: 37
   time: '2026-12-26T07:45:02.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added Resomis
+    - type: Add
+      message: Added Avalis
+    - type: Add
+      message: Added Tajara
+    - type: Tweak
+      message: >-
+        Experimenting with a new layout for the consent menu, please give
+        feedback!
+    - type: Tweak
+      message: Organized all species guidebook pages.
+  id: 38
+  time: '2026-12-26T17:06:39.0000000+00:00'
