@@ -134,7 +134,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      85: Critical
+      85: SoftCritical
       170: Dead
   - type: SlowOnDamage
     speedModifierThresholds:

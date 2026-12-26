@@ -153,7 +153,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      90: Critical
+      90: SoftCritical
       180: Dead
   - type: Fixtures
     fixtures:
