@@ -64,7 +64,7 @@ public sealed partial class HealingSystem
         }
     }
 
-    // Inferus - the wound and targeting systems are gone with the old med stack, so treatments apply
+    // the wound and targeting systems are gone with the old med stack, so treatments apply
     // to the whole body until the new surgery system arrives
 
     /// <summary>
@@ -80,7 +80,7 @@ public sealed partial class HealingSystem
 
     private TreatmentMinigameState BuildMinigameState(EntityUid item, TreatmentMinigameComponent game, EntityUid user)
     {
-        // Inferus - no pain system here, only shock shakes the hand
+        // no pain system here, only shock shakes the hand
         var shockRatio = 0f;
         if (TryComp<DamageableComponent>(user, out var damageable))
         {
@@ -95,7 +95,7 @@ public sealed partial class HealingSystem
 
         var stackCount = TryComp<StackComponent>(item, out var stack) ? stack.Count : 1;
 
-        // Inferus - the body itself is what is being treated now
+        // the body itself is what is being treated now
         var partName = game.Target is { } target ? Name(target) : null;
 
         // The hand goes red with shock

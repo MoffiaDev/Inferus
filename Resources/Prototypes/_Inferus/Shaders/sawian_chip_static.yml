@@ -1,0 +1,4 @@
+- type: shader
+  id: InferusSawianChipStatic
+  kind: source
+  path: "/Textures/_Inferus/Shaders/sawian_chip_static.swsl"
