@@ -1,0 +1,11 @@
+# Panta-Rhei emote tag definitions (subset of _Floof/Tags/emote-tags.yml).
+# Inferus edit: only the tags referenced by ported content are defined here; Panta-Rhei also
+# defines tags for species Inferus does not ship (Harpy, Vulp, Shadowkin, Unathi, Moth, Kitsune, Slime).
+- type: Tag
+  id: TajaranEmotes
+
+- type: Tag
+  id: FelinidEmotes
+
+- type: Tag
+  id: ResomiEmotes

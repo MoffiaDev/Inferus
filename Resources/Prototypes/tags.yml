@@ -45,6 +45,9 @@
 - type: Tag
   id: ArtifactFragment # Storage whitelist: OreBag. CargoBounty: BountyArtifactFragment. ConstructionGraph: Artifact
 
+- type: Tag
+  id: Avali # Starlight - Avali species mob
+
 ## B ##
 
 - type: Tag
@@ -1206,6 +1209,9 @@
   id: QuantumSpinInverter # Used by namesake to recognize other QSIs. Also used as a blacklist in some storages to prevent bugs.
 
 ## R ##
+
+- type: Tag
+  id: Resomi # Starlight - Resomi species mob
 
 - type: Tag
   id: Radio # Storage whitelist: BaseClothingBeltEngineering, ClothingBeltMedical, ClothingBeltSecurity.

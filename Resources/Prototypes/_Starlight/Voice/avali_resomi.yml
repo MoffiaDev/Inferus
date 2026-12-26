@@ -1,0 +1,293 @@
+- type: speechSounds
+  id: MaleAvali
+  saySound:
+    path: /Audio/_Starlight/Voice/Avali/avali_1.ogg
+  askSound:
+    path: /Audio/_Starlight/Voice/Avali/avali_1_ask.ogg
+  exclaimSound:
+    path: /Audio/_Starlight/Voice/Avali/avali_1_exclaim.ogg
+
+- type: speechSounds
+  id: FemaleAvali
+  saySound:
+    path: /Audio/_Starlight/Voice/Avali/avali_2.ogg
+  askSound:
+    path: /Audio/_Starlight/Voice/Avali/avali_2_ask.ogg
+  exclaimSound:
+    path: /Audio/_Starlight/Voice/Avali/avali_2_exclaim.ogg
+
+- type: speechSounds
+  id: UnisexResomi
+  saySound:
+    path: /Audio/_Starlight/Voice/Talk/resomi_1.ogg
+  askSound:
+    path: /Audio/_Starlight/Voice/Talk/resomi_1_ask.ogg
+  exclaimSound:
+    path: /Audio/_Starlight/Voice/Talk/resomi_1_exclaim.ogg
+
+- type: speechVerb
+  id: Resomi
+  name: chat-speech-verb-name-resomi
+  speechVerbStrings:
+  - chat-speech-verb-resomi-1
+  - chat-speech-verb-resomi-2
+
+# Avali emote sounds
+- type: emoteSounds
+  id: MaleAvali
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/_Starlight/Effects/avali_scream.ogg
+    Laugh:
+      path: /Audio/_Starlight/Voice/Avali/avali_laugh.ogg
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: MaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: MaleSigh
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: MaleDeathGasp
+    Hiss:
+      collection: FelinidHisses
+    Purr:
+      collection: FelinidPurrs
+    Growl:
+      collection: FelinidGrowls
+    Trill:
+      collection: FelineTrills
+    Scree:
+      collection: ResomiScrees
+    Call:
+      collection: ResomiCalls
+    Squawk:
+      collection: ResomiSquawk
+    Crying:
+      path: /Audio/_Starlight/Voice/Avali/avali_cry.ogg
+    Honk:
+      collection: BikeHorn
+    Whistle:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_whistle.ogg
+    Chirp:
+      collection: ResomiChirp
+
+- type: emoteSounds
+  id: FemaleAvali
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/_Starlight/Effects/avali_scream.ogg
+    Laugh:
+      path: /Audio/_Starlight/Voice/Avali/avali_laugh.ogg
+    Sneeze:
+      collection: FemaleSneezes
+    Cough:
+      collection: FemaleCoughs
+    Yawn:
+      collection: FemaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: FemaleSigh
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Gasp:
+      collection: FemaleGasp
+    DefaultDeathgasp:
+      collection: FemaleDeathGasp
+    Hiss:
+      collection: FelinidHisses
+    Purr:
+      collection: FelinidPurrs
+    Growl:
+      collection: FelinidGrowls
+    Trill:
+      collection: FelineTrills
+    Scree:
+      collection: ResomiScrees
+    Call:
+      collection: ResomiCalls
+    Squawk:
+      collection: ResomiSquawk
+    Crying:
+      path: /Audio/_Starlight/Voice/Avali/avali_cry.ogg
+    Honk:
+      collection: BikeHorn
+    Whistle:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_whistle.ogg
+    Chirp:
+      collection: ResomiChirp
+
+- type: emoteSounds
+  id: UnisexResomi
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_scream.ogg
+    Laugh:
+      collection: ResomiLaugh
+    Honk:
+      collection: BikeHorn
+    Whistle:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_whistle.ogg
+    Chirp:
+      collection: ResomiChirp
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Gasp:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_gasp.ogg
+    DefaultDeathgasp:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_deathgrasp.ogg
+    Sigh:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_sigh.ogg
+    Crying:
+      collection: ResomiCry
+    Cough:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_cough.ogg
+    Yawn:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_yawn.ogg
+    Hiss:
+      collection: FelinidHisses
+    Purr:
+      collection: FelinidPurrs
+    Growl:
+      collection: FelinidGrowls
+    Trill:
+      collection: FelineTrills
+    Scree:
+      collection: ResomiScrees
+    Call:
+      collection: ResomiCalls
+    Squawk:
+      collection: ResomiSquawk
+
+# Bird-like emotes (used by Avali & Resomi tongue emote lists)
+- type: emote
+  id: Trill
+  name: chat-emote-name-trill
+  priority: 5
+  category: Vocal
+  available: false
+  icon: { sprite: _Starlight/Interface/Actions/actions_felionoid.rsi, state: cat_print }
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["chat-emote-msg-trill"]
+  chatTriggers:
+    - trill
+    - trill.
+    - trill!
+    - trill?
+    - trills
+    - trills.
+    - trills!
+    - trills?
+    - trilling
+    - trilling.
+    - trilling!
+    - trilling?
+
+- type: emote
+  id: Scree
+  name: chat-emote-name-scree
+  priority: 30
+  category: Vocal
+  available: false
+  icon: { sprite: _Starlight/Interface/Actions/actions_resomi.rsi, state: bird_call }
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["chat-emote-msg-scree"]
+  chatTriggers:
+  - scree
+  - scree.
+  - scree!
+  - scree?
+  - screeing
+  - screeing.
+  - screeing!
+  - screeing?
+  - screes
+  - screes.
+  - screes!
+  - screes?
+
+- type: emote
+  id: Call
+  name: chat-emote-name-call
+  priority: 46
+  category: Vocal
+  available: false
+  icon: { sprite: _Starlight/Interface/Actions/actions_resomi.rsi, state: bird_call }
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["chat-emote-msg-call"]
+  chatTriggers:
+  - call
+  - call.
+  - call!
+  - call?
+  - calling
+  - calling.
+  - calling!
+  - calling?
+  - calls
+  - calls.
+  - calls!
+  - calls?
+
+- type: emote
+  id: Squawk
+  name: chat-emote-name-squawk
+  priority: 31
+  category: Vocal
+  available: false
+  icon: { sprite: _Starlight/Interface/Actions/actions_resomi.rsi, state: bird_call }
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: ["chat-emote-msg-squawk"]
+  chatTriggers:
+  - squawk
+  - squawk.
+  - squawk!
+  - squawk?
+  - squawking
+  - squawking.
+  - squawking!
+  - squawking?
+  - squawks
+  - squawks.
+  - squawks!
+  - squawks?

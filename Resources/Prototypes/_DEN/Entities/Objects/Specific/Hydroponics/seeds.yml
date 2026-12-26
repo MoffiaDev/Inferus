@@ -1,0 +1,21 @@
+- type: entity
+  parent: SeedBase
+  id: CatnipSeeds
+  name: packet of catnip seeds
+  description: Well-behaved relative of the mint family that happens to contain kitty cat chemicals.
+  components:
+  - type: Seed
+    plantId: CatnipPlants
+  - type: Sprite
+    sprite: _DEN/Objects/Specific/Hydroponics/catnip.rsi
+
+- type: entity
+  parent: SeedBase
+  id: MintSeeds
+  name: packet of mint seeds
+  description: A notoriously needy, weedy, fast-growing herb, with a frosty bite.
+  components:
+  - type: Seed
+    plantId: MintPlants
+  - type: Sprite
+    sprite: _DEN/Objects/Specific/Hydroponics/mint.rsi

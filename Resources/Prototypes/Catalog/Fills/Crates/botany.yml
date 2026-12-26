@@ -22,6 +22,12 @@
           amount: 2
         - id: BungoSeeds
           amount: 2
+        # Begin The Den: mint and catnip seeds
+        - id: MintSeeds
+          amount: 2
+        - id: CatnipSeeds
+          amount: 2
+        # End The Den
 
 - type: entity
   parent: CrateHydroSecure

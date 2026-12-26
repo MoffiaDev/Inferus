@@ -21,6 +21,7 @@
   - type: EyeBlinking
     eyelidsSprite: /Textures/Mobs/Animals/Rodents/mouse.rsi
     eyelidsColor: "#c9c9c9"
+  - type: FelinidFood # Panta-Rhei (Nyanotrasen) - felinids can eat mice; see Content.Server/_DV/Abilities/Felinid/FelinidSystem.cs
   - type: Physics
   - type: Fixtures
     fixtures:

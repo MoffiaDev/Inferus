@@ -1,0 +1,321 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Resomi
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Special:
+      limit: 10
+      required: false
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Tail: # Starlight: Tail 1 + TailExtras 3
+      limit: 4
+      required: true
+      default: [ ResomiTailFeathered ]
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LArm:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Head:
+      limit: 4
+      required: false
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 4
+      required: false
+    enum.HumanoidVisualLayers.HeadSide:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.Chest:
+      limit: 4
+      required: false
+    enum.HumanoidVisualLayers.UndergarmentTop:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.UndergarmentBottom:
+      limit: 1
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceResomi
+  name: resomi appearance
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganResomiTorso
+      Head: OrganResomiHead
+      ArmLeft: OrganResomiArmLeft
+      ArmRight: OrganResomiArmRight
+      HandRight: OrganResomiHandRight
+      HandLeft: OrganResomiHandLeft
+      LegLeft: OrganResomiLegLeft
+      LegRight: OrganResomiLegRight
+      FootLeft: OrganResomiFootLeft
+      FootRight: OrganResomiFootRight
+      Brain: OrganResomiBrain
+      Eyes: OrganResomiEyes
+      Tongue: OrganResomiTongue
+      Appendix: OrganResomiAppendix
+      Ears: OrganResomiEars
+      Lungs: OrganResomiLungs
+      Heart: OrganResomiHeart
+      Stomach: OrganResomiStomach
+      Liver: OrganResomiLiver
+      Kidneys: OrganResomiKidneys
+  - type: HumanoidProfile
+    species: Resomi
+
+- type: entity
+  save: false
+  name: Urist McRaptor
+  parent:
+  - AppearanceResomi
+  - BaseSpeciesMobOrganic
+  - BaseColdBird # defined in _Starlight/Body/Species/avali.yml
+  id: MobResomi
+  components:
+  - type: Icon
+    sprite: _Starlight/Mobs/Species/Resomi/parts.rsi
+    state: full
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Scratch
+    understands:
+    - GalacticCommon
+    - Scratch
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+    - AnomalyHost
+    - Resomi
+  - type: Speech
+    speechVerb: Resomi
+    speechSounds: UnisexResomi
+    allowedEmotes: [ 'Chirp', 'Hiss', 'Purr', 'Growl', 'Trill', 'Scree', 'Call', 'Squawk' ]
+  # BaseSpeciesMobNoCrawl defaults Vocal.emoteSounds to MaleHuman; without this override
+  # profile-less spawned Urists would use human emote sounds. Round-start characters get
+  # their profile voice (and thus the right set) via VoiceChangedEvent regardless.
+  - type: Vocal
+    emoteSounds: UnisexResomi
+  # Starlight's big 10-tile leap, adapted to Inferus' JumpAbility (vulpkanin leap) system:
+  # longer than a vulp's 3-tile hop, no collision knockdown, resomi leap sound.
+  - type: JumpAbility
+    action: ActionVulpkaninGravityJump # reusing the vulpkanin leap action
+    canCollide: false
+    jumpDistance: 6
+    jumpThrowSpeed: 15
+    jumpSound:
+      path: /Audio/_Starlight/Effects/Jump/resomi.ogg
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      85: SoftCritical
+      170: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      51: 0.7
+      68: 0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Injurable
+    damageContainer: Biological
+  - type: DamageVisuals
+    # Starlight's Resomi damage overlays only have 10/30/50/70 threshold states;
+    # the base 10/20/30/50/70/100 list would spam missing-state errors at 20+ and 100.
+    thresholds: [ 10, 30, 50, 70 ]
+    damageOverlayGroups:
+      Brute:
+        sprite: _Starlight/Mobs/Effects/Resomi/brute_damage.rsi
+        color: "#C048C2"
+      Burn:
+        sprite: _Starlight/Mobs/Effects/Resomi/burn_damage.rsi
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatChicken
+      amount: 3
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    angle: 30
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 5
+  - type: TypingIndicator
+    proto: resomi
+  # Starlight put night vision & flash vulnerability on the resomi eye organs, our organ
+  # entities don't relay overlays to the mob, so (like Shadekin) they go on the mob itself.
+  - type: NightVision
+  - type: FlashModifier
+    modifier: 2
+
+# ---------------------------------------------------------------------------
+# Internal organs
+# ---------------------------------------------------------------------------
+- type: entity
+  parent: OrganBaseOrganic
+  id: OrganResomi
+  abstract: true
+  suffix: resomi
+
+- type: entity
+  id: OrganResomiMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Resomi ]
+
+- type: entity
+  id: OrganResomiLungsMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Resomi, Human ]
+
+- type: entity
+  parent: OrganResomi
+  id: OrganResomiInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Resomi/organs.rsi
+
+- type: entity
+  id: OrganResomiVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _Starlight/Mobs/Species/Resomi/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Resomi
+
+- type: entity
+  parent: [ OrganResomi, OrganResomiVisual ]
+  id: OrganResomiExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Resomi/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganResomiExternal ]
+  id: OrganResomiTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganResomiExternal ]
+  id: OrganResomiHead
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganResomiExternal ]
+  id: OrganResomiArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganResomiExternal ]
+  id: OrganResomiArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganResomiExternal ]
+  id: OrganResomiHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganResomiExternal ]
+  id: OrganResomiHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganResomiExternal ]
+  id: OrganResomiLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganResomiExternal ]
+  id: OrganResomiLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganResomiExternal ]
+  id: OrganResomiFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganResomiExternal ]
+  id: OrganResomiFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganResomiInternal ]
+  id: OrganResomiBrain
+
+# Starlight: resomi eyes have great night vision; the glow state lives in eyes.rsi.
+- type: entity
+  parent: [ OrganResomiVisual, OrganSpriteHumanInternal, OrganBaseEyes, OrganResomiInternal ]
+  id: OrganResomiEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _Starlight/Mobs/Customization/eyes.rsi
+      state: resomi
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganSpriteHumanInternal, OrganResomiInternal ]
+  id: OrganResomiTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganResomiInternal ]
+  id: OrganResomiAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganResomiInternal ]
+  id: OrganResomiEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganSpriteHumanInternal, OrganResomiInternal, OrganResomiLungsMetabolizer ]
+  id: OrganResomiLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganSpriteHumanInternal, OrganResomiInternal, OrganResomiMetabolizer ]
+  id: OrganResomiHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganSpriteHumanInternal, OrganResomiInternal ]
+  id: OrganResomiStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganResomiInternal ]
+  id: OrganResomiLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganResomiInternal ]
+  id: OrganResomiKidneys

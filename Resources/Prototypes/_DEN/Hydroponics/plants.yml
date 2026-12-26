@@ -1,0 +1,77 @@
+- type: entity
+  parent: BasePlant
+  id: MintPlants
+  name: mint plant
+  components:
+  - type: Sprite
+    sprite: _DEN/Objects/Specific/Hydroponics/mint.rsi
+  - type: PlantData
+    name: seeds-mint-name
+    packetPrototype: MintSeeds
+    productPrototypes:
+    - MintLeaves
+    mutationPrototypes:
+    - CatnipPlants
+  - type: Plant
+    lifespan: 50
+    maturation: 6 # Moderately-fast maturation
+    production: 4 # Fast growth
+    potency: 15 # 2.2u menthol, 1.75u vitamin
+    yield: 3
+    growthStages: 3
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 263 # -10C - very cold-tolerant
+    highHeatTolerance: 298 # 25C - worse than baseline
+  - type: PlantGrowth
+    waterConsumption: 0.8 # thirsty little flower...
+  - type: PlantChemicals
+    chemicals:
+      Menthol:
+        min: 1
+        max: 10
+        potencyDivisor: 12.5 # 5u at 50 potency
+      Vitamin:
+        min: 1
+        max: 6
+        potencyDivisor: 20 # 3.5u at 50 potency
+
+# Mutations
+
+- type: entity
+  parent: BasePlant
+  id: CatnipPlants
+  name: catnip plant
+  components:
+  - type: Sprite
+    sprite: _DEN/Objects/Specific/Hydroponics/catnip.rsi
+  - type: PlantData
+    name: seeds-catnip-name
+    packetPrototype: CatnipSeeds
+    productPrototypes:
+    - CatnipLeaves
+  - type: Plant
+    lifespan: 60 # Longer lifespan
+    maturation: 8 # Slower to mature
+    production: 6 # Moderate growth speed
+    potency: 15 # 2.2u catnip extract, 1.75u vitamin
+    yield: 3
+    growthStages: 3
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 253 # -20C - they're actually even more cold-tolerant than spearmint? what the
+    highHeatTolerance: 298 # 25C - worse than baseline
+  - type: PlantGrowth
+    waterConsumption: 0.4 # they're actually pretty drought-tolerant
+    nutrientConsumption: 0.6 # less hungry too
+  - type: PlantChemicals
+    chemicals:
+      CatnipExtract:
+        min: 1
+        max: 10
+        potencyDivisor: 12.5 # 5u at 50 potency
+      Vitamin:
+        min: 1
+        max: 6

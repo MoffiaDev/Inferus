@@ -1,0 +1,77 @@
+- type: entity
+  parent: FoodProduceBase
+  id: CatnipLeaves
+  name: catnip leaves
+  description: A species of mint that cats find strangely tantalizing.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - minty # they're actually bitter irl but it's more interesting if they're minty
+  - type: Sprite
+    sprite: _DEN/Objects/Specific/Hydroponics/catnip.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Clothing
+    slots:
+    - HEAD
+    quickEquip: false
+  - type: Produce
+    plantId: CatnipPlants
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: CatnipExtract
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 3.5
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: CatnipExtract
+        Quantity: 5
+  - type: Tag
+    tags:
+    - Vegetable
+  - type: FoodSequenceElement
+    entries:
+      Burger: Catnip
+      Taco: Catnip
+
+- type: entity
+  parent: FoodProduceBase
+  id: MintLeaves
+  name: mint leaves
+  description: Known for the cold sensation it leaves in your mouth, and taking over entire gardens.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - minty
+  - type: Sprite
+    sprite: _DEN/Objects/Specific/Hydroponics/mint.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Clothing
+    slots:
+    - HEAD
+    quickEquip: false
+  - type: Produce
+    plantId: MintPlants
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Menthol
+        Quantity: 5
+      - ReagentId: Vitamin
+        Quantity: 3.5
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Menthol
+        Quantity: 5
+  - type: Tag
+    tags:
+    - Vegetable
+  - type: FoodSequenceElement
+    entries:
+      Burger: Mint
+      Taco: Mint

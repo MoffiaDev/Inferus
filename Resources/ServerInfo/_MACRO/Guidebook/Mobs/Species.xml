@@ -1,7 +1,8 @@
-﻿<Document>
+<Document>
   # Species
 
   Aetheris employs a variety of sapient species!
+
   <Box>
     <GuideEntityEmbed Entity="MobHuman" Caption="Human"/>
     <GuideEntityEmbed Entity="MobMoth" Caption="Moth Person"/>
@@ -12,18 +13,21 @@
     <GuideEntityEmbed Entity="MobDiona" Caption="Diona"/>
     <GuideEntityEmbed Entity="MobDwarf" Caption="Dwarf"/>
   </Box>
+
   <Box>
+    <GuideEntityEmbed Entity="MobTajaran" Caption="Tajaran"/> <!--Panta-Rhei-->
     <GuideEntityEmbed Entity="MobUngu" Caption="Ungu"/> <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobApid" Caption="Apid"/> <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobOvinia" Caption="Ovinia"/> <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobGastropoid" Caption="Gastropoid"/> <!--Macrocosm-->
     <GuideEntityEmbed Entity="MobAllulalo" Caption="Allulalo"/> <!--Macrocosm-->
   </Box>
+
   <Box>
     <GuideEntityEmbed Entity="MobExperiment" Caption="Experiment"/> <!--Inferus-->
     <GuideEntityEmbed Entity="MobMilky" Caption="Milky"/> <!--Inferus-->
     <GuideEntityEmbed Entity="MobDune" Caption="Dune"/> <!--Inferus-->
-    <GuideEntityEmbed Entity="MobShadekin" Caption="Shadekin"/> <!--Inferus-->
+    <GuideEntityEmbed Entity="MobShadekin" Caption="Shadekin"/> <!--Starlight-->
     <GuideEntityEmbed Entity="MobChitinid" Caption="Chitinid"/> <!--DeltaV-->
   </Box>
 </Document>

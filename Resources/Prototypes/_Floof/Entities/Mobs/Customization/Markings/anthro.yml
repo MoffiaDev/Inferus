@@ -796,7 +796,7 @@
 - type: marking
   id: SnoutNTajaran
   bodyPart: Snout
-  groupWhitelist: [Vulpkanin, Slime, Human]
+  groupWhitelist: [Vulpkanin, Slime, Human, Tajaran] # Panta-Rhei: Tajaran can use Tajaran-style snouts (unrestricted in Panta-Rhei's Floof markings)
   sprites:
   - sprite: _Floof/Mobs/Customization/skyratsnouts.rsi
     state: snout_ntajaran

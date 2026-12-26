@@ -1,0 +1,40 @@
+- type: emote
+  id: SoftTrill
+  name: chat-emote-name-softtrill
+  icon: _DV/Interface/Emotes/purr.png
+  category: Vocal
+  whitelist:
+    tags:
+    - TajaranEmotes
+    - FelinidEmotes
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [ "chat-emote-msg-softtrill" ]
+  chatTriggers:
+  - quietly trill
+  - quietly trills
+  - trills quietly
+  - trill quietly
+  - softly trill
+  - softly trills
+  - trills softly
+  - trill softly
+
+- type: emote
+  id: FelineTrill
+  name: chat-emote-name-felinetrill
+  icon: _DV/Interface/Emotes/purr.png
+  category: Vocal
+  whitelist:
+    tags:
+    - TajaranEmotes
+    - FelinidEmotes
+    - ResomiEmotes
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [ "chat-emote-msg-felinetrill" ]
+  chatTriggers:
+  - trills
+  - trill

@@ -1,0 +1,48 @@
+# Felinid speech emotes ported from Panta-Rhei (Euphoria-Station/Panta-Rhei),
+# Nyanotrasen/Voice/speech_emotes.yml. Inferus does not ship the Nyanotrasen base folder,
+# so these live under _Euphoria (Inferus's namespace for Panta-Rhei-derived content).
+# Inferus's base Voice/speech_emotes.yml already defines Hiss, Growl, and Purr.
+
+- type: emote
+  id: Meow
+  name: nyan-chat-emote-name-meow
+  category: Vocal
+  icon: _DV/Interface/Emotes/meow.png
+  available: false
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [meows.]
+  chatTriggers:
+    - meow
+    - meows
+    - meowing
+    - meowed
+    - miau
+    - miaus
+    - nya
+    - nyas
+    - mraow
+    - mraows
+
+- type: emote
+  id: Mew
+  name: nyan-chat-emote-name-mew
+  icon: _DV/Interface/Emotes/mew.png
+  category: Vocal
+  available: false
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [mews.]
+  chatTriggers:
+    - mew
+    - mews
+    - mewing
+    - mewed

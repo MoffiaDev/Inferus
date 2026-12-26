@@ -14,6 +14,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.StepTrigger.Components; // Panta-Rhei - NoShoesSilentFootstepsComponent
 using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -60,6 +61,7 @@ public abstract partial class SharedMoverController : VirtualController
     [Dependency] protected EntityQuery<InputMoverComponent> MoverQuery = default!;
     [Dependency] protected EntityQuery<MapComponent> MapQuery = default!;
     [Dependency] protected EntityQuery<MapGridComponent> MapGridQuery = default!;
+    [Dependency] protected EntityQuery<NoShoesSilentFootstepsComponent> NoShoesSilentQuery = default!; // Panta-Rhei - NoShoesSilentFootstepsComponent
     [Dependency] protected EntityQuery<MobMoverComponent> MobMoverQuery = default!;
     [Dependency] protected EntityQuery<MovementRelayTargetComponent> RelayTargetQuery = default!;
     [Dependency] protected EntityQuery<MovementSpeedModifierComponent> ModifierQuery = default!;
@@ -595,6 +597,14 @@ public abstract partial class SharedMoverController : VirtualController
             return false;
 
         mobMover.StepSoundDistance -= distanceNeeded;
+
+        // Begin Panta-Rhei (DeltaV): Don't play the sound if they have no shoes and the component
+        if (NoShoesSilentQuery.HasComp(uid) &&
+            !_inventory.TryGetSlotEntity(uid, "shoes", out var _))
+        {
+            return false;
+        }
+        // End Panta-Rhei (DeltaV)
 
         if (FootstepModifierQuery.TryComp(uid, out var moverModifier))
         {

@@ -1,0 +1,5 @@
+# Ported from Panta-Rhei (Euphoria-Station/Panta-Rhei), _Floof/Prototypes/Loadouts/glasses.yml.
+- type: loadout
+  id: TajaranVeil
+  equipment:
+    eyes: TajaranVeilBase

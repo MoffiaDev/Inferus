@@ -1,0 +1,5 @@
+# Represents "feline" neurochemistry. Makes you sensitive to certain chemicals that affect cats.
+# Mostly just used for catnip.
+- type: metabolizerType
+  id: Feline
+  name: metabolizer-type-feline

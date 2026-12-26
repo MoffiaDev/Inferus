@@ -1,0 +1,6 @@
+# Ported from Starlight: https://github.com/ss14Starlight/space-station-14 (starlight-dev branch)
+# With the Resomi species port (jump ability).
+- files: ["resomi.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: 'darkrell'
+  source: "https://github.com/ss14Starlight/space-station-14"

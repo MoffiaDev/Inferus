@@ -1,0 +1,27 @@
+- type: species
+  id: Avali
+  name: species-name-avali
+  roundStart: true
+  prototype: MobAvali
+  dollPrototype: AppearanceAvali
+  defaultSkinTone: "#D2B48C"
+  skinColoration: Hues
+  maleFirstNames: names_avali_first
+  femaleFirstNames: names_avali_first
+  lastNames: names_avali_packs
+  naming: FirstLast
+  # Inferus - voices are bound on the species prototype
+  defaultSoundsBySex:
+  - MaleAvali
+  - FemaleAvali
+  - MaleAvali
+  voices:
+  - MaleAvali
+  - FemaleAvali
+  minAge: 20
+  youngAge: 100
+  oldAge: 250
+  maxAge: 350
+  minHeight: 0.8
+  defaultHeight: 0.91
+  maxHeight: 1

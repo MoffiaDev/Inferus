@@ -1,0 +1,22 @@
+- type: entity
+  parent: StatusEffectSpeed
+  id: StatusEffectCatnipZoomies
+  name: zoomies
+  components:
+  - type: IntervalPopupMessageStatusEffect
+    interval: [2, 4]
+    visualType: Large
+    recipients: Local
+    messages:
+    - reagent-effect-zoomies-mild1
+    - reagent-effect-zoomies-mild2
+    - reagent-effect-zoomies-mild3
+  - type: ExpiryPopupMessageStatusEffect
+    messages:
+    - reagent-effect-zoomies-mildexpired1
+  - type: MovementModStatusEffect
+    # seems like a lot, but this effect lasts a very short time
+    sprintSpeedModifier: 1.3
+    walkSpeedModifier: 1.3
+  - type: ExaminableStatusEffect
+    messageId: status-effect-examine-zoomies

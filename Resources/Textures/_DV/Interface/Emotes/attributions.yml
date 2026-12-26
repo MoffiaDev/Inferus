@@ -2,3 +2,10 @@
   license: "CC-BY-SA-3.0"
   copyright: "created by dootythefrooty"
   source: "https://github.com/dootythefrooty"
+
+# Begin Panta-Rhei port (from _DV/Interface/Emotes/attributions.yml)
+- files: ["meow.png", "mew.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Modifed from existing emote whistle.png by dootythefrooty"
+  source: "https://github.com/dootythefrooty"
+# End Panta-Rhei port

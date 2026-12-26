@@ -1,7 +1,21 @@
-<Control Name="CFlavorText" xmlns="https://spacestation14.io">
-    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-        <TextEdit Name="CConsentTextInput" Access="Public" MinSize="220 100" Margin="10" HorizontalExpand="True" VerticalExpand="True" />
-        <Label Text="{Loc humanoid-profile-editor-consent-toggles-label}" Margin="10 0" />
-        <BoxContainer Name="CConsentToggles" Access="Public" Orientation="Vertical" Margin="10" />
+<Control xmlns="https://spacestation14.io">
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="4">
+        <!-- Consent info free-text, with a small formatting toolbar above it. -->
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" Margin="8 6 8 0" SeparationOverride="4">
+                <Button Name="CFormatBold" Access="Public" Text="B" ToolTip="{Loc consent-editor-format-bold-tooltip}" MinSize="30 30" />
+                <Button Name="CFormatItalic" Access="Public" Text="I" ToolTip="{Loc consent-editor-format-italic-tooltip}" MinSize="30 30" />
+                <Button Name="CFormatUnderline" Access="Public" Text="U" ToolTip="{Loc consent-editor-format-underline-tooltip}" MinSize="30 30" />
+                <Button Name="CFormatStrike" Access="Public" Text="S" ToolTip="{Loc consent-editor-format-strike-tooltip}" MinSize="30 30" />
+            </BoxContainer>
+            <TextEdit Name="CConsentTextInput" Access="Public" Margin="8 4 8 8" HorizontalExpand="True" VerticalExpand="True" />
+        </BoxContainer>
+        <!-- Consent toggles, each with a short inline explanation underneath. -->
+        <BoxContainer Orientation="Vertical" Margin="0 6 8 8" MinSize="280 0" SeparationOverride="6">
+            <Label Text="{Loc humanoid-profile-editor-consent-toggles-label}" />
+            <ScrollContainer VerticalExpand="True">
+                <BoxContainer Name="CConsentToggles" Access="Public" Orientation="Vertical" SeparationOverride="12" />
+            </ScrollContainer>
+        </BoxContainer>
     </BoxContainer>
 </Control>

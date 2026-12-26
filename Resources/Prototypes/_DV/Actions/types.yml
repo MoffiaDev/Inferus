@@ -18,3 +18,18 @@
     - state: chitzite
   - type: InstantAction
     event: !type:CoughItemActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionHairball
+  name: Cough Up Hairball
+  description: Purge some of your chemstream, and gain a cool hairball to throw at people.
+  components:
+  - type: Action
+    useDelay: 30
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Species/felinid.rsi
+    layers:
+    - state: icon
+  - type: InstantAction
+    event: !type:CoughItemActionEvent
