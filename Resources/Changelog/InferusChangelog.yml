@@ -505,3 +505,11 @@ Entries:
       message: Removed all shitmed content.
   id: 36
   time: '2026-12-26T01:12:07.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: >-
+        Yml users rejoice - you can now easily apply texture shaders to entities
+        through a component.
+  id: 37
+  time: '2026-12-26T07:45:02.0000000+00:00'
