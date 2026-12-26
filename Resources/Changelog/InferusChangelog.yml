@@ -529,3 +529,11 @@ Entries:
       message: Organized all species guidebook pages.
   id: 38
   time: '2026-12-26T17:06:39.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Fix
+      message: Fixed apids/flying mobs continuing to fly when in crit/dead
+    - type: Tweak
+      message: Removed the ability to sprint when you're not affected by gravity
+  id: 39
+  time: '2026-12-26T20:16:39.0000000+00:00'
