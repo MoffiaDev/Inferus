@@ -1,0 +1,23 @@
+- type: species
+  id: Resomi
+  name: species-name-resomi
+  roundStart: true
+  prototype: MobResomi
+  dollPrototype: AppearanceResomi
+  defaultSkinTone: "#faf7f7"
+  skinColoration: Hues
+  maleFirstNames: names_resomi_first
+  femaleFirstNames: names_resomi_first
+  lastNames: names_resomi_packs
+  naming: FirstLast
+  # Inferus - voices are bound on the species prototype
+  defaultSoundsBySex:
+  - UnisexResomi
+  - UnisexResomi
+  - UnisexResomi
+  voices:
+  - UnisexResomi
+  minAge: 20
+  youngAge: 100
+  oldAge: 250
+  maxAge: 300

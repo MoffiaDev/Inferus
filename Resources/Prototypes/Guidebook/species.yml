@@ -7,6 +7,7 @@
   - Allulalo # macro - uncomment to enable
   - Apid # macro - uncomment to enable
   - Arachnid
+  - Avali # Starlight
   - Chitinid # DeltaV
   # - Decapoid # macro - uncomment to enable
   - Diona
@@ -18,6 +19,7 @@
   - Moth
   - Ovinia # macro - uncomment to enable
   - Reptilian
+  - Resomi # Starlight
   - Sawians # Inferus
   - Shadekin # Inferus
   - SlimePerson
@@ -30,6 +32,16 @@
   id: Arachnid
   name: species-name-arachnid
   text: "/ServerInfo/Guidebook/Mobs/Arachnid.xml"
+
+- type: guideEntry # Starlight
+  id: Avali
+  name: species-name-avali
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Avali.xml"
+
+- type: guideEntry # Starlight
+  id: Resomi
+  name: species-name-resomi
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Resomi.xml"
 
 - type: guideEntry
   id: Diona

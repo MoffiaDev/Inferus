@@ -1,0 +1,45 @@
+<Document>
+  # Resomi
+
+  <Box>
+    <GuideEntityEmbed Entity="MobResomi" Caption=""/>
+  </Box>
+
+  [color=#ffa500]Warning! This species is not recommended for new players due to major gameplay changes![/color]
+
+  The Resomi are small, upright, raptor-like creatures with four ears.
+  Their thin tail is still strong enough to pull things without needing their hands for assistance.
+
+  ## Sounds
+  Resomi make sounds akin to common bird noises found on Terra, such as chirping and squawking.
+
+  ## Age and names
+  Resomi are hatched from eggs, and enter eligibility for CC and NT employment at the age of [color=yellow]20[/color] standard galactic years.
+  Resomi can live up to [color=yellow]300[/color] years old.
+  Their names are usually nicknames as most other species have trouble pronouncing their native names.
+  Resomi station identities will list their nickname first, followed by their pack name. For example, [color=yellow]Tashira, Darkfeathers Pack[/color].
+  Some Resomi forego this system and go by other nicknames or names.
+  This naming convention is shared by the Avali, another species of raptor-like creatures.
+
+  ## Night Vision
+  Resomi have a innate night vision given to them by their eyes.
+  This allows them to see in pure darkness farther than any normal handheld lightsource would provide.
+
+  ## Flash Duration
+  Due to their eyes being more sensitive to light, Resomi will be stunned for a longer duration when flashed.
+  Flashes will take [color=yellow]2[/color] times as long as normal for other species.
+
+  ## Health
+  Resomi have lower health due to their small stature, falling into a critical state at [color=#ffa500]85[/color] points of damage and dying at [color=#ffa500]170[/color] points of damage.
+  Resomi also prefer colder temperatures compared to humans, being roughly akin to Moths.
+  Resomi can also withstand in temperatures of up to [color=#1e90ff]-50c before taking cold damage[/color].
+
+  ## Claw attack
+  Resomi are able to slash at others with their claws.
+  These attacks deal [color=red]5[/color] points of Slash damage with a hit rate that is the same as humans fists attack.
+
+  ## Leaping
+  Resomi are able to leap, allowing them to move around station hallways quickly, and to jump ahead of others in a chase.
+  Use the [color=yellow]Leap[/color] action to launch yourself a good distance in the direction you are facing.
+  This ability has a cooldown of [color=yellow]12[/color] seconds between uses.
+</Document>

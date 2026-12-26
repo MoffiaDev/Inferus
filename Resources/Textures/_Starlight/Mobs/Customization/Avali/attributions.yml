@@ -1,0 +1,6 @@
+# Ported from Starlight: https://github.com/ss14Starlight/space-station-14 (starlight-dev branch)
+# With the Avali species port.
+# Starlight's repository carries no per-file attribution for these sprites, so the Starlight
+# repository license applies (see LICENSE.TXT at its root).
+# (Upstream placed an audio attribution for avali_scream.ogg in this folder by mistake; it now
+# lives with the sound itself in Resources/Audio/_Starlight/Effects/attributions.yml.)
