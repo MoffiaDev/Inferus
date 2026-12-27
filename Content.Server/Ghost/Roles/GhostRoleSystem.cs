@@ -50,6 +50,8 @@ public sealed partial class GhostRoleSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private FollowerSystem _followerSystem = default!;
     [Dependency] private TransformSystem _transform = default!;
+    // Inferus - fixed-body ghost roles preview in a window before the take goes through
+    [Dependency] private Content.Server._Inferus.Antag.AntagCharacterChoiceSystem _antagCharacterChoice = default!;
     [Dependency] private SharedMindSystem _mindSystem = default!;
     [Dependency] private SharedRoleSystem _roleSystem = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -570,6 +572,10 @@ public sealed partial class GhostRoleSystem : EntitySystem
     public bool Takeover(ICommonSession player, uint identifier)
     {
         if (!_ghostRoles.TryGetValue(identifier, out var role))
+            return false;
+
+        // Inferus - preview fixed-body ghost roles (rat king, mouse, ...) instead of taking directly
+        if (_antagCharacterChoice.OnGhostRoleTakeRequest(player, role, identifier))
             return false;
 
         var ev = new TakeGhostRoleEvent(player);

@@ -8,6 +8,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Network; // Inferus - deferred ghost-role antagonist character choice
 using Content.Shared._Starlight.Character.Info; // Inferus: Starlight character info port
 
 namespace Content.Server.GameTicking.Rules;
@@ -18,6 +19,14 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
     [Dependency] private IServerPreferencesManager _prefs = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private SLSharedCharacterInfoSystem _slCharacterInfo = default!; // Inferus: Starlight character info port
+
+    // Inferus - character choice override for deferred ghost-role antagonist spawns
+    private readonly Dictionary<NetUserId, HumanoidCharacterProfile> _profileOverrides = new();
+
+    public void SetProfileOverride(NetUserId userId, HumanoidCharacterProfile profile) => _profileOverrides[userId] = profile;
+
+    public void ClearProfileOverride(NetUserId userId) => _profileOverrides.Remove(userId);
+    // End Inferus
 
     public override void Initialize()
     {
@@ -31,9 +40,15 @@ public sealed partial class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoa
         if (args.Handled)
             return;
 
-        var profile = args.Session != null
-            ? _prefs.GetPreferences(args.Session.UserId).SelectedCharacter as HumanoidCharacterProfile
-            : HumanoidCharacterProfile.RandomWithSpecies();
+        // Inferus: a deferred character choice overrides the lobby-selected character
+        HumanoidCharacterProfile? profile;
+        if (args.Session != null && _profileOverrides.TryGetValue(args.Session.UserId, out var overrideProfile))
+            profile = overrideProfile;
+        else
+            profile = args.Session != null
+                ? _prefs.GetPreferences(args.Session.UserId).SelectedCharacter as HumanoidCharacterProfile
+                : HumanoidCharacterProfile.RandomWithSpecies();
+        // End Inferus
 
 
         if (profile?.Species is not { } speciesId || !ProtoMan.Resolve(speciesId, out var species))

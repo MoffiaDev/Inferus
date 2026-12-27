@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._Inferus.Antag; // Inferus - deferred ghost-role antagonist character choice
 using Content.Shared.Administration.Logs;
 using Content.Shared.Antag.Components;
 using Content.Shared.Clothing;
@@ -8,6 +9,7 @@ using Content.Shared.Follower;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
+using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
@@ -15,6 +17,7 @@ using Content.Shared.Roles.Jobs;
 using Content.Shared.Shuttles.Systems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.GameObjects; // Inferus - deferred ghost-role antagonist character choice
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -686,12 +689,75 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
         return RobustRandom.Pick(getPosEv.Coordinates);
     }
 
+    // Inferus - ghost-role antagonists defer their body spawn until the player picks a character.
+    private readonly Dictionary<ICommonSession, (Entity<AntagSelectionComponent> GameRule, AntagSpecifierPrototype Definition)> _deferredCharacterChoices = new();
+    private readonly HashSet<ICommonSession> _completingCharacterChoices = new();
+
+    /// <summary>
+    /// Whether this rule should wait for a character choice before keeping the antagonist body.
+    /// Only mid-round ghost-role antagonist rules descend from BaseAntagGhostRoleRule; round-start
+    /// antag rules do not, so they keep spawning immediately.
+    /// </summary>
+    private bool ShouldDeferCharacterChoice(AntagSpecifierPrototype definition, EntityUid body)
+    {
+        // Humanoid bodies spawned from a ghost-role spawner (nukeops, ninja, pursuer, ...) let the
+        // player pick which character becomes them. Animal bodies and plain antag conversions
+        // (traitors and friends, which have no spawner) keep spawning immediately.
+        return definition.SpawnerPrototype is not null
+            && HasComp<HumanoidProfileComponent>(body);
+    }
+
+    /// <summary>
+    /// Completes a deferred character choice: spawns the antagonist body and initializes the antag
+    /// as if the player had been assigned normally. Called by the Inferus character choice system
+    /// once the player picks a character.
+    /// </summary>
+    public bool TryCompleteDeferredCharacterChoice(ICommonSession player)
+    {
+        if (!_deferredCharacterChoices.Remove(player, out var deferred))
+            return false;
+
+        if (!Exists(deferred.GameRule) || !HasComp<ActiveGameRuleComponent>(deferred.GameRule))
+            return false;
+
+        if (!TryGetAntagEntity(deferred.GameRule, deferred.Definition, player, out var antagEnt))
+        {
+            DeSelectSession(deferred.GameRule, (ProtoId<AntagSpecifierPrototype>)deferred.Definition.ID, player);
+            return false;
+        }
+
+        _completingCharacterChoices.Add(player);
+        InitializeAntag(deferred.GameRule, deferred.Definition, antagEnt.Value, player);
+        _completingCharacterChoices.Remove(player);
+        return true;
+    }
+    // End Inferus
+
     /// <summary>
     /// Initializes the antagonist status on the specified entity.
     /// Adds the needed components, loadouts, items, attaches the player and fires off an event.
     /// </summary>
     protected void InitializeAntag(Entity<AntagSelectionComponent> gameRule, AntagSpecifierPrototype prototype, EntityUid antag, ICommonSession player)
     {
+        // Inferus - ghost-role antagonists wait for a character choice: drop the body the caller
+        // spawned, prompt the client, and spawn the real body (with the picked character) later.
+        if (ShouldDeferCharacterChoice(prototype, antag) && !_completingCharacterChoices.Remove(player))
+        {
+            // Callers pre-select differently; make sure the completing pass passes its assert.
+            PreSelectSession(gameRule, (ProtoId<AntagSpecifierPrototype>)prototype.ID, player);
+
+            _deferredCharacterChoices[player] = (gameRule, prototype);
+            var promptEv = new AntagCharacterChoicePromptEvent(player, prototype.ID);
+            RaiseLocalEvent(gameRule, promptEv);
+
+            // Only delete a body the caller just spawned; never the player's existing entity.
+            if (antag != player.AttachedEntity)
+                QueueDel(antag);
+
+            return;
+        }
+        // End Inferus
+
         // Make sure player was properly pre-selected.
         DebugTools.Assert(gameRule.Comp.PreSelectedSessions.TryGetValue(prototype.ID, out var value) && value.Contains(player),
             $"Game rule {ToPrettyString(gameRule)}, failed to pre-assign {player.Name} to antag {prototype.ID}");

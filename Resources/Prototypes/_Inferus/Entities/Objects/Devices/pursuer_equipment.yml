@@ -1,0 +1,76 @@
+- type: entity
+  parent: ClothingHandsGlovesColorBlack
+  id: ClothingHandsGlovesPursuer
+  suffix: Pursuer
+  name: pursuer gloves
+  description: Reinforced gloves designed for one purpose. Each strike carries a dose of potent stimulant, ensuring your victims can always run.
+  components:
+  - type: MeleeWeapon
+    attackRate: 0.8
+    damage:
+      types:
+        Blunt: 10
+        Structural: 20
+    soundHit:
+      collection: Punch
+    animation: WeaponArcPunch
+    mustBeEquippedToUse: true
+    angle: 90
+  - type: PursuerPunch
+    escapeReagent: Stimulants
+    escapeDose: 15
+    minDamageDistance: 25
+    minDamageScale: 0.25
+    scaledDamageType: Blunt
+    scaledDamage: 25
+  - type: Unremoveable
+
+- type: entity
+  parent: JetpackBlackFilled
+  id: JetpackPursuer
+  suffix: Pursuer
+  name: pursuer jetpack
+  description: Limited edition jetpack built into its wearer's harness. It never runs out of fuel!
+  components:
+  - type: Jetpack
+    moleUsage: 0
+  - type: Unremoveable
+
+- type: entity
+  parent: PinpointerBase
+  id: PinpointerPursuer
+  name: hunting pinpointer
+  description: A handheld tracking device that leads to the direction of your victim. Keep upright to retain accuracy.
+  components:
+  - type: Sprite
+    layers:
+    - state: pinpointer-way
+      map: ["enum.PinpointerLayers.Base"]
+    - state: pinonnull
+      map: ["enum.PinpointerLayers.Screen"]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pinpointer-way
+  - type: Pinpointer
+    component: PursuerTarget
+    targetName: pursuer-pinpointer-target
+    updateTargetName: true
+
+- type: damageModifierSet
+  id: Pursuer
+  coefficients:
+    Blunt: 0.25
+    Slash: 0.25
+    Piercing: 0.25
+    Shock: 0.25
+    Heat: 0.25
+    Cold: 0.25
+    Caustic: 0.25
+    Bloodloss: 0.25
+    Holy: 0.25
+    Structural: 0.25
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Cellular: 0.25

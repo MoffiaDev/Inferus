@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseAntagGhostRoleRule
+  id: PursuerSpawn
+  components:
+  - type: StationEvent
+    weight: 4
+    duration: null
+    occursDuringRoundEnd: false
+    earliestStart: 30
+    reoccurrenceDelay: 20
+    minimumPlayers: 15
+  - type: PursuerRule
+    huntDuration: 480
+    farDistanceThreshold: 30
+    farTimeMultiplier: 2
+    ftlOuterRadius: 64
+    acidifyDelay: 5
+    damageModifierSet: Pursuer
+    killObjective: PursuerKillObjective
+  - type: AntagLoadProfileRule
+  - type: AntagSelection
+    agentName: pursuer-round-end-agent-name
+    antags:
+    - !type:FixedAntagCount
+      proto: Pursuer
+  - type: DynamicRuleCost
+    cost: 75
