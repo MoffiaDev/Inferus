@@ -5,7 +5,8 @@ job-supervisors-hos = the Head of Security
 job-supervisors-ce = the Chief Engineer
 job-supervisors-cmo = the Chief Medical Officer
 job-supervisors-rd = the Research Director
-job-supervisors-qm = the Quartermaster
+# Inferus - moved to _Inferus/job/logistics.ftl
+# job-supervisors-qm = the Quartermaster
 job-supervisors-service = Chefs, Botanists, the Bartender, and the Head of Personnel
 job-supervisors-engineering = Station Engineers, Atmospheric Technicians, and the Chief Engineer
 job-supervisors-medicine = Medical Doctors, Paramedics, Chemists, and the Chief Medical Officer

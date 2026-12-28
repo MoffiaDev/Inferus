@@ -139,7 +139,7 @@
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretQM
   name: quartermaster's beret
-  description: A beret with the cargo department's insignia.
+  description: A beret with the logistics department's insignia. # Inferus - was cargo department's
   components:
   - type: Sprite
     sprite: Clothing/Head/Hats/beret_qm.rsi

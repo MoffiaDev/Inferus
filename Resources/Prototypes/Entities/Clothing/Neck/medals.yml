@@ -90,7 +90,7 @@
   parent: ClothingMedalBase
   id: ClothingNeckCargomedal
   name: cargo medal
-  description: Given for the best work in the cargo department.
+  description: Given for the best work in the logistics department. # Inferus - was cargo
   components:
   # Inferus
   - type: EmitSoundOnPickup

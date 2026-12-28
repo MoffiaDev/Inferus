@@ -437,12 +437,13 @@
 
 - type: entity
   parent: BaseSign
-  id: SignCargo
-  name: cargo sign
-  description: A sign indicating the cargo area.
+  id: SignCargo # Inferus - id kept so existing map placements keep working; ported DeltaV's cargo->logistics rebrand
+  name: logistics sign # Inferus - was cargo sign
+  description: A sign indicating the logistics area. # Inferus - was "A sign indicating the cargo area."
   components:
   - type: Sprite
-    state: cargo
+    sprite: _DV/Structures/Wallmounts/signs.rsi # Inferus - was the upstream signs.rsi sprite
+    state: logistics # Inferus - was cargo
 
 - type: entity
   parent: BaseSign

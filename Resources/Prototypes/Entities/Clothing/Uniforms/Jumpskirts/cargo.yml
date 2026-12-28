@@ -2,7 +2,7 @@
   parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtCargo
   name: cargo tech jumpskirt
-  description: A sturdy jumpskirt, issued to members of the Cargo department.
+  description: A sturdy jumpskirt, issued to members of the Logistics department. # Inferus - was Cargo
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpskirts/Cargo/cargotech.rsi

@@ -2,7 +2,7 @@
   parent: [ClothingUniformBase, ClothingUniformFoldableBase]
   id: ClothingUniformJumpsuitCargo
   name: cargo tech jumpsuit
-  description: A sturdy jumpsuit, issued to members of the Cargo department.
+  description: A sturdy jumpsuit, issued to members of the Logistics department. # Inferus - was Cargo
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuits/Cargo/cargotech.rsi

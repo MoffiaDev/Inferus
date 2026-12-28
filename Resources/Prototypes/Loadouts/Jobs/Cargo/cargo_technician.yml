@@ -15,7 +15,7 @@
   - !type:JobRequirementLoadoutEffect
     requirement:
       !type:DepartmentTimeRequirement
-      department: Cargo
+      department: Logistics # Inferus - was Cargo
       time: 216000 # 60 hrs
 
 # Head

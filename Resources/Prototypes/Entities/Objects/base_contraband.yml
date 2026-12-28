@@ -130,7 +130,7 @@
   abstract: true
   components:
   - type: Contraband
-    allowedDepartments: [ Cargo ]
+    allowedDepartments: [ Logistics ] # Inferus - was Cargo
 
 - type: entity
   id: BaseServiceContraband
@@ -187,7 +187,7 @@
   abstract: true
   components:
   - type: Contraband
-    allowedDepartments: [ Security, Cargo ]
+    allowedDepartments: [ Security, Logistics ] # Inferus - was Security, Cargo
 
 - type: entity
   id: BaseMedicalScienceContraband
