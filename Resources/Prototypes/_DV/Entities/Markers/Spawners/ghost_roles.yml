@@ -1,0 +1,13 @@
+# Ported from DeltaV PR #4459. Ghost-role spawner marker for the Asakim.
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostAsakim
+  components:
+  - type: GhostRole
+    name: ghost-role-information-asakim-name
+    description: ghost-role-information-asakim-description
+    rules: ghost-role-information-asakim-rules
+    # Inferus - DeltaV's per-spawner requirements field doesn't exist here; the 48h
+    # playtime requirement lives on the Asakim antag prototype instead.

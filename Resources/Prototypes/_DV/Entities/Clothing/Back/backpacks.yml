@@ -1,0 +1,13 @@
+# Ported from DeltaV PR #4459. Gear backpack for the Asakim loadout.
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackAdvancedTactical
+  name: advanced tactical backpack
+  description: A spacious backpack with lots of pockets.
+  components:
+  - type: Sprite
+    sprite: Clothing/Back/Backpacks/ertleader.rsi
+  - type: Storage
+    grid:
+    - 0,0,10,3

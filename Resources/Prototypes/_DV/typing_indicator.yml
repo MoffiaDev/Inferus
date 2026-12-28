@@ -25,6 +25,7 @@
   id: paper
   spritePath: /Textures/_DV/Effects/speech.rsi
   typingState: paper0
+  idleState: paper0 # Inferus - idleState is required; paper0 is the only paper state
   offset: 0, 0.1
 
 # Ported from DeltaV PR #4679 (https://github.com/DeltaV-Station/Delta-v/pull/4679) - channel-specific chat indicators

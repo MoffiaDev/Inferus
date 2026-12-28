@@ -1,0 +1,7 @@
+# Ported from DeltaV PR #4459. Inferus' Objective issuer field is an ObjectiveIssuerPrototype
+# (DeltaV used a raw LocId), so the issuer is a proper prototype here; the localized name
+# key objective-issuer-asakim lives in _DV/objectives/conditions/asakim.ftl.
+
+- type: objectiveIssuer
+  id: objective-issuer-asakim
+  name: objective-issuer-asakim

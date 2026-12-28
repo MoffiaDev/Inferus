@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2025 Redrover1760
+# SPDX-FileCopyrightText: 2025 starch
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseUnknownShuttleRule
+  id: AsakimShuttle
+  components:
+  - type: StationEvent
+    weight: 1.5 # DeltaV - rare role, less common than most shuttles
+    minimumPlayers: 3 # inferus - asakim can at least be enjoyed on lowpop
+    maxOccurrences: 1
+    duration: null # the rule has to last the whole round, not 1 second
+  - type: LoadMapRule
+    gridPath: /Maps/_Mono/ShuttleEvent/asakim_small.yml
+  - type: AntagSpawner
+    prototype: MobAsakim
+  - type: AntagRandomObjectives
+    sets:
+    - groups: AsakimObjectiveGroup
+      maxPicks: 2
+    maxDifficulty: 100 # unused but mandatory
+  - type: AntagSelection
+    agentName: roles-antag-asakim-name
+    antags:
+    - !type:FixedAntagCount
+      proto: Asakim
