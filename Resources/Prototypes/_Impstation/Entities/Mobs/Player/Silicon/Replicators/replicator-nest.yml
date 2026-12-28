@@ -76,12 +76,14 @@
     - map: ["enum.ReplicatorNestVisuals.Level1Unshaded"] # this one last, so it always renders on top
       state: nest1unshaded
       shader: unshaded
-  - type: ThermalVisionImmune # Inferus - re-enabled, EE switchable overlays ported
+  - type: ThermalVisionImmune
   - type: InteractionOutline
   - type: Clickable
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: ReplicatorNest
+  - type: Injurable # Inferus
+    damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:

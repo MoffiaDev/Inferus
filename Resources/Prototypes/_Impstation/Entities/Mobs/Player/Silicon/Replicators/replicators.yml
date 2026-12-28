@@ -134,6 +134,8 @@
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Replicator1
+  - type: Injurable # Inferus
+    damageContainer: StructuralInorganic
   - type: PassiveDamage # passive healing
     allowedStates:
     - Alive
