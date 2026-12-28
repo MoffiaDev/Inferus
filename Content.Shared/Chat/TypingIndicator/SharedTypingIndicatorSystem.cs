@@ -80,6 +80,7 @@ public abstract partial class SharedTypingIndicatorSystem : EntitySystem
             return;
         }
 
+        SetTypingOverride(uid.Value, ev.OverrideIndicator); // DeltaV - ported from Impstation for the AAC tablet typing indicator
         SetTypingIndicatorState(uid.Value, ev.State);
     }
 
@@ -89,5 +90,16 @@ public abstract partial class SharedTypingIndicatorSystem : EntitySystem
             return;
 
         _appearance.SetData(uid, TypingIndicatorVisuals.State, state, appearance);
+    }
+
+    /// <summary>
+    ///     DeltaV: Adds an override to the TypingIndicator visuals
+    /// </summary>
+    /// <param name="protoId">The TypingIndicator to use in place of default or clothing indicators. Clears overrides when null.</param>
+    private void SetTypingOverride(EntityUid uid, ProtoId<TypingIndicatorPrototype>? protoId) // DeltaV
+    {
+        var comp = EnsureComp<TypingIndicatorComponent>(uid);
+        comp.TypingIndicatorOverridePrototype = protoId;
+        Dirty(uid, comp);
     }
 }

@@ -73,3 +73,11 @@
 
 # Fashion-O-Mat END
 
+
+# Vent crawl clothing ported from Starlight via Impstation (https://github.com/ss14Starlight/space-station-14)
+- type: entity
+  parent: ClothingUniformJumpsuitAtmos
+  id: ClothingUniformJumpsuitAtmosSyndie
+  name: contortionist's jumpsuit
+  components:
+  - type: VentCrawClothing

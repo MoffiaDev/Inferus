@@ -23,6 +23,7 @@ public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem
         base.Initialize();
 
         Subs.CVar(_cfg, CCVars.ChatShowTypingIndicator, OnShowTypingChanged);
+        InitializeAlternateTyping(); // DeltaV - ported from Impstation, see _DV/Chat/TypingIndicator
     }
 
     public void ClientChangedChatText()

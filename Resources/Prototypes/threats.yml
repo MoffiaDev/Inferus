@@ -4,6 +4,7 @@
   weights:
     Dragon: 1
     Revenant: 1
+    Replicators: 1 # Inferus - ported from Impstation (replicator ghost role event)
 
 - type: ninjaHackingThreat
   id: Dragon
@@ -14,3 +15,9 @@
   id: Revenant
   announcement: terror-revenant
   rule: RevenantSpawn
+
+# Inferus - ported from Impstation (replicator ghost role event)
+- type: ninjaHackingThreat
+  id: Replicators
+  announcement: terror-replicators
+  rule: ReplicatorSpawn
