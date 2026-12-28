@@ -180,7 +180,7 @@
 - type: entity
   parent: WardrobePrison
   id: WardrobeCargo
-  name: cargo wardrobe
+  name: logistics wardrobe # Inferus - was cargo wardrobe
 
 - type: entity
   parent: WardrobeMixed

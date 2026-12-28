@@ -161,7 +161,7 @@
 - type: entity
   parent: BaseComputerShuttle
   id: ComputerShuttleCargo
-  name: cargo shuttle console
+  name: logistics shuttle console # Inferus - was cargo shuttle console
   description: Used to pilot the cargo shuttle.
   components:
   - type: ComputerVisuals
@@ -797,7 +797,7 @@
 - type: entity
   id: ComputerCargoOrders
   parent: BaseComputerAiAccess
-  name: cargo request computer
+  name: logistics request computer # Inferus - was cargo request computer
   description: Used to order supplies and approve requests.
   components:
   - type: ComputerVisuals
@@ -822,7 +822,7 @@
     energy: 4.0
     color: "#b89f25"
   - type: AccessReader
-    access: [["Cargo"]]
+    access: [["Logistics"]] # Inferus - was Cargo
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
@@ -957,7 +957,7 @@
 - type: entity
   id: ComputerCargoBounty
   parent: BaseComputerAiAccess
-  name: cargo bounty computer
+  name: logistics bounty computer # Inferus - was cargo bounty computer
   description: Used to manage currently active bounties.
   components:
   - type: ComputerVisuals
@@ -1190,7 +1190,7 @@
 - type: entity
   id: ComputerPalletConsole
   parent: BaseComputerAiAccess
-  name: cargo sale computer
+  name: logistics sale computer # Inferus - was cargo sale computer
   description: Used to sell goods loaded onto cargo pallets.
   components:
   - type: ComputerVisuals

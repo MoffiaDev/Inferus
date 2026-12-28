@@ -58,7 +58,7 @@
 - type: entity
   parent: ClothingHeadHeadHatBaseFlippable
   id: ClothingHeadHatCargosoft
-  name: cargo cap
+  name: logistics cap # Inferus - was cargo cap
   description: A baseball cap colored to match cargo's uniforms.
   components:
   - type: Sprite
@@ -75,7 +75,7 @@
 - type: entity
   parent: [ClothingHeadHeadHatBaseFlipped, ClothingHeadHatCargosoft]
   id: ClothingHeadHatCargosoftFlipped
-  name: cargo cap
+  name: logistics cap # Inferus - was cargo cap
   components:
   - type: Tag
     tags:

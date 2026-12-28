@@ -3,7 +3,8 @@ salvage-job-rank-title-1 = [color=white]Scrapper[/color]
 salvage-job-rank-title-2 = [color=yellow]Specialist[/color]
 salvage-job-rank-title-MAX = [color=gold]Supreme Salvager[/color]
 
-job-board-radio-announce = Salvager rank increased to [bold]{$rank}[/bold]! New orders can be purchased from Cargo.
+# Inferus - moved to _Inferus/job/logistics.ftl
+# job-board-radio-announce = Salvager rank increased to [bold]{$rank}[/bold]! New orders can be purchased from Cargo.
 
 job-board-ui-window-title = Job Board
 job-board-ui-label-rank = [bold]Rank:[/bold]

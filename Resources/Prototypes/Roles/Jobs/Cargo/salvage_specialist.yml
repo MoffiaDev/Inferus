@@ -12,7 +12,7 @@
   supervisors: job-supervisors-qm
   guides: [ Salvage ]
   access:
-  - Cargo
+  - Logistics # Inferus - was Cargo
   - Salvage
   - Maintenance
   - External

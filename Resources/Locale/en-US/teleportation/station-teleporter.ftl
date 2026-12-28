@@ -28,4 +28,5 @@ teleporter-name-medical = Medical
 teleporter-name-engineering = Engineering
 teleporter-name-security = Security
 teleporter-name-science = Science
-teleporter-name-cargo = Cargo
+# Inferus - moved to _Inferus/job/logistics.ftl
+# teleporter-name-cargo = Cargo

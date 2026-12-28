@@ -401,7 +401,7 @@
     node: bot
   - type: Access
     tags:
-    - Cargo
+    - Logistics # Inferus - was Cargo
     - Maintenance
     - Salvage
   - type: Dumpable

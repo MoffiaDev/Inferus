@@ -5,7 +5,8 @@ zone-security = Security
 zone-medical = Medical
 zone-engineering = Engineering
 zone-science = Science
-zone-cargo = Cargo
+# Inferus - moved to _Inferus/job/logistics.ftl
+# zone-cargo = Cargo
 zone-service = Service
 zone-arrivals = Arrivals
 zone-atmospherics = Atmospherics

@@ -62,7 +62,8 @@ guide-entry-rtg = RTG
 guide-entry-jobs = Jobs
 # Inferus - moved to _Inferus/job/logistics.ftl
 # guide-entry-cargo = Cargo
-guide-entry-cargo-bounties = Cargo Bounties
+# Inferus - moved to _Inferus/job/logistics.ftl
+# guide-entry-cargo-bounties = Cargo Bounties
 guide-entry-salvage = Salvage
 guide-entry-survival = Survival
 guide-entry-janitorial = Janitorial

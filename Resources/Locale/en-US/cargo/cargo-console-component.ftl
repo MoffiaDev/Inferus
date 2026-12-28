@@ -1,6 +1,7 @@
 ## UI
 
-cargo-console-menu-title = Cargo request console
+# Inferus - moved to _Inferus/job/logistics.ftl
+# cargo-console-menu-title = Cargo request console
 cargo-console-menu-flavor-left = Order even more pizza boxes than usual!
 cargo-console-menu-flavor-right = v2.1
 cargo-console-menu-account-name-label = Account:{" "}
@@ -66,11 +67,13 @@ cargo-console-paper-print-text = [head=2]Order #{$orderNumber}[/head]
     {"[bold]Reason:[/bold]"} {$reason}
 
 # Cargo shuttle console
-cargo-shuttle-console-menu-title = Cargo shuttle console
+# Inferus - moved to _Inferus/job/logistics.ftl
+# cargo-shuttle-console-menu-title = Cargo shuttle console
 cargo-shuttle-console-station-unknown = Unknown
 cargo-shuttle-console-shuttle-not-found = Not found
 cargo-shuttle-console-organics = Detected organic lifeforms on the shuttle
-cargo-no-shuttle = No cargo shuttle found!
+# Inferus - moved to _Inferus/job/logistics.ftl
+# cargo-no-shuttle = No cargo shuttle found!
 
 # Funding allocation console
 cargo-funding-alloc-console-menu-title = Funding Allocation Console
@@ -79,10 +82,13 @@ cargo-funding-alloc-console-label-code = [bold] Code [/bold]
 cargo-funding-alloc-console-label-balance = [bold] Balance [/bold]
 cargo-funding-alloc-console-label-cut = [bold] Revenue Division (%) [/bold]
 
-cargo-funding-alloc-console-label-primary-cut = Cargo's cut of funds from non-lockbox sources (%):
-cargo-funding-alloc-console-label-lockbox-cut = Cargo's cut of funds from lockbox sales (%):
+# Inferus - moved to _Inferus/job/logistics.ftl
+# cargo-funding-alloc-console-label-primary-cut = Cargo's cut of funds from non-lockbox sources (%):
+# Inferus - moved to _Inferus/job/logistics.ftl
+# cargo-funding-alloc-console-label-lockbox-cut = Cargo's cut of funds from lockbox sales (%):
 
-cargo-funding-alloc-console-label-help-non-adjustible = Cargo receives {$percent}% of profits from non-lockbox sales. The rest is split as specified below:
+# Inferus - moved to _Inferus/job/logistics.ftl
+# cargo-funding-alloc-console-label-help-non-adjustible = Cargo receives {$percent}% of profits from non-lockbox sales. The rest is split as specified below:
 cargo-funding-alloc-console-label-help-adjustible = Remaining funds from non-lockbox sources are distributed as specified below:
 cargo-funding-alloc-console-button-save = Save Changes
 cargo-funding-alloc-console-label-save-fail = [bold]Revenue Divisions Invalid![/bold] [color=red]({$pos ->

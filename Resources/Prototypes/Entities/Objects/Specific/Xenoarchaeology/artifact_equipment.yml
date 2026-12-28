@@ -7,7 +7,7 @@
     - type: Transform
       noRot: true
     - type: AccessReader
-      access: [["Research"], ["Cargo"]]
+      access: [["Research"], ["Logistics"]] # Inferus - was Cargo
     - type: Lock
     - type: ResistLocker
     - type: Sprite
@@ -125,7 +125,7 @@
       path: "/Audio/Weapons/smash.ogg"
   - type: Appearance
   - type: AccessReader
-    access: [["Research"], ["Cargo"]]
+    access: [["Research"], ["Logistics"]] # Inferus - was Cargo
   - type: Lock
   - type: LockedStorage
   - type: SuppressArtifactContainer

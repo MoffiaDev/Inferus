@@ -25,7 +25,7 @@
       - Brig
       - Detective
       - Captain
-      - Cargo
+      - Logistics # Inferus - was Cargo
       - Chapel
       - Chemistry
       - ChiefEngineer
@@ -97,7 +97,7 @@
     - Brig
     - Detective
     - Captain
-    - Cargo
+    - Logistics # Inferus - was Cargo
     - Chapel
     - Chemistry
     - ChiefEngineer

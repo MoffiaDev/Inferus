@@ -667,7 +667,7 @@
     reoccurrenceDelay: 20
   - type: GreytideVirusRule
     accessGroups:
-    - Cargo
+    - Logistics # Inferus - was Cargo
     - Command
     - Engineering
     - Research

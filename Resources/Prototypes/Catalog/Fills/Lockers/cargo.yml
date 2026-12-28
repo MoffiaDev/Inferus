@@ -41,10 +41,10 @@
 - type: entity
   parent: LockerSalvageSpecialistFilledHardsuit
   id: LockerSalvageSpecialistFilledHardsuitCargoAccess
-  suffix: Filled, Cargo Access, Hardsuit
+  suffix: Filled, Logistics Access, Hardsuit # Inferus - was Cargo Access
   components:
   - type: AccessReader
-    access: [["Salvage"], ["Cargo"]]
+    access: [["Salvage"], ["Logistics"]] # Inferus - was Cargo
 
 - type: entity
   id: LockerSalvageSpecialistFilled

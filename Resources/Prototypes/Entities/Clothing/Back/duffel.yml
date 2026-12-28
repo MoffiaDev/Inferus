@@ -147,7 +147,7 @@
 - type: entity
   parent: ClothingBackpackDuffel
   id: ClothingBackpackDuffelCargo
-  name: cargo duffel bag
+  name: logistics duffel bag # Inferus - was cargo duffel bag
   description: A large duffel bag for stealing cargo's precious loot.
   components:
     - type: Sprite

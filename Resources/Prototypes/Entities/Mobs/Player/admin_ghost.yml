@@ -195,8 +195,8 @@
 - type: entity
   parent: BaseAGhostAction
   id: ActionAGhostShowCargo
-  name: Cargo Ordering Interface
-  description: View a Cargo Ordering Interface.
+  name: Logistics Ordering Interface # Inferus - was Cargo
+  description: View a Logistics Ordering Interface. # Inferus - was Cargo
   components:
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.CargoConsoleUiKey.Orders }
