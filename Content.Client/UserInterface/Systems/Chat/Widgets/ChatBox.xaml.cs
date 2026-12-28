@@ -182,6 +182,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
             return;
 
         ChatInput.ChannelSelector.Select(toSelect);
+        _controller.CurrentChannel = toSelect; // DeltaV - ported DeltaV PR #4679 (alt chat indicators)
     }
 
     /// <summary>
@@ -223,7 +224,9 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
         _controller.UpdateSelectedChannel(this);
 
         // Warn typing indicator about change
-        _controller.NotifyChatTextChange();
+        // Inferus - DeltaV PR #4679 replaced NotifyChatTextChange with the channel-aware variant (kept below)
+        // _controller.NotifyChatTextChange();
+        _controller.NotifySpecificChatTextChange(SelectedChannel); // DeltaV - alt chat indicators
 
         // Update the typing preview speech bubble above character's head.
         _controller.UpdateTypingPreview(this);
@@ -232,6 +235,7 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
     private void OnFocusEnter(LineEditEventArgs args)
     {
         // Warn typing indicator about focus
+        _controller.CurrentChannel = SelectedChannel; // DeltaV - ported DeltaV PR #4679 (alt chat indicators)
         _controller.NotifyChatFocus(true);
 
         // Update the typing preview speech bubble above character's head.

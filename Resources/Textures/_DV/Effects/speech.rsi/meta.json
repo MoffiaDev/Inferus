@@ -5,7 +5,7 @@
     "y": 32
   },
   "license": "CC-BY-SA-3.0",
-  "copyright": "Chitinid typing indicator sprites ported from DeltaV Station (https://github.com/DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin. Felinid typing indicator sprites made by Adrian16199 (Github), ported from Panta-Rhei (Euphoria-Station/Panta-Rhei). AAC typing indicator sprite by _.requiem._ (Discord), ported from Impstation (https://github.com/impstation/imp-station-14)",
+  "copyright": "Chitinid typing indicator sprites ported from DeltaV Station (https://github.com/DeltaV-Station/Delta-v), PR #2707 by ElusiveCoin. Felinid typing indicator sprites made by Adrian16199 (Github), ported from Panta-Rhei (Euphoria-Station/Panta-Rhei). AAC typing indicator sprite by _.requiem._ (Discord), ported from Impstation (https://github.com/impstation/imp-station-14), paper and radio sprites by Nikovnik (Github: nkokic), ported from DeltaV (https://github.com/DeltaV-Station/Delta-v) PRs #3689 and #4679; OOC, emote and whispering sprites made by Nesoryo (Discord), ported from DeltaV PR #4679; radio/ooc/emote/whisper idle states modified from default states by kotobdev (GitHub)",
   "states": [
     {
       "name": "chitinid0",
@@ -51,6 +51,47 @@
           0.5
         ]
       ]
+    },
+    {
+      "name": "paper0",
+      "delays": [
+        [
+          0.2,
+          0.3,
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "emote0",
+      "delays": [[0.3, 0.2, 0.3, 0.2]]
+    },
+    {
+      "name": "emote1",
+      "delays": [[0.5, 0.5]]
+    },
+    {
+      "name": "ooc0",
+      "delays": [[0.2, 0.3, 0.3, 0.5]]
+    },
+    {
+      "name": "ooc1"
+    },
+    {
+      "name": "whisper0",
+      "delays": [[0.2, 0.3, 0.3, 0.5]]
+    },
+    {
+      "name": "whisper1"
+    },
+    {
+      "name": "radio0",
+      "delays": [[0.2, 0.3, 0.3, 0.5]]
+    },
+    {
+      "name": "radio1",
+      "delays": [[0.5, 0.5]]
     }
   ]
 }

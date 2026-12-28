@@ -32,6 +32,12 @@
 
   Resomi make sounds akin to common bird noises found on Terra, such as chirping and squawking.
 
+  ## Feathers
+  <Box>
+    <GuideEntityEmbed Entity="AvaliFeather" Caption=""/>
+  </Box>
+  Like Avali, Resomi can be injured enough to shed a feather, granting them a [color=#1e90ff]short burst of adrenaline[/color], and can [color=#1e90ff]preen[/color] feathers back out via the context menu.
+
   ## Naming
 
   Resomi are hatched from eggs, and enter eligibility for CC and NT employment at the age of 20 standard galactic years.

@@ -80,7 +80,9 @@ public abstract partial class SharedTypingIndicatorSystem : EntitySystem
             return;
         }
 
-        SetTypingOverride(uid.Value, ev.OverrideIndicator); // DeltaV - ported from Impstation for the AAC tablet typing indicator
+        if (ev.State != TypingIndicatorState.Idle) // DeltaV - ported DeltaV PR #4679, don't remove the override when transitioning to idle
+            SetTypingOverride(uid.Value, ev.OverrideIndicator); // DeltaV
+
         SetTypingIndicatorState(uid.Value, ev.State);
     }
 

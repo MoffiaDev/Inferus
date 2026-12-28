@@ -192,6 +192,8 @@
     damage:
       types:
         Slash: 6.25
+  - type: Preenable # Inferus - ported DeltaV PR #5609 (Avali feather preening)
+    featherPrototype: AvaliFeather
 
 # Chirp!
 # Chirp!

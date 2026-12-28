@@ -176,6 +176,8 @@
     damage:
       types:
         Slash: 5
+  - type: Preenable # Inferus - ported DeltaV PR #5609, preening for Resomi too (their feather equivalent)
+    featherPrototype: AvaliFeather
   - type: TypingIndicator
     proto: resomi
   # Starlight put night vision & flash vulnerability on the resomi eye organs, our organ
