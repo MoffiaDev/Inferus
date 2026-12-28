@@ -15,7 +15,7 @@
     shoes: ClothingShoesBootsMagAsakim
     #pocket1: CrowbarPocket # DeltaV - fake
     pocket2: DoubleEmergencyOxygenTankFilled # DeltaV - filled instead of empty
-    belt: ClothingBeltSecurityWebbing # DeltaV - use our webbing
+    belt: ClothingBeltSecurityWebbingAsakim # Inferus - DeltaV used the upstream webbing, whose whitelist rejects the tools below
     suitStorage: OxygenTankFilled
   inhand:
   - WeaponRifleAsakimAutopulser

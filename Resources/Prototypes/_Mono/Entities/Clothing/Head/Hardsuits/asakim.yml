@@ -16,6 +16,13 @@
     sprite: _Mono/Clothing/Head/Hardsuits/asakim.rsi
   - type: Clothing
     sprite: _Mono/Clothing/Head/Hardsuits/asakim.rsi
+    # Inferus - the Mono rsi uses equipped-HELMET / equipped-HELMET-asakim states while
+    # ClothingHeadHardsuitBase hardcodes equipped-head / equipped-head-unshaded (missing-state errors).
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-asakim
+        shader: unshaded
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000

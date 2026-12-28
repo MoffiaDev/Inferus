@@ -142,6 +142,8 @@
     allowedEmotes: [ 'Baa', 'Moo' ]
   - type: Damageable
     damageModifierSet: Ovinia
+  # Inferus - OviniaTail has an OviniaTailAnimated variant (ovinia-tail_wag sprite), so ovinia can wag
+  - type: Wagging
   - type: Flammable
   - type: FireStackModifier
     modifier: 0.75 # less fire stacks!

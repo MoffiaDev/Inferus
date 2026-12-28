@@ -11,7 +11,7 @@
       sprite: _EE/Clothing/Eyes/Goggles/nightvision.rsi
       state: icon
   - type: InstantAction
-    event: !type:ToggleNightVisionEvent
+    event: !type:Content.Shared._EE.Overlays.Switchable.ToggleNightVisionEvent # Inferus - was the short name !type:ToggleNightVisionEvent; spelled out so it can't resolve to the upstream event of the same name
 
 - type: entity
   parent: BaseAction

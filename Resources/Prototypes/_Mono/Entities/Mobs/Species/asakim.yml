@@ -56,6 +56,11 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: jumpsuit-female
+      shoes: # Inferus - DeltaV had this too; without it female Asakim boots lose their displacement
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
 
 # Visual organs: same reptilian skeleton, Asakim sprites.
 - type: entity
@@ -171,9 +176,12 @@
   id: OrganAsakimEyes
   name: asakim eyes
   components:
-  - type: Sprite
-    state: eyes
-    sprite: _Mono/Mobs/Customization/asakimeyes.rsi
+  # Inferus - only override the visual data (avali/resomi pattern). Overriding Sprite
+  # kept OrganBaseEyes' eyeball-l/r layers, which don't exist in asakimeyes.rsi (sprite error spam).
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Customization/asakimeyes.rsi
+      state: eyes
 
 - type: entity
   save: false
@@ -260,7 +268,10 @@
         Quantity: 20
   # DeltaV moved night vision onto the eye organ via Organ.onAdd; Inferus organs don't
   # relay overlays, so (like Resomi) it goes on the mob itself.
+  # Inferus - DeltaV had it permanently enabled
   - type: NightVision
+    enabled: false
+    action: ActionToggleNightVision
     overlayColor: "#ae65bf"
   - type: MeleeChemicalInjector
     solution: melee
@@ -279,8 +290,13 @@
     factions:
     - Syndicate # Making new AI factions is annoying with all the hostilities I have to add, whatever.
   # DeltaV gear displacements (_White displacement.rsi) hang off Inventory; see Appearance.
-  - type: SyllableObfuscationAccent # unintelligible language
-    accent: draconian
+  # Inferus
+  - type: LanguageKnowledge
+    speaks:
+    - Asakim
+    understands:
+    - Asakim
+    - GalacticCommon
   - type: BlockWriting # can't speak common, can't write common. better get an AAC tablet
 
 - type: entity

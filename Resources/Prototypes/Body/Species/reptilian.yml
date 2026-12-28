@@ -265,7 +265,7 @@
       301: 0.9
       295: 0.8
       285: 0.7
-  # - type: Wagging # Inferus - removed by Funky Station reptilian resprite, resprited tails have no wag animations
+  - type: Wagging
 
 - type: entity
   parent: OrganBaseOrganic

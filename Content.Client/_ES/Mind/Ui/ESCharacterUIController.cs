@@ -13,6 +13,7 @@ using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using static Content.Client.CharacterInfo.CharacterInfoSystem;
 
 namespace Content.Client._ES.Mind.Ui;
@@ -31,6 +32,25 @@ public sealed partial class ESCharacterUIController : UIController, IOnStateEnte
     [UISystemDependency] private readonly CharacterInfoSystem _characterInfo = default!;
 
     private ESCharacterWindow? _window;
+
+    // Inferus - keep the menu's cached character info (objectives, job, briefing) fresh while it's open.
+    private const float RefreshInterval = 0.5f;
+    private float _refreshTimer;
+
+    public override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        if (_window is not { IsOpen: true })
+            return;
+
+        _refreshTimer += args.DeltaSeconds;
+        if (_refreshTimer < RefreshInterval)
+            return;
+
+        _refreshTimer = 0f;
+        _characterInfo.RequestCharacterInfo();
+    }
 
     private MenuButton? CharacterButton => UIManager.GetActiveUIWidgetOrNull<GameTopMenuBar>()?.CharacterButton;
 

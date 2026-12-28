@@ -70,6 +70,8 @@ public sealed partial class ESCharacterWindow : FancyWindow
         ExtraInfoContainer.Visible = extraControls.Count > 0;
 
         ObjectivesContainer.RemoveAllChildren();
+        // Inferus
+        IssuerContainer.RemoveAllChildren();
         foreach (var (issuer, conditions) in objectives)
         {
             if (conditions.Count == 0)
@@ -77,8 +79,8 @@ public sealed partial class ESCharacterWindow : FancyWindow
 
             var issuerLabel = new RichTextLabel();
             issuerLabel.SetMarkup(Loc.GetString("es-character-window-objective-issuer-fmt",
-                ("issuer", FormattedMessage.EscapeText(issuer))));
-            ObjectivesContainer.AddChild(issuerLabel);
+                ("issuer", issuer)));
+            IssuerContainer.AddChild(issuerLabel);
 
             foreach (var condition in conditions)
             {
