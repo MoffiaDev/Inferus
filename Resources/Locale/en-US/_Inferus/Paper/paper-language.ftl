@@ -1,0 +1,1 @@
+paper-language-illegible-message = *the writing is illegible...*

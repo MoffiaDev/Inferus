@@ -7,6 +7,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
+using Content.Shared._Inferus.PaperLanguage; // Inferus
 using Robust.Shared.Player;
 using Robust.Shared.Audio.Systems;
 using static Content.Shared.Paper.PaperComponent;
@@ -25,6 +26,7 @@ public sealed partial class PaperSystem : EntitySystem
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private InferusPaperLanguageSystem _inferusPaperLanguage = default!; // Inferus
     [Dependency] private SharedAudioSystem _audio = default!;
 
     [Dependency] private EntityQuery<PaperComponent> _paperQuery = default!;
@@ -188,9 +190,13 @@ public sealed partial class PaperSystem : EntitySystem
 
         if (args.Text.Length <= entity.Comp.ContentSize)
         {
-            SetContent(entity, args.Text);
+            // Start Inferus - rewrite [language=X]...[/language] segments based on the writer's language knowledge
+            var text = _inferusPaperLanguage.ProcessLanguageTags(args.Text, args.Actor);
 
-            var paperStatus = string.IsNullOrWhiteSpace(args.Text) ? PaperStatus.Blank : PaperStatus.Written;
+            SetContent(entity, text);
+
+            var paperStatus = string.IsNullOrWhiteSpace(text) ? PaperStatus.Blank : PaperStatus.Written;
+            // End Inferus
 
             if (TryComp<AppearanceComponent>(entity, out var appearance))
                 _appearance.SetData(entity, PaperVisuals.Status, paperStatus, appearance);
