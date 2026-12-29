@@ -138,7 +138,7 @@ public sealed partial class InferusMothroachSystem : EntitySystem
     /// <summary>Whether the entity's position lies inside the world rectangle the viewport looks at.</summary>
     private bool IsInView(EntityUid uid, Box2Rotated viewBounds)
     {
-        if (!TryComp<TransformComponent>(uid, out var xform))
+        if (!TryComp(uid, out TransformComponent? xform))
             return false;
 
         return xform.MapID == _eyes.CurrentEye.Position.MapId
@@ -147,7 +147,7 @@ public sealed partial class InferusMothroachSystem : EntitySystem
 
     private bool IsOnScreen(EntityUid uid)
     {
-        if (!TryComp<TransformComponent>(uid, out var xform))
+        if (!TryComp(uid, out TransformComponent? xform))
             return false;
 
         var eye = _eyes.CurrentEye;
@@ -161,7 +161,7 @@ public sealed partial class InferusMothroachSystem : EntitySystem
 
     private void Convert(EntityUid uid)
     {
-        if (!EntityManager.EntityExists(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
+        if (!Exists(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
             return;
 
         // Measure what the entity used to look like so the mothroach scales to it
@@ -213,7 +213,7 @@ public sealed partial class InferusMothroachSystem : EntitySystem
         List<EntityUid>? dead = null;
         foreach (var (uid, conversion) in _converted)
         {
-            if (!EntityManager.EntityExists(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
+            if (!Exists(uid) || !TryComp<SpriteComponent>(uid, out var sprite))
             {
                 (dead ??= []).Add(uid);
                 continue;
