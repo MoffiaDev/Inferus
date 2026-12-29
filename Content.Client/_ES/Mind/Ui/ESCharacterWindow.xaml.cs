@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._DV.CustomObjectiveSummary; // DeltaV
 using Content.Client._ES.Objectives.Ui;
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
@@ -21,6 +22,7 @@ namespace Content.Client._ES.Mind.Ui;
 public sealed partial class ESCharacterWindow : FancyWindow
 {
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private CustomObjectiveSummaryUIController _objectiveSummary = default!; // DeltaV - pinktext button
 
     public ESCharacterWindow()
     {
@@ -91,6 +93,21 @@ public sealed partial class ESCharacterWindow : FancyWindow
         }
 
         ObjectivesPlaceholder.Visible = !objectives.Values.Any(c => c.Count > 0);
+
+        // Inferus - start: the pinktext button from CharacterUIController (which this window replaces),
+        // so "Write antag summary" is available in the new character UI too. Shown only when the
+        // character has objectives, same as the stock window.
+        if (objectives.Count > 0)
+        {
+            var pinktextButton = new Button
+            {
+                Text = Loc.GetString("custom-objective-button-text"),
+                Margin = new Thickness(0, 10, 0, 10),
+            };
+            pinktextButton.OnPressed += _ => _objectiveSummary.OpenWindow();
+            ObjectivesContainer.AddChild(pinktextButton);
+        }
+        // Inferus - end
     }
 
     public void SetRoleType(RoleTypePrototype? roleType)
