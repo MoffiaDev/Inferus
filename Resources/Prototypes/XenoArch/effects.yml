@@ -1284,6 +1284,7 @@
     maxIntensity: 1.5
     canCreateVacuum: false
     repeatable: true
+  - type: ExplosionEffect # Funky RMC Explosions
 
 - type: entity
   parent: BaseOneTimeXenoArtifactEffect
@@ -1293,11 +1294,12 @@
   - type: XAETriggerExplosives
   - type: Explosive
     deleteAfterExplosion: false
-    explosionType: Default
+    explosionType: Transparent # Funky RMC Explosions - was Default
     totalIntensity: 500
     intensitySlope: 2.5
     maxIntensity: 50
     repeatable: true
+  - type: ExplosionEffect # Funky RMC Explosions
 
 - type: entity
   parent: BaseXenoArtifactEffect
