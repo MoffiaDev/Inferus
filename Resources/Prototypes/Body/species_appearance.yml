@@ -49,6 +49,7 @@
     - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ]
     - map: [ "back" ]
     - map: [ "neck" ]
+    - map: [ "misc" ] # Starlight
     - map: [ "suitstorage" ]
 
     # Stuff that goes in front of equipment

@@ -19,8 +19,8 @@
     size: Small
   - type: Clothing
     quickEquip: true
-    slots:
-    - neck
+    slots: # Starlight - misc slot instead of neck
+    - misc
   - type: Sprite
     state: icon
   - type: PhysicalComposition # 50% of the amount of cloth you'd obtain upon butchering

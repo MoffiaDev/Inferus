@@ -24,7 +24,7 @@
   equipment:
     shoes: ClothingShoesBootsWork
     id: TechnicalAssistantPDA
-    neck: ClothingNeckNoviceMark # imp
+    misc: ClothingNeckNoviceMark # imp
     belt: ClothingBeltUtilityEngineering
     ears: ClothingHeadsetEngineering
     pocket2: BookEngineersHandbook

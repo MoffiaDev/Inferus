@@ -21,6 +21,8 @@
     sprite: Clothing/Neck/Misc/pins.rsi
   - type: Clothing
     sprite: Clothing/Neck/Misc/pins.rsi
+    slots: # Starlight - misc slot instead of neck
+    - misc
     tags:
     - ClothMade #idk man its on the parent
     - MonkeyWearable

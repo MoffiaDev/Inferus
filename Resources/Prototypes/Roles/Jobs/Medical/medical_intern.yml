@@ -21,7 +21,7 @@
   equipment:
     shoes: ClothingShoesColorWhite
     id: MedicalInternPDA
-    neck: ClothingNeckNoviceMark # imp
+    misc: ClothingNeckNoviceMark # imp
     ears: ClothingHeadsetMedical
     pocket2: BookMedicalReferenceBook
 

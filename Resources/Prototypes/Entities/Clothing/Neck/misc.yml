@@ -56,6 +56,8 @@
     sprite: Clothing/Neck/Misc/lawyerbadge.rsi
   - type: Clothing
     sprite: Clothing/Neck/Misc/lawyerbadge.rsi
+    slots: # Starlight - misc slot instead of neck
+    - misc
   - type: TypingIndicatorClothing
     proto: lawyer
   - type: WearerGetsExamineText # imp
@@ -76,3 +78,6 @@
     tags:
     - Trash
     - WhitelistChameleon
+  - type: Clothing # Starlight - override the neck slot inherited from ClothingNeckBase
+    slots:
+    - misc

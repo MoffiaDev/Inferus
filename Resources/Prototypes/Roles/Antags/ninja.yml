@@ -76,4 +76,4 @@
   icon: "JobIconNinja"
   startingGear: SpaceNinjaGear
   equipment:
-    neck: ClothingNeckGoldmedal
+    misc: ClothingNeckGoldmedal

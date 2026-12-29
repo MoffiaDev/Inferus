@@ -43,7 +43,7 @@
   equipment:
     head: ClothingHeadHatBeretSecurity
     mask: ClothingMaskGasSecurity
-    neck: Dinkystar
+    misc: Dinkystar
     gloves: ClothingHandsGlovesColorBlack
 
 # Inferus - Cosmetic job title prototypes

@@ -43,5 +43,5 @@
     outerClothing: ClothingOuterWizardBlue # Inferus
     eyes: ClothingEyesGlassesCheapSunglasses
     mask: ClothingMaskBreath
-    neck: ClothingNeckLGBTPin
+    misc: ClothingNeckLGBTPin
     gloves: ClothingHandsGlovesColorBlack

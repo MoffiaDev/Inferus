@@ -232,6 +232,11 @@
 
 - type: loadout
   id: ClothingNeckGoldAutismPin
+  effects: # Starlight PR #1970 - 100h playtime gate
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 360000
   storage:
     back:
     - ClothingNeckGoldAutismPin

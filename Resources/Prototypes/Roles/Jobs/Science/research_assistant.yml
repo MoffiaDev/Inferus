@@ -21,7 +21,7 @@
   equipment:
     shoes: ClothingShoesColorWhite
     id: ResearchAssistantPDA
-    neck: ClothingNeckNoviceMark # imp
+    misc: ClothingNeckNoviceMark # imp
     ears: ClothingHeadsetScience
     pocket2: BookScientistsGuidebook
   #storage:
