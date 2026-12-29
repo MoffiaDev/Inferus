@@ -82,6 +82,10 @@
         {
             "name": "equipped-head-unshaded-reptilian",
             "directions": 4
+        },
+        {
+            "name": "equipped-head-harpy",
+            "directions": 4
         }
     ]
 }

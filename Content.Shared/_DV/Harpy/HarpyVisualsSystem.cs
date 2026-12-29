@@ -1,0 +1,34 @@
+using Content.Shared.Inventory.Events;
+using Content.Shared.Tag;
+using Content.Shared.Humanoid;
+using Robust.Shared.Prototypes;
+
+namespace Content.Shared._DV.Harpy;
+
+public sealed partial class HarpyVisualsSystem : EntitySystem
+{
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
+
+    private readonly ProtoId<TagPrototype> HarpyWingsTag = "HidesHarpyWings";
+
+    [SubscribeLocalEvent]
+    private void OnDidEquipEvent(EntityUid uid, HarpySingerComponent component, DidEquipEvent args)
+    {
+        if (args.Slot == "outerClothing" && _tagSystem.HasTag(args.Equipment, HarpyWingsTag))
+        {
+            _appearanceSystem.SetData(uid, HumanoidVisualLayers.RArmExtension, false); // Frontier: RArm<RArmExtension
+            _appearanceSystem.SetData(uid, HumanoidVisualLayers.Tail, false);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnDidUnequipEvent(EntityUid uid, HarpySingerComponent component, DidUnequipEvent args)
+    {
+        if (args.Slot == "outerClothing" && _tagSystem.HasTag(args.Equipment, HarpyWingsTag))
+        {
+            _appearanceSystem.SetData(uid, HumanoidVisualLayers.RArmExtension, true); // Frontier: RArm<RArmExtension
+            _appearanceSystem.SetData(uid, HumanoidVisualLayers.Tail, true);
+        }
+    }
+}

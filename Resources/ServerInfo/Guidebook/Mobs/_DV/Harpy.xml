@@ -1,0 +1,27 @@
+<!-- Ported from DeltaV (AGPLv3) and adapted: DeltaV's Ultraviolet vision, jumpskirt, size,
+weight, and diet details are not part of this port. -->
+<Document>
+  # Harpies
+
+  <Box>
+    <GuideEntityEmbed Entity="AppearanceHarpy" Caption=""/>
+  </Box>
+
+  An avian humanoid species that features colorful feathered wings and tails that can mimic almost any sound.
+
+  They are quite sensitive to the air quality, and when exposed to low quality air, they will begin to visibly gasp, and eventually start choking.
+  When this happens, a Harpy should either move away from sources of bad air, stand on top of a scrubber for a few seconds, or take a few breaths from a pure oxygen tank in order to recover.
+
+  ## Benefits
+
+  - Their talons deal Piercing damage.
+  - They have the ability to fly for short amounts of time, at the cost of stamina.
+  - Can imitate a large number of sounds through voice emotes.
+  - They can "Sing" midis by imitating instruments. Harpies can select their imitated instrument by right-clicking on themselves.
+  - While singing, musical notes appear floating around their head.
+
+  ## Drawbacks
+
+  - They take [color=#ffa500]15% more Blunt, Slash, and Piercing damage.[/color]
+
+</Document>

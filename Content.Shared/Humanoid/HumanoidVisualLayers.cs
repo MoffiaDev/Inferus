@@ -41,5 +41,6 @@ namespace Content.Shared.Humanoid
         TailBehind,
         TailOversuit,
         TailBehindBackpack,
+        RArmExtension, // DeltaV - harpy wing extension layer
     }
 }
