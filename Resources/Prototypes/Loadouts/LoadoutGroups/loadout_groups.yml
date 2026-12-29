@@ -50,6 +50,7 @@
   - ClothingNeckAutismPin
   - ClothingNeckGoldAutismPin
   - TowelColorWhite
+  - NoviceMark # from imp
 
 - type: loadoutGroup
   id: AssistiveItems

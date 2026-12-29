@@ -40,6 +40,11 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+  # imp examine
+  - type: WearerGetsExamineText
+    thing: obvious-thing-medal
+    examineText: obvious-x-medal-nothing
+    pocketEvident: true
 
 - type: entity
   parent: ClothingMedalBase
