@@ -1,0 +1,42 @@
+# Ported from The Den (https://codeberg.org/TheDenSS14/TheDenTwo, PR #61) via forky-station#505.
+# The Den is MIT licensed; see the attribution table in README.md.
+# Quick-construction categories reachable from glass sheets.
+- type: quickConstructionCategory
+  id: Glass
+  constructionEntries:
+  - Window
+  - WindowDiagonal
+  - WindowDirectional
+
+- type: quickConstructionCategory
+  id: ReinforcedGlass
+  constructionEntries:
+  - ReinforcedWindow
+  - ReinforcedWindowDiagonal
+  - WindowReinforcedDirectional
+
+- type: quickConstructionCategory
+  id: UraniumGlass
+  constructionEntries:
+  - UraniumWindow
+  - UraniumWindowDiagonal
+
+- type: quickConstructionCategory
+  id: ReinforcedUraniumGlass
+  constructionEntries:
+  - ReinforcedUraniumWindow
+  - ReinforcedUraniumWindowDiagonal
+
+- type: quickConstructionCategory
+  id: PlasmaGlass
+  constructionEntries:
+  - PlasmaWindow
+  - PlasmaWindowDiagonal
+  - PlasmaWindowDirectional
+
+- type: quickConstructionCategory
+  id: ReinforcedPlasmaGlass
+  constructionEntries:
+  - ReinforcedPlasmaWindow
+  - ReinforcedPlasmaWindowDiagonal
+  - PlasmaReinforcedWindowDirectional
