@@ -16,8 +16,8 @@ public sealed partial class InferusMothroachSystem : EntitySystem
     [Dependency] private IEyeManager _eyes = default!;
 
     /// <summary>The wait between conversions is randomized within this range, in seconds.</summary>
-    private const float MinInterval = 0.05f;
-    private const float MaxInterval = 0.5f;
+    private const float MinInterval = 0.025f;
+    private const float MaxInterval = 0.25f;
 
     /// <summary>How close to the camera eye (in tiles) an entity must be to count as "on screen".</summary>
     private const float OnScreenRange = 10f;
@@ -32,7 +32,7 @@ public sealed partial class InferusMothroachSystem : EntitySystem
     ];
 
     /// <summary>Squeaks and chitters played from each converted object.</summary>
-    private static readonly SoundPathSpecifier[] MothroachSounds =
+    internal static readonly SoundPathSpecifier[] MothroachSounds =
     [
         new("/Audio/Voice/Moth/moth_squeak.ogg"),
         new("/Audio/Voice/Moth/moth_chitter.ogg"),

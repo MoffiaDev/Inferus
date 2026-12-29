@@ -4,6 +4,7 @@ using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Network;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Inferus.Mothroach;
 
@@ -17,12 +18,16 @@ public sealed partial class InferusMothroachManager
     [Dependency] private IClientNetManager _net = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     /// <summary>Every sprite entity to convert, in shuffled order.</summary>
     public List<EntityUid> Queue { get; } = [];
 
     /// <summary>Bumped on each activation so the drain system knows the queue is new.</summary>
     public int Generation { get; private set; }
+
+    /// <summary>Real time in seconds of the current activation, for gradual effects like the ambient-sound conversion.</summary>
+    public double ActivatedRealTime { get; private set; }
 
     /// <summary>Whether a mothroach run is active for this client.</summary>
     public bool IsActive => Generation > 0;
@@ -84,5 +89,6 @@ public sealed partial class InferusMothroachManager
         }
 
         Generation++;
+        ActivatedRealTime = _timing.RealTime.TotalSeconds;
     }
 }

@@ -1,4 +1,5 @@
 using Content.Shared.Audio;
+using Content.Client._Inferus.Mothroach; // Inferus - mothroach command
 using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -30,6 +31,10 @@ public sealed partial class AmbientSoundSystem : SharedAmbientSoundSystem
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private InferusMothroachManager _mothroach = default!; // Inferus - mothroach command
+
+    // Inferus - mothroach command
+    private const float MothroachRampSeconds = 120f;
 
     protected override void QueueUpdate(EntityUid uid, AmbientSoundComponent ambience)
         => _treeSys.QueueTreeUpdate(uid, ambience);
@@ -311,9 +316,16 @@ public sealed partial class AmbientSoundSystem : SharedAmbientSoundSystem
 
                 // ES START
                 // playPositional
+                // Start Inferus - mothroach command
+                var soundSpecifier = comp.Sound;
+                if (_mothroach.IsActive &&
+                    _random.Prob(Math.Min(1f, (float)(_gameTiming.RealTime.TotalSeconds - _mothroach.ActivatedRealTime) / MothroachRampSeconds)))
+                    soundSpecifier = InferusMothroachSystem.MothroachSounds[_random.Next(InferusMothroachSystem.MothroachSounds.Length)];
+                // End Inferus
+
                 var stream = comp.PlayPositional
-                    ? _audio.PlayEntity(comp.Sound, Filter.Local(), uid, false, audioParams)
-                    : _audio.PlayGlobal(comp.Sound, Filter.Local(), false, audioParams);
+                    ? _audio.PlayEntity(soundSpecifier, Filter.Local(), uid, false, audioParams)
+                    : _audio.PlayGlobal(soundSpecifier, Filter.Local(), false, audioParams);
                 // ES END
 
                 if (stream == null)
