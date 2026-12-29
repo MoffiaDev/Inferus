@@ -38,4 +38,28 @@ public sealed class InferusCCVars : CVars
     /// </summary>
     public static readonly CVarDef<float> SpeechBlipVolume =
         CVarDef.Create("inferus.speech_blip_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Inferus economy: whether jobs pay a periodic salary in credits.
+    /// </summary>
+    public static readonly CVarDef<bool> EconomySalaryEnabled =
+        CVarDef.Create("inferus.economy.salary_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Inferus economy: global multiplier applied to all salaries.
+    /// </summary>
+    public static readonly CVarDef<float> EconomySalaryMultiplier =
+        CVarDef.Create("inferus.economy.salary_multiplier", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Inferus economy: seconds between salary payouts for the same character.
+    /// </summary>
+    public static readonly CVarDef<float> EconomySalaryInterval =
+        CVarDef.Create("inferus.economy.salary_interval", 900f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Inferus economy: credits balance a character starts with the first time it is loaded.
+    /// </summary>
+    public static readonly CVarDef<int> EconomyStartingBalance =
+        CVarDef.Create("inferus.economy.starting_balance", 500, CVar.SERVERONLY);
 }

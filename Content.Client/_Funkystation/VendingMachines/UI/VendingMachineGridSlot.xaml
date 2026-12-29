@@ -10,6 +10,8 @@
         <PanelContainer Name="AmountBadge" StyleClasses="StripeBack">
             <Label Name="AmountLabel" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </PanelContainer>
+        <!-- Inferus - economy: the item's credit price in the bottom corner of the slot -->
+        <Label Name="PriceLabel" Visible="False" Align="Left" SetSize="34 14" FontColorOverride="#ffd700" />
 
         <PanelContainer Name="SoldOverlay" Visible="False">
             <PanelContainer.PanelOverride>

@@ -1,0 +1,36 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      MinSize="340 0">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
+        <Label Text="{Loc 'inferus-economy-atm-company'}" StyleClasses="LabelSubText" HorizontalAlignment="Center" />
+
+        <PanelContainer StyleClasses="LowDivider" />
+
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'inferus-economy-atm-balance-label'}" StyleClasses="LabelSubText" VerticalAlignment="Center" />
+            <Label Name="BalanceLabel" Text="0" StyleClasses="LabelBig" FontColorOverride="#ffd700"
+                   HorizontalExpand="True" HorizontalAlignment="Right" Margin="4 0 0 0" />
+        </BoxContainer>
+
+        <Label Text="{Loc 'inferus-economy-atm-withdraw-header'}" StyleClasses="LabelSubText" Margin="0 4 0 0" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <LineEdit Name="WithdrawAmount" PlaceHolder="{Loc 'inferus-economy-atm-amount-placeholder'}" HorizontalExpand="True" />
+            <Button Name="WithdrawButton" Text="{Loc 'inferus-economy-atm-withdraw-button'}" />
+        </BoxContainer>
+
+        <Label Name="MessageLabel" Visible="False" HorizontalAlignment="Center" />
+
+        <PanelContainer StyleClasses="LowDivider" />
+
+        <Label Text="{Loc 'inferus-economy-atm-transfer-header'}" StyleClasses="LabelSubText" Margin="0 4 0 0" />
+        <LineEdit Name="RecipientName" PlaceHolder="{Loc 'inferus-economy-atm-transfer-recipient-placeholder'}" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <LineEdit Name="TransferAmount" PlaceHolder="{Loc 'inferus-economy-atm-amount-placeholder'}" HorizontalExpand="True" />
+            <Button Name="TransferButton" Text="{Loc 'inferus-economy-atm-transfer-button'}" />
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider" />
+        <Label Text="{Loc 'inferus-economy-atm-flavor'}" StyleClasses="WindowFooterText" HorizontalAlignment="Center" />
+    </BoxContainer>
+</controls:FancyWindow>

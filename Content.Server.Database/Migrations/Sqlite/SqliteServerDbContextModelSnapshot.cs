@@ -982,6 +982,24 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("ipintel_cache", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("profile_id");
+
+                    b.Property<int>("Balance")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0)
+                        .HasColumnName("balance");
+
+                    b.HasKey("ProfileId")
+                        .HasName("PK_inferus_character_balance");
+
+                    b.ToTable("inferus_character_balance", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.Job", b =>
                 {
                     b.Property<int>("Id")
@@ -2165,6 +2183,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasConstraintName("FK_custom_vote_log_option_custom_vote_log_vote_id");
 
                     b.Navigation("Vote");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", "Profile")
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_inferus_character_balance_profile_profile_id");
+
+                    b.Navigation("Profile");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Job", b =>

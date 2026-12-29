@@ -320,6 +320,26 @@ namespace Content.Server.Database
 
         #endregion
 
+        #region Economy
+        // Inferus - Everything in this region is Inferus economy
+
+        /// <summary>
+        /// Gets the profile id of the character currently in the given slot, or null if the player has no such character.
+        /// </summary>
+        Task<int?> GetCharacterProfileIdAsync(NetUserId userId, int slot, CancellationToken cancel = default);
+
+        /// <summary>
+        /// Gets the persisted credits balance of a character, or null if the character has no balance row yet.
+        /// </summary>
+        Task<int?> GetCharacterBalanceAsync(int profileId, CancellationToken cancel = default);
+
+        /// <summary>
+        /// Persists the credits balance of a character, creating the row if needed.
+        /// </summary>
+        Task SetCharacterBalanceAsync(int profileId, int balance, CancellationToken cancel = default);
+
+        #endregion
+
 
         #region DB Notifications
 

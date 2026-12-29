@@ -15,7 +15,16 @@ public sealed partial class VendingMachineInventoryEntry(InventoryType type, Ent
     [DataField]
     public uint Amount = amount;
 
-    public VendingMachineInventoryEntry(VendingMachineInventoryEntry entry) : this(entry.Type, entry.ID, entry.Amount) { }
+    /// <summary>
+    /// Inferus - price in credits, calculated by the server, shown in the vending UI and charged when vending.
+    /// </summary>
+    [DataField]
+    public int Price;
+
+    public VendingMachineInventoryEntry(VendingMachineInventoryEntry entry) : this(entry.Type, entry.ID, entry.Amount)
+    {
+        Price = entry.Price; // Inferus - economy
+    }
 }
 
 [Serializable, NetSerializable]

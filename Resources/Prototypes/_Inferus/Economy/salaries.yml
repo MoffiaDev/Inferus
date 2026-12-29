@@ -1,0 +1,56 @@
+# Jobs not listed here do not pay a salary. Antagonist, silicon, and non-crew roles are excluded.
+
+- type: inferusSalaries
+  id: default
+  jobs:
+    # Command
+    Captain: 800
+    HeadOfPersonnel: 650
+    HeadOfSecurity: 700
+    ChiefEngineer: 700
+    ResearchDirector: 650
+    ChiefMedicalOfficer: 700
+    Quartermaster: 600
+    CentralCommandOfficial: 600
+
+    # Security
+    Warden: 400
+    Detective: 450
+    SecurityOfficer: 420
+    SecurityCadet: 150
+
+    # Medical
+    MedicalDoctor: 500
+    Chemist: 450
+    Psychologist: 400
+    Paramedic: 420
+    MedicalIntern: 150
+
+    # Engineering
+    StationEngineer: 450
+    AtmosphericTechnician: 430
+    TechnicalAssistant: 150
+
+    # Research
+    Scientist: 480
+    ResearchAssistant: 150
+
+    # Cargo, salvage, and transit
+    CargoTechnician: 420
+    SalvageSpecialist: 450
+    TramDriver: 400
+
+    # Service and civilian
+    Bartender: 380
+    Chef: 400
+    Botanist: 380
+    Chaplain: 350
+    Janitor: 300
+    Lawyer: 380
+    Librarian: 330
+    Musician: 330
+    Mime: 300
+    Clown: 300
+    ServiceWorker: 300
+    Reporter: 380
+    Passenger: 120 # they get paid for emotional support

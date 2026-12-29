@@ -14,3 +14,21 @@ public enum VendingMachineUiKey
 {
     Key
 }
+
+// Start Inferus - economy: balance queries for paid vending machines
+[Serializable, NetSerializable]
+public sealed class VendingMachineRequestBalanceMessage : BoundUserInterfaceMessage
+{
+}
+
+[Serializable, NetSerializable]
+public sealed class VendingMachineBalanceUpdateMessage : BoundUserInterfaceMessage
+{
+    public readonly int Balance;
+
+    public VendingMachineBalanceUpdateMessage(int balance)
+    {
+        Balance = balance;
+    }
+}
+// End Inferus

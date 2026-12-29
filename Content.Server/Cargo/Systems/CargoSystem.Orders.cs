@@ -11,6 +11,7 @@ using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
+using Content.Shared._Inferus.Economy; // Inferus
 using Content.Shared.Station.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
@@ -469,6 +470,14 @@ public sealed partial class CargoSystem
     private void OnInteractUsingCash(Entity<CargoOrderConsoleComponent> ent, ref InteractUsingEvent args)
     {
         var price = _pricing.GetPrice(args.Used);
+
+        // Start Inferus
+        // Credit cash is only worth half its face value outside the credit economy
+        // (the ATMs and the vending machines take it at full value).
+        if (HasComp<CreditCashComponent>(args.Used))
+            price = Math.Floor(price / 2);
+        // End Inferus
+
         if (price == 0)
             return;
 

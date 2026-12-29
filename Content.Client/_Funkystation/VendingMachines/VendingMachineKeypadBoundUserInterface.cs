@@ -21,6 +21,10 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
     [ViewVariables]
     private List<VendingMachineInventoryEntry> _cachedInventory = new();
 
+    // Inferus - economy: the buyer's last known balance, for skipping purchase feedback the
+    // server would decline.
+    private int _balance;
+
     protected override void Open()
     {
         base.Open();
@@ -32,6 +36,19 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
         _menu.OnCodeEntered += OnCodeEntered;
         _menu.OnAudioPlayed += OnAudioPlayed;
         Refresh();
+        // Inferus - economy: ask the server for the buyer's balance.
+        SendPredictedMessage(new VendingMachineRequestBalanceMessage());
+    }
+
+    // Inferus - economy: keep the balance on the vending screen up to date.
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+        if (message is VendingMachineBalanceUpdateMessage balanceMsg)
+        {
+            _balance = balanceMsg.Balance;
+            _menu?.SetBalance(balanceMsg.Balance);
+        }
     }
 
     public void Refresh()
@@ -58,12 +75,12 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
         SendMessage(new VendingMachineKeypadAudioMessage(type, pitch));
     }
 
-    private bool OnCodeEntered(int slotIndex)
+    private VendingMachineKeypadMenu.VendingMachineCodeOutcome OnCodeEntered(int slotIndex)
     {
         var selectedItem = _cachedInventory.ElementAtOrDefault(slotIndex);
 
         if (selectedItem == null)
-            return false;
+            return VendingMachineKeypadMenu.VendingMachineCodeOutcome.Rejected;
 
         // check access
         var playerManager = IoCManager.Resolve<IPlayerManager>();
@@ -72,15 +89,18 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
             var accessSystem = EntMan.System<AccessReaderSystem>();
             if (!accessSystem.IsAllowed(player, Owner))
             {
-                return false;
+                return VendingMachineKeypadMenu.VendingMachineCodeOutcome.NoAccess;
             }
         }
 
-        // optimistic
-        _menu?.PlayVendAnimation(slotIndex);
+        // optimistic; skip the vend animation when the player clearly can't afford the item -
+        // the request still goes to the server, which declines it with an insufficient-funds
+        // popup instead of vending.
+        if (selectedItem.Price <= 0 || _balance >= selectedItem.Price)
+            _menu?.PlayVendAnimation(slotIndex);
 
         SendPredictedMessage(new VendingMachineEjectMessage(selectedItem.Type, selectedItem.ID));
-        return true;
+        return VendingMachineKeypadMenu.VendingMachineCodeOutcome.Accepted;
     }
 
     protected override void Dispose(bool disposing)

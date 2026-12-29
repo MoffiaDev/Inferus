@@ -26,6 +26,7 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
     private bool _animating;
     private float _animElapsed;
     private bool _pendingSoldOut;
+    private int _price; // Inferus - economy
 
     // highlighting
     private readonly StyleBoxFlat _normalStyle = new() { BackgroundColor = new Color(30, 30, 40), BorderColor = new Color(90, 90, 105), BorderThickness = new Thickness(1) };
@@ -53,6 +54,9 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
         LayoutContainer.SetPosition(ItemSprite, _restingPos);
 
         LayoutContainer.SetPosition(CodeLabel, new Vector2(2f, 2f));
+
+        // Inferus - economy: price sits in the bottom-left corner of the slot.
+        LayoutContainer.SetPosition(PriceLabel, new Vector2(2f, SlotSize - 16f));
 
         AmountBadge.SetSize = new Vector2(BadgeSize, BadgeSize);
         LayoutContainer.SetPosition(AmountBadge, new Vector2(SlotSize - BadgeSize - 2f, SlotSize - BadgeSize - 2f));
@@ -88,6 +92,15 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
         ApplySoldOutState(soldOut);
     }
 
+    // Inferus - economy: show the item's credit price (a small square stands for credits) in the
+    // corner of the slot; zero hides it.
+    public void SetPrice(int price)
+    {
+        _price = price;
+        PriceLabel.Text = price > 0 ? $"▪{price}" : string.Empty;
+        PriceLabel.Visible = price > 0 && !SoldOverlay.Visible;
+    }
+
     public void SetHighlight(bool isRowMatch, bool isExactMatch)
     {
         if (isExactMatch)
@@ -104,6 +117,7 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
         ItemSprite.Visible = true;
         ItemSprite.Modulate = soldOut ? Color.White.WithAlpha(0.3f) : Color.White;
         AmountBadge.Visible = !soldOut;
+        PriceLabel.Visible = _price > 0 && !soldOut; // Inferus - economy
     }
 
     public void PlayVendAnimation()

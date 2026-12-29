@@ -254,18 +254,10 @@
       types:
         Slash: 15
         Structural: 24
-  - type: SolutionContainerManager
+  # Inferus
+  - type: SolutionManager
     solutions:
-      melee:
-        reagents:
-        - ReagentId: GastroToxin
-          Quantity: 20
-  - type: SolutionRegeneration
-    solution: melee
-    generated:
-      reagents:
-      - ReagentId: GastroToxin
-        Quantity: 20
+    - SolutionAsakimVenom
   # DeltaV moved night vision onto the eye organ via Organ.onAdd; Inferus organs don't
   # relay overlays, so (like Resomi) it goes on the mob itself.
   # Inferus - DeltaV had it permanently enabled
@@ -328,3 +320,20 @@
     Blunt: 0.75
     Heat: 1.1
     Shock: 1.1
+
+# Inferus - the asakim's melee venom, spawned by its SolutionManager (see BaseMobAsakim).
+- type: entity
+  parent: [SolutionWeapon, SolutionTiny]
+  id: SolutionAsakimVenom
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 20
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 20

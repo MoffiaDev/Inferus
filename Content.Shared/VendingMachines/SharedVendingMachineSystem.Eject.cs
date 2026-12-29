@@ -121,7 +121,7 @@ public abstract partial class SharedVendingMachineSystem
     /// <param name="user"></param>
     /// <param name="vendComponent"></param>
     /// <param name="ejectComponent"></param>
-    public void TryEjectVendorItem(
+    public virtual void TryEjectVendorItem( // Inferus - economy: virtual so the server can validate funds before vending
         EntityUid uid,
         InventoryType type,
         string itemId,

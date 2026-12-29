@@ -1,0 +1,29 @@
+- type: inferusPriceCategory
+  id: Cigarettes
+  min: 5
+  max: 15
+
+- type: inferusPriceCategory
+  id: Drinks
+  min: 5
+  max: 15
+
+- type: inferusPriceCategory
+  id: Food
+  min: 5
+  max: 25
+
+- type: inferusPriceCategory
+  id: Medical
+  min: 25
+  max: 75
+
+- type: inferusPriceCategory
+  id: Clothing
+  min: 75
+  max: 200
+
+- type: inferusPriceCategory
+  id: Tools
+  min: 120
+  max: 300

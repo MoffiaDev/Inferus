@@ -17,10 +17,25 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
     [Dependency] private IEntityManager _entManager = null!;
     private readonly SharedAudioSystem _audio;
 
-    public event Func<int, bool>? OnCodeEntered;
+    public event Func<int, VendingMachineCodeOutcome>? OnCodeEntered;
     public event Action<VendingMachineKeypadSound, float>? OnAudioPlayed;
 
+    /// <summary>
+    /// Inferus - the result of a submitted slot code, for picking the keypad's feedback.
+    /// </summary>
+    public enum VendingMachineCodeOutcome
+    {
+        Accepted,
+        Rejected,
+        NoAccess,
+    }
+
     private readonly List<VendingMachineGridSlot> _slots = new();
+
+    // Inferus - economy: slot prices and the buyer's balance, so the keypad can tell a purchase
+    // the server would decline from a successful one before the server answers.
+    private readonly List<int> _slotPrices = new();
+    private int _balance;
 
     public EntityUid VendingMachineOwner;
     public EntityUid? User;
@@ -37,6 +52,12 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
     private float _chuteRattleTimer;
     private bool _cursorVisible = true;
     private bool _showingFeedback;
+
+    // Inferus - economy: two-word decline feedback (e.g. [BAD] [ACCESS]) that flashes back and
+    // forth for a second before the keypad returns to normal.
+    private string? _feedbackCycleA;
+    private string? _feedbackCycleB;
+    private float _feedbackCycleTimer;
 
     // flavor text
     private readonly string[] _successPhrases = [ "[ ENJOY ]", "[ THX! ]", "[ YUM! ]", "[ VEND ]" ];
@@ -119,6 +140,7 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
     {
         ItemGrid.RemoveAllChildren();
         _slots.Clear();
+        _slotPrices.Clear(); // Inferus - economy
 
         // map 10 slots per letter
         _rowCount = inventory.Count == 0 ? 0 : (inventory.Count - 1) / 10 + 1;
@@ -130,6 +152,8 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
 
             var slot = new VendingMachineGridSlot();
             slot.SetItem(entry.ID, code, entry.Amount, entry.Amount == 0);
+            slot.SetPrice(entry.Price); // Inferus - economy
+            _slotPrices.Add(entry.Price); // Inferus - economy
 
             ItemGrid.AddChild(slot);
             _slots.Add(slot);
@@ -150,8 +174,23 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
         for (var i = 0; i < inventory.Count; i++)
         {
             _slots[i].SetAmount(inventory[i].Amount, inventory[i].Amount == 0);
+            _slots[i].SetPrice(inventory[i].Price); // Inferus - economy
         }
     }
+
+    // Inferus - economy: show the buyer's current credits balance on the vending screen.
+    public void SetBalance(int balance)
+    {
+        _balance = balance;
+        BalanceLabel.Text = Loc.GetString("inferus-economy-vending-balance-label", ("balance", balance));
+    }
+
+    /// <summary>
+    /// Inferus - economy: whether the buyer can currently afford the given slot. Unpriced slots
+    /// (prices hidden) always count as affordable.
+    /// </summary>
+    private bool CanAfford(int index) =>
+        index >= _slotPrices.Count || _slotPrices[index] <= 0 || _balance >= _slotPrices[index];
 
     public void PlayVendAnimation(int slotIndex)
     {
@@ -194,6 +233,17 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
         else
         {
             DispenseChute.Margin = new Thickness(0);
+        }
+
+        // Inferus - economy: flash the two-word decline text back and forth while it shows.
+        if (_feedbackCycleA is { } cycleA && _feedbackCycleB is { } cycleB)
+        {
+            _feedbackCycleTimer += args.DeltaSeconds;
+            if (_feedbackCycleTimer >= 0.5f)
+            {
+                _feedbackCycleTimer = 0f;
+                BufferLabel.Text = BufferLabel.Text == cycleA ? cycleB : cycleA;
+            }
         }
 
         if (_showingFeedback)
@@ -292,10 +342,23 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
             }
 
             // check access
-            var allowed = OnCodeEntered?.Invoke(index) ?? true;
-            if (!allowed)
+            var outcome = OnCodeEntered?.Invoke(index) ?? VendingMachineCodeOutcome.Accepted;
+            if (outcome == VendingMachineCodeOutcome.NoAccess)
+            {
+                ShowFeedback(false, "[NO]", "[ACCESS]");
+                return;
+            }
+
+            if (outcome == VendingMachineCodeOutcome.Rejected)
             {
                 ShowFeedback(false);
+                return;
+            }
+
+            // Inferus - economy
+            if (!CanAfford(index))
+            {
+                ShowFeedback(false, "[TOO]", "[POOR]");
                 return;
             }
 
@@ -310,7 +373,7 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
         }
     }
 
-    private void ShowFeedback(bool success)
+    private void ShowFeedback(bool success, string? failureText = null, string? failureTextAlternate = null)
     {
         _bufferLetter = null;
         _bufferNumber = null;
@@ -331,21 +394,35 @@ public sealed partial class VendingMachineKeypadMenu : FancyWindow
         else
         {
             BufferLabel.FontColorOverride = Color.Red;
-            BufferLabel.Text = "[ EMPTY ]";
             RedLed.Modulate = _redOnColor;
             audio.PlayPredicted(new SoundPathSpecifier("/Audio/Machines/buzz-two.ogg"), VendingMachineOwner, User, new AudioParams().WithVolume(-4f));
             OnAudioPlayed?.Invoke(VendingMachineKeypadSound.Error, 1f);
+
+            // Inferus - economy
+            _feedbackCycleA = null;
+            _feedbackCycleB = null;
+            _feedbackCycleTimer = 0f;
+            if (failureTextAlternate != null)
+            {
+                _feedbackCycleA = failureText;
+                _feedbackCycleB = failureTextAlternate;
+                BufferLabel.Text = failureText;
+            }
+            else
+                BufferLabel.Text = failureText ?? "[ EMPTY ]";
         }
 
         UpdateHighlights();
 
-        Timer.Spawn(TimeSpan.FromSeconds(0.75),
+        Timer.Spawn(TimeSpan.FromSeconds(failureTextAlternate != null ? 2f : 0.75),
             () =>
         {
             if (Disposed)
                 return;
 
             _showingFeedback = false;
+            _feedbackCycleA = null; // Inferus - economy
+            _feedbackCycleB = null;
             ResetLedIndicators();
             BufferLabel.FontColorOverride = Color.FromHex("#33ff33");
             UpdateBufferLabel();

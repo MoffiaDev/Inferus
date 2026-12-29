@@ -60,6 +60,8 @@
                         <BoxContainer Orientation="Vertical" Margin="8 6" HorizontalAlignment="Center">
                             <Label Text="TARGET" StyleClasses="LabelSubText" FontColorOverride="#1a551a" HorizontalAlignment="Center"/>
                             <Label Name="BufferLabel" HorizontalAlignment="Center" Margin="0 2 0 0" StyleClasses="LabelBig" FontColorOverride="#33ff33" />
+                            <!-- Inferus - economy: the buyer's credits balance on the vending screen -->
+                            <Label Name="BalanceLabel" HorizontalAlignment="Center" Margin="0 4 0 0" StyleClasses="LabelSubText" FontColorOverride="#1f9e1f" />
                         </BoxContainer>
                     </PanelContainer>
                 </controls:StripeBack>
