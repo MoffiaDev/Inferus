@@ -144,7 +144,7 @@
   - type: Speech
     speechSounds: Harpy
     speechVerb: Harpy
-    allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Honk', 'Beep', 'Squish', 'Chitter', 'Chirp', 'Squeak', 'Click', 'Caw', 'Squawk', 'Moo', 'Baa', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'HarpyRev', 'HarpyQuack', 'Awoo', 'Gnash']
+    allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Honk', 'Beep', 'Squish', 'Chitter', 'Chirp', 'Squeak', 'Click', 'Caw', 'Squawk', 'Moo', 'Baa', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'HarpyRev', 'HarpyQuack', 'Awoo', 'Gnash', 'Awebo']
   - type: Vocal
     emoteSounds: SoundsHarpyMale
   - type: InstrumentVisuals

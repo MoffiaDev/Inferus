@@ -1,0 +1,6 @@
+- type: soundCollection
+  id: AweboCalls
+  files:
+  - /Audio/_Inferus/Voice/Awebo/awebo1.ogg
+  - /Audio/_Inferus/Voice/Awebo/awebo2.ogg
+  - /Audio/_Inferus/Voice/Awebo/awebo3.ogg

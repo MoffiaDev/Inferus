@@ -102,6 +102,8 @@
       collection: VulpkaninHowls
     Gnash:
       collection: FeroxiGnashes
+    Awebo: # Inferus
+      collection: AweboCalls
     Blink:
       collection: Blinks
 
@@ -185,6 +187,8 @@
       collection: VulpkaninHowls
     Gnash:
       collection: FeroxiGnashes
+    Awebo: # Inferus
+      collection: AweboCalls
     Blink:
       collection: Blinks
 
@@ -268,5 +272,7 @@
       collection: VulpkaninHowls
     Gnash:
       collection: FeroxiGnashes
+    Awebo: # Inferus
+      collection: AweboCalls
     Blink:
       collection: Blinks

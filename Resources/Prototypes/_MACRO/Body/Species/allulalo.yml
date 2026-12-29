@@ -167,6 +167,7 @@
     proto: allulalo
   - type: Vocal
     emoteSounds: UnisexAllulalo
+    allowedEmotes: ['Awebo'] # Inferus
   - type: Damageable
     damageModifierSet: Allulalo #stops them from being oppressive hopefully
   - type: Bloodstream
