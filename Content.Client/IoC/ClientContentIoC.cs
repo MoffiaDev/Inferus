@@ -12,6 +12,7 @@ using Content.Client.Fullscreen;
 using Content.Client.GameTicking.Managers;
 using Content.Client.GhostKick;
 using Content.Client._Inferus.Economy; // Inferus
+using Content.Client._Inferus.Mothroach; // Inferus
 using Content.Client.Guidebook;
 using Content.Client.Launcher;
 using Content.Client.Mapping;
@@ -74,6 +75,7 @@ namespace Content.Client.IoC
             collection.Register<PreWrittenDocumentManager>(); // Inferus
             collection.Register<ClientFeedbackManager>();
             collection.Register<InferusLobbyBalanceManager>(); // Inferus
+            collection.Register<InferusMothroachManager>(); // Inferus
             collection.Register<ISharedFeedbackManager, ClientFeedbackManager>();
             collection.Register<MidiFileCollectionManager>();
         }
