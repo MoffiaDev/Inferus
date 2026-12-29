@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 namespace Content.Client._Funkystation.DeathBlackout;
 
 // gone but not forgotten
-public sealed partial class MemorialControl : Control
+public sealed partial class MemorialControl : LayoutContainer
 {
     [Dependency] private IEntityManager _entMan = null!;
     [Dependency] private IPrototypeManager _proto = null!;
@@ -45,6 +45,9 @@ public sealed partial class MemorialControl : Control
         _text = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+            VerticalExpand = true,
+            Align = BoxContainer.AlignMode.Center,
             Margin = new Thickness(0, 30, 0, 10),
         };
 
@@ -52,12 +55,18 @@ public sealed partial class MemorialControl : Control
         _text.AddChild(MakeLabel(_entMan.GetComponent<MetaDataComponent>(uid).EntityName, 56));
         _text.AddChild(MakeLabel(Loc.GetString("funky-memorial-years", ("born", GetBorn(uid)), ("died", Year.ToString())), 48));
 
-        _portrait = new MemorialPortrait(uid, _entMan, _proto) { VerticalExpand = true };
+        _portrait = new MemorialPortrait(uid, _entMan, _proto)
+        {
+            HorizontalExpand = true,
+            VerticalExpand = true,
+        };
 
-        var box = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical };
-        box.AddChild(_text);
+        // Inferus
+        var box = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
         box.AddChild(_portrait);
+        box.AddChild(_text);
         AddChild(box);
+        LayoutContainer.SetAnchorAndMarginPreset(box, LayoutContainer.LayoutPreset.Wide);
 
         UpdateFade();
     }
@@ -97,7 +106,8 @@ public sealed partial class MemorialControl : Control
     {
         base.Draw(handle);
 
-        var step = PixelHeight / 2f / GradientSteps;
+        // Inferus
+        var step = PixelHeight / GradientSteps;
         for (var i = 0; i < GradientSteps; i++)
         {
             var color = Color.InterpolateBetween(GradientTop, Color.Black, i / (float) GradientSteps);
@@ -109,8 +119,9 @@ public sealed partial class MemorialControl : Control
 // black and white, facing camera
 public sealed class MemorialPortrait : Control
 {
-    // pixels around the middle of the sprite
-    private const int Resolution = 48;
+    // render target pixels; large enough that the final blit is close to 1:1 so the sprite
+    // isn't chunky from resampling (paired with the 15x draw scale below)
+    private const int Resolution = 512;
 
     // not holding shift :godo:
     private const float Stretch = 1.35f;
@@ -145,19 +156,20 @@ public sealed class MemorialPortrait : Control
         var target = _target;
         renderHandle.RenderInRenderTarget(target, () =>
         {
-            renderHandle.DrawEntity(_uid, target.Size / 2, Vector2.One, Angle.Zero, overrideDirection: Direction.South);
+            // Inferus: draw at 15x into the big render target so the final blit is near 1:1
+            renderHandle.DrawEntity(_uid, target.Size / 2, new Vector2(15f), Angle.Zero, overrideDirection: Direction.South);
         }, Color.Transparent);
 
         system.SetRotation((_uid, sprite), rotation);
 
-        // feet go off the bottom of the screen a bit
-        var height = PixelHeight * 1.55f;
-        var width = height * Stretch;
-        var left = (PixelWidth - width) / 2f;
+        // Inferus: draw a square box so the sprite keeps its natural standing proportions
+        var size = Math.Min(PixelWidth * 0.95f, PixelHeight * 0.92f);
+        var left = (PixelWidth - size) / 2f;
+        var top = (PixelHeight - size) / 2f;
 
         var handle = renderHandle.DrawingHandleScreen;
         handle.UseShader(_shader);
-        handle.DrawTextureRect(target.Texture, UIBox2.FromDimensions(new Vector2(left, PixelHeight - height * 0.8f), new Vector2(width, height)));
+        handle.DrawTextureRect(target.Texture, UIBox2.FromDimensions(new Vector2(left, top), new Vector2(size, size)));
         handle.UseShader(null);
     }
 

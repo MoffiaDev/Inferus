@@ -28,7 +28,7 @@ public sealed partial class DeathBlackoutSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
-        UpdateMemorial(IsBlackout());
+        UpdateMemorial(IsBlackout(), frameTime);
     }
 
     // true while the player is inside the post death window
