@@ -1,4 +1,5 @@
 using Content.Shared._DV.Carrying;
+using Content.Shared._Inferus.Medals; // Inferus - medal award interception
 using Content.Shared.Alert;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -30,6 +31,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private CarryingSystem _carrying = default!;
     [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private SharedMedalAwardSystem _medalAward = default!; // Inferus - medal award interception
 
     public override void Initialize()
     {
@@ -178,6 +180,20 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     {
         var offererComponent = offerer.Comp;
         var receiverComponent = receiver.Comp;
+        // Start Inferus - medals (Tag "Medal") are awarded through the medal award flow (reason
+        // prompt + recipient consent + employment record entry) instead of a regular item offer.
+        if (offererComponent.Item is { } offeredItem && _medalAward.IsMedal(offererComponent.GetRealEntity(EntityManager)))
+        {
+            RaiseLocalEvent(offerer, new MedalOfferInterceptedEvent
+            {
+                Awarder = offerer,
+                Recipient = receiver,
+                Item = offeredItem,
+                RealItem = offererComponent.GetRealEntity(EntityManager),
+            });
+            return true;
+        }
+        // End Inferus
         if (offerer == receiver || receiverComponent.IsInReceiveMode || !offererComponent.IsInOfferMode)
             return false;
 

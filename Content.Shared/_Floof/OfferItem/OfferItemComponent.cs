@@ -1,4 +1,5 @@
 using Content.Shared.Alert;
+using Content.Shared._Inferus.Medals; // Inferus - medal award interception
 using Content.Shared.Inventory.VirtualItem;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -6,7 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Floof.OfferItem;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
-[Access(typeof(SharedOfferItemSystem))]
+[Access(typeof(SharedOfferItemSystem), typeof(SharedMedalAwardSystem))] // Inferus - medal award flow resets offer state
 public sealed partial class OfferItemComponent : Component
 {
     /// <summary>

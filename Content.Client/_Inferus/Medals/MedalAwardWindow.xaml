@@ -1,0 +1,13 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      MinSize="480 240">
+    <BoxContainer Margin="10" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="8">
+        <Label Name="InfoLabel" HorizontalExpand="True" HorizontalAlignment="Center" />
+        <Label Name="ReasonLabel" Visible="False" HorizontalExpand="True" HorizontalAlignment="Center" />
+        <TextEdit Name="ReasonEdit" Visible="False" HorizontalExpand="True" MinHeight="60" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Button Name="PrimaryButton" HorizontalExpand="True" />
+            <Button Name="SecondaryButton" HorizontalExpand="True" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>
