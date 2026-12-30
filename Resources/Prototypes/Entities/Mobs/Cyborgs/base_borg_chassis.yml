@@ -229,6 +229,9 @@
     - Critical
     - Dead
   - type: ESViewconeOccludable # Funky
+  - type: HandwritingFont # Funky - pixelated sysfont-like handwriting for borgs
+    fontId: BoxRound
+    fontSize: 16
 
 - type: entity
   abstract: true

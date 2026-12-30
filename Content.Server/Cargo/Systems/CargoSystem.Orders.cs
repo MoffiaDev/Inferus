@@ -648,6 +648,7 @@ public sealed partial class CargoSystem
                         : order.Approver
                 )
             )
+            + "\n\n\n" + Loc.GetString("cargo-console-paper-recipient-signature") // funky, ported Funky Station PR #320: recipient signature field
         );
 
         // attempt to attach the label to the item
