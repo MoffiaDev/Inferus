@@ -9,3 +9,6 @@
 
 - type: Tag
   id: Molotov
+
+- type: Tag
+  id: StargazerShellTag # Funky - ConstructionGraphs for stargazer lollipop
