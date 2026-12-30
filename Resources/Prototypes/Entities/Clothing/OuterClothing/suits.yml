@@ -49,6 +49,9 @@
   name: fire suit
   description: A suit that helps protect against hazardous temperatures.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.4
+    minDamageToRoll: 9.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/fire.rsi
   - type: Clothing
@@ -78,6 +81,9 @@
   name: atmos fire suit
   description: An expensive firesuit that protects against even the most deadly of station fires. Designed to protect even if the wearer is set aflame.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.5
+    minDamageToRoll: 8.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Suits/atmos_firesuit.rsi
   - type: Clothing
