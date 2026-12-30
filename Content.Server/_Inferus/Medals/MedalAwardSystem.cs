@@ -284,7 +284,7 @@ public sealed partial class MedalAwardSystem : EntitySystem
 
     private string GetMedalName(EntityUid medal)
     {
-        var meta = EntityManager.GetComponent<MetaDataComponent>(medal);
+        var meta = Comp<MetaDataComponent>(medal);
         var name = meta.EntityPrototype?.Name ?? meta.EntityName;
         return string.IsNullOrEmpty(name) ? Loc.GetString("inferus-medals-unknown") : Loc.GetString(name);
     }
