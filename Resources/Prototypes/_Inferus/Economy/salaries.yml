@@ -12,6 +12,7 @@
     ChiefMedicalOfficer: 700
     Quartermaster: 600
     CentralCommandOfficial: 600
+    CentralCommandIntern: 300
 
     # Security
     Warden: 400

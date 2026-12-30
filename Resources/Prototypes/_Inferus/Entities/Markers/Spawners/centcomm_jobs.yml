@@ -1,0 +1,23 @@
+- type: entity
+  id: SpawnPointCentralCommandIntern
+  parent: SpawnPointJobBase
+  name: central command intern
+  components:
+  - type: SpawnPoint
+    job_id: CentralCommandIntern
+  - type: Sprite
+    layers:
+    - state: green
+    - state: centcom
+
+- type: entity
+  id: SpawnPointCentralCommandOfficial
+  parent: SpawnPointJobBase
+  name: central command official
+  components:
+  - type: SpawnPoint
+    job_id: CentralCommandOfficial
+  - type: Sprite
+    layers:
+    - state: green
+    - state: centcom

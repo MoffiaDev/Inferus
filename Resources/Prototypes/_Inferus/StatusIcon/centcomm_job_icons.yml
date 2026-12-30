@@ -1,0 +1,15 @@
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentCommIntern
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: CentralCommandIntern
+  jobName: job-name-centcommintern
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentCommOfficial
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: CentralCommandOfficial
+  jobName: job-name-centcommoff

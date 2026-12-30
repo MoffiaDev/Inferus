@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/10/2026 23:43:42
-  entityCount: 9833
+  entityCount: 9835
 maps: []
 grids:
 - 1668
@@ -54131,6 +54131,20 @@ entities:
     - type: Transform
       parent: 1668
       pos: 6.5,18.5
+- proto: SpawnPointCentralCommandIntern
+  entities:
+  - uid: 10006
+    components:
+    - type: Transform
+      parent: 1668
+      pos: -18.5,10.5
+- proto: SpawnPointCentralCommandOfficial
+  entities:
+  - uid: 10007
+    components:
+    - type: Transform
+      parent: 1668
+      pos: -19.5,4.5
 - proto: SpeedLoaderMagnumAP
   entities:
   - uid: 2431
