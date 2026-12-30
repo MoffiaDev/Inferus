@@ -25,6 +25,7 @@ public sealed partial class PaperBoundUserInterface : BoundUserInterface // Delt
 
         _window = this.CreateWindow<PaperWindow>();
         _window.OnSaved += InputOnTextEntered;
+        _window.OnSignatureRequested += OnSignatureRequested; // funky
         _window.Typing += OnTyping; // DeltaV - ported DeltaV PR #3689
         _window.SubmitPressed += OnSubmit; // DeltaV - ported DeltaV PR #3689
         _window.OnClose += OnSubmit; // DeltaV - ported DeltaV PR #3689
@@ -55,6 +56,11 @@ public sealed partial class PaperBoundUserInterface : BoundUserInterface // Delt
             _window.Input.TextRope = Rope.Leaf.Empty;
             _window.Input.CursorPosition = new TextEdit.CursorPos(0, TextEdit.LineBreakBias.Top);
         }
+    }
+
+    private void OnSignatureRequested(int signatureIndex) // funky
+    {
+        SendMessage(new PaperSignatureRequestMessage(signatureIndex));
     }
 
     // funky, everyone hear you're still at it
