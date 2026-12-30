@@ -1,3 +1,4 @@
+using Content.Client._DV.CustomObjectiveSummary;
 using Content.Client.CharacterInfo;
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Controls;
@@ -28,6 +29,7 @@ public sealed partial class ESCharacterUIController : UIController, IOnStateEnte
     [Dependency] private IEntityManager _ent = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private CustomObjectiveSummaryUIController _objectiveSummary = default!; // Inferus - pinktext button for the ES character window
 
     [UISystemDependency] private readonly CharacterInfoSystem _characterInfo = default!;
 
@@ -64,6 +66,8 @@ public sealed partial class ESCharacterUIController : UIController, IOnStateEnte
     public void OnStateEntered(GameplayState state)
     {
         _window = UIManager.CreateWindow<ESCharacterWindow>();
+        // Inferus: windows are injected via the global IoC, which doesn't know UIControllers; hand ours over.
+        _window.ObjectiveSummaryController = _objectiveSummary;
         LayoutContainer.SetAnchorPreset(_window, LayoutContainer.LayoutPreset.CenterTop);
 
         _window.OnClose += DeactivateButton;

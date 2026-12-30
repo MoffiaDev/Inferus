@@ -22,7 +22,9 @@ namespace Content.Client._ES.Mind.Ui;
 public sealed partial class ESCharacterWindow : FancyWindow
 {
     [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private CustomObjectiveSummaryUIController _objectiveSummary = default!; // DeltaV - pinktext button
+    // Inferus: UIControllers live in the UserInterfaceManager's DI collection, not the global IoC that
+    // windows are injected from, so ESCharacterUIController hands the pinktext controller over instead.
+    public CustomObjectiveSummaryUIController? ObjectiveSummaryController { get; set; }
 
     public ESCharacterWindow()
     {
@@ -104,7 +106,7 @@ public sealed partial class ESCharacterWindow : FancyWindow
                 Text = Loc.GetString("custom-objective-button-text"),
                 Margin = new Thickness(0, 10, 0, 10),
             };
-            pinktextButton.OnPressed += _ => _objectiveSummary.OpenWindow();
+            pinktextButton.OnPressed += _ => ObjectiveSummaryController?.OpenWindow();
             ObjectivesContainer.AddChild(pinktextButton);
         }
         // Inferus - end
