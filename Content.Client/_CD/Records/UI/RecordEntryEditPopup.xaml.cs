@@ -142,4 +142,14 @@ public sealed partial class RecordEntryEditPopup : FancyWindow
         DescriptionEdit.TextRope = new Rope.Leaf(entry.Description);
         ValidateFields();
     }
+
+    /// <summary>
+    /// Inferus - shows the crew records abuse warning. Set by the record console viewer
+    /// before opening; the profile editor leaves it off.
+    /// </summary>
+    public bool ShowCrewWarning
+    {
+        get => CrewWarningLabel.Visible;
+        set => CrewWarningLabel.Visible = value;
+    }
 }

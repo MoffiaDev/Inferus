@@ -777,6 +777,15 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("cd_character_record_entries_id");
 
+                    b.Property<string>("AddedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("added_by");
+
+                    b.Property<int>("AddedRoundId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("added_round_id");
+
                     b.Property<int>("CDProfileId")
                         .HasColumnType("INTEGER")
                         .HasColumnName("cdprofile_id");

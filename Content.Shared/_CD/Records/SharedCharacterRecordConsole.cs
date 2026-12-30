@@ -36,6 +36,9 @@ public sealed class CharacterRecordConsoleState : BoundUserInterfaceState
 
     public RecordConsoleType ConsoleType { get; set; }
 
+    // Inferus - the current round (shift) id, so the client can gate editing of console-added entries
+    public int CurrentRoundId { get; set; }
+
     public uint? SelectedIndex { get; set; }
 
     public Dictionary<uint, CharacterInfo>? CharacterList { get; set; }

@@ -108,6 +108,10 @@
                             <ItemList Name="RecordEntryList" HorizontalExpand="True" VerticalExpand="True" MinHeight="40" />
                             <BoxContainer Orientation="Horizontal">
                                 <Button Name="RecordEntryViewButton" Text="{Loc 'cd-character-records-viewer-view-entry'}"/>
+                                <!-- Start Inferus - crew record editing -->
+                                <Button Name="CrewRecordAddButton" Text="{Loc 'inferus-crew-records-add-entry'}" Disabled="True"/>
+                                <Button Name="CrewRecordEditButton" Text="{Loc 'inferus-crew-records-edit-entry'}" Disabled="True"/>
+                                <!-- End Inferus -->
                                 <!-- Admin console entry type selector -->
                                 <OptionButton Name="RecordEntryViewType" />
                             </BoxContainer>

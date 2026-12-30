@@ -75,15 +75,36 @@ public sealed partial class PlayerProvidedCharacterRecords
         [DataField]
         public string Description { get; private set; }
 
-        public RecordEntry(string title, string involved, string desc)
+        // Start Inferus - crew record editing metadata
+        [DataField]
+        public string AddedBy { get; private set; } = string.Empty;
+
+        [DataField]
+        public int AddedRoundId { get; private set; }
+        // End Inferus
+
+        // Inferus - replaced by the constructor below, which adds the stamp parameters
+        // public RecordEntry(string title, string involved, string desc)
+        // {
+        //     Title = title;
+        //     Involved = involved;
+        //     Description = desc;
+        // }
+        public RecordEntry(string title, string involved, string desc,
+            string addedBy = "", // Inferus
+            int addedRoundId = 0) // Inferus
         {
             Title = title;
             Involved = involved;
             Description = desc;
+            AddedBy = addedBy; // Inferus
+            AddedRoundId = addedRoundId; // Inferus
         }
 
         public RecordEntry(RecordEntry other)
-            : this(other.Title, other.Involved, other.Description)
+            : this(other.Title, other.Involved, other.Description,
+                  other.AddedBy, // Inferus - preserve the stamps when copying
+                  other.AddedRoundId) // Inferus
         {
         }
 

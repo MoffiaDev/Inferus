@@ -827,6 +827,15 @@ namespace Content.Server.Database.Migrations.Postgres
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AddedBy")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("added_by");
+
+                    b.Property<int>("AddedRoundId")
+                        .HasColumnType("integer")
+                        .HasColumnName("added_round_id");
+
                     b.Property<int>("CDProfileId")
                         .HasColumnType("integer")
                         .HasColumnName("cdprofile_id");

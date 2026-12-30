@@ -6,6 +6,7 @@ using Content.Shared.Security;
 using Content.Shared.StationRecords;
 using Content.Shared._CD.Records;
 using Robust.Server.GameObjects;
+using Content.Server.GameTicking; // Inferus - crew record editing: round id for the shift-lock rule
 
 namespace Content.Server._CD.Records.Consoles;
 
@@ -19,6 +20,7 @@ public sealed partial class CharacterRecordConsoleSystem : EntitySystem
     [Dependency] private StationRecordsSystem _records = default!;
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ServerGameTicker _ticker = default!; // Inferus - crew record editing
 
     public override void Initialize()
     {
@@ -58,7 +60,7 @@ public sealed partial class CharacterRecordConsoleSystem : EntitySystem
         if (!HasComp<StationRecordsComponent>(station) ||
             !HasComp<CharacterRecordsComponent>(station))
         {
-            SendState(entity, new CharacterRecordConsoleState { ConsoleType = console.ConsoleType });
+            SendState(entity, new CharacterRecordConsoleState { ConsoleType = console.ConsoleType, CurrentRoundId = _ticker.RoundId }); // Inferus - CurrentRoundId
             return;
         }
 
@@ -111,6 +113,7 @@ public sealed partial class CharacterRecordConsoleSystem : EntitySystem
             new CharacterRecordConsoleState
             {
                 ConsoleType = console.ConsoleType,
+                CurrentRoundId = _ticker.RoundId, // Inferus - crew record editing: shift-lock gating on the client
                 CharacterList = names,
                 SelectedIndex = console.SelectedIndex,
                 SelectedRecord = selectedRecord,

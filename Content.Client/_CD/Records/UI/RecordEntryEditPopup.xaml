@@ -4,6 +4,13 @@
                       SetSize="600 700"
                       Title="{Loc 'cd-records-entry-edit-popup-title'}">
     <BoxContainer Margin="5 2 5 5" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
+        <!-- Start Inferus - crew records abuse warning; only shown when opened from a record console -->
+        <RichTextLabel Name="CrewWarningLabel"
+               Visible="False"
+               HorizontalExpand="True"
+               HorizontalAlignment="Center"
+               Text="{Loc 'inferus-crew-records-warning-body'}"/>
+        <!-- End Inferus -->
         <!-- Header section -->
         <PanelContainer StyleClasses="AngleRect">
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4" SeparationOverride="8">

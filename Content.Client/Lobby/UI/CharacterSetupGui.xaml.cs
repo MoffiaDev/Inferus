@@ -80,6 +80,16 @@ namespace Content.Client.Lobby.UI
             _lobbyBalances.Updated += ReloadCharacterPickers;
         }
 
+        // Inferus - unhook the lobby balance manager on dispose, so a late MsgCharacterBalances
+        // cannot call ReloadCharacterPickers on disposed controls after leaving the lobby.
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                _lobbyBalances.Updated -= ReloadCharacterPickers;
+
+            base.Dispose(disposing);
+        }
+
         /// <summary>
         /// Disposes and reloads all character picker buttons from the preferences data.
         /// </summary>
