@@ -1,3 +1,5 @@
+using Content.Client._Funkystation.Paper; // funky
+using Content.Shared._Funkystation.Paper; // funky
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -26,6 +28,7 @@ public sealed partial class PaperBoundUserInterface : BoundUserInterface // Delt
         _window.Typing += OnTyping; // DeltaV - ported DeltaV PR #3689
         _window.SubmitPressed += OnSubmit; // DeltaV - ported DeltaV PR #3689
         _window.OnClose += OnSubmit; // DeltaV - ported DeltaV PR #3689
+        _window.OnWriting += OnWriting; // funky, scribbles while you write
 
         if (EntMan.TryGetComponent<PaperComponent>(Owner, out var paper))
         {
@@ -52,5 +55,12 @@ public sealed partial class PaperBoundUserInterface : BoundUserInterface // Delt
             _window.Input.TextRope = Rope.Leaf.Empty;
             _window.Input.CursorPosition = new TextEdit.CursorPos(0, TextEdit.LineBreakBias.Top);
         }
+    }
+
+    // funky, everyone hear you're still at it
+    private void OnWriting()
+    {
+        if (EntMan.System<PaperWritingSystem>().TryWrite())
+            SendMessage(new PaperWritingMessage());
     }
 }

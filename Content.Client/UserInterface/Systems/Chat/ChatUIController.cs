@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
+using Content.Client._Funkystation.Radio; // funky
 using Content.Client.Administration.Managers;
 using Content.Client.Chat;
 using Content.Client.Chat.Managers;
@@ -63,6 +64,7 @@ public sealed partial class ChatUIController : UIController
     [UISystemDependency] private readonly GhostSystem _ghost = default!;
     [UISystemDependency] private readonly TransformSystem _transform = default!;
     [UISystemDependency] private readonly TypingIndicatorSystem _typingIndicator = default!;
+    [UISystemDependency] private readonly RadioKeySystem? _radioKey = null; // funky
 
     private SharedChatSystem? _sharedChatSys;
     private static readonly ProtoId<ColorPalettePrototype> ChatNamePalette = "ChatNames";
@@ -741,6 +743,13 @@ public sealed partial class ChatUIController : UIController
 
         CurrentChannel = prefixChannel;
         // DeltaV end
+
+        // funky start,radio clicks while you're writing on it
+        var onRadio = prefixChannel == ChatSelectChannel.None
+            ? box.SelectedChannel == ChatSelectChannel.Radio && !string.IsNullOrWhiteSpace(box.ChatInput.Input.Text)
+            : radioChannel != null;
+        _radioKey?.SetKeyed(onRadio && box.ChatInput.Input.HasKeyboardFocus());
+        // funky end
     }
 
     public (ChatSelectChannel chatChannel, string text, RadioChannelPrototype? radioChannel) SplitInputContents(string text)
@@ -981,6 +990,9 @@ public sealed partial class ChatUIController : UIController
     public void NotifyChatFocus(bool isFocused)
     {
         _typingIndicator?.ClientChangedChatFocus(isFocused);
+
+        if (!isFocused) // funky, let go of the radio
+            _radioKey?.SetKeyed(false);
     }
 
     /// <summary>
