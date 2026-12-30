@@ -1,6 +1,7 @@
 using Content.Shared._ST.Interaction; // Stellar - interaction particles
 
 using Content.Shared._Goobstation.Grab;
+using Content.Shared._Floof.OfferItem; // Inferus - Floofstation/Panta-Rhei item offering
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
@@ -128,10 +129,12 @@ public sealed partial class PullingSystem : EntitySystem
         if (TryComp(args.PullerUid, out PullerComponent? pullerComp) && !pullerComp.NeedsHands)
             return;
 
-        if (!_virtual.TrySpawnVirtualItemInHand(args.PulledUid, uid))
+        if (!_virtual.TrySpawnVirtualItemInHand(args.PulledUid, uid, out var virt)) // Inferus - Floofstation item offering: capture the virtual item
         {
             DebugTools.Assert("Unable to find available hand when starting pulling??");
         }
+        else
+            EnsureComp<OfferableVirtualItemComponent>(virt.Value); // Inferus - Floofstation item offering: pulled items can be offered (upstream had no else-guard; .Value would throw when no hand was free)
     }
 
     private void HandlePullStopped(EntityUid uid, HandsComponent component, PullStoppedMessage args)

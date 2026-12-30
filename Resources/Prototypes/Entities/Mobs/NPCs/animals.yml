@@ -4,6 +4,7 @@
   id: MobBat
   description: Some cultures find them terrifying, others crunchy on the teeth.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: MovementSpeedModifier
     baseWalkSpeed : 3
     baseSprintSpeed : 6
@@ -88,6 +89,7 @@
   id: MobCrab
   description: A folk legend goes around that his claw snaps spacemen out of existence over distasteful remarks. Be polite and tolerant for your own safety.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -157,6 +159,7 @@
   id: MobGoose
   description: Its stomach and mind are an enigma beyond human comprehension.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -387,6 +390,7 @@
   id: MobLizard
   description: A harmless dragon.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 3
@@ -444,6 +448,7 @@
   id: MobSlug
   description: And they called this a lizard?
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: MovementSpeedModifier
     baseWalkSpeed : 2
     baseSprintSpeed : 3
@@ -494,6 +499,7 @@
   id: MobFrog
   description: Hop hop hop. Lookin' moist.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: MovementSpeedModifier
     baseWalkSpeed: 3
     baseSprintSpeed: 6
@@ -567,6 +573,7 @@
   abstract: true
   description: Infiltrates your domain, spies on you, and somehow still a cool pet.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: MovementSpeedModifier
     baseWalkSpeed : 2.5
     baseSprintSpeed : 6
@@ -652,6 +659,7 @@
   id: MobPenguin
   description: Their lives are constant pain due to their inner-body knees.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -788,6 +796,7 @@
   id: MobSnake
   description: Hissss! Bites aren't poisonous.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -837,6 +846,7 @@
   id: MobPossum
   description: '"O Possum! My Possum!" -- Walt Whitman, 1865'
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Animals/possum.rsi
@@ -910,6 +920,7 @@
   id: MobRaccoon
   description: Trash panda!
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Animals/raccoon.rsi
@@ -963,6 +974,7 @@
   id: MobFox
   description: They're a fox.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Animals/fox.rsi
@@ -1046,6 +1058,7 @@
   name: corgi
   description: Finally, a space corgi!
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Pets/corgi.rsi
@@ -1227,6 +1240,7 @@
   id: MobCat
   description: Feline pet, very funny.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Pets/cat.rsi
@@ -1433,6 +1447,7 @@
   id: MobCatKitten
   description: Small and fluffy.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
@@ -1466,6 +1481,7 @@
   id: MobSloth
   description: Very slow animal. For people with low energy.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: MovementSpeedModifier
     baseWalkSpeed : 0.5
     baseSprintSpeed : 1
@@ -1523,6 +1539,7 @@
   id: MobFerret
   description: Just a silly little guy!
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     sprite: Mobs/Pets/ferret.rsi
@@ -1577,6 +1594,7 @@
   id: MobDionaNymph
   description: It's like a cat, only.... branch-ier.
   components:
+  - type: Carriable # Inferus - DeltaV carrying
   - type: Sprite
     drawdepth: Mobs
     layers:

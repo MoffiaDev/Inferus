@@ -90,6 +90,8 @@
   - type: Body
   - type: VisualBody
   - type: Hands
+  - type: Carriable # Inferus - DeltaV entity carrying
+  - type: OfferItem # Inferus - Floofstation/Panta-Rhei item offering
   - type: ComplexInteraction
   - type: ContainerContainer
   - type: Appearance
