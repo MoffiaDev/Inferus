@@ -41,7 +41,8 @@
   - type: Tag
     tags:
     - Hardsuit
-    - WhitelistChameleon # Inferus: dropped HidesHarpyWings; no such TagPrototype exists here
+    - WhitelistChameleon
+    - HidesHarpyWings
 #Shoulder mounted flashlight
   - type: ToggleableVisuals
     spriteLayer: light

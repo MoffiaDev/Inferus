@@ -4,7 +4,7 @@
   roundStart: true
   prototype: MobHarpy
   dollPrototype: AppearanceHarpy
-  skinColoration: HumanToned
+  skinColoration: Hues # Inferus - was HumanToned
   voices:
   - SoundsHarpyMale
   - SoundsHarpyFemale
@@ -12,3 +12,4 @@
   defaultSoundsBySex:
   - SoundsHarpyMale
   - SoundsHarpyFemale
+  - SoundsHarpy

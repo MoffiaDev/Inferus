@@ -17,7 +17,7 @@
       - !type:Oxygenate
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Human, Animal, Rat, Plant, Arachnid, Apid ] #Macrocosm, add Apid
+          type: [ Human, Animal, Rat, Plant, Arachnid, Apid, Harpy ] #Macrocosm, add Apid. Inferus - Harpy added for the DV harpy lungs' metabolizer type
       # Convert Oxygen into CO2.
       - !type:ModifyLungGas
         conditions:
@@ -48,7 +48,7 @@
       - !type:Oxygenate
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Human, Animal, Rat, Plant, Arachnid, Moth, Apid ] #Macrocosm, add Apid
+          type: [ Human, Animal, Rat, Plant, Arachnid, Moth, Apid, Harpy ] #Macrocosm, add Apid. Inferus - Harpy added for the DV harpy lungs' metabolizer type
       # Convert Oxygen into CO2.
       - !type:ModifyLungGas
         conditions:
