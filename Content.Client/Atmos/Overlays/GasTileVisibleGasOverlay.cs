@@ -101,7 +101,7 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
         for (var i = 0; i < _gasCount; i++)
         {
             var delays = _frameDelays[i];
-            if (delays.Length == 0)
+            if (delays is null || delays.Length == 0) // Inferus - null when a gas overlay state failed to resolve; skip instead of crashing
                 continue;
 
             var frameCount = _frameCounter[i];

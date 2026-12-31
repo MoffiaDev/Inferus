@@ -152,27 +152,27 @@
       Extinguish: [ Touch ]
       Acidic: [ Touch ]
     reactions:
-    # Inferus: BZ gas does not exist in Inferus, reaction disabled (Funky #77)
-    # - reagents: [ Water ]
-    #   methods: [ Touch ]
-    #   effects:
-    #   - !type:CreateGas
-    #     gas: BZ
+    # Inferus: reaction re-enabled - BZ gas now exists via the Funky atmos port (Funky #14)
+    - reagents: [ Water ]
+      methods: [ Touch ]
+      effects:
+      - !type:CreateGas
+        gas: BZ
 
-# Inferus: Healium gas does not exist in Inferus (from an unported PR), stone disabled
-# - type: entity
-#   parent: GassyStoneBase
-#   id: GassyStoneHealium
-#   suffix: Healium
-#   components:
-#   - type: Reactive
-#     groups:
-#       Flammable: [ Touch ]
-#       Extinguish: [ Touch ]
-#       Acidic: [ Touch ]
-#     reactions:
-#     - reagents: [ Water ]
-#       methods: [ Touch ]
-#       effects:
-#       - !type:CreateGas
-#         gas: Healium
+# Inferus: stone re-enabled - Healium gas now exists via the Funky atmos port (Funky #14)
+- type: entity
+  parent: GassyStoneBase
+  id: GassyStoneHealium
+  suffix: Healium
+  components:
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+      Acidic: [ Touch ]
+    reactions:
+    - reagents: [ Water ]
+      methods: [ Touch ]
+      effects:
+      - !type:CreateGas
+        gas: Healium

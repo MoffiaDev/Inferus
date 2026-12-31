@@ -222,21 +222,20 @@
         solution: drink
         strengthModifier: 2
     # Omnizine <-> Healium
-    # Inferus: Healium reagent does not exist in Inferus, reactions disabled
-    # - reagents: [ Omnizine ]
-    #   methods: [ Touch ]
-    #   effects:
-    #   - !type:AddReagentToSolution
-    #     reagent: Healium
-    #     solution: drink
-    #     strengthModifier: 0.5
-    # - reagents: [ Healium ]
-    #   methods: [ Touch ]
-    #   effects:
-    #   - !type:AddReagentToSolution
-    #     reagent: Omnizine
-    #     solution: drink
-    #     strengthModifier: 2
+    - reagents: [ Omnizine ]
+      methods: [ Touch ]
+      effects:
+      - !type:AddReagentToSolution
+        reagent: Healium
+        solution: drink
+        strengthModifier: 0.5
+    - reagents: [ Healium ]
+      methods: [ Touch ]
+      effects:
+      - !type:AddReagentToSolution
+        reagent: Omnizine
+        solution: drink
+        strengthModifier: 2
     # Saline -> Vodka
     - reagents: [ Saline ]
       methods: [ Touch ]

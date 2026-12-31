@@ -396,17 +396,17 @@
       - ReagentId: Beer
         Quantity: 10
 
-# Inferus: Healium reagent does not exist in Inferus (from an unported PR), egg disabled
-# - type: entity
-#   parent: ReagentEggBase
-#   id: ReagentEggHealium
-#   suffix: Healium
-#   components:
-#   - type: Solution
-#     solution:
-#       reagents:
-#       - ReagentId: Healium
-#         Quantity: 10
+# Inferus: egg re-enabled - Healium reagent now exists via the Funky atmos port (Funky #14)
+- type: entity
+  parent: ReagentEggBase
+  id: ReagentEggHealium
+  suffix: Healium
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Healium
+        Quantity: 10
 #
 - type: entity
   parent: ReagentEggBase

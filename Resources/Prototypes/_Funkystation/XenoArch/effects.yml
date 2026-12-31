@@ -649,8 +649,8 @@
           weight: 5
         - id: ReagentEggFersilicite
           weight: 5
-        # Inferus - - id: ReagentEggHealium disabled, Healium missing
-    #           weight: 5
+        - id: ReagentEggHealium
+          weight: 5
         - id: ReagentEggBeer
           weight: 5
         - id: ReagentEggSpaceLube
@@ -831,8 +831,8 @@
           weight: 5
         - id: GassyStoneTritium
           weight: 1
-        # Inferus - - id: GassyStoneHealium disabled, Healium missing
-    #           weight: 1
+        - id: GassyStoneHealium
+          weight: 1
 
 - type: entity
   id: XenoArtifactEffectEndlessPitcherSpawn
@@ -934,46 +934,42 @@
 
 # Gas Spawners
 
-# Inferus: Healium gas does not exist in Inferus (from an unported PR), effect disabled
-# - type: entity
-#   id: XenoArtifactEffectCreationGasHealium
-#   parent: BaseXenoArtifactEffect
-#   description: Expels a mystery gas
-#   components:
-#   - type: XAECreateGas
-#     gases:
-#       Healium: 300
-#
-# Inferus: Helium/Hydrogen/Halon gases do not exist in Inferus Gas enum, effect disabled (Funky #77)
-# - type: entity
-#   id: XenoArtifactEffectCreationGasHydrogen
-#   parent: BaseXenoArtifactEffect
-#   description: Expels a mystery gas
-#   components:
-#   - type: XAECreateGas
-#     gases:
-#       Hydrogen: 300
-#
-# Inferus: Helium/Hydrogen/Halon gases do not exist in Inferus Gas enum, effect disabled (Funky #77)
-# - type: entity
-#   id: XenoArtifactEffectCreationGasHalon
-#   parent: BaseXenoArtifactEffect
-#   description: Expels a mystery gas
-#   components:
-#   - type: XAECreateGas
-#     gases:
-#       Halon: 300
-#
-# Inferus: Helium/Hydrogen/Halon gases do not exist in Inferus Gas enum, effect disabled (Funky #77)
-# - type: entity
-#   id: XenoArtifactEffectCreationGasHelium
-#   parent: BaseXenoArtifactEffect
-#   description: Expels a mystery gas
-#   components:
-#   - type: XAECreateGas
-#     gases:
-#       Helium: 300
-#
+- type: entity
+  id: XenoArtifactEffectCreationGasHealium
+  parent: BaseXenoArtifactEffect
+  description: Expels a mystery gas
+  components:
+  - type: XAECreateGas
+    gases:
+      Healium: 300
+
+- type: entity
+  id: XenoArtifactEffectCreationGasHydrogen
+  parent: BaseXenoArtifactEffect
+  description: Expels a mystery gas
+  components:
+  - type: XAECreateGas
+    gases:
+      Hydrogen: 300
+
+- type: entity
+  id: XenoArtifactEffectCreationGasHalon
+  parent: BaseXenoArtifactEffect
+  description: Expels a mystery gas
+  components:
+  - type: XAECreateGas
+    gases:
+      Halon: 300
+
+- type: entity
+  id: XenoArtifactEffectCreationGasHelium
+  parent: BaseXenoArtifactEffect
+  description: Expels a mystery gas
+  components:
+  - type: XAECreateGas
+    gases:
+      Helium: 300
+
 # # Food Reagent Spawners
 #
 - type: entity

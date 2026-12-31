@@ -190,6 +190,7 @@
   - HellfireFreezerMachineCircuitBoard
   - PortableScrubberMachineCircuitBoard
   - HolofanProjector
+  - ElectrolyzerMachineCircuitboard # Funky atmos - /tg/ gases
   technologyPrerequisites:
   - AtmosphericTech
   # Goobstation R&D Console rework start
