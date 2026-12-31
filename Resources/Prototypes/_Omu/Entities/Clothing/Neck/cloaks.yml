@@ -40,10 +40,10 @@
   - type: SurveillanceCamera
     networkSet: true
     nameSet: True
-    # Inferus adaptation: "mobile: True" removed; SurveillanceCameraComponent here has no Mobile field.
+    # Inferus: "mobile: True" removed; SurveillanceCameraComponent here has no Mobile field.
     id: Bodycam
   - type: Eye
-  # Inferus adaptation: Omu uses WirelessNetworkConnection here; the equivalent component in this repo is WirelessNetwork.
+  # Inferus: Omu uses WirelessNetworkConnection here; the equivalent component in this repo is WirelessNetwork.
   - type: WirelessNetwork
     range: 200
   - type: SurveillanceCameraMicrophone
