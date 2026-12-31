@@ -2,7 +2,7 @@
   parent: JobIcon
   id: JobIconCentCommIntern
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Inferus/Interface/Misc/job_icons.rsi
     state: CentralCommandIntern
   jobName: job-name-centcommintern
 
@@ -10,6 +10,14 @@
   parent: JobIcon
   id: JobIconCentCommOfficial
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Inferus/Interface/Misc/job_icons.rsi
     state: CentralCommandOfficial
   jobName: job-name-centcommoff
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentCommDirector
+  icon:
+    sprite: /Textures/_Inferus/Interface/Misc/job_icons.rsi
+    state: CentralCommandDirector
+  jobName: job-name-centcomdirector
