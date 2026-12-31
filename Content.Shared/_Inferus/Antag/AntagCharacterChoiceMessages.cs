@@ -68,15 +68,6 @@ public sealed class GhostRoleTakeConfirmMessage : EntityEventArgs
 }
 
 /// <summary>
-/// Sent by the client right after it (re)connects so the server can resend any pending
-/// ghost-role prompt or preview the player had open when it dropped.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class AntagCharacterChoiceResendMessage : EntityEventArgs
-{
-}
-
-/// <summary>
 /// Raised on a game rule once the deferred antagonist body exists with the picked character.
 /// Antags whose design masks the player's identity (the Pursuer) rename the body here.
 /// </summary>

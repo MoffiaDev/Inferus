@@ -116,6 +116,11 @@ public sealed partial class AntagGhostRoleTest : AntagTest
 
         // Take the ghost role and ensure we take it!
         Assert.That(_ghostRole.Takeover(ServerSession!, role.Identifier), Is.True);
+
+        // Inferus: ghost-role antagonists hold the body back until the player picks a character,
+        // so complete the deferred choice here to let the rest of the test see the real body.
+        SEntMan.System<AntagSelectionSystem>().TryCompleteDeferredCharacterChoice(ServerSession!);
+
         Assert.That(ServerSession!.AttachedEntity, Is.Not.Null);
         var antag = SProtoMan.Index(spawner.Definition);
         SAssertAntagInitialized(antag!, ServerSession);

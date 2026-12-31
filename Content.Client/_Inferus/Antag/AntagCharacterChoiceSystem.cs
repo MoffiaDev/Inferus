@@ -8,7 +8,6 @@ using Content.Shared.Preferences;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
-using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Inferus.Antag;
@@ -20,7 +19,6 @@ public sealed partial class AntagCharacterChoiceSystem : EntitySystem
 {
     [Dependency] private IClientPreferencesManager _preferences = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private INetManager _netManager = default!;
 
     private List<AntagGearEntry> _gear = new();
 
@@ -33,13 +31,6 @@ public sealed partial class AntagCharacterChoiceSystem : EntitySystem
 
         SubscribeNetworkEvent<AntagCharacterChoiceEvent>(OnCharacterChoice);
         SubscribeNetworkEvent<GhostRolePreviewEvent>(OnGhostRolePreview);
-
-        _netManager.Connected += OnNetConnected;
-    }
-
-    private void OnNetConnected(object? sender, NetChannelArgs args)
-    {
-        RaiseNetworkEvent(new AntagCharacterChoiceResendMessage());
     }
 
     private void OnCharacterChoice(AntagCharacterChoiceEvent args)

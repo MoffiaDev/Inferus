@@ -690,7 +690,7 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
     }
 
     // Inferus - ghost-role antagonists defer their body spawn until the player picks a character.
-    private readonly Dictionary<ICommonSession, (Entity<AntagSelectionComponent> GameRule, AntagSpecifierPrototype Definition)> _deferredCharacterChoices = new();
+    private readonly Dictionary<ICommonSession, (Entity<AntagSelectionComponent> GameRule, AntagSpecifierPrototype Definition, MapCoordinates Coordinates)> _deferredCharacterChoices = new();
     private readonly HashSet<ICommonSession> _completingCharacterChoices = new();
 
     /// <summary>
@@ -698,11 +698,16 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
     /// Only mid-round ghost-role antagonist rules descend from BaseAntagGhostRoleRule; round-start
     /// antag rules do not, so they keep spawning immediately.
     /// </summary>
-    private bool ShouldDeferCharacterChoice(AntagSpecifierPrototype definition, EntityUid body)
+    private bool ShouldDeferCharacterChoice(Entity<AntagSelectionComponent> gameRule, AntagSpecifierPrototype definition, EntityUid body)
     {
-        // Humanoid bodies spawned from a ghost-role spawner (nukeops, ninja, pursuer, ...) let the
-        // player pick which character becomes them. Animal bodies and plain antag conversions
-        // (traitors and friends, which have no spawner) keep spawning immediately.
+        // Round-start antags (nukeops and friends) are assigned before players have joined and
+        // pick their character in the lobby; deferring them would strand the join. Mid-round
+        // ghost-role spawns with humanoid bodies let the player pick which character becomes them.
+        if (TryComp(gameRule.Owner, out MetaDataComponent? meta)
+            && meta.EntityPrototype is { } proto
+            && proto.Parents?.Contains("BaseRoundstartAntagRule") == true)
+            return false;
+
         return definition.SpawnerPrototype is not null
             && HasComp<HumanoidProfileComponent>(body);
     }
@@ -720,14 +725,25 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
         if (!Exists(deferred.GameRule) || !HasComp<ActiveGameRuleComponent>(deferred.GameRule))
             return false;
 
-        if (!TryGetAntagEntity(deferred.GameRule, deferred.Definition, player, out var antagEnt))
+        // Spawn where the deferred body stood, so a retry lands on the same tile the caller picked
+        // instead of re-rolling a random location.
+        EntityUid antagEnt;
+        if (TrySpawnAntagonist(deferred.GameRule, deferred.Definition, player, deferred.Coordinates, out var spawned))
+        {
+            antagEnt = spawned.Value;
+        }
+        else if (TryGetAntagEntity(deferred.GameRule, deferred.Definition, player, out var fallback))
+        {
+            antagEnt = fallback.Value;
+        }
+        else
         {
             DeSelectSession(deferred.GameRule, (ProtoId<AntagSpecifierPrototype>)deferred.Definition.ID, player);
             return false;
         }
 
         _completingCharacterChoices.Add(player);
-        InitializeAntag(deferred.GameRule, deferred.Definition, antagEnt.Value, player);
+        InitializeAntag(deferred.GameRule, deferred.Definition, antagEnt, player);
         _completingCharacterChoices.Remove(player);
         return true;
     }
@@ -741,12 +757,12 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
     {
         // Inferus - ghost-role antagonists wait for a character choice: drop the body the caller
         // spawned, prompt the client, and spawn the real body (with the picked character) later.
-        if (ShouldDeferCharacterChoice(prototype, antag) && !_completingCharacterChoices.Remove(player))
+        if (ShouldDeferCharacterChoice(gameRule, prototype, antag) && !_completingCharacterChoices.Remove(player))
         {
             // Callers pre-select differently; make sure the completing pass passes its assert.
             PreSelectSession(gameRule, (ProtoId<AntagSpecifierPrototype>)prototype.ID, player);
 
-            _deferredCharacterChoices[player] = (gameRule, prototype);
+            _deferredCharacterChoices[player] = (gameRule, prototype, XForm.GetMapCoordinates(antag, Transform(antag)));
             var promptEv = new AntagCharacterChoicePromptEvent(player, prototype.ID);
             RaiseLocalEvent(gameRule, promptEv);
 

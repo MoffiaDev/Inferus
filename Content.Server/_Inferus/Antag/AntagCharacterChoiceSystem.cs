@@ -12,6 +12,7 @@ using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
+using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Network;
@@ -65,7 +66,7 @@ public sealed partial class AntagCharacterChoiceSystem : EntitySystem
         SubscribeLocalEvent<GameRuleComponent, AntagCharacterChoicePromptEvent>(OnPrompt);
         SubscribeNetworkEvent<AntagCharacterChoiceMessage>(OnCharacterChoice);
         SubscribeNetworkEvent<GhostRoleTakeConfirmMessage>(OnConfirmGhostTake);
-        SubscribeNetworkEvent<AntagCharacterChoiceResendMessage>(OnResendPrompts);
+        _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn);
     }
 
@@ -108,13 +109,20 @@ public sealed partial class AntagCharacterChoiceSystem : EntitySystem
     }
 
     /// <summary>
-    /// Resends anything still waiting on the player after a reconnect, so a dropped connection
-    /// while a prompt was open does not leave the player stuck.
+    /// Resends pending prompts when a session (re)connects, so a drop while a prompt was open
+    /// does not strand the player. Server-driven on purpose so a client ping at connect time races
+    /// the server's tick and gets dropped as a late entity message.
     /// </summary>
-    private void OnResendPrompts(AntagCharacterChoiceResendMessage msg, EntitySessionEventArgs args)
+    private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
     {
-        var session = args.SenderSession;
+        if (args.NewStatus != SessionStatus.Connected || args.OldStatus == SessionStatus.Connected)
+            return;
 
+        ResendPrompts(args.Session);
+    }
+
+    private void ResendPrompts(ICommonSession session)
+    {
         if (_pendingChoices.TryGetValue(session.UserId, out var choice)
             && Exists(choice.Rule)
             && TryComp<AntagSelectionComponent>(choice.Rule, out var selection))

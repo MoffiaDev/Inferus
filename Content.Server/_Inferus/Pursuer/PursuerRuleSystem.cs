@@ -17,6 +17,8 @@ using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -41,6 +43,9 @@ public sealed partial class PursuerRuleSystem : GameRuleSystem<PursuerRuleCompon
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private ServerStationSystem _station = default!;
 
+    // Per-session spawn picks, so a retried location request lands on the same station tile.
+    private readonly Dictionary<NetUserId, MapCoordinates> _spawnLocations = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -62,6 +67,7 @@ public sealed partial class PursuerRuleSystem : GameRuleSystem<PursuerRuleCompon
 
         rule.Comp.Pursuer = pursuer;
         rule.Comp.TimeRemaining = rule.Comp.HuntDuration;
+        _spawnLocations.Clear();
 
         _damageable.SetDamageModifierSetId(pursuer, rule.Comp.DamageModifierSet);
 
@@ -114,6 +120,14 @@ public sealed partial class PursuerRuleSystem : GameRuleSystem<PursuerRuleCompon
 
     private void OnSelectLocation(Entity<PursuerRuleComponent> ent, ref AntagSelectLocationEvent args)
     {
+        // The deferred character choice asks for a location again when the body finally spawns;
+        // cache the pick per session so the retry lands on the same station tile.
+        if (args.Session is { } cachedSession && _spawnLocations.TryGetValue(cachedSession.UserId, out var cached))
+        {
+            args.Coordinates.Add(cached);
+            return;
+        }
+
         // The Pursuer hunts crew, so it spawns on the station itself;
         // a character cannot survive in space.
         if (!_station.TryFindRandomTile(out _, out _, out _, out var coords))
@@ -123,7 +137,11 @@ public sealed partial class PursuerRuleSystem : GameRuleSystem<PursuerRuleCompon
             return;
         }
 
-        args.Coordinates.Add(_transform.ToMapCoordinates(coords));
+        var mapCoords = _transform.ToMapCoordinates(coords);
+        args.Coordinates.Add(mapCoords);
+
+        if (args.Session is { } session)
+            _spawnLocations[session.UserId] = mapCoords;
     }
 
     /// <summary>
