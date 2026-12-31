@@ -136,6 +136,7 @@
   - CaptainCloak
   - CaptainCloakFormal
   - CaptainMantle
+  - CaptainOffcoat # Omu
 
 - type: loadoutGroup
   id: CaptainBackpack
@@ -179,6 +180,7 @@
   loadouts:
   - HoPCloak
   - HoPMantle
+  - HeadofPersonnelOffcoat # Omu
 
 - type: loadoutGroup
   id: HoPBackpack
@@ -718,6 +720,7 @@
   loadouts:
   - QuartermasterCloak
   - QuartermasterMantle
+  - QuartermasterOffcoat # Omu
 
 - type: loadoutGroup
   id: QuartermasterOuterClothing
@@ -841,6 +844,8 @@
   loadouts:
   - ChiefEngineerCloak
   - ChiefEngineerMantle
+  - ChiefEngineerWhiteOffcoat # Omu
+  - ChiefEngineerGreenOffcoat # Omu
 
 - type: loadoutGroup
   id: ChiefEngineerOuterClothing
@@ -994,6 +999,7 @@
   loadouts:
   - ResearchDirectorMantle
   - ResearchDirectorCloak
+  - ResearchDirectorOffcoat # Omu
 
 - type: loadoutGroup
   id: ResearchDirectorJumpsuit
@@ -1140,6 +1146,7 @@
   loadouts:
   - HeadofSecurityCloak
   - HeadofSecurityMantle
+  - HeadofSecurityOffcoat # Omu
 
 - type: loadoutGroup
   id: HeadofSecurityOuterClothing
