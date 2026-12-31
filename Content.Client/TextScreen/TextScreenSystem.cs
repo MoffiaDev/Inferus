@@ -38,7 +38,7 @@ public sealed partial class TextScreenSystem : VisualizerSystem<TextScreenVisual
     [Dependency] private GameTicker _gameTicker = default!;
 
     private float _clockAccumulator;
-    private const float ClockCheckInterval = 1f; // Only need to catch minute rollovers.
+    private const float ClockCheckInterval = 1f; // Only need to catch second rollovers.
     // Funky Change End
 
     /// <summary>
@@ -396,25 +396,74 @@ public sealed partial class TextScreenSystem : VisualizerSystem<TextScreenVisual
             if (station != null && TryComp<StationTimeComponent>(station.Value, out var timeComp))
             {
                 // Station has a station-time component: show its configured time.
-                timeString = _stationTime.GetStationTime((station.Value, timeComp)).ToString("HH:mm");
+                timeString = _stationTime.GetStationTime((station.Value, timeComp)).ToString("HH:mm:ss");
             }
             else
             {
                 // Otherwise fall back to round elapsed time, clamped at zero.
+                // Note: TimeSpan custom formats use "hh" ("HH" throws at runtime).
                 var curTime = _timing.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
                 if (curTime < TimeSpan.Zero)
                     curTime = TimeSpan.Zero;
 
-                timeString = curTime.ToString("HH:mm");
+                timeString = curTime.ToString("hh\\:mm\\:ss");
             }
 
-            // Only redraw when the minute actually changes.
+            // Only redraw when the second actually changes.
             if (screen.LastClockTime == timeString)
                 continue;
 
             screen.LastClockTime = timeString;
-            SetTextToDisplay((uid, screen), timeString);
+            DrawClockRow((uid, screen), timeString);
         }
+    }
+
+    /// <summary>
+    /// Funky. Draws the clock string centered on the first row without scroll offsets,
+    /// so the clock stays static even on scroll-enabled screens.
+    /// </summary>
+    /// <remarks>
+    /// Drawn directly into the row's layers instead of going through <see cref="SetTextToDisplay"/>
+    /// so the scroll pipeline never pads or scrolls the clock. Real text sent to the screen
+    /// still overrides it via the normal appearance path.
+    /// </remarks>
+    private void DrawClockRow(Entity<TextScreenVisualsComponent> ent, string timeString)
+    {
+        if (!_spriteQuery.TryComp(ent.Owner, out var sprite)
+            || ent.Comp.RowData.Length == 0)
+            return;
+
+        var screen = ent.Comp;
+        var rowData = screen.RowData[0];
+        rowData.Text = timeString;
+        rowData.ScrollDelay = TimeSpan.MaxValue;
+        rowData.NextScroll = TimeSpan.MaxValue;
+        rowData.ScrollPosition = 0;
+
+        var maxCharIndex = int.Min(rowData.Layers.Count, rowData.Text.Length);
+        for (var j = 0; j < rowData.Layers.Count; j++)
+        {
+            var layerTuple = rowData.Layers[j];
+            var state = j < maxCharIndex ? GetStateFromChar(rowData.Text[j]) : null;
+
+            if (SpriteSystem.LayerMapTryGet((ent.Owner, sprite), layerTuple.Key, out var layerIndex, false))
+            {
+                SpriteSystem.LayerSetRsiState((ent.Owner, sprite), layerIndex, state);
+
+                if (state != null)
+                {
+                    // True-centered row (no scroll offsets, row 0 only).
+                    SpriteSystem.LayerSetOffset((ent.Owner, sprite), layerIndex, Vector2.Multiply(
+                        screen.TextOffset + new Vector2((j - rowData.Text.Length / 2f) * CharWidth, 0),
+                        TextScreenVisualsComponent.PixelSize));
+                    SpriteSystem.LayerSetVisible((ent.Owner, sprite), layerIndex, true);
+                }
+            }
+
+            rowData.Layers[j] = (layerTuple.Key, state);
+        }
+
+        screen.RowData[0] = rowData;
     }
 
     /// <summary>
