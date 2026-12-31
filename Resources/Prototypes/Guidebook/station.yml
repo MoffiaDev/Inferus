@@ -4,6 +4,7 @@
   priority: 20
   text: "/ServerInfo/Guidebook/SpaceStation14.xml"
   children:
+  - Lore # Omu
   - Jobs
   - Antagonists
   - SpaceLaw
