@@ -1,4 +1,3 @@
-# Inferus lore adaptation - was "NanoTrasen Law and Procedure"; the sector corporation is Aetheris Dynamics
 guide-entry-nclp = Aetheris Dynamics Law and Procedure
 
 guide-entry-nclp-article-1 = Article 1: Station Regulations

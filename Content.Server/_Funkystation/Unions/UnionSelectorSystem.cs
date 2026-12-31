@@ -115,7 +115,7 @@ public sealed partial class UnionSelectorSystem : EntitySystem
     {
         args.Cancelled = !CanSeeUnionVision(uid, args.Player);
     }
-    
+
     // this works the same as legacy funkys revs gamemode.
     // a steward and leader can see eachother, but members cannot see eachother
     // this allows scabs and plants from NT to infiltrate the union
@@ -129,7 +129,7 @@ public sealed partial class UnionSelectorSystem : EntitySystem
 
         if (!TryGetUnionForMember(viewer, out var viewerUnion) || viewerUnion == null || viewerUnion != targetUnion)
             return false;
-        
+
         if (IsLeaderOrSteward(targetUnion, target))
             return true;
 
@@ -204,9 +204,10 @@ public sealed partial class UnionSelectorSystem : EntitySystem
     private void AssignToUnion(PlayerSpawnCompleteEvent ev, bool eligibleForUnionLeader)
     {
         var departmentId = GetDepartmentFromJob(ev.JobId!);
-        if (departmentId == null || !TryGetGroupingForDepartment(departmentId, out var grouping))
+        // Funky Change: department heads are excluded from union positions
+        if (departmentId == null || !TryGetGroupingForDepartment(departmentId, out var grouping) || HasComp<DepartmentHeadComponent>(ev.Mob))
         {
-            // dept has no grouping proto, so just remove it (command for example)
+            // dept has no grouping proto or is a department head, so just remove it
             RemComp<UnionLeaderComponent>(ev.Mob);
             RemComp<UnionMemberComponent>(ev.Mob);
             return;
