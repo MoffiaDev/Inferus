@@ -2,7 +2,7 @@
   abstract: true
   id: BaseLockBoxProduct
   icon:
-    sprite: Structures/Storage/Crates/lockbox.rsi
+    sprite: _Funkystation/Structures/Storage/Crates/lockbox.rsi # Funky
     state: icon
   cost: 300
   group: market

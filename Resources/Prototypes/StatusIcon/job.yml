@@ -72,7 +72,7 @@
   id: JobIconHeadOfPersonnel
   icon:
     sprite: *icon-rsi
-    state: HospitalityDirector # Inferus - HoP was rebranded to Hospitality Director in Funky (fs103)
+    state: HospitalityDirector # Inferus - HoP was rebranded to Hospitality Director in Funky
   jobName: job-name-hop
 
 - type: jobIcon

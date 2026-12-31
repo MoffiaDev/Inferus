@@ -15,6 +15,10 @@ public sealed partial class MainPowerSwitchComponent : Component
     [ViewVariables, AutoNetworkedField]
     public bool LowPower;
 
+    // cooldown (Funky fs696, station mood lighting)
+    [ViewVariables, AutoNetworkedField]
+    public TimeSpan NextFlip;
+
     // for dev map (port PR #685)
     [DataField]
     public bool IgnoreAtRoundStart;
