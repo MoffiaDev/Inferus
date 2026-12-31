@@ -21,10 +21,14 @@
   multiAntagSetting: NotExclusive
   startingGear: ThiefGear
   components:
-  - type: Pacified
+  # - type: Pacified # Inferus - no pacifist thievery on my watch
   - type: Thieving
     stripTimeReduction: 2
     stealthy: true
+  # Funky changes start
+  - type: InnateAppraisal
+    blackMarket: True
+  # Funky changes end
   mindRoles:
   - MindRoleThief
   briefing:

@@ -180,6 +180,11 @@
   - type: StealTarget
     stealGroup:
     - CargoShuttleConsoleCircuitboard
+  # Start funky changes
+  - type: ScoreThiefPriceModifier
+    reason: "scorethief-modifier-critical-infrastructure"
+    multiplier: 0
+  # End funky changes
 
 - type: entity
   parent: BaseComputerAiAccess
@@ -662,6 +667,11 @@
     radius: 1.5
     energy: 4.0
     color: "#3c5eb5"
+  # Start funky changes
+  - type: ScoreThiefPriceModifier
+    reason: "scorethief-modifier-critical-infrastructure"
+    multiplier: 0
+  # End funky changes
 
 - type: entity
   parent: ComputerComms
