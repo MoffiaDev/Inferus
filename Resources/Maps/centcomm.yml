@@ -88,6 +88,8 @@ entities:
   entities:
   - uid: 1668
     components:
+    - type: GridGodMode # Monolith grid protection
+    - type: GridRaider # Monolith grid protection
     - type: MetaData
       name: Central Command
     - type: Transform
