@@ -13,6 +13,9 @@ using Content.Shared.Localizations;
 using Content.Shared.Lock;
 using Content.Shared.NameIdentifier;
 using Content.Shared.PDA;
+using Content.Shared._Funkystation.StationTime.EntitySystems; // Funky Change
+using Content.Shared._Funkystation.StationTime.Components; // Funky Change
+using Content.Shared.Station.Systems; // Inferus: StationSystem lives here // Funky Change
 using Content.Shared.StationRecords;
 using Content.Shared.StationRecords.Components;
 using Content.Shared.StationRecords.Systems;
@@ -36,6 +39,8 @@ public sealed partial class AccessReaderSystem : EntitySystem
     [Dependency] private SharedContainerSystem _containerSystem = default!;
     [Dependency] private StationRecordsSystem _recordsSystem = default!;
     [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private StationTimeSystem _stationTime = default!; // Funky Change
+    [Dependency] private StationSystem _station = default!; // Inferus: renamed from SharedStationSystem // Funky Change
 
     private static readonly ProtoId<TagPrototype> PreventAccessLoggingTag = "PreventAccessLogging";
 
@@ -943,8 +948,29 @@ public sealed partial class AccessReaderSystem : EntitySystem
                 ent.Comp.AccessLog.Dequeue();
         }
 
-        var stationTime = accessTime ?? _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
-        ent.Comp.AccessLog.Enqueue(new AccessRecord(stationTime, name));
+        // Funky Change start
+        TimeSpan loggedTime;
+        if (accessTime != null)
+        {
+            loggedTime = accessTime.Value;
+        }
+        else
+        {
+            var station = _station.GetOwningStation(ent);
+            if (station != null && TryComp<StationTimeComponent>(station.Value, out var timeComp))
+            {
+                var st = _stationTime.GetStationTime((station.Value, timeComp));
+                loggedTime = st.TimeOfDay;
+            }
+            else
+            {
+                var curTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
+                loggedTime = curTime < TimeSpan.Zero ? TimeSpan.Zero : curTime;
+            }
+        }
+
+        ent.Comp.AccessLog.Enqueue(new AccessRecord(loggedTime, name));
+        // Funky Change end
 
         Dirty(ent);
     }

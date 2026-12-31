@@ -1,5 +1,9 @@
 using System.Collections.Frozen;
 using System.Numerics;
+using Content.Shared._Funkystation.StationTime.Components; // Funky Change
+using Content.Shared._Funkystation.StationTime.EntitySystems; // Funky Change
+using Content.Shared.GameTicking; // Funky Change
+using Content.Shared.Station.Systems; // Funky Change: StationSystem lives here
 using Content.Shared.TextScreen;
 using Robust.Client.GameObjects;
 using Robust.Shared.Timing;
@@ -27,6 +31,15 @@ public sealed partial class TextScreenSystem : VisualizerSystem<TextScreenVisual
 
     [Dependency] private EntityQuery<SpriteComponent> _spriteQuery;
     [Dependency] private EntityQuery<TextScreenTimerVisualsComponent> _screenTimerQuery;
+
+    // Funky Change Start: station clock on idle screens.
+    [Dependency] private StationTimeSystem _stationTime = default!;
+    [Dependency] private StationSystem _station = default!; // Inferus: renamed from SharedStationSystem
+    [Dependency] private GameTicker _gameTicker = default!;
+
+    private float _clockAccumulator;
+    private const float ClockCheckInterval = 1f; // Only need to catch minute rollovers.
+    // Funky Change End
 
     /// <summary>
     /// Contains the state that should be drawn for each non-alphanumeric character.
@@ -225,6 +238,15 @@ public sealed partial class TextScreenSystem : VisualizerSystem<TextScreenVisual
                 }
             }
         }
+
+        // Funky Change Start: idle screens fall back to showing the station clock.
+        _clockAccumulator += frameTime;
+        if (_clockAccumulator >= ClockCheckInterval)
+        {
+            _clockAccumulator = 0f;
+            UpdateIdleClocks();
+        }
+        // Funky Change End
     }
     #endregion Inherited
 
@@ -339,6 +361,62 @@ public sealed partial class TextScreenSystem : VisualizerSystem<TextScreenVisual
     #endregion Event Handlers
 
     #region Internal
+    /// <summary>
+    /// Funky. Draws the station clock on idle (empty) text screens.
+    /// </summary>
+    /// <remarks>
+    /// Any real text overrides the clock: once the screen shows content other than
+    /// the clock string, the clock stops being drawn and stays off until the screen
+    /// is cleared again. Timer screens keep their own display entirely.
+    /// </remarks>
+    private void UpdateIdleClocks()
+    {
+        var clockQuery = EntityQueryEnumerator<TextScreenVisualsComponent>();
+        while (clockQuery.MoveNext(out var uid, out var screen))
+        {
+            // Timers own their screen entirely.
+            if (_screenTimerQuery.HasComp(uid))
+            {
+                screen.LastClockTime = null;
+                continue;
+            }
+
+            // Real text overrides the clock: if the screen shows something other than
+            // the clock we drew, stop drawing the clock and leave the text alone.
+            if (!string.IsNullOrWhiteSpace(screen.TextToDisplay)
+                && screen.TextToDisplay != screen.LastClockTime)
+            {
+                screen.LastClockTime = null;
+                continue;
+            }
+
+            var timeString = "";
+            var station = _station.GetOwningStation(uid);
+
+            if (station != null && TryComp<StationTimeComponent>(station.Value, out var timeComp))
+            {
+                // Station has a station-time component: show its configured time.
+                timeString = _stationTime.GetStationTime((station.Value, timeComp)).ToString("HH:mm");
+            }
+            else
+            {
+                // Otherwise fall back to round elapsed time, clamped at zero.
+                var curTime = _timing.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
+                if (curTime < TimeSpan.Zero)
+                    curTime = TimeSpan.Zero;
+
+                timeString = curTime.ToString("HH:mm");
+            }
+
+            // Only redraw when the minute actually changes.
+            if (screen.LastClockTime == timeString)
+                continue;
+
+            screen.LastClockTime = timeString;
+            SetTextToDisplay((uid, screen), timeString);
+        }
+    }
+
     /// <summary>
     /// Returns the string (newline separated rows) that should be displayed on a screen for a particular timer value.
     /// </summary>

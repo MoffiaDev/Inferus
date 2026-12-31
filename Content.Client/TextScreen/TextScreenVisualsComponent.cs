@@ -150,6 +150,14 @@ public sealed partial class TextScreenVisualsComponent : Component
     /// </summary>
     [ViewVariables]
     public bool NewTextToDisplay;
+
+    /// <summary>
+    /// Funky. Tracks the last clock time drawn on an idle screen, so the clock
+    /// is only redrawn when the minute changes. Null when the screen is not
+    /// showing the clock.
+    /// </summary>
+    [ViewVariables]
+    public string? LastClockTime = null;
     #endregion
 }
 
