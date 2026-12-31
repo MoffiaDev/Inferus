@@ -34,7 +34,7 @@ public sealed partial class LowPowerSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = null!;
     [Dependency] private PowerReceiverSystem _power = null!;
     [Dependency] private SistrCoreSystem _sistr = null!;
-    [Dependency] private ServerStationSystem _station = null!; // Inferus: engine rename (fs696)
+    [Dependency] private ServerStationSystem _station = null!; // Inferus: engine rename
     [Dependency] private IGameTiming _timing = null!;
     [Dependency] private EntityWhitelistSystem _whitelist = null!;
 

@@ -6,7 +6,7 @@ using Content.Server.Light.EntitySystems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Shuttles.Components;
-using Content.Shared.Shuttles.Components; // Inferus: EscapePodComponent lives in Shared here (fs696)
+using Content.Shared.Shuttles.Components; // Inferus: EscapePodComponent lives in Shared here
 using Content.Server.Station.Systems;
 using Content.Shared._Funkystation.CCVar;
 using Content.Shared._Funkystation.Lighting;
@@ -40,7 +40,7 @@ public sealed partial class StationLightingSystem : EntitySystem
     [Dependency] private LowPowerSystem _lowPower = null!;
     [Dependency] private SharedPopupSystem _popup = null!;
     [Dependency] private PowerReceiverSystem _power = null!;
-    [Dependency] private ServerStationSystem _station = null!; // Inferus: engine rename (fs696)
+    [Dependency] private ServerStationSystem _station = null!; // Inferus: engine rename
     [Dependency] private IGameTiming _timing = null!;
     [Dependency] private SharedTransformSystem _transform = null!;
 
