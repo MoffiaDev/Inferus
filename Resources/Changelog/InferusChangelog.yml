@@ -537,3 +537,108 @@ Entries:
       message: Removed the ability to sprint when you're not affected by gravity
   id: 39
   time: '2026-12-26T20:16:39.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added replicators from impstation
+    - type: Add
+      message: Added feather preening for avalis and resomis
+    - type: Add
+      message: Added the asakim
+    - type: Tweak
+      message: Rebranded cargo into logistics
+    - type: Add
+      message: Added Billiards
+    - type: Add
+      message: Added Arm Wrestling
+    - type: Add
+      message: >-
+        Added departmental unions, including department-head union elections and
+        leader hats
+    - type: Tweak
+      message: Reworked thief into a score-based antag
+    - type: Add
+      message: Added the pizza bomb from harmony
+    - type: Add
+      message: Added meowl
+    - type: Add
+      message: Added suit puncturing
+    - type: Add
+      message: Added paper forms with handwriting fonts and paper UI improvements
+    - type: Add
+      message: Added station mood lighting and brownouts
+    - type: Add
+      message: Added an accessibility option for flickering lights
+    - type: Add
+      message: Added departmental communications consoles
+    - type: Add
+      message: >-
+        Added station low-power mode with the main power switch, power
+        monitoring controls, and shift-start announcements
+    - type: Add
+      message: >-
+        Ported /tg/ gases; goobstation gas canister sprites now replace the
+        upstream ones, and canisters were recolored for gases without unique
+        sprites
+    - type: Add
+      message: Added centcomm grid protection
+    - type: Add
+      message: Added fax card printer
+    - type: Add
+      message: >-
+        Added embroidered department-head off-coats and leopard-print
+        hoods/wintercoats, all with toggleable variants
+    - type: Tweak
+      message: >-
+        Round end time is now dynamic. 5 minutes under 10 players, +3 minutes
+        per 4 players above 10, capped at 20 minutes
+    - type: Add
+      message: ECONOMY. GO GO GADGET CAPITALISM!!
+    - type: Add
+      message: mothroach
+    - type: Add
+      message: Medal awarding, the novice pin, and cornmoths
+    - type: Add
+      message: In-game crew records editing
+    - type: Add
+      message: Carry and offer interactions
+    - type: Add
+      message: Harpies
+    - type: Add
+      message: Quick-construction via specific material sheets like glass and steel
+    - type: Add
+      message: Language markup tags on paper
+    - type: Add
+      message: A misc equipment slot
+    - type: Add
+      message: Station clocks
+    - type: Add
+      message: Gamba. you can now obtain poker chips from Good Clean Fun vendors
+    - type: Add
+      message: Guidebook Lore tab
+    - type: Tweak
+      message: Job and antagonist icon revamp
+    - type: Add
+      message: Added Central Command Intern and Central Command Official jobs
+    - type: Add
+      message: Crate and locker resprites
+    - type: Fix
+      message: Viewcone fixes and the viewcone blindness fix
+    - type: Tweak
+      message: Chat system improvements
+    - type: Tweak
+      message: Cryo is now default, you actually wake up from cryo
+    - type: Tweak
+      message: >-
+        Your belongings are now in a locker at round-start, you start with a key
+        to access them as well
+    - type: Tweak
+      message: Shrapnel/explosion effect rework
+    - type: Fix
+      message: Fixed the pinktext button on the new character UI
+    - type: Fix
+      message: Fixed an issue with shadekin metabolism
+    - type: Fix
+      message: Fixed more bugs, i seriously cant list them all
+  id: 40
+  time: '2027-01-01T16:35:04.0000000+00:00'
