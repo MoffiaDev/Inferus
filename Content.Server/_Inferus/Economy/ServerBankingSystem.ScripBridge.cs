@@ -1,6 +1,8 @@
 using Content.Shared._Impstation.PersonalEconomy.Components;
+using Content.Shared._Impstation.PersonalEconomy.Events;
 using Content.Shared.PDA; // Inferus
 using Robust.Shared.Network; // NetUserId for the own-card ownership stamp
+using Robust.Shared.Player; // ICommonSession for the PIN push
 
 namespace Content.Server._Impstation.PersonalEconomy;
 
@@ -60,5 +62,18 @@ public sealed partial class ServerBankingSystem
         account.Comp.OwnerUserId = userId;
         WriteAccountToCard((cardUid, cardComp), account.Comp.AccountNumber);
         return true;
+    }
+
+    /// <summary>
+    /// Sends the account's PIN to the owning player's client so the character info panel can
+    /// show it. The banking system's own spawn-time push runs before this bridge creates the
+    /// account (the card is still blank at that point), so the first-join PIN never reached the
+    /// client and the panel could only show "----".
+    /// </summary>
+    public void SendPinToOwner(Entity<BankAccountComponent> account, ICommonSession session)
+    {
+        RaiseNetworkEvent(
+            new BankPinResponseEvent(account.Comp.AccountNumber.Number, account.Comp.Pin.Number),
+            session);
     }
 }

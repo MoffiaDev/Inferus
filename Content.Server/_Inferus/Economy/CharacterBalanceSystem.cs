@@ -61,7 +61,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             // (balances persist across rounds) and pays the cryo maintenance fee again.
             _balances.Clear();
         });
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: [typeof(Content.Server._Impstation.PersonalEconomy.ServerBankingSystem)]);
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, before: [typeof(Content.Server._Impstation.PersonalEconomy.ServerBankingSystem)]);
         // round-end fund saving happens while mobs still exist
         SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEnd);
         _net.RegisterNetMessage<MsgRequestCharacterBalances>(OnLobbyBalanceRequest);
@@ -184,7 +184,10 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             var accountName = _minds.GetCharacterName(spawnSession.UserId) ?? spawnSession.Name;
             _banking.EnsureBankCardAccount(args.Mob, spawnSession.UserId, accountName);
             if (_banking.TryGetPlayerScripAccount(args.Mob, out var account))
+            {
                 _accounts[spawnSession] = account;
+                _banking.SendPinToOwner(account, spawnSession);
+            }
         }
 
         TryGetBalance(args.Player, out _, load: true);

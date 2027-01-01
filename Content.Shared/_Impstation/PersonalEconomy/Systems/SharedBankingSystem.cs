@@ -299,8 +299,21 @@ public abstract partial class SharedBankingSystem : EntitySystem
         if (!_inventory.TryGetSlotEntity(player, "id", out var idUid))
             return false;
 
-        // Inferus: dropped the PdaComponent.BankCardSlot lookup from the ported code - Inferus PDAs
-        // have no dedicated bank-card slot. Cards stored in the PDA (below) work the same way.
+        // Inferus: PDAs keep the bank card in PdaComponent.BankCardSlot (the "PDA-bank-card"
+        // container from the Funky partial pda.yml), not in a storage grid. The previous
+        // StorageComponent-only lookup always failed on PDAs, which killed the PIN display in
+        // the character info panel, the server's PIN pushes, and OnRequestPin.
+        if (TryComp<PdaComponent>(idUid, out var pda)
+            && pda.BankCardSlot?.ContainerSlot is { } bankSlot)
+        {
+            if (bankSlot.ContainedEntity is { } bankCard && TryComp<BankCardComponent>(bankCard, out var bankComp))
+            {
+                card = (bankCard, bankComp);
+                return true;
+            }
+        }
+
+        // wallet jobs put a storage wallet in the id slot instead of a PDA; scan it too
         if (!TryComp<StorageComponent>(idUid, out var storage))
             return false;
 
