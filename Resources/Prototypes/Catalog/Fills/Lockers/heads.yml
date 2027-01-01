@@ -119,6 +119,7 @@
     - id: AccessConfigurator
     - id: BoxEncryptionKeyPassenger
     - id: BoxEncryptionKeyService
+    - id: BoxFolderCateringDigiboard # Inferus
     - id: BoxHeadset
     - id: BoxHoPCircuitboards
     - id: BoxHoPStamps
