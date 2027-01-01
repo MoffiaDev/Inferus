@@ -1,0 +1,18 @@
+<ui:AntagCharacterChoiceWindow xmlns="https://spacestation14.io"
+                               xmlns:lobby="clr-namespace:Content.Client.Lobby.UI.ProfileEditorControls"
+                               xmlns:ui="clr-namespace:Content.Client._Inferus.Antag"
+                               Title="{Loc 'antag-character-choice-title'}"
+                               MinSize="640 420"
+                               SetSize="700 460">
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+        <ScrollContainer Name="CharacterColumn" VerticalExpand="True" MinWidth="200">
+            <BoxContainer Name="CharacterList" Orientation="Vertical" />
+        </ScrollContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <Label Name="AntagNameLabel" HorizontalAlignment="Center" StyleClasses="LabelHeadingBigger" />
+            <lobby:ProfilePreviewSpriteView Name="Preview" Access="Public" Scale="4 4" HorizontalExpand="True" VerticalExpand="True" />
+            <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True" />
+            <Button Name="JoinButton" HorizontalExpand="True" Text="{Loc 'antag-character-choice-join'}" />
+        </BoxContainer>
+    </BoxContainer>
+</ui:AntagCharacterChoiceWindow>

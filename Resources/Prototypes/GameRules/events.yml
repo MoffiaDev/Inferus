@@ -47,7 +47,8 @@
     - id: LoneOpsSpawn
     - id: WizardSpawn
     - id: SpaceChangelingSpawn
-    - id: ReplicatorSpawn # Inferus - ported from Impstation (replicator ghost role event)
+    - id: ReplicatorSpawn # Inferus
+    - id: PursuerSpawn # Inferus
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 

@@ -1,0 +1,48 @@
+- type: antag
+  id: Pursuer
+  name: roles-antag-pursuer-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-pursuer-objective
+  tags:
+  - OffStation
+  - Midround
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Pursuer
+  spawnerPrototype: SpawnPointGhostPursuer
+  pickPlayer: false
+  startingGear: PursuerGear
+  briefing:
+    text: pursuer-role-greeting
+    color: Red
+    sound: /Audio/Misc/cryo_warning.ogg
+  components:
+  - type: Pursuer
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: PursuerFootsteps
+      params:
+        volume: 4
+  - type: AutoImplant
+    implants:
+    - DeathAcidifierImplant
+  - type: LubedImmune
+  - type: GluedImmune
+  mindRoles:
+  - MindRolePursuer
+
+- type: startingGear
+  id: PursuerGear
+  equipment:
+    head: ClothingHeadHatBrimHat
+    eyes: ClothingEyesGlassesSunglasses
+    neck: ClothingNeckTieSerious
+    jumpsuit: ClothingUniformTimelessSuit
+    outerClothing: ClothingOuterCoatGentle
+    shoes: ClothingShoesBootsLaceup
+    gloves: ClothingHandsGlovesPursuer
+    ears: ClothingHeadsetSecurity
+    back: JetpackPursuer
+    pocket1: PinpointerPursuer

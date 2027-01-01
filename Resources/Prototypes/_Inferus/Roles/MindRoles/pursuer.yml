@@ -1,0 +1,8 @@
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRolePursuer
+  name: Pursuer Role
+  components:
+  - type: MindRole
+    antagPrototype: Pursuer
+    exclusiveAntag: true

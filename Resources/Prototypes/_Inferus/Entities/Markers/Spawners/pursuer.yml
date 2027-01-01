@@ -1,0 +1,19 @@
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointGhostPursuer
+  components:
+  - type: GhostRole
+    name: ghost-role-information-pursuer-name
+    description: ghost-role-information-pursuer-description
+    rules: ghost-role-information-antagonist-rules
+    mindRoles:
+    - MindRolePursuer
+    raffle:
+      settings: default
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _Starlight/Clothing/Uniforms/Jumpsuit/timeless_suit.rsi
+      state: icon
