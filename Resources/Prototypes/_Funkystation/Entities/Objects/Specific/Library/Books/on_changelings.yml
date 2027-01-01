@@ -23,7 +23,7 @@
   - type: OocAuthorship
     oocAuthor: Soggy
   - type: Paper
-    # Inferus - rebranded the Syndicate to the EPC; case year was 2509 and FFC year 2512, moved before 2426 per lore
+    # Inferus - rebranded the Syndicate to the EPC; case year was 2509 and FFC year 2512, moved before 2427 per lore
     content: |2
       [head=1][color=MediumOrchid]On Changelings[/color][/head]
       [head=1][/head]

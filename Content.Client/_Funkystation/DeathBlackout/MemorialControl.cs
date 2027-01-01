@@ -19,7 +19,7 @@ public sealed partial class MemorialControl : LayoutContainer
     [Dependency] private IResourceCache _cache = null!;
 
     private const string FontPath = "/Fonts/_Funkystation/Tangerine/Tangerine_Bold.ttf";
-    private const int Year = 2426; // Inferus - was 2984 (Funky Station year); Inferus is set in current year + 400
+    private const int Year = 2427; // Inferus - was 2984 (Funky Station year); Inferus is set in current year + 400
 
     // same black to dark gray as every one of these ever made
     private const int GradientSteps = 32;

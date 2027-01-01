@@ -200,7 +200,7 @@ public sealed partial class MedalAwardSystem : EntitySystem
             if (record.Owner != recipient)
                 continue;
 
-            // Server clock, with the year offset into Inferus' 2426 setting (current year + 400).
+            // Server clock, with the year offset into Inferus' 2427 setting (current year + 400).
             var now = DateTimeOffset.Now;
             var timestamp = $"{now:HH:mm:ss}, {now:MMMM d}, {now.Year + 400}";
             var shiftTime = _ticker.RoundDuration();
