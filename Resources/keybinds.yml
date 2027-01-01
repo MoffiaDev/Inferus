@@ -529,6 +529,10 @@ binds:
   type: State
   key: MouseMiddle
   mod1: Shift
+# Inferus
+- function: OfferItem
+  type: State
+  key: F
 - function: ArcadeUp
   type: State
   key: Up

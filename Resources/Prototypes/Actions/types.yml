@@ -519,7 +519,7 @@
     layers:
     - state: icon
   - type: InstantAction
-    event: !type:ToggleNightVisionEvent {}
+    event: !type:Content.Shared.Overlays.ToggleNightVisionEvent {} # Inferus - was !type:ToggleNightVisionEvent {}; the short name is ambiguous with the _EE event of the same name and resolved to it, so this action never toggled nightvision
 
 - type: entity
   parent: ActionToggleWagging

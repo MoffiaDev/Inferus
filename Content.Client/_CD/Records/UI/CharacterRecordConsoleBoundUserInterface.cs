@@ -3,6 +3,7 @@ using Content.Shared.CriminalRecords.Components;
 using Content.Shared.CriminalRecords;
 using Content.Shared.StationRecords;
 using Content.Shared._CD.Records;
+using Content.Shared._Inferus.Records; // Inferus - crew record editing
 using JetBrains.Annotations;
 using Robust.Client.Player;
 
@@ -84,6 +85,12 @@ public sealed partial class CharacterRecordConsoleBoundUserInterface : BoundUser
         _window.OnSetSecurityStatus += (status, reason) => SendMessage(new CriminalRecordChangeStatus(status, reason));
         _window.OnAddSecurityHistory += line => SendMessage(new CriminalRecordAddHistory(line));
         _window.OnDeleteSecurityHistory += index => SendMessage(new CriminalRecordDeleteHistory((uint) index));
+
+        // Inferus - crew record editing
+        _window.OnAddCrewEntry += (title, involved, description, category) =>
+            SendMessage(new CharacterRecordEntryAddMsg(title, involved, description, category));
+        _window.OnEditCrewEntry += (index, title, involved, description, category) =>
+            SendMessage(new CharacterRecordEntryEditMsg(index, title, involved, description, category));
 
         _window.OpenCentered();
     }

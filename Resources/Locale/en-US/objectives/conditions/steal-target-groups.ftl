@@ -40,7 +40,8 @@ steal-target-groups-research-and-development-server-machine-circuitboard = R&D s
 steal-target-groups-fire-axe = fireaxe
 steal-target-groups-ame-part-flatpack =  AME flatpack
 steal-target-groups-salvage-expeditions-computer-circuitboard = salvage expeditions computer board
-steal-target-groups-cargo-shuttle-console-circuitboard = cargo shuttle console board
+# Inferus - moved to _Inferus/job/logistics.ftl
+# steal-target-groups-cargo-shuttle-console-circuitboard = cargo shuttle console board
 steal-target-groups-bible = bible
 steal-target-groups-clothing-neck-goldmedal = gold medal of crewmanship
 steal-target-groups-clothing-neck-clownmedal = clown medal

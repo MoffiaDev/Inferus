@@ -31,25 +31,26 @@
   - BoxFolderBaseThreePapers
   - BoxFolderPlasticClipboardThreePapers
   - BoxFolderClipboardThreePapers
-  - ClothingNeckLGBTPin
-  - ClothingNeckAllyPin
-  - ClothingNeckAromanticPin
-  - ClothingNeckAsexualPin
-  - ClothingNeckAroacePin
-  - ClothingNeckBisexualPin
-  - ClothingNeckGayPin
-  - ClothingNeckIntersexPin
-  - ClothingNeckLesbianPin
-  - ClothingNeckNonBinaryPin
-  - ClothingNeckPansexualPin
-  - ClothingNeckPluralPin
-  - ClothingNeckOmnisexualPin
-  - ClothingNeckGenderqueerPin
-  - ClothingNeckGenderfluidPin
-  - ClothingNeckTransPin
-  - ClothingNeckAutismPin
-  - ClothingNeckGoldAutismPin
+  # - ClothingNeckLGBTPin # Inferus - pins moved to the Pins group (Starlight PR #1970)
+  # - ClothingNeckAllyPin
+  # - ClothingNeckAromanticPin
+  # - ClothingNeckAsexualPin
+  # - ClothingNeckAroacePin
+  # - ClothingNeckBisexualPin
+  # - ClothingNeckGayPin
+  # - ClothingNeckIntersexPin
+  # - ClothingNeckLesbianPin
+  # - ClothingNeckNonBinaryPin
+  # - ClothingNeckPansexualPin
+  # - ClothingNeckPluralPin
+  # - ClothingNeckOmnisexualPin
+  # - ClothingNeckGenderqueerPin
+  # - ClothingNeckGenderfluidPin
+  # - ClothingNeckTransPin
+  # - ClothingNeckAutismPin
+  # - ClothingNeckGoldAutismPin
   - TowelColorWhite
+  - NoviceMark # from imp
 
 - type: loadoutGroup
   id: AssistiveItems
@@ -135,6 +136,7 @@
   - CaptainCloak
   - CaptainCloakFormal
   - CaptainMantle
+  - CaptainOffcoat # Omu
 
 - type: loadoutGroup
   id: CaptainBackpack
@@ -178,6 +180,7 @@
   loadouts:
   - HoPCloak
   - HoPMantle
+  - HeadofPersonnelOffcoat # Omu
 
 - type: loadoutGroup
   id: HoPBackpack
@@ -717,6 +720,7 @@
   loadouts:
   - QuartermasterCloak
   - QuartermasterMantle
+  - QuartermasterOffcoat # Omu
 
 - type: loadoutGroup
   id: QuartermasterOuterClothing
@@ -840,6 +844,8 @@
   loadouts:
   - ChiefEngineerCloak
   - ChiefEngineerMantle
+  - ChiefEngineerWhiteOffcoat # Omu
+  - ChiefEngineerGreenOffcoat # Omu
 
 - type: loadoutGroup
   id: ChiefEngineerOuterClothing
@@ -993,6 +999,7 @@
   loadouts:
   - ResearchDirectorMantle
   - ResearchDirectorCloak
+  - ResearchDirectorOffcoat # Omu
 
 - type: loadoutGroup
   id: ResearchDirectorJumpsuit
@@ -1139,6 +1146,7 @@
   loadouts:
   - HeadofSecurityCloak
   - HeadofSecurityMantle
+  - HeadofSecurityOffcoat # Omu
 
 - type: loadoutGroup
   id: HeadofSecurityOuterClothing

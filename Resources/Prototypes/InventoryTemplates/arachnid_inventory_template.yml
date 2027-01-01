@@ -27,6 +27,12 @@
       uiWindowPos: 0,2
       strippingWindowPos: 0,1
       displayName: Neck
+    - name: misc # Starlight start
+      slotTexture: misc
+      slotFlags: MISC
+      uiWindowPos: 3,2 # Inferus - Starlight's 2,3 is taken by pocket2 here
+      strippingWindowPos: 2,1
+      displayName: Misc # Starlight end
     - name: mask
       slotTexture: mask
       slotFlags: MASK

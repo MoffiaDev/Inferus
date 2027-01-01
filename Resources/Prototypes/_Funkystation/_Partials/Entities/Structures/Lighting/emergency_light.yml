@@ -1,0 +1,5 @@
+# funky - low power warm glow on emergency lights
+- type: entity
+  id: EmergencyLight
+  components:
+  - type: LowPowerGlow

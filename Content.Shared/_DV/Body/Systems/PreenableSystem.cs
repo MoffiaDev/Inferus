@@ -1,0 +1,256 @@
+using Content.Shared._DV.Body.Components;
+using Content.Shared._DV.Body.Events;
+using Content.Shared.Body;
+using Content.Shared.Body.Components;
+using Content.Shared.Chat;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
+using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint;
+using Content.Shared.Forensics.Systems;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Humanoid;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
+using Content.Shared.StatusEffect;
+using Content.Shared.Verbs;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Shared._DV.Body.Systems;
+
+public sealed partial class PreenableSystem : EntitySystem
+{
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ForensicsSystem _forensics = default!; // Inferus - class is ForensicsSystem here, not SharedForensicsSystem
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private SharedChatSystem _chat = default!;
+    [Dependency] private IRobustRandom _random = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<PreenableComponent, GetVerbsEvent<Verb>>(AddVerb);
+        SubscribeLocalEvent<PreenableComponent, PreeningEvent>(OnPreened);
+        SubscribeLocalEvent<PreenableComponent, DamageChangedEvent>(OnDamaged);
+        SubscribeLocalEvent<PreenableComponent, DamageModifyEvent>(OnDamageModify);
+        SubscribeLocalEvent<PreenableComponent, ComponentInit>(OnCompInit);
+        // Inferus - removed DeltaV's AppearanceLoadedEvent skin-color caching (event doesn't exist here);
+        // SpawnFeather reads the skin color off the humanoid's visual organs directly.
+    }
+
+    private void OnCompInit(Entity<PreenableComponent> ent, ref ComponentInit args)
+    {
+        ent.Comp.CurrentFeathers = ent.Comp.MaximumFeathers;
+        Dirty(ent);
+    }
+
+    private void AddVerb(Entity<PreenableComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        if (!args.CanInteract || !args.CanAccess)
+            return;
+
+        // can't preen with no feathers
+        if (ent.Comp.CurrentFeathers <= 0)
+            return;
+
+        var user = args.User;
+
+        Verb verb = new()
+        {
+            Act = () => AttemptDoAfter(ent, user),
+            Text = Loc.GetString(ent.Comp.PreeningVerbString),
+        };
+        args.Verbs.Add(verb);
+    }
+
+    private void AttemptDoAfter(Entity<PreenableComponent> ent, EntityUid userUid)
+    {
+        var doArgs = new DoAfterArgs(EntityManager, userUid, 5f, new PreeningEvent(), ent, ent)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+        };
+
+        if (userUid == ent.Owner)
+        {
+            _popup.PopupClient(Loc.GetString(ent.Comp.SelfPreeningMessage), ent, ent);
+        }
+        else
+        {
+            _popup.PopupEntity(Loc.GetString(ent.Comp.GettingPreenedMessage, ("preener", Identity.Entity(userUid, EntityManager))), ent, ent, PopupType.Medium);
+            _popup.PopupClient(Loc.GetString(ent.Comp.PreeningOtherMessage, ("preenee", Identity.Entity(ent, EntityManager))), userUid, userUid);
+        }
+
+        _doAfter.TryStartDoAfter(doArgs);
+    }
+
+    private void OnPreened(Entity<PreenableComponent> ent, ref PreeningEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        if (ent.Comp.CurrentFeathers <= 0)
+            return;
+
+		args.Handled = true;
+        var feather = SpawnFeather(ent, false);
+
+        _hands.TryPickupAnyHand(args.User, feather);
+    }
+
+    private void OnDamaged(Entity<PreenableComponent> ent, ref DamageChangedEvent args)
+    {
+        if (args.DamageDelta == null || ent.Comp.ValidDamageTypes == null || !args.DamageIncreased)
+            return;
+
+        if (ent.Comp.CurrentFeathers <= 0)
+            return;
+
+        var totalApplicableDamage = FixedPoint2.Zero;
+
+        foreach (var (type, value) in args.DamageDelta.DamageDict)
+        {
+            if (!ent.Comp.ValidDamageTypes.Contains(type))
+                continue;
+
+            totalApplicableDamage += value;
+        }
+
+        if (totalApplicableDamage <= ent.Comp.ShedDamageThreshold)
+            return;
+
+        // predicted randomness is a truly evil thing
+        var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent));
+        var randomDouble = rand.NextDouble();
+
+        var triggerChance = totalApplicableDamage * ent.Comp.ShedScalingChance;
+
+        if (randomDouble >= triggerChance)
+            return;
+
+        var feather = SpawnFeather(ent, true);
+
+        // apply a random impulse so it's flying off the body. similar code to GibbingSystem
+        var scatterVector = _random.NextAngle().ToVec() * (_random.NextFloat(10, 40));
+        _physics.ApplyLinearImpulse(feather, scatterVector);
+        _physics.ApplyAngularImpulse(feather, _random.NextFloat(-30, 30));
+
+        // update name/desc for increased validness
+        var meta = MetaData(feather);
+        _metaData.SetEntityName(feather, Loc.GetString(ent.Comp.FeatherBloodiedNameString, ("item", Name(feather))), meta);
+        _metaData.SetEntityDescription(feather, Loc.GetString(ent.Comp.FeatherBloodiedDescString), meta);
+        Dirty(feather, meta);
+
+        // yeeeowch!
+        _popup.PopupClient(Loc.GetString(ent.Comp.DroppedFeatherString), ent, ent, PopupType.MediumCaution);
+        _chat.TryEmoteWithoutChat(ent, ent.Comp.ScreamEmote);
+
+        // old StatusEffects is obsolete, however Adrenaline has not been moved over to the new system yet
+        _statusEffects.TryAddStatusEffect(ent, "Adrenaline", TimeSpan.FromSeconds(3), true);
+    }
+
+    private void OnDamageModify(Entity<PreenableComponent> ent, ref DamageModifyEvent args)
+    {
+        if (ent.Comp.VulnerabilityModifier == null)
+            return;
+
+        // zero vulnerability at max feathers, full vulnerability at 0 feathers
+        var vulnerabilityModifier = 1f - (ent.Comp.CurrentFeathers / (float)ent.Comp.MaximumFeathers);
+
+        var damageSpecifier = new DamageModifierSet
+        {
+            // Inferus - Coefficients are keyed by ProtoId<DamageTypePrototype> here, not string
+            Coefficients = new Dictionary<ProtoId<Content.Shared.Damage.Prototypes.DamageTypePrototype>, float>(ent.Comp.VulnerabilityModifier.Coefficients),
+        };
+
+        foreach (var key in damageSpecifier.Coefficients.Keys)
+        {
+            damageSpecifier.Coefficients[key] = 1f + ((damageSpecifier.Coefficients[key] - 1f) * vulnerabilityModifier);
+        }
+
+        args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, damageSpecifier);
+    }
+
+    private EntityUid SpawnFeather(Entity<PreenableComponent> ent, bool bloody)
+    {
+        var feather = PredictedSpawnAtPosition(ent.Comp.FeatherPrototype.Id, Transform(ent).Coordinates);
+
+        // Inferus - skin color lives on the humanoid's visual organs (OrganProfileData) here,
+        // instead of DeltaV's cached appearance profile.
+        if (TryComp<HumanoidProfileComponent>(ent, out var profile) && TryGetSkinColor(ent, out var skinColor))
+        {
+            _appearance.SetData(feather, FeatherVisuals.FeatherColor, skinColor);
+        }
+
+        // best be careful, no cleaning this
+        _forensics.TransferDna(feather, ent, false);
+
+        ent.Comp.CurrentFeathers -= 1;
+        ent.Comp.ReplenishTime = _timing.CurTime + ent.Comp.ReplenishDelay;
+        Dirty(ent);
+
+        if (!bloody || !TryComp<BloodstreamComponent>(ent, out var bloodstream) || bloodstream.BloodSolution == null)
+            return feather;
+
+        var solution = bloodstream.BloodSolution.Value.Comp.Solution;
+        _appearance.SetData(feather, FeatherVisuals.BloodColor, solution.GetColor(ProtoMan));
+
+        return feather;
+    }
+
+    /// <summary>
+    /// Inferus - reads the humanoid's skin color from any torso/head visual organ.
+    /// </summary>
+    private bool TryGetSkinColor(Entity<PreenableComponent> ent, out Color skinColor)
+    {
+        skinColor = Color.White;
+        var query = EntityQueryEnumerator<VisualOrganComponent>();
+        while (query.MoveNext(out _, out var organ))
+        {
+            if (organ.Layer is HumanoidVisualLayers.Chest or HumanoidVisualLayers.Head)
+            {
+                skinColor = organ.Profile.SkinColor;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public override void Update(float deltaTime)
+    {
+        base.Update(deltaTime);
+
+        var preenableQuery = EntityQueryEnumerator<PreenableComponent>();
+
+        while (preenableQuery.MoveNext(out var uid, out var preenable))
+        {
+            if (preenable.ReplenishTime == null || _timing.CurTime < preenable.ReplenishTime)
+                continue;
+
+            if (preenable.CurrentFeathers >= preenable.MaximumFeathers)
+                continue;
+
+            preenable.CurrentFeathers += 1;
+
+            if (preenable.CurrentFeathers >= preenable.MaximumFeathers)
+            {
+                preenable.ReplenishTime = null;
+                continue;
+            }
+
+            preenable.ReplenishTime = _timing.CurTime + preenable.ReplenishDelay;
+        }
+    }
+}

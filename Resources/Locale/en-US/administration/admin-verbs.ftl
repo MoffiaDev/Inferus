@@ -41,7 +41,8 @@ admin-verbs-rename = Rename
 admin-verbs-redescribe = Redescribe
 admin-verbs-rename-and-redescribe = Rename & Redescribe
 admin-verbs-bar-job-slots = Bar job slots
-admin-verbs-locate-cargo-shuttle = Locate Cargo Shuttle
+# Inferus - moved to _Inferus/job/logistics.ftl
+# admin-verbs-locate-cargo-shuttle = Locate Cargo Shuttle
 admin-verbs-halt-movement = Halt Movement
 admin-verbs-unpause-map = Unpause Map
 admin-verbs-pause-map = Pause Map

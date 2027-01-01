@@ -1,0 +1,8 @@
+# funky, the cryo sleep unit needs a container so spawn can insert the sleeper
+- type: entity
+  id: CryogenicSleepUnit
+  components:
+  - type: ContainerContainer
+    containers:
+      storage: !type:Container
+        ents: []

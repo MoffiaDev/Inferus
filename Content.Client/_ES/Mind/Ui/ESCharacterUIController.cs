@@ -1,3 +1,4 @@
+using Content.Client._DV.CustomObjectiveSummary;
 using Content.Client.CharacterInfo;
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Controls;
@@ -13,6 +14,7 @@ using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using static Content.Client.CharacterInfo.CharacterInfoSystem;
 
 namespace Content.Client._ES.Mind.Ui;
@@ -27,10 +29,30 @@ public sealed partial class ESCharacterUIController : UIController, IOnStateEnte
     [Dependency] private IEntityManager _ent = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private CustomObjectiveSummaryUIController _objectiveSummary = default!; // Inferus - pinktext button for the ES character window
 
     [UISystemDependency] private readonly CharacterInfoSystem _characterInfo = default!;
 
     private ESCharacterWindow? _window;
+
+    // Inferus - keep the menu's cached character info (objectives, job, briefing) fresh while it's open.
+    private const float RefreshInterval = 0.5f;
+    private float _refreshTimer;
+
+    public override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        if (_window is not { IsOpen: true })
+            return;
+
+        _refreshTimer += args.DeltaSeconds;
+        if (_refreshTimer < RefreshInterval)
+            return;
+
+        _refreshTimer = 0f;
+        _characterInfo.RequestCharacterInfo();
+    }
 
     private MenuButton? CharacterButton => UIManager.GetActiveUIWidgetOrNull<GameTopMenuBar>()?.CharacterButton;
 
@@ -44,6 +66,8 @@ public sealed partial class ESCharacterUIController : UIController, IOnStateEnte
     public void OnStateEntered(GameplayState state)
     {
         _window = UIManager.CreateWindow<ESCharacterWindow>();
+        // Inferus: windows are injected via the global IoC, which doesn't know UIControllers; hand ours over.
+        _window.ObjectiveSummaryController = _objectiveSummary;
         LayoutContainer.SetAnchorPreset(_window, LayoutContainer.LayoutPreset.CenterTop);
 
         _window.OnClose += DeactivateButton;

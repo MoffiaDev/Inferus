@@ -19,8 +19,8 @@
     size: Small
   - type: Clothing
     quickEquip: true
-    slots:
-    - neck
+    slots: # Starlight - misc slot instead of neck
+    - misc
   - type: Sprite
     state: icon
   - type: PhysicalComposition # 50% of the amount of cloth you'd obtain upon butchering
@@ -40,6 +40,11 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+  # imp examine
+  - type: WearerGetsExamineText
+    thing: obvious-thing-medal
+    examineText: obvious-x-medal-nothing
+    pocketEvident: true
 
 - type: entity
   parent: ClothingMedalBase
@@ -89,8 +94,8 @@
 - type: entity
   parent: ClothingMedalBase
   id: ClothingNeckCargomedal
-  name: cargo medal
-  description: Given for the best work in the cargo department.
+  name: logistics medal # Inferus - was cargo medal
+  description: Given for the best work in the logistics department. # Inferus - was cargo
   components:
   # Inferus
   - type: EmitSoundOnPickup

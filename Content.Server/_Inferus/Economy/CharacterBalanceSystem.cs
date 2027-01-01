@@ -1,0 +1,470 @@
+using System.Threading.Tasks;
+using Content.Server.Database;
+using Content.Server.Preferences.Managers;
+using Content.Shared._Inferus.CCVar;
+using Content.Shared._Inferus.Economy;
+using Content.Shared._Impstation.PersonalEconomy.Components; // Inferus - scrip economy bridge
+using Content.Shared.GameTicking;
+using Robust.Server.Player;
+using Robust.Shared.Configuration;
+using Robust.Shared.Enums;
+using Robust.Shared.Log;
+using Robust.Shared.Network;
+using Robust.Shared.Player;
+
+namespace Content.Server._Inferus.Economy;
+
+/// <summary>
+/// Per-character credits balances. Caches one balance per session, resolves it against the
+/// session's currently selected character slot, and persists changes to the database
+/// </summary>
+public sealed partial class CharacterBalanceSystem : EntitySystem
+{
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IServerPreferencesManager _prefs = default!;
+    [Dependency] private UserDbDataManager _userDb = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private IServerNetManager _net = default!;
+    [Dependency] private Content.Server._Impstation.PersonalEconomy.ServerBankingSystem _banking = default!; // Inferus - scrip economy bridge
+    [Dependency] private Content.Server.Shuttles.Systems.EmergencyShuttleSystem _shuttles = default!; // Central Command maps for the round-end fund save
+
+    private ISawmill _sawmill = default!;
+
+    private readonly Dictionary<ICommonSession, SessionBalance> _balances = new();
+    // Inferus - scrip economy bridge: in-round scrip bank account per session, bound at spawn.
+    private readonly Dictionary<ICommonSession, Entity<BankAccountComponent>> _accounts = new();
+    // sessions whose round funds were lost at round end (character never made it to
+    // Central Command); saves are blocked for them so the rollback sticks.
+    private readonly HashSet<ICommonSession> _roundLost = new();
+    private float _saveTimer;
+
+    /// <summary>How often dirty balances are flushed to the database, in seconds.</summary>
+    private const float SaveInterval = 300f;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        _sawmill = _log.GetSawmill("inferus.economy");
+        _userDb.AddOnPlayerDisconnect(OnDisconnect);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+        {
+            SaveAllDirty();
+            // Inferus - scrip economy bridge: accounts die with the round grid.
+            _accounts.Clear();
+            // round-end rollback flags die with the round too
+            _roundLost.Clear();
+            // drop the session caches so every round join reloads from the database
+            // (balances persist across rounds) and pays the cryo maintenance fee again.
+            _balances.Clear();
+        });
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: [typeof(Content.Server._Impstation.PersonalEconomy.ServerBankingSystem)]);
+        // round-end fund saving happens while mobs still exist
+        SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEnd);
+        _net.RegisterNetMessage<MsgRequestCharacterBalances>(OnLobbyBalanceRequest);
+        // Sent back to the client; registering it puts the name in the server's string table.
+        _net.RegisterNetMessage<MsgCharacterBalances>();
+    }
+
+    #region API
+
+    public bool TryGetBalance(EntityUid actor, out int balance, bool load = true)
+    {
+        balance = 0;
+        if (!_players.TryGetSessionByEntity(actor, out var session))
+            return false;
+        return TryGetBalance(session, out balance, load);
+    }
+
+    /// <summary>
+    /// Gets the acting character's balance. Returns false while the balance is not loaded yet
+    /// (or the session has no in-game character); with <paramref name="load"/> false the lookup
+    /// never triggers an async load and only reports already-cached balances.
+    /// </summary>
+    public bool TryGetBalance(ICommonSession session, out int balance, bool load = true)
+    {
+        balance = 0;
+        if (session.Status != SessionStatus.InGame)
+            return false;
+
+        // Inferus - scrip economy bridge: in-round, the character's scrip bank account is the
+        // source of truth for their money; the DB cache only backs the lobby and pre-round state.
+        if (TryGetScripAccount(session, out var scripAccount))
+        {
+            balance = scripAccount.Comp.Balance;
+            return true;
+        }
+
+        var entry = GetEntry(session);
+        if (entry == null)
+            return false;
+
+        if (!entry.Loaded)
+        {
+            if (load)
+                EnsureLoading(session, entry);
+            return false;
+        }
+
+        balance = entry.Balance;
+        return true;
+    }
+
+    /// <summary>
+    /// Inferus - scrip economy bridge: resolves the session's bound in-round scrip bank account.
+    /// </summary>
+    private bool TryGetScripAccount(ICommonSession session, out Entity<BankAccountComponent> account)
+    {
+        return _accounts.TryGetValue(session, out account)
+            && account.Comp is { }
+            && Exists(account.Owner);
+    }
+
+    /// <summary>
+    /// Adds <paramref name="delta"/> to the character's balance. Never drives it below zero.
+    /// </summary>
+    public bool TryUpdateBalance(EntityUid actor, int delta)
+    {
+        if (!_players.TryGetSessionByEntity(actor, out var session))
+            return false;
+        return TryUpdateBalance(session, delta);
+    }
+
+    public bool TryUpdateBalance(ICommonSession session, int delta)
+    {
+        if (!TryGetBalance(session, out var balance))
+            return false;
+        return SetBalance(session, balance + delta);
+    }
+
+    /// <summary>
+    /// Sets the character's balance to an absolute value. Used by admin commands.
+    /// </summary>
+    public bool TrySetBalance(ICommonSession session, int value)
+    {
+        if (!TryGetBalance(session, out _))
+            return false;
+        return SetBalance(session, value);
+    }
+
+    #endregion
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        _saveTimer += frameTime;
+        if (_saveTimer < SaveInterval)
+            return;
+        _saveTimer = 0;
+        SaveAllDirty();
+    }
+
+    #region internals
+
+    /// <summary>
+    /// Eagerly loads the session's balance when their character spawns so the first purchase
+    /// does not race the async database load, and binds the player's in-round scrip bank account
+    /// (created and owned by the banking system on spawn) so charges and reads go to the account,
+    /// not the cache. Subscribed after ServerBankingSystem so the account is already owned.
+    /// </summary>
+    private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
+    {
+        // link the PDA's blank bank card to an account first, then bind that account
+        // as the in-round source of truth for the character's balance. Binding happens before
+        // the balance load starts so the async load seeds the bound account (an unseeded account
+        // would later be persisted back as a zero balance).
+        ICommonSession? session = null;
+        if (_players.TryGetSessionByEntity(args.Mob, out var spawnSession))
+        {
+            session = spawnSession;
+            _banking.EnsureBankCardAccount(args.Mob, spawnSession.UserId, spawnSession.Name);
+            if (_banking.TryGetPlayerScripAccount(args.Mob, out var account))
+                _accounts[spawnSession] = account;
+        }
+
+        TryGetBalance(args.Player, out _, load: true);
+
+        // remember the spawned mob so OnRoundEnd can tell who made it to Central Command
+        if (session is { } roundSession && _balances.TryGetValue(roundSession, out var spawnEntry))
+            spawnEntry.Mob = args.Mob;
+    }
+
+    /// <summary>
+    /// round-end fund saving. Characters who are at (or arrived at) Central Command keep
+    /// the round's funds; the live scrip account is persisted for them. Everyone else loses the
+    /// round's earnings: the database is rolled back to the round-start snapshot and further saves
+    /// are blocked. Only the character's own linked card account counts - an account owned by a
+    /// different player is never saved or rolled back through this character.
+    /// </summary>
+    private void OnRoundEnd(RoundEndMessageEvent args)
+    {
+        var centcommMaps = _shuttles.GetCentcommMaps();
+
+        foreach (var (session, entry) in _balances)
+        {
+            if (!entry.Loaded)
+                continue;
+
+            // own-card guard: the bound account must belong to this character, so a stray or
+            // stolen card can never carry its account through the round-end save
+            if (!_accounts.TryGetValue(session, out var account) || account.Comp is not { } comp
+                || comp.OwnerUserId != session.UserId)
+                continue;
+
+            if (entry.Mob is { } mob && Exists(mob) && Transform(mob).MapUid is { } map
+                && centcommMaps.Contains(map))
+            {
+                // made it to Central Command: persist the round's funds
+                SaveEntry(session, entry, force: true);
+                continue;
+            }
+
+            // never made it: roll the database back to the round-start snapshot and block further
+            // saves (disconnect, periodic flush) from re-pulling the account into the database.
+            _roundLost.Add(session);
+            if (entry.ProfileId is { } pid)
+            {
+                entry.Dirty = false;
+                _ = SaveAsync(pid, entry.RoundStartBalance);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Answers the lobby's balance request with every saved character slot's balance. Characters
+    /// without a stored balance show the configured starting balance, matching what their first
+    /// in-game load will give them.
+    /// </summary>
+    private async void OnLobbyBalanceRequest(MsgRequestCharacterBalances message)
+    {
+        var userId = message.MsgChannel.UserId;
+        if (!_prefs.TryGetCachedPreferences(userId, out var prefs))
+            return;
+
+        var balances = new Dictionary<int, int>();
+        foreach (var (slot, _) in prefs.Characters)
+        {
+            var balance = _cfg.GetCVar(InferusCCVars.EconomyStartingBalance);
+
+            if (await _db.GetCharacterProfileIdAsync(userId, slot) is { } profileId)
+            {
+                if (await _db.GetCharacterBalanceAsync(profileId) is { } stored)
+                    balance = stored;
+            }
+
+            balances[slot] = balance;
+        }
+
+        _net.ServerSendMessage(new MsgCharacterBalances { Balances = balances }, message.MsgChannel);
+    }
+
+    private bool SetBalance(ICommonSession session, int value)
+    {
+        var entry = GetEntry(session);
+        if (entry == null || !entry.Loaded)
+            return false;
+
+        if (value < 0)
+        {
+            _sawmill.Warning($"Attempted to set a negative credits balance for {session.Name}; clamping to 0.");
+            value = 0;
+        }
+
+        // Inferus - scrip economy bridge: keep the live scrip account in sync; it is the
+        // balance everything in-round reads and charges against.
+        if (TryGetScripAccount(session, out var account))
+        {
+            account.Comp.Balance = value;
+            Dirty(account.Owner, account.Comp);
+        }
+
+        if (entry.Balance == value)
+            return true;
+
+        entry.Balance = value;
+        entry.Dirty = true;
+        return true;
+    }
+
+    /// <summary>
+    /// Returns the session's cache entry, resetting it first if the player switched character slot.
+    /// </summary>
+    private SessionBalance? GetEntry(ICommonSession session)
+    {
+        if (session.Status != SessionStatus.InGame)
+            return null;
+
+        if (_balances.TryGetValue(session, out var existing))
+        {
+            var slot = GetSelectedSlot(session);
+            if (slot != existing.Slot || existing.ProfileId == null && existing.Loaded)
+            {
+                // Character slot changed (or the character vanished): flush what we had and start over.
+                SaveEntry(session, existing);
+                existing.Slot = slot;
+                existing.ProfileId = null;
+                existing.Balance = 0;
+                existing.Loaded = false;
+                existing.Loading = false;
+                existing.Dirty = false;
+            }
+            return existing;
+        }
+
+        var entry = new SessionBalance { Slot = GetSelectedSlot(session) };
+        _balances[session] = entry;
+        return entry;
+    }
+
+    private int GetSelectedSlot(ICommonSession session)
+    {
+        // No preferences cached (yet); slot 0 is the fallback the spawner uses too.
+        return _prefs.TryGetCachedPreferences(session.UserId, out var prefs)
+            ? prefs.SelectedCharacterIndex
+            : 0;
+    }
+
+    private void EnsureLoading(ICommonSession session, SessionBalance entry)
+    {
+        if (entry.Loading || entry.Loaded)
+            return;
+
+        entry.Loading = true;
+        _ = LoadAsync(session, entry);
+    }
+
+    private async Task LoadAsync(ICommonSession session, SessionBalance entry)
+    {
+        try
+        {
+            entry.Slot = GetSelectedSlot(session);
+            var slot = entry.Slot;
+            var profileId = await _db.GetCharacterProfileIdAsync(session.UserId, slot);
+
+            // The character slot changed mid-load: drop this result, the fresh entry reloads.
+            if (entry.Slot != slot)
+                return;
+
+            entry.ProfileId = profileId;
+
+            if (profileId is not { } pid)
+            {
+                // No character saved in this slot; nothing to load.
+                entry.Balance = 0;
+            }
+            else if (await _db.GetCharacterBalanceAsync(pid) is { } stored)
+            {
+                entry.Balance = stored;
+            }
+            else
+            {
+                entry.Balance = _cfg.GetCVar(InferusCCVars.EconomyStartingBalance);
+                await _db.SetCharacterBalanceAsync(pid, entry.Balance);
+            }
+
+            entry.Loaded = true;
+
+            // cryogenic storage maintenance fee - charged once per round join, right
+            // when the character's balance loads, so it persists to the database and seeds the
+            // round's scrip account already reduced.
+            var maintenanceFee = _cfg.GetCVar(InferusCCVars.EconomyCryoMaintenanceFee);
+            if (maintenanceFee > 0 && entry.Balance > 0)
+            {
+                entry.Balance = Math.Max(0, entry.Balance - maintenanceFee);
+                entry.Dirty = true;
+            }
+
+            // snapshot the round-start balance; round end rolls back to it when the
+            // character never made it to Central Command.
+            entry.RoundStartBalance = entry.Balance;
+
+            // Inferus - scrip economy bridge: seed the round's scrip account with the character's
+            // saved balance so money carries across rounds.
+            if (_accounts.TryGetValue(session, out var account) && account.Comp is { } comp && Exists(account.Owner))
+            {
+                comp.Balance = entry.Balance;
+                Dirty(account.Owner, comp);
+            }
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Failed to load credits balance for {session.Name}: {e}");
+        }
+        finally
+        {
+            entry.Loading = false;
+        }
+    }
+
+    private void OnDisconnect(ICommonSession session)
+    {
+        _accounts.Remove(session); // Inferus - scrip economy bridge
+        if (_balances.Remove(session, out var entry))
+            SaveEntry(session, entry, force: true);
+    }
+
+    private void SaveAllDirty()
+    {
+        foreach (var (session, entry) in _balances)
+        {
+            if (entry.Dirty)
+                SaveEntry(session, entry);
+        }
+    }
+
+    private void SaveEntry(ICommonSession session, SessionBalance entry, bool force = false)
+    {
+        // this character's round funds were lost at round end; never re-pull the account
+        // or rewrite the rollback.
+        if (_roundLost.Contains(session))
+            return;
+
+        // Inferus - scrip economy bridge: pull the live scrip account balance into the cache so
+        // what gets persisted is what the character actually ended the round with.
+        if (TryGetScripAccount(session, out var account) && entry.Loaded)
+        {
+            entry.Balance = account.Comp.Balance;
+            entry.Dirty = true;
+        }
+
+        if (!entry.Loaded || entry.ProfileId is not { } pid)
+            return;
+        if (!force && !entry.Dirty)
+            return;
+
+        entry.Dirty = false;
+        var balance = entry.Balance;
+        _ = SaveAsync(pid, balance);
+    }
+
+    private async Task SaveAsync(int profileId, int balance)
+    {
+        try
+        {
+            await _db.SetCharacterBalanceAsync(profileId, balance);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Failed to save credits balance for profile {profileId}: {e}");
+        }
+    }
+
+    private sealed class SessionBalance
+    {
+        public int Slot;
+        public int? ProfileId;
+        public int Balance;
+        public bool Loaded;
+        public bool Loading;
+        public bool Dirty;
+        // the character's mob at spawn, so round end can tell who made it to Central Command
+        public EntityUid Mob;
+        // balance at round start (after the cryo fee), used to roll back the round's
+        // funds when the character never made it to Central Command
+        public int RoundStartBalance;
+    }
+
+    #endregion
+}

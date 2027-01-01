@@ -1,0 +1,18 @@
+# Playtime gate for the quartermaster off-coat (50 hours as QM)
+- type: loadoutEffectGroup
+  id: VeteranQM
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobQuartermaster
+      time: 180000 # 50 hrs
+
+# Neck
+- type: loadout
+  id: QuartermasterOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranQM
+  equipment:
+    neck: ClothingNeckCloakQMCoat

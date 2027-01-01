@@ -777,6 +777,15 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("cd_character_record_entries_id");
 
+                    b.Property<string>("AddedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("added_by");
+
+                    b.Property<int>("AddedRoundId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("added_round_id");
+
                     b.Property<int>("CDProfileId")
                         .HasColumnType("INTEGER")
                         .HasColumnName("cdprofile_id");
@@ -980,6 +989,24 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsUnique();
 
                     b.ToTable("ipintel_cache", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("profile_id");
+
+                    b.Property<int>("Balance")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0)
+                        .HasColumnName("balance");
+
+                    b.HasKey("ProfileId")
+                        .HasName("PK_inferus_character_balance");
+
+                    b.ToTable("inferus_character_balance", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.Job", b =>
@@ -2165,6 +2192,18 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasConstraintName("FK_custom_vote_log_option_custom_vote_log_vote_id");
 
                     b.Navigation("Vote");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", "Profile")
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_inferus_character_balance_profile_profile_id");
+
+                    b.Navigation("Profile");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Job", b =>

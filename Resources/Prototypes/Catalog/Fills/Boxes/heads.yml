@@ -78,7 +78,7 @@
 - type: entity
   parent: ToteBase
   id: BoxQMCircuitboards
-  name: cargo circuit tote
+  name: logistics circuit tote # Inferus - was cargo circuit tote
   components:
   - type: EntityTableContainerFill
     containers:

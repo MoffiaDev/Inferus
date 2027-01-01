@@ -27,6 +27,7 @@
     - alertType: Rooted
     - alertType: Pacified
     - alertType: Stealthy
+    - alertType: Offer # Inferus - Floofstation/Panta-Rhei item offering
     - alertType: DragonPower # Goobstation - Martial Arts
     - category: Ninjutsu # Goobstation - Martial Arts
 

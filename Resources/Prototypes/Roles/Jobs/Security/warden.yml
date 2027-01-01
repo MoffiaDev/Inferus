@@ -53,7 +53,7 @@
     mask: ClothingMaskGasSecurity
     outerClothing: ClothingOuterCoatWarden
     jumpsuit: ClothingUniformJumpsuitWarden
-    neck: Dinkystar
+    misc: Dinkystar
     belt: ClothingBeltSecurity
     gloves: ClothingHandsGlovesCombat
     shoes: ClothingShoesBootsJack

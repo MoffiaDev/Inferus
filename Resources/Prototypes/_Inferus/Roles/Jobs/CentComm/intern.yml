@@ -1,0 +1,55 @@
+- type: job
+  id: CentralCommandIntern
+  name: job-name-centcommintern
+  description: job-description-centcommintern
+  playTimeTracker: JobCentralCommandIntern
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 30h
+    - !type:DepartmentTimeRequirement
+      department: Civilian
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Command
+      time: 50h
+    - !type:DepartmentTimeRequirement
+      department: Engineering
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Logistics
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Medical
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Science
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Service
+      time: 5h
+  startingGear: CentcommInternGear
+  icon: JobIconCentCommIntern
+  access:
+  - CentralCommand
+  - Maintenance
+
+- type: startingGear
+  id: CentcommInternGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCentcomAgent
+    shoes: ClothingShoesColorBlack
+    id: CentcomPDA
+    ears: ClothingHeadsetAltCentCom
+    pocket1: BoxFolderCentComClipboard
+    pocket2: PenCentcom
+
+- type: chameleonOutfit
+  id: CentralCommandInternOutfit
+  job: CentralCommandIntern
+  equipment:
+    head: ClothingHeadHatCentcomcap
+    mask: ClothingMaskGasCentcom
+    neck: ClothingNeckScarfStripedCentcom

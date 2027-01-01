@@ -8,7 +8,7 @@ namespace Content.Shared.Body;
 /// </summary>
 /// <seealso cref="BodySystem" />
 /// <seealso cref="SharedVisualBodySystem" />
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Inferus - ported EE edit: AutoGenerateComponentState added since ThermalVisibility uses AutoNetworkedField
 [Access(typeof(BodySystem))]
 public sealed partial class BodyComponent : Component
 {
@@ -19,6 +19,13 @@ public sealed partial class BodyComponent : Component
     /// </summary>
     [ViewVariables]
     public Container? Organs;
+
+    // EE edit, ported from Impstation for thermal vision
+    /// <summary>
+    /// Determines if the entity will show up on thermal scanners for thermal vision.
+    /// </summary>
+    [DataField, AutoNetworkedField] // Inferus - ported EE edit
+    public bool ThermalVisibility = true;
 }
 
 /// <summary>

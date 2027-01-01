@@ -1,7 +1,7 @@
 - type: entity
   id: CargoTelepad
   parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
-  name: cargo telepad
+  name: logistics telepad # Inferus - was cargo telepad
   description: Beam in the pizzas and dig in.
   components:
   - type: InteractionOutline

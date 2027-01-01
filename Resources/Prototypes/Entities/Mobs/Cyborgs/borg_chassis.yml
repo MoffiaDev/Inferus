@@ -329,7 +329,7 @@
   parent: BaseBorgChassisDerelict
   id: MiningBorgChassisDerelict
   name: derelict salvage cyborg
-  description: A man-machine hybrid that assists the cargo department. This one has seen the wrong side of a gibtonite chunk.
+  description: A man-machine hybrid that assists the logistics department. This one has seen the wrong side of a gibtonite chunk. # Inferus - was cargo
   components:
   - type: Sprite
     layers:

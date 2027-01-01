@@ -16,4 +16,10 @@ public sealed partial class TypingIndicatorComponent : Component
     /// </summary>
     [DataField("proto"), AutoNetworkedField]
     public ProtoId<TypingIndicatorPrototype> TypingIndicatorPrototype = "default";
+
+    /// <summary>
+    ///     DeltaV - Allow the indicator to be temporarily overriden. Ported from Impstation for the AAC tablet typing indicator.
+    /// </summary>
+    [DataField, AutoNetworkedField] // DeltaV
+    public ProtoId<TypingIndicatorPrototype>? TypingIndicatorOverridePrototype;
 }

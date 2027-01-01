@@ -42,6 +42,11 @@
   - type: StealTarget
     stealGroup:
     - IDCard
+  # Start funky changes
+  - type: ScoreThiefPriceModifier
+    reason: "scorethief-modifier-critical-infrastructure"
+    multiplier: 0
+  # End funky changes
 
 #IDs with layers
 
@@ -89,6 +94,11 @@
   - type: StealTarget
     stealGroup:
     - CaptainIDCard
+  # Funky changes start
+  - type: ScoreThiefPriceModifier
+    reason: "scorethief-modifier-cap-id"
+    multiplier: 500
+  # Funky changes end
 
 - type: entity
   parent: IDCardStandard
@@ -109,6 +119,11 @@
     heldPrefix: silver
   - type: PresetIdCard
     job: HeadOfPersonnel
+  # Funky changes start
+  - type: ScoreThiefPriceModifier
+    reason: "scorethief-modifier-hop-id"
+    multiplier: 400
+  # Funky changes end
 
 - type: entity
   parent: IDCardStandard

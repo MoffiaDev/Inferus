@@ -46,7 +46,7 @@
 - type: entity
   id: ShowcaseRobotAntique
   parent: BaseShowcaseRobot
-  name: cargo robot showcase
+  name: logistics robot showcase # Inferus - was cargo robot showcase
   description: A non-functional replica of an old cargo robot.
   components:
   - type: Sprite

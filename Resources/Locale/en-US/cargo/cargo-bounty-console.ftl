@@ -1,4 +1,5 @@
-bounty-console-menu-title = Cargo bounty console
+# Inferus - moved to _Inferus/job/logistics.ftl
+# bounty-console-menu-title = Cargo bounty console
 bounty-console-label-button-text = Print label
 bounty-console-skip-button-text = Skip
 bounty-console-time-label = Time: [color=orange]{$time}[/color]
@@ -16,7 +17,8 @@ bounty-console-id-label = ID#{$id}
 bounty-console-flavor-left = Bounties sourced from local unscrupulous dealers.
 bounty-console-flavor-right = v1.4
 
-bounty-manifest-header = [font size=14][bold]Official cargo bounty manifest[/bold] (ID#{$id})[/font]
+# Inferus - moved to _Inferus/job/logistics.ftl
+# bounty-manifest-header = [font size=14][bold]Official cargo bounty manifest[/bold] (ID#{$id})[/font]
 bounty-manifest-list-start = Item manifest:
 
 bounty-console-tab-available-label = Available

@@ -827,6 +827,15 @@ namespace Content.Server.Database.Migrations.Postgres
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AddedBy")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("added_by");
+
+                    b.Property<int>("AddedRoundId")
+                        .HasColumnType("integer")
+                        .HasColumnName("added_round_id");
+
                     b.Property<int>("CDProfileId")
                         .HasColumnType("integer")
                         .HasColumnName("cdprofile_id");
@@ -1037,6 +1046,24 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasName("PK_ipintel_cache");
 
                     b.ToTable("ipintel_cache", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("profile_id");
+
+                    b.Property<int>("Balance")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("balance");
+
+                    b.HasKey("ProfileId")
+                        .HasName("PK_inferus_character_balance");
+
+                    b.ToTable("inferus_character_balance", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.Job", b =>
@@ -1435,6 +1462,8 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("profile_loadout_id");
 
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
                     b.Property<string>("ColorOverride")
                         .HasMaxLength(9)
                         .HasColumnType("character varying(9)")
@@ -1444,8 +1473,6 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasMaxLength(512)
                         .HasColumnType("character varying(512)")
                         .HasColumnName("description_override");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("LoadoutName")
                         .IsRequired()
@@ -2261,6 +2288,18 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasConstraintName("FK_custom_vote_log_option_custom_vote_log_vote_id");
 
                     b.Navigation("Vote");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", "Profile")
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.InferusEconomyModel+InferusCharacterBalance", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_inferus_character_balance_profile_profile_id");
+
+                    b.Navigation("Profile");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Job", b =>

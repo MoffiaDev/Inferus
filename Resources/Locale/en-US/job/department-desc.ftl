@@ -1,7 +1,9 @@
-department-Cargo-description = Acquire and deliver useful supplies for the rest of the station.
+# Inferus - moved to _Inferus/job/logistics.ftl
+# department-Cargo-description = Acquire and deliver useful supplies for the rest of the station.
 department-Civilian-description = Crew members without formal jobs.
 department-Command-description = Manage the crew and keep them working efficiently.
-department-CentralCommand-description = Manage the crew and keep them working efficiently.
+# Inferus - moved to _Inferus file
+# department-CentralCommand-description = Manage the crew and keep them working efficiently.
 department-Engineering-description = Maintain and repair the station.
 department-Medical-description = Keep the crew healthy.
 department-Science-description = Research and develop new technologies for the station.

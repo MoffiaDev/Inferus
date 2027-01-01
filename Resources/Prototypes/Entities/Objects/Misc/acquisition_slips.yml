@@ -3,7 +3,7 @@
   parent: Paper
   id: PaperAcquisitionSlip
   name: acquisition slip
-  description: A slip with order details on it. It can be given to Cargo to complete the order.
+  description: A slip with order details on it. It can be given to Logistics to complete the order. # Inferus - was Cargo
   components:
   - type: Sprite
     layers:

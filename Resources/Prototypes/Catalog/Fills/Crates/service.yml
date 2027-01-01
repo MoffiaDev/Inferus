@@ -262,6 +262,7 @@
         children:
         - id: BoxPDA
         - id: BoxID
+        - id: BoxBankCard # Inferus: blank bank cards in the service personnel crate
 
 - type: entity
   parent: CrateGenericSteel

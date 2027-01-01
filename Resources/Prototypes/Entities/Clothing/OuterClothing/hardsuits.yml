@@ -8,6 +8,9 @@
   name: atmos hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has thermal shielding.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.35
+    minDamageToRoll: 9.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/atmospherics.rsi
   - type: Clothing
@@ -45,6 +48,9 @@
   name: engineering hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has radiation shielding.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.35
+    minDamageToRoll: 9.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/engineering.rsi
   - type: Clothing
@@ -81,6 +87,9 @@
   name: spationaut hardsuit
   description: A lightweight hardsuit designed for industrial EVA in zero gravity.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.35
+    minDamageToRoll: 12.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/spatio.rsi
   - type: Clothing
@@ -115,6 +124,9 @@
   name: mining hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has reinforced plating for wildlife encounters.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.3
+    minDamageToRoll: 11.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/salvage.rsi
   - type: Clothing
@@ -151,6 +163,9 @@
   name: goliath hardsuit
   description: A lightweight hardsuit, adorned with a patchwork of thick, chitinous goliath hide.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.2
+    minDamageToRoll: 13.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/goliath.rsi
   - type: Clothing
@@ -220,6 +235,9 @@
   name: security hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 10.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/security.rsi
   - type: Clothing
@@ -282,6 +300,9 @@
   name: warden's hardsuit
   description: A specialized riot suit geared to combat low pressure environments.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 10.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/security-warden.rsi
   - type: Clothing
@@ -313,6 +334,9 @@
   name: captain's armored spacesuit
   description: A formal armored spacesuit, made for the station's captain.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 12.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/capspace.rsi
   - type: Clothing
@@ -352,6 +376,9 @@
   name: chief engineer's hardsuit
   description: A special hardsuit that protects against hazardous, low pressure environments, made for the chief engineer of the station.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.2
+    minDamageToRoll: 10.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/engineering-white.rsi
   - type: Clothing
@@ -398,6 +425,9 @@
   name: chief medical officer's hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Built with lightweight materials for easier movement.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.35
+    minDamageToRoll: 11.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/medical.rsi
   - type: Clothing
@@ -432,6 +462,9 @@
   name: experimental research hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.2
+    minDamageToRoll: 20.0 # it's an EOD suit
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/rd.rsi
   - type: Clothing
@@ -479,6 +512,9 @@
   name: head of security's hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 14.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/security-red.rsi
   - type: Clothing
@@ -515,6 +551,9 @@
   description: A refurbished mining hardsuit, fashioned after the Quartermaster's colors. Graphene lining provides less protection, but is much easier to move.
   categories: [ DoNotMap ]
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.35
+    minDamageToRoll: 11.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/luxury.rsi
   - type: Clothing
@@ -548,6 +587,9 @@
   name: blood-red hardsuit
   description: A heavily armored hardsuit designed for work in special operations. Property of Gorlex Marauders.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 13.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/syndicate.rsi
   - type: Item
@@ -594,6 +636,9 @@
   name: blood-red medic hardsuit
   description: A heavily armored and agile advanced hardsuit specifically designed for field medic operations.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 13.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/syndiemedic.rsi
   - type: Clothing
@@ -612,6 +657,9 @@
   name: EPC elite hardsuit # Inferus
   description: An elite version of the blood-red hardsuit, with improved radiation resistance and fireproofing. Property of Gorlex Marauders.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 13.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/syndieelite.rsi
   - type: Clothing
@@ -656,6 +704,9 @@
   name: EPC commander hardsuit # Inferus
   description: A bulked up version of the blood-red hardsuit, purpose-built for the commander of an EPC operative squad. Has significantly improved armor for those deadly front-lines firefights. # Inferus
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.1
+    minDamageToRoll: 14.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/syndiecommander.rsi
   - type: Clothing
@@ -767,6 +818,9 @@
   name: organic space suit
   description: A spaceworthy biomass of pressure and temperature resistant tissue.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.3
+    minDamageToRoll: 12.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/lingspacesuit.rsi
   - type: Clothing
@@ -833,6 +887,9 @@
   name: pirate captain's hardsuit
   description: An ancient armored hardsuit, perfect for defending against space scurvy and toolbox-wielding scallywags.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.2
+    minDamageToRoll: 13.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/piratecaptain.rsi
   - type: Item
@@ -1084,6 +1141,9 @@
   name: clown hardsuit
   description: A custom-made clown hardsuit.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.5
+    minDamageToRoll: 9.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/clown.rsi
   - type: Clothing
@@ -1117,6 +1177,9 @@
   name: mime hardsuit
   description: A custom-made mime hardsuit.
   components:
+  - type: SuitBreachable # Funky
+    breachChance: 0.5
+    minDamageToRoll: 9.0
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/mime.rsi
   - type: Clothing

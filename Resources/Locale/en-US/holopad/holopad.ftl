@@ -92,13 +92,20 @@ holopad-medical-breakroom = Medical - Breakroom
 holopad-medical-clinic = Medical - Clinic
 
 # Cargo
-holopad-cargo-front = Cargo - Front
-holopad-cargo-bay = Cargo - Cargo Bay
-holopad-cargo-salvage-bay = Cargo - Salvage Bay
-holopad-cargo-breakroom  = Cargo - Breakroom
-holopad-cargo-ats = Cargo - ATS
-holopad-cargo-shuttle = Cargo - Shuttle
-holopad-cargo-mailroom = Cargo - Mailroom
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-front = Cargo - Front
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-bay = Cargo - Cargo Bay
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-salvage-bay = Cargo - Salvage Bay
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-breakroom  = Cargo - Breakroom
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-ats = Cargo - ATS
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-shuttle = Cargo - Shuttle
+# Inferus - moved to _Inferus/job/logistics.ftl
+# holopad-cargo-mailroom = Cargo - Mailroom
 
 # Engineering
 holopad-engineering-atmos-front = Atmos - Front

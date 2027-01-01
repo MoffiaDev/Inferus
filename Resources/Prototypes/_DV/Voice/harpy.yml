@@ -1,0 +1,278 @@
+# Ported from DeltaV (AGPLv3). Adaptations:
+# - Bank keys renamed to Inferus emote ids: HarpyCaw -> Caw, HarpySquawk -> Squawk.
+# - Dead entries dropped (HarpyRing/HarpyPew/HarpyBang/HarpyRev/HarpyQuack/Awoo/Gnash/Gulp:
+#   no matching emote or audio in Inferus).
+# - Hiss/Meow/Mew/Growl/Purr use Inferus' Felinid collections instead of DeltaV's felinid-sound
+#   mashup collections (Nyanotrasen audio is not shipped here).
+- type: speechVerb
+  id: Harpy
+  name: chat-speech-verb-name-harpy
+  speechVerbStrings:
+  - chat-speech-verb-harpy-1
+  - chat-speech-verb-harpy-2
+  - chat-speech-verb-harpy-3
+  - chat-speech-verb-harpy-4
+
+- type: speechSounds
+  id: Harpy
+  saySound:
+    path: /Audio/_DV/Voice/Harpy/chirp1.ogg
+  askSound:
+    path: /Audio/_DV/Voice/Harpy/chirp1.ogg
+  exclaimSound:
+    path: /Audio/_DV/Voice/Harpy/chirp1.ogg
+
+- type: emoteSounds
+  id: SoundsHarpyMale
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: HarpyScreamsMale
+    Laugh:
+      collection: HarpyLaughMale
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: MaleYawn
+    Sigh:
+      collection: MaleSigh
+    Crying:
+      collection: HarpyCryMale
+    Whistle:
+      collection: Whistles
+    Hiss:
+      collection: FelinidHisses
+    Meow:
+      collection: FelinidMeows
+    Mew:
+      collection: FelinidMews
+    Growl:
+      collection: FelinidGrowls
+    Purr:
+      collection: FelinidPurrs
+    Honk:
+      collection: HarpyHonks
+    Beep:
+      collection: HarpyBeeps
+    Click:
+      collection: HarpyClicks
+    Chitter:
+      collection: HarpyChitter
+    Squeak:
+      collection: HarpySqueak
+    Caw:
+      collection: HarpyCaws
+    Squish:
+      collection: Squishes
+    Chirp:
+      collection: HarpyChirps
+    Snarl:
+      collection: VulpkaninSnarls
+    Bark:
+      collection: VulpkaninBarks
+    Whine:
+      collection: VulpkaninWhines
+    Howl:
+      collection: VulpkaninHowls
+    Weh:
+      collection: Weh
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: DeathGasp
+    Squawk:
+      collection: HarpySquawks
+    Baa:
+      collection: OviniaBaa
+    HarpyRing:
+      collection: HarpyRings
+    HarpyPew:
+      collection: HarpyPews
+    HarpyBang:
+      collection: HarpyBangs
+    HarpyRev:
+      collection: HarpyRevs
+    HarpyQuack:
+      collection: HarpyQuacks
+    Awoo:
+      collection: VulpkaninHowls
+    Gnash:
+      collection: FeroxiGnashes
+    Awebo: # Inferus
+      collection: AweboCalls
+    Blink:
+      collection: Blinks
+
+- type: emoteSounds
+  id: SoundsHarpyFemale
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: HarpyScreamsFemale
+    Laugh:
+      collection: HarpyLaughFemale
+    Sneeze:
+      collection: FemaleSneezes
+    Cough:
+      collection: FemaleCoughs
+    Yawn:
+      collection: FemaleYawn
+    Sigh:
+      collection: FemaleSigh
+    Crying:
+      collection: HarpyCryFemale
+    Whistle:
+      collection: Whistles
+    Hiss:
+      collection: FelinidHisses
+    Meow:
+      collection: FelinidMeows
+    Mew:
+      collection: FelinidMews
+    Growl:
+      collection: FelinidGrowls
+    Purr:
+      collection: FelinidPurrs
+    Honk:
+      collection: HarpyHonks
+    Beep:
+      collection: HarpyBeeps
+    Click:
+      collection: HarpyClicks
+    Chitter:
+      collection: HarpyChitter
+    Squeak:
+      collection: HarpySqueak
+    Caw:
+      collection: HarpyCaws
+    Squish:
+      collection: Squishes
+    Chirp:
+      collection: HarpyChirps
+    Snarl:
+      collection: VulpkaninSnarls
+    Bark:
+      collection: VulpkaninBarks
+    Whine:
+      collection: VulpkaninWhines
+    Howl:
+      collection: VulpkaninHowls
+    Weh:
+      collection: Weh
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: DeathGasp
+    Squawk:
+      collection: HarpySquawks
+    Baa:
+      collection: OviniaBaa
+    HarpyRing:
+      collection: HarpyRings
+    HarpyPew:
+      collection: HarpyPews
+    HarpyBang:
+      collection: HarpyBangs
+    HarpyRev:
+      collection: HarpyRevs
+    HarpyQuack:
+      collection: HarpyQuacks
+    Awoo:
+      collection: VulpkaninHowls
+    Gnash:
+      collection: FeroxiGnashes
+    Awebo: # Inferus
+      collection: AweboCalls
+    Blink:
+      collection: Blinks
+
+- type: emoteSounds
+  id: SoundsHarpy
+  voiceSelectorName: humanoid-profile-editor-voice-neutral
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: HarpyScreams
+    Laugh:
+      collection: HarpyLaugh
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: HarpyYawns
+    Sigh:
+      collection: HarpySigh
+    Crying:
+      collection: HarpyCry
+    Whistle:
+      collection: Whistles
+    Hiss:
+      collection: FelinidHisses
+    Meow:
+      collection: FelinidMeows
+    Mew:
+      collection: FelinidMews
+    Growl:
+      collection: FelinidGrowls
+    Purr:
+      collection: FelinidPurrs
+    Honk:
+      collection: HarpyHonks
+    Beep:
+      collection: HarpyBeeps
+    Click:
+      collection: HarpyClicks
+    Chitter:
+      collection: HarpyChitter
+    Squeak:
+      collection: HarpySqueak
+    Caw:
+      collection: HarpyCaws
+    Squish:
+      collection: Squishes
+    Chirp:
+      collection: HarpyChirps
+    Snarl:
+      collection: VulpkaninSnarls
+    Bark:
+      collection: VulpkaninBarks
+    Whine:
+      collection: VulpkaninWhines
+    Howl:
+      collection: VulpkaninHowls
+    Weh:
+      collection: Weh
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: DeathGasp
+    Squawk:
+      collection: HarpySquawks
+    Baa:
+      collection: OviniaBaa
+    HarpyRing:
+      collection: HarpyRings
+    HarpyPew:
+      collection: HarpyPews
+    HarpyBang:
+      collection: HarpyBangs
+    HarpyRev:
+      collection: HarpyRevs
+    HarpyQuack:
+      collection: HarpyQuacks
+    Awoo:
+      collection: VulpkaninHowls
+    Gnash:
+      collection: FeroxiGnashes
+    Awebo: # Inferus
+      collection: AweboCalls
+    Blink:
+      collection: Blinks

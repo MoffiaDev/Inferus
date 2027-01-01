@@ -204,7 +204,7 @@
 - type: entity
   parent: ClothingBackpack
   id: ClothingBackpackCargo
-  name: cargo backpack
+  name: logistics backpack # Inferus - was cargo backpack
   description: A robust backpack for stealing cargo's loot.
   components:
     - type: Sprite

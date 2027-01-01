@@ -4,7 +4,8 @@ stat-values-args = Invalid number of args, need 1
 stat-values-invalid = {$arg} is not a valid stat!
 
 # Cargo
-stat-cargo-values = Cargo sell prices
+# Inferus - moved to _Inferus/job/logistics.ftl
+# stat-cargo-values = Cargo sell prices
 stat-cargo-id = ID
 stat-cargo-price = Price
 

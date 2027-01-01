@@ -1,0 +1,268 @@
+# Ported from DeltaV (AGPLv3). Adaptations:
+# - UltraVision dropped (drags DeltaV-specific vision-filter machinery not present here).
+# - SwappableInstrument keys are proper LocIds and onlySetBySelf was removed (field does not exist in Inferus).
+# - OrganAnimalHeart/Stomach/Liver/Kidneys replaced with Inferus' OrganHuman equivalents.
+# - allowedEmotes pruned to emotes that exist in Inferus (HarpyCaw -> Caw, HarpySquawk -> Squawk);
+#   Awoo/Gnash/HarpyRing/HarpyPew/HarpyBang/HarpyRev/HarpyQuack are ported as Inferus emotes in
+#   _DV/Voice/emotes.yml and re-added below.
+- type: markingsGroup
+  parent: Undergarments
+  id: Harpy
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+      onlyGroupWhitelisted: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+      onlyGroupWhitelisted: false
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+      default: [ HarpyTailPhoenix ]
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: true
+      default: [ HarpyEarsDefault ]
+    enum.HumanoidVisualLayers.Chest:
+      limit: 2
+      required: true
+      default: [ HarpyChestDefault ]
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LArm:
+      limit: 1
+      required: false
+      default: [ HarpyWingDefaultHuescale ]
+    enum.HumanoidVisualLayers.RArmExtension:
+      limit: 1
+      required: true
+      default: [ HarpyWingDefaultHuescale ]
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceHarpy
+  name: harpy appearance
+  components:
+  - type: Inventory
+    speciesId: harpy
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Harpy/displacement.rsi
+            state: jumpsuit
+    femaleDisplacements: {}
+  - type: InitialBody
+    organs:
+      Torso: OrganHarpyTorso
+      Head: OrganHarpyHead
+      ArmLeft: OrganHarpyArmLeft
+      ArmRight: OrganHarpyArmRight
+      HandLeft: OrganHarpyHandLeft
+      HandRight: OrganHarpyHandRight
+      LegLeft: OrganHarpyLegLeft
+      LegRight: OrganHarpyLegRight
+      FootLeft: OrganHarpyFootLeft
+      FootRight: OrganHarpyFootRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganHumanEars
+      Appendix: OrganHumanAppendix
+      Lungs: OrganHarpyLungs
+      Heart: OrganHumanHeart
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Harpy
+
+- type: entity
+  parent:
+  - AppearanceHarpy
+  - BaseSpeciesMobOrganic
+  id: MobHarpy
+  name: Urist McHarpy
+  components:
+  - type: HarpySinger
+  - type: Flight # EE - Flight
+    isLayerAnimated: true
+    layer: "/Textures/_EE/Mobs/Customization/Harpy/harpy_wings.rsi"
+    animationKey: "Flap"
+  - type: Instrument
+    allowPercussion: false
+    program: 52
+  - type: SwappableInstrument
+    instrumentList:
+      swappable-instrument-harpy-voice: {52: 0}
+      swappable-instrument-harpy-trumpet: {56: 0}
+      swappable-instrument-harpy-electric: {27: 0}
+      swappable-instrument-harpy-bass: {33: 0}
+      swappable-instrument-harpy-rock: {29: 0}
+      swappable-instrument-harpy-acoustic: {24: 0}
+      swappable-instrument-harpy-flute: {73: 0}
+      swappable-instrument-harpy-sax: {66: 0}
+      swappable-instrument-harpy-piano: {1: 0}
+      swappable-instrument-harpy-church-organ: {19: 0}
+      swappable-instrument-harpy-harp: {46: 0}
+  - type: UserInterface
+    interfaces:
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+  - type: Fixtures
+    fixtures: # TODO: This needs a second fixture just for mob collisions.
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.32
+        density: 90
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Damageable
+    damageModifierSet: Harpy
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Piercing: 5
+  - type: Speech
+    speechSounds: Harpy
+    speechVerb: Harpy
+    allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Honk', 'Beep', 'Squish', 'Chitter', 'Chirp', 'Squeak', 'Click', 'Caw', 'Squawk', 'Moo', 'Baa', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'HarpyRev', 'HarpyQuack', 'Awoo', 'Gnash', 'Awebo']
+  - type: Vocal
+    emoteSounds: SoundsHarpyMale
+  - type: InstrumentVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.InstrumentVisuals.Playing:
+        enum.InstrumentVisuals.Layer:
+          False: {visible: false}
+          True: {visible: true}
+  - type: MovementSpeedModifier
+    weightlessAcceleration: 2.5
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 5
+  - type: HarpyVisuals
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+    - AnomalyHost
+    - OviniaEmotes
+
+- type: entity
+  parent: OrganBase
+  id: OrganHarpy
+  abstract: true
+  suffix: Harpy
+
+- type: entity
+  abstract: true
+  id: OrganHarpyMetabolizer
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Harpy ]
+
+- type: entity
+  parent: OrganHarpy
+  id: OrganHarpyExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _DV/Mobs/Species/Harpy/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _DV/Mobs/Species/Harpy/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Harpy
+
+- type: entity
+  parent: OrganHarpy
+  id: OrganHarpyInternal
+  abstract: true
+  components:
+    - type: Sprite
+      sprite: _DV/Mobs/Species/Harpy/organs.rsi
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganHarpyExternal ]
+  id: OrganHarpyHead
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganHarpyExternal ]
+  id: OrganHarpyTorso
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Tail
+
+- type: entity
+  parent: [ OrganHarpyTorso ]
+  id: OrganHarpyTorsoMale
+
+- type: entity
+  parent: [ OrganHarpyTorso ]
+  id: OrganHarpyTorsoFemale
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganHarpyExternal ]
+  id: OrganHarpyLegLeft
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganHarpyExternal ]
+  id: OrganHarpyHandLeft
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganHarpyExternal ]
+  id: OrganHarpyArmLeft
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganHarpyExternal ]
+  id: OrganHarpyFootLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganHarpyExternal ]
+  id: OrganHarpyLegRight
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganHarpyExternal ]
+  id: OrganHarpyHandRight
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganHarpyExternal ]
+  id: OrganHarpyArmRight
+  components:
+  - type: VisualOrganMarkings
+    # Inferus: hideableLayers removed - no clothing in Inferus hides the RArmExtension layer,
+    # and NoOrgansWithoutClothing fails on hideable layers that nothing can cover.
+    markingData:
+      layers:
+      - RArmExtension
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganHarpyExternal ]
+  id: OrganHarpyFootRight
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganHarpyInternal, OrganHarpyMetabolizer ]
+  id: OrganHarpyLungs
+  name: harpy lungs
+  description: "An advanced pair of avian lungs. Filters oxygen by way of moving air constantly through air sacs."

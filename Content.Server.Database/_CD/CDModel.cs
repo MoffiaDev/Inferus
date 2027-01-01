@@ -62,6 +62,11 @@ public static class CDModel
 
         public DbRecordEntryType Type { get; set; }
 
+        // Inferus - crew record editing
+        public string AddedBy { get; set; } = string.Empty;
+
+        public int AddedRoundId { get; set; }
+
         public int CDProfileId { get; set; }
         public CDProfile CDProfile { get; set; } = null!;
     }

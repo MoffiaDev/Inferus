@@ -276,6 +276,7 @@
       - id: ModularReceiver
       - id: WeaponFlareGun
       - id: BarberScissors
+      - id: SuitSealantCanister # Funky
       - !type:GroupSelector
         children:
         - id: DrinkSpaceGlue

@@ -520,7 +520,9 @@ public abstract partial class SharedXenoArtifactSystem
         var output = new HashSet<Entity<XenoArtifactNodeComponent>>();
         foreach (var s in successors)
         {
-            output.Add(GetNode((ent, ent.Comp), s));
+            // Inferus
+            if (TryGetNode(ent, s, out var successor))
+                output.Add(successor.Value);
         }
 
         return output;

@@ -1,0 +1,17 @@
+# Playtime gate for the CMO off-coat (50 hours as CMO)
+- type: loadoutEffectGroup
+  id: ProCMO
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChiefMedicalOfficer
+      time: 180000 # 50 hrs
+
+- type: loadout
+  id: ChiefMedicalOfficerOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ProCMO
+  equipment:
+    neck: ClothingNeckCloakCMOCoat

@@ -1,0 +1,12 @@
+# Inferus - changed from aegis to sec
+- type: entity
+  parent: CryogenicSleepUnit
+  id: FunkyCryogenicSleepUnitSecurity
+  name: security cryogenic sleep unit
+  description: Property of Aetheris Security. Standard-issue cryogenic sleep unit.
+  suffix: Spawner, Security
+  components:
+  - type: ReservedFor
+    department: Security
+  - type: PointLight
+    color: Red

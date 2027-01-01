@@ -1,0 +1,119 @@
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintPink
+  name: pink leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/pink_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/pink_leopard.rsi
+      clothingVisuals:
+        outerClothing-allulalo:
+          - state: equipped-OUTERCLOTHING-allulalo
+    # Inferus: this repo's TemperatureProtectionComponent has a single
+    # "coefficient"; mapped from Omu's coolingCoefficient 0.1 (the protective value).
+    - type: TemperatureProtection
+      coefficient: 0.1
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodLeopardPink
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintPurple
+  name: purple leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/purple_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/purple_leopard.rsi
+      clothingVisuals:
+        outerClothing-allulalo:
+          - state: equipped-OUTERCLOTHING-allulalo
+    # Inferus: this repo's TemperatureProtectionComponent has a single
+    # "coefficient"; mapped from Omu's coolingCoefficient 0.1 (the protective value).
+    - type: TemperatureProtection
+      coefficient: 0.1
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodLeopardPurple
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintBlue
+  name: blue leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/blue_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/blue_leopard.rsi
+      clothingVisuals:
+        outerClothing-allulalo:
+          - state: equipped-OUTERCLOTHING-allulalo
+    # Inferus: this repo's TemperatureProtectionComponent has a single
+    # "coefficient"; mapped from Omu's coolingCoefficient 0.1 (the protective value).
+    - type: TemperatureProtection
+      coefficient: 0.1
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodLeopardBlue
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintGreen
+  name: green leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/green_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/green_leopard.rsi
+      clothingVisuals:
+        outerClothing-allulalo:
+          - state: equipped-OUTERCLOTHING-allulalo
+    # Inferus: this repo's TemperatureProtectionComponent has a single
+    # "coefficient"; mapped from Omu's coolingCoefficient 0.1 (the protective value).
+    - type: TemperatureProtection
+      coefficient: 0.1
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodLeopardGreen
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintWhite
+  name: white leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/white_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/white_leopard.rsi
+      clothingVisuals:
+        outerClothing-allulalo:
+          - state: equipped-OUTERCLOTHING-allulalo
+    # Inferus: this repo's TemperatureProtectionComponent has a single
+    # "coefficient"; mapped from Omu's coolingCoefficient 0.1 (the protective value).
+    - type: TemperatureProtection
+      coefficient: 0.1
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodLeopardWhite
+
+- type: entity
+  parent: ClothingOuterWinterCoatToggleable
+  id: ClothingOuterCoatLeopardPrintBlack
+  name: black leopard print coat
+  description: A leopard print jacket, cozy for winter and just in time for the station's newest fashion magazine.
+  components:
+    - type: Sprite
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/black_leopard.rsi
+    - type: Clothing
+      sprite: _Omu/Clothing/OuterClothing/LeopardCoats/black_leopard.rsi
+      clothingVisuals:
+        outerClothing-allulalo:
+          - state: equipped-OUTERCLOTHING-allulalo
+    # Inferus: this repo's TemperatureProtectionComponent has a single
+    # "coefficient"; mapped from Omu's coolingCoefficient 0.1 (the protective value).
+    - type: TemperatureProtection
+      coefficient: 0.1
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodLeopardBlack

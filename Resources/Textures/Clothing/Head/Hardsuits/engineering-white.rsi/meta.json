@@ -10,7 +10,7 @@
         {
             "name": "icon"
         },
-      {
+        {
             "name": "icon-up"
         },
         {
@@ -23,7 +23,7 @@
             "name": "equipped-head",
             "directions": 4
         },
-      {
+        {
             "name": "equipped-head-up",
             "directions": 4
         },
@@ -39,7 +39,7 @@
             "name": "equipped-head-vox",
             "directions": 4
         },
-      {
+        {
             "name": "equipped-head-up-vox",
             "directions": 4
         },
@@ -55,7 +55,7 @@
             "name": "equipped-head-reptilian",
             "directions": 4
         },
-      {
+        {
             "name": "equipped-head-up-reptilian",
             "directions": 4
         },
@@ -81,6 +81,14 @@
         },
         {
             "name": "equipped-head-unshaded-vulpkanin",
+            "directions": 4
+        },
+        {
+            "name": "equipped-head-harpy",
+            "directions": 4
+        },
+        {
+            "name": "equipped-head-light-harpy",
             "directions": 4
         }
     ]

@@ -1,0 +1,221 @@
+#Fluids
+
+- type: entity
+  id: TriggerVodka
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Vodka
+
+- type: entity
+  id: TriggerMilk
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Milk
+    - MilkGoat
+    - MilkChocolate
+    - MilkStrawberry
+    - MilkBanana
+
+- type: entity
+  id: TriggerBleach
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Bleach
+
+- type: entity
+  id: TriggerCleaner
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - SpaceCleaner
+
+- type: entity
+  id: TriggerMutagen
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - UnstableMutagen
+
+- type: entity
+  id: TriggerCoffee
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Coffee
+    - CafeLatte
+
+- type: entity
+  id: TriggerLube
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - SpaceLube
+
+- type: entity
+  id: TriggerLSD
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - MindbreakerToxin
+    - SpaceDrugs
+
+- type: entity
+  id: TriggerCopper
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Copper
+    - CopperBlood
+
+- type: entity
+  id: TriggerEgg
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Egg
+
+- type: entity
+  id: TriggerWine
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Wine
+
+- type: entity
+  id: TriggerBeer
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Beer
+
+- type: entity
+  id: TriggerCitrus
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATReactive
+    reagents:
+    - Lemonade
+    - JuiceLemon
+    - LemonLime
+    - LemonLimeCranberry
+    - JuiceLime
+    - OrangeLimeSoda
+
+- type: entity
+  id: TriggerSilicon
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: BorgChassis
+    radius: 2
+  - type: XATReactive
+    reagents:
+    - Silicon
+
+- type: entity
+  id: TriggerMatch
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: Matchstick
+    radius: 2
+  - type: XATReactive
+    reagents:
+    - Phosphorus
+
+#Components
+
+- type: entity
+  id: TriggerGeiger
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: Geiger
+    radius: 2
+
+- type: entity
+  id: TriggerRadio
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: RadioSpeaker
+    radius: 2
+
+- type: entity
+  id: TriggerFlashImmunity
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: FlashImmunity
+    radius: 2
+
+- type: entity
+  id: TriggerTechnologyDisk
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: TechnologyDisk
+    radius: 2
+
+- type: entity
+  id: TriggerPaper
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: Paper
+    radius: 2
+
+- type: entity
+  id: TriggerBattery
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: Battery
+    radius: 2
+
+- type: entity
+  id: TriggerAnomScanner
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: AnomalyScanner
+    radius: 2
+
+- type: entity
+  id: TriggerLightbulb
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: LightBulb
+    radius: 2
+
+- type: entity
+  id: TriggerPAI
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: PAI
+    radius: 2
+
+- type: entity
+  id: TriggerDice
+  parent: BaseXenoArtifactTrigger
+  components:
+  - type: XATCompNearby
+    requireComponentWithName: Dice
+    radius: 2

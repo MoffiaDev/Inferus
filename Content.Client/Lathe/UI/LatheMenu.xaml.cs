@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using Content.Client.Materials;
+using Content.Client._Inferus.Mothroach; // Inferus - mothroach command
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Lathe;
 using Content.Shared.Lathe.Prototypes;
@@ -21,6 +22,7 @@ public sealed partial class LatheMenu : FancyWindow
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private InferusMothroachManager _mothroach = default!; // Inferus - mothroach command
 
     private readonly SpriteSystem _spriteSystem;
     private readonly LatheSystem _lathe;
@@ -341,6 +343,14 @@ public sealed partial class LatheMenu : FancyWindow
 
     public Control GetRecipeDisplayControl(LatheRecipePrototype recipe)
     {
+        // Start Inferus - mothroach command: lathe icons become moths for the runner.
+        if (_mothroach.IsActive)
+        {
+            var seed = recipe.Icon?.ToString() ?? recipe.Result?.ToString() ?? recipe.ID.ToString();
+            return new TextureRect() { Texture = _mothroach.MothroachFor(seed) };
+        }
+        // End Inferus
+
         if (recipe.Icon != null)
             return new TextureRect() { Texture = _spriteSystem.Frame0(recipe.Icon) };
 

@@ -7,11 +7,16 @@ using Content.Shared.Interaction;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
+using Content.Shared._Inferus.PaperLanguage; // Inferus
 using Robust.Shared.Player;
 using Robust.Shared.Audio.Systems;
 using static Content.Shared.Paper.PaperComponent;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.IdentityManagement.Components; // funky
+using Content.Shared.Mind.Components; // funky
+using Content.Shared.Roles;
+using Content.Shared._Funkystation.Handwriting; // funky // funky
 
 namespace Content.Shared.Paper;
 
@@ -25,6 +30,7 @@ public sealed partial class PaperSystem : EntitySystem
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private InferusPaperLanguageSystem _inferusPaperLanguage = default!; // Inferus
     [Dependency] private SharedAudioSystem _audio = default!;
 
     [Dependency] private EntityQuery<PaperComponent> _paperQuery = default!;
@@ -47,6 +53,7 @@ public sealed partial class PaperSystem : EntitySystem
         SubscribeLocalEvent<RandomPaperContentComponent, MapInitEvent>(OnRandomPaperContentMapInit);
 
         SubscribeLocalEvent<ActivateOnPaperOpenedComponent, PaperWriteEvent>(OnPaperWrite);
+        SubscribeLocalEvent<PaperComponent, PaperSignatureRequestMessage>(OnSignatureRequest); // funky
     }
 
     private void OnMapInit(Entity<PaperComponent> entity, ref MapInitEvent args)
@@ -188,9 +195,13 @@ public sealed partial class PaperSystem : EntitySystem
 
         if (args.Text.Length <= entity.Comp.ContentSize)
         {
-            SetContent(entity, args.Text);
+            // Start Inferus - rewrite [language=X]...[/language] segments based on the writer's language knowledge
+            var text = _inferusPaperLanguage.ProcessLanguageTags(args.Text, args.Actor);
 
-            var paperStatus = string.IsNullOrWhiteSpace(args.Text) ? PaperStatus.Blank : PaperStatus.Written;
+            SetContent(entity, text);
+
+            var paperStatus = string.IsNullOrWhiteSpace(text) ? PaperStatus.Blank : PaperStatus.Written;
+            // End Inferus
 
             if (TryComp<AppearanceComponent>(entity, out var appearance))
                 _appearance.SetData(entity, PaperVisuals.Status, paperStatus, appearance);
@@ -246,6 +257,13 @@ public sealed partial class PaperSystem : EntitySystem
         if (!entity.Comp.StampedBy.Contains(stampInfo))
         {
             entity.Comp.StampedBy.Add(stampInfo);
+
+            // funky: clean unfilled form and signature tags when stamping to finalize the document
+            var cleanedContent = CleanUnfilledTags(entity.Comp.Content);
+            if (cleanedContent != entity.Comp.Content)
+            {
+                SetContent(entity, cleanedContent);
+            }
             Dirty(entity);
             if (entity.Comp.StampState == null && TryComp<AppearanceComponent>(entity, out var appearance))
             {
@@ -304,6 +322,77 @@ public sealed partial class PaperSystem : EntitySystem
     {
         _uiSystem.SetUiState(entity.Owner, PaperUiKey.Key, new PaperBoundUserInterfaceState(entity.Comp.Content, entity.Comp.StampedBy, entity.Comp.Mode));
     }
+
+    // Start Inferus
+    private void OnSignatureRequest(Entity<PaperComponent> entity, ref PaperSignatureRequestMessage args)
+    {
+        var signature = GetPlayerSignature(args.Actor);
+        // funky, ported Funky Station PR #320: use the player's handwriting font
+        var rendered = HandwritingFontHelper.WrapIfHandwritten(EntityManager, args.Actor, signature);
+        var newText = ReplaceNthSignatureTag(entity.Comp.Content, args.SignatureIndex, rendered);
+        SetContent(entity, newText);
+
+        _adminLogger.Add(LogType.Chat, LogImpact.Low,
+            $"{ToPrettyString(args.Actor):player} signed {ToPrettyString(entity):entity} with signature: {signature}");
+    }
+
+    /// <summary>
+    /// Gets the player's signature using the identity system (funky edited to be only the name, Funky Station PR #320)
+    /// </summary>
+    private string GetPlayerSignature(EntityUid player)
+    {
+        // Get the identity entity (ID card, etc.)
+        var identityEntity = player;
+        if (TryComp<IdentityComponent>(player, out var identity) &&
+            identity.IdentityEntitySlot != null &&
+            identity.IdentityEntitySlot.ContainedEntity is { } idEntity)
+        {
+            identityEntity = idEntity;
+        }
+
+        // Get name from identity or fallback to entity name
+        return MetaData(identityEntity).EntityName;
+    }
+
+    /// <summary>
+    /// Replaces the nth occurrence of [signature] tag with replacement text.
+    /// </summary>
+    private static string ReplaceNthSignatureTag(string text, int index, string replacement)
+    {
+        const string signatureTag = "[signature]";
+        var currentIndex = 0;
+        var pos = 0;
+
+        while (pos < text.Length)
+        {
+            var foundPos = text.IndexOf(signatureTag, pos);
+            if (foundPos == -1) break;
+
+            if (currentIndex == index)
+            {
+                return text.Substring(0, foundPos) + replacement + text.Substring(foundPos + signatureTag.Length);
+            }
+
+            currentIndex++;
+            pos = foundPos + signatureTag.Length;
+        }
+
+        return text;
+    }
+
+    /// <summary>
+    /// Removes any unfilled [form] and [signature] tags, and converts [check] tags to ☐.
+    /// Called when the paper is stamped to finalize the document.
+    /// </summary>
+    /// <param name="text">The paper text to clean</param>
+    /// <returns>Text with unfilled tags cleaned</returns>
+    private static string CleanUnfilledTags(string text)
+    {
+        return text.Replace("[form]", string.Empty)
+                  .Replace("[signature]", string.Empty)
+                  .Replace("[check]", "☐");
+    }
+    // End Inferus
 }
 
 /// <summary>

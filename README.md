@@ -87,3 +87,6 @@ Content under these subdirectories either originate from their respective fork, 
 | `_Polonium`      | Polonium Station    | https://github.com/polonium14/polonium-station          | AGPL 3.0 |
 | `_Starlight`     | Starlight           | https://github.com/ss14Starlight/space-station-14      | MIT / AGPL3.0 / SL LICENSE |
 | `_DEN`           | The Den             | https://codeberg.org/TheDenSS14/TheDenTwo              |    MIT   |
+| `_Impstation`    | Imp Station         | https://github.com/impstation/imp-station-14           | AGPL 3.0 |
+| `_Mono`          | Monolith            | https://github.com/Monolith-Station/Monolith/          | AGPL 3.0 |
+| `_Harmony`       | Harmony            | https://github.com/ss14-harmony/space-station-14/     | AGPL 3.0 |

@@ -1,0 +1,29 @@
+- type: antag
+  id: Asakim
+  name: roles-antag-asakim-name
+  objective: roles-antag-asakim-objective
+  antagonist: true
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 172800 # 48 hours
+
+- type: antagSpecifier
+  id: Asakim
+  prefRoles: [ Asakim ]
+  pickPlayer: false # shuttle-only antagonist, never picked from the antag preference menu
+  spawnerPrototype: SpawnPointGhostAsakim
+  startingGear: AsakimGear
+  briefing:
+    text: asakim-role-briefing
+    color: "#5085fa"
+    sound: /Audio/_DV/Ambience/Antag/asakimbriefing.ogg
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: true
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  # Inferus - DeltaV's SurgerySpeedModifier (1.5x surgery speed) removed: it multiplies
+  # Shitmed's SurgerySpeedModifyEvent, which has no equivalent in Inferus' surgery system.
+  mindRoles:
+  - MindRoleAsakim

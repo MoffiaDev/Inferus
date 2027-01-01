@@ -47,7 +47,7 @@
     sprite: Clothing/Neck/Misc/bling.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseObviousBadge] # imp examine
   id: ClothingNeckLawyerbadge
   name: lawyer badge
   description: A badge to show that the owner is a 'legitimate' lawyer who passed the Aetheris bar exam required to practice law. # Inferus
@@ -56,8 +56,12 @@
     sprite: Clothing/Neck/Misc/lawyerbadge.rsi
   - type: Clothing
     sprite: Clothing/Neck/Misc/lawyerbadge.rsi
+    slots: # Starlight - misc slot instead of neck
+    - misc
   - type: TypingIndicatorClothing
     proto: lawyer
+  - type: WearerGetsExamineText # imp
+    thingType: obvious-type-law
 
 - type: entity
   parent: ClothingNeckBase
@@ -74,3 +78,6 @@
     tags:
     - Trash
     - WhitelistChameleon
+  - type: Clothing # Starlight - override the neck slot inherited from ClothingNeckBase
+    slots:
+    - misc

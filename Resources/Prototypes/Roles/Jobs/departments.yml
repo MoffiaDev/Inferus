@@ -1,7 +1,7 @@
 - type: department
-  id: Cargo
-  name: department-Cargo
-  description: department-Cargo-description
+  id: Logistics # Inferus - ported DeltaV's cargo->logistics rebrand (was: id: Cargo); Inferus lore already calls this department Logistics
+  name: department-Logistics # Inferus - was department-Cargo
+  description: department-Logistics-description # Inferus - was department-Cargo-description
   color: "#A46106"
   roles:
   - CargoTechnician
@@ -14,9 +14,10 @@
   description: department-CentralCommand-description
   color: "#ff3700" # Inferus: was "#0c344d"
   weight: 120 # Highest weight of all NT departments; Central Command's authority is absolute
-  editorHidden: true
+  editorHidden: false # Inferus
   roles:
   - CentralCommandOfficial
+  - CentralCommandIntern # Inferus
 
 - type: department
   id: Civilian

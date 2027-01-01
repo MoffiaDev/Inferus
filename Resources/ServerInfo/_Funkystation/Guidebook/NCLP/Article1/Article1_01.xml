@@ -1,0 +1,54 @@
+<Document>
+    # Alert Levels
+
+    The station uses a tiered alert level system to indicate the level and nature of potential threats to personnel.
+
+    ## Code Green
+
+        There is no threat present on the station. Personnel are encouraged to conduct themselves as they usually would.
+
+    ## Code Yellow
+
+        There is a considerable threat to the station's structural integrity and/or atmosphere, such as spacing across multiple parts of the station. Personnel are encouraged to:
+            - Avoid damaged, spaced, superheated, supercooled, or otherwise hazardous areas.
+            - Follow the guidance of any Engineering personnel present regarding the threat.
+            - Maximize their suit sensors.
+
+    ## Code Blue
+
+        There is a suspected potential threat or security issue present on the station, such as a criminal or other hostile activity. Personnel are encouraged to:
+            - Follow the guidance of their heads of staff regarding the threat.
+            - Stay vigilant and aware of their surroundings.
+            - Maximize their suit sensors.
+
+        The Security department is encouraged to carry equipment proportional to the size and nature of the threat, such as long arms while pursuing a violent felon.
+
+    ## Code Red
+
+        Evidence of felony-level and/or widespread criminal activity has been uncovered and is actively being pursued by the Security department. Personnel are to comply with any search orders given by Security and understand that events may be delayed or canceled while ACTIVE SWEEP is in effect.
+
+        The Security department is encouraged to carry equipment proportional to the size and nature of the threat, such as long arms while pursuing a violent felon.
+
+    ## Code Violet
+
+        There is a lethal biohazard present on the station. Personnel are to:
+            - Cover their faces, if possible.
+            - Obey any quarantine issued by the Chief Medical Officer.
+            - Maximize their suit sensors.
+            - Suspend all events and other activities.
+
+        The Security department is encouraged to work with the Captain and the Chief Medical Officer to enforce any quarantines.
+
+    ## Code Gamma
+
+        All hell has broken loose and martial law is in effect. Only Central Command can declare code gamma, and it cannot be lifted once enacted. Unless explicitly ordered to do so otherwise by the Captain and/or Security personnel, personnel are to:
+            - Follow the guidance of their heads of staff regarding the threat.
+            - Stay within their departments if possible. Civilians are to remain in their office or the Service area.
+            - Stay out of maintenance areas. Entering maintenance areas during gamma is extremely dangerous and may result in injury or death.
+            - Maximize their suit sensors.
+            - Suspend all events and other activities.
+            - Listen to Central Command authorities when possible.
+            - Make their way to evacuation points if the station is being evacuated.
+
+        The Security department is encouraged to carry any equipment necessary to neutralize the threat.
+</Document>

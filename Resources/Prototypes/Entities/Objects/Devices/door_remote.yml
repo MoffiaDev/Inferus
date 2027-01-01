@@ -172,7 +172,7 @@
       color: "#5b4523"
   - type: Access
     groups:
-    - Cargo
+    - Logistics # Inferus - was Cargo
 
 - type: entity
   parent: [DoorRemoteDefault, BaseCommandContraband]

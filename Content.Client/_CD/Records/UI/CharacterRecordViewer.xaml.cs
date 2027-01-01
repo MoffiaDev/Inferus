@@ -1,4 +1,5 @@
 using Content.Client.UserInterface.Controls;
+using Content.Client._Inferus.Records; // Inferus - crew record editing confirmation window
 using Content.Shared.Administration;
 using Content.Shared.Security;
 using Content.Shared.StationRecords;
@@ -36,6 +37,13 @@ public sealed partial class CharacterRecordViewer : FancyWindow
     private readonly RecordEntryViewPopup _entryView = new();
     private List<PlayerProvidedCharacterRecords.RecordEntry>? _entries;
 
+    // Start Inferus - crew record editing
+    private readonly RecordEntryEditPopup _crewEntryPopup = new();
+    private int _currentRoundId;
+    private int? _crewEntryEditIndex;
+    private CrewRecordConfirmWindow? _crewConfirmDialog;
+    // End Inferus
+
     private DialogWindow? _wantedReasonDialog;
     private DialogWindow? _historyEntryDialog;
     private CriminalRecord? _currentCriminalRecord;
@@ -58,6 +66,12 @@ public sealed partial class CharacterRecordViewer : FancyWindow
     private uint? _openRecordKey;
     public event Action<SecurityStatus, string?>? OnSetSecurityStatus;
     public event Action<string>? OnAddSecurityHistory;
+
+    // Start Inferus - crew record editing: fired after the abuse-warning confirmation, carrying the
+    // category the console is writing to (admin consoles follow the selected tab).
+    public event Action<string, string, string, RecordConsoleType>? OnAddCrewEntry;
+    public event Action<int, string, string, string, RecordConsoleType>? OnEditCrewEntry;
+    // End Inferus
     public event Action<int>? OnDeleteSecurityHistory;
 
     public uint? SecurityWantedStatusMaxLength;
@@ -133,6 +147,20 @@ public sealed partial class CharacterRecordViewer : FancyWindow
             _entryView.SetContents(_entries[idx]);
             _entryView.Open();
         };
+
+        // Start Inferus - crew record editing
+        _crewEntryPopup.OnClose += OnCrewEntryPopupClosed;
+        CrewRecordAddButton.OnPressed += _ => OpenCrewEntryPopup(null);
+        CrewRecordEditButton.OnPressed += _ =>
+        {
+            if (_entries == null || !RecordEntryList.GetSelected().Any())
+                return;
+            var idx = RecordEntryList.IndexOf(RecordEntryList.GetSelected().First());
+            if (idx < 0 || idx >= _entries.Count)
+                return;
+            OpenCrewEntryPopup(idx);
+        };
+        // End Inferus
 
         StatusOptionButton.OnItemSelected += args =>
         {
@@ -256,6 +284,13 @@ public sealed partial class CharacterRecordViewer : FancyWindow
 
         RecordEntryViewType.Visible = false;
         _type = state.ConsoleType;
+
+        // Start Inferus - crew record editing: remember the round for the shift-lock rule and
+        // gate the buttons on having a record selected.
+        _currentRoundId = state.CurrentRoundId;
+        CrewRecordAddButton.Disabled = state.SelectedRecord == null;
+        CrewRecordEditButton.Disabled = state.SelectedRecord == null;
+        // End Inferus
 
         var isSecurityConsole = _type == RecordConsoleType.Security || _type == RecordConsoleType.Admin;
         CurrentShiftContainer.Visible = isSecurityConsole;
@@ -440,6 +475,73 @@ public sealed partial class CharacterRecordViewer : FancyWindow
             ++i;
         }
     }
+
+    // Start Inferus - crew record editing
+    /// <summary>
+    /// The category the console is writing to. Admin consoles follow the selected tab; other
+    /// consoles always use their own type.
+    /// </summary>
+    private RecordConsoleType SelectedCrewCategory =>
+        _type == RecordConsoleType.Admin
+            ? (RecordConsoleType)RecordEntryViewType.SelectedId
+            : _type ?? RecordConsoleType.Employment;
+
+    private void OpenCrewEntryPopup(int? editIndex)
+    {
+        if (editIndex is int idx && _entries != null)
+        {
+            var entry = _entries[idx];
+            // Shift-lock rule: only entries added during the current round can be edited.
+            if (entry.AddedRoundId <= 0 || entry.AddedRoundId != _currentRoundId)
+            {
+                var lockedDialog = new CrewRecordConfirmWindow(
+                    Loc.GetString("inferus-crew-records-shift-locked-header"),
+                    Loc.GetString("inferus-crew-records-shift-locked"),
+                    cancel: false);
+                lockedDialog.OpenCentered();
+                return;
+            }
+        }
+
+        _crewEntryEditIndex = editIndex;
+        _crewEntryPopup.ShowCrewWarning = true;
+        _crewEntryPopup.SetContents(editIndex is int i ? _entries![i]
+            : new PlayerProvidedCharacterRecords.RecordEntry("", "", ""));
+        _crewEntryPopup.OpenCentered();
+    }
+
+    private void OnCrewEntryPopupClosed()
+    {
+        // The popup closes on Save, but re-validate in case it was dismissed via the window controls.
+        var contents = _crewEntryPopup.GetContents();
+        if (string.IsNullOrWhiteSpace(contents.Title)
+            || string.IsNullOrWhiteSpace(contents.Involved)
+            || string.IsNullOrWhiteSpace(contents.Description))
+            return;
+
+        _crewConfirmDialog?.Close();
+
+        // Abuse-warning confirmation before anything is sent to the server.
+        var confirm = new CrewRecordConfirmWindow(
+            Loc.GetString("inferus-crew-records-confirm-title"),
+            Loc.GetString("inferus-crew-records-warning-body"),
+            okText: Loc.GetString("inferus-crew-records-confirm-ok"));
+        confirm.OnConfirmed += () =>
+        {
+            // Inferus - force the server's state push to fully re-populate the record contents;
+            // the same-record guard in UpdateState would otherwise discard the refresh, since
+            // editing or adding an entry keeps the selected record key unchanged.
+            _openRecordKey = null;
+
+            if (_crewEntryEditIndex is int idx)
+                OnEditCrewEntry?.Invoke(idx, contents.Title, contents.Involved, contents.Description, SelectedCrewCategory);
+            else
+                OnAddCrewEntry?.Invoke(contents.Title, contents.Involved, contents.Description, SelectedCrewCategory);
+        };
+        _crewConfirmDialog = confirm;
+        confirm.OpenCentered();
+    }
+    // End Inferus
 
     private void UpdateRecordBoxEmployment(FullCharacterRecords record)
     {

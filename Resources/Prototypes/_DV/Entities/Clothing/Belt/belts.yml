@@ -1,0 +1,63 @@
+- type: entity
+  parent: ClothingBeltSecurityWebbing
+  id: ClothingBeltSecurityWebbingAsakim
+  name: asakim carrier
+  description: A rugged chest rig that holds combat gear and field tools alike.
+  components:
+  - type: Storage
+    # Full lists redeclared: whitelists don't merge across prototype inheritance.
+    whitelist:
+      tags:
+      # Security (upstream ClothingBeltSecurity)
+      - CigPack
+      - Taser
+      - SecBeltEquip
+      - Radio
+      - Sidearm
+      - MagazinePistol
+      - MagazineMagnum
+      - CombatKnife
+      - HandGrenade
+      - Stunbaton
+      # Tools (BaseClothingBeltEngineering subset)
+      - Powerdrill
+      - Wirecutter
+      - Crowbar
+      - Screwdriver
+      - Flashlight
+      - Wrench
+      - GeigerCounter
+      - Flare
+      - CableCoil
+      - HolofanProjector
+      - Multitool
+      - AppraisalTool
+      - JawsOfLife
+      - GPS
+      - WeldingMask
+      - RemoteSignaller
+      - UtilityKnife
+      components:
+      # Security (upstream ClothingBeltSecurity)
+      - FlashOnTrigger
+      - SmokeOnTrigger
+      - Flash
+      - Handcuff
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+      - DoorRemote
+      - Whistle
+      - BalloonPopper
+      # Tools (BaseClothingBeltEngineering subset)
+      - StationMap
+      - SprayPainter
+      - SprayPainterAmmo
+      - NetworkConfigurator
+      - RCD
+      - RCDAmmo
+      - Welder
+      - PowerCell
+      - Geiger
+      - TRayScanner
+      - GasAnalyzer
+      - HandLabeler

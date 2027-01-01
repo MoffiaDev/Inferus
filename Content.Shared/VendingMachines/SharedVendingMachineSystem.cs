@@ -34,6 +34,7 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
         Subs.BuiEvents<VendingMachineComponent>(VendingMachineUiKey.Key, subs =>
         {
             subs.Event<VendingMachineEjectMessage>(OnInventoryEjectMessage);
+            subs.Event<VendingMachineRequestBalanceMessage>(OnRequestBalanceMessage); // Inferus - economy
         });
     }
 
@@ -122,6 +123,11 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
     }
 
     protected virtual void UpdateUI(Entity<VendingMachineComponent?> entity) { }
+
+    /// <summary>
+    /// Inferus - economy: client asked for its current credits balance; the server pushes the answer.
+    /// </summary>
+    protected virtual void OnRequestBalanceMessage(Entity<VendingMachineComponent> entity, ref VendingMachineRequestBalanceMessage args) { }
 
     public void RestockInventoryFromPrototype(EntityUid uid,
         VendingMachineComponent? component = null, float restockQuality = 1f)

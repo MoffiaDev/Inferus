@@ -25,6 +25,13 @@ public sealed partial class VacuumHearingSystem : EntitySystem
 
     public const float VacuumOcclusion = 18f;
 
+    // Inferus - start: external world-silencing hook, flipped by the _Funkystation death
+    // memorial. The engine's GetOcclusionOverride event is single-target and this system owns it,
+    // so the memorial cannot subscribe its own override and sets this flag instead.
+    public bool ExternalSilence { get; set; }
+    public const float ExternalSilenceOcclusion = 60f;
+    // Inferus - end
+
     public const float ContactMuffle = 0.4f;
 
     public const float OwnMuffle = 0.15f;
@@ -135,6 +142,11 @@ public sealed partial class VacuumHearingSystem : EntitySystem
 
     private float GetOcclusion(MapCoordinates listener, Vector2 delta, float distance, EntityUid? ignoredEnt)
     {
+        // Inferus - start: world-silencing for the death memorial
+        if (ExternalSilence)
+            return ExternalSilenceOcclusion;
+        // Inferus - end
+
         // Racy across audio threads, good enough for a debug counter.
         OcclusionCalls++;
 

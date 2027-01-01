@@ -8,6 +8,7 @@
     - id: UnknownShuttleManOWar
     - id: UnknownShuttleInstigator
     - id: UnknownShuttleNTQuark
+    - id: AsakimShuttle # Inferus - ported from DeltaV PR #4459 / Monolith PR #2129 (asakim bioweapon shuttle)
 
 # Shuttle Game Rules
 

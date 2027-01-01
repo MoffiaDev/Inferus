@@ -58,6 +58,58 @@
       weight: 0.5
     - id: TriggerAttackParticleEngine
       weight: 0.1
+    # Start Inferus - Funky Station #77 artifact trigger weights
+    - id: TriggerVodka
+      weight: 1
+    - id: TriggerMilk
+      weight: 1
+    - id: TriggerBleach
+      weight: 0.5
+    - id: TriggerCleaner
+      weight: 1
+    - id: TriggerLube
+      weight: 0.5
+    - id: TriggerLSD
+      weight: 0.5
+    - id: TriggerSilicon
+      weight: 0.5
+    - id: TriggerMutagen
+      weight: 0.5
+    - id: TriggerCoffee
+      weight: 0.5
+    - id: TriggerCopper
+      weight: 0.5
+    - id: TriggerEgg
+      weight: 1
+    - id: TriggerCitrus
+      weight: 0.5
+    - id: TriggerWine
+      weight: 0.5
+    - id: TriggerBeer
+      weight: 0.5
+    - id: TriggerGeiger
+      weight: 1
+    - id: TriggerRadio
+      weight: 1
+    - id: TriggerFlashImmunity
+      weight: 1
+    - id: TriggerTechnologyDisk
+      weight: 1
+    - id: TriggerPaper
+      weight: 1
+    - id: TriggerBattery
+      weight: 1
+    - id: TriggerAnomScanner
+      weight: 1
+    - id: TriggerLightbulb
+      weight: 1
+    - id: TriggerPAI
+      weight: 0.25
+    - id: TriggerMatch
+      weight: 0.5
+    - id: TriggerDice
+      weight: 0.5
+    # End Inferus
 
 - type: entityTable
   id: XenoArtifactHandheldOnlyTriggerTable

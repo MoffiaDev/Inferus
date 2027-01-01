@@ -1,0 +1,19 @@
+- type: entity
+  id: BasePDA
+  components:
+  - type: Pda
+    bankCardSlot:
+      name: bank-card-slot-name
+      priority: -3
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Machines/id_insert.ogg
+      whitelist:
+        components:
+        - BankCard
+    # Inferus: PDAs spawn with a blank bank card; CharacterBalanceSystem links it to the
+    # character's persisted scrip account on spawn.
+    bankCard: BlankBankCard
+  - type: ContainerContainer
+    containers:
+      PDA-bank-card: !type:ContainerSlot
+        showEnts: false

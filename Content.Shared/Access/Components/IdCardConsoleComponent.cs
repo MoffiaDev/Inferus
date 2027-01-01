@@ -48,7 +48,7 @@ public sealed partial class IdCardConsoleComponent : Component
         "Brig",
         "Detective",
         "Captain",
-        "Cargo",
+        "Logistics", // Inferus - was "Cargo"
         "Chapel",
         "Chemistry",
         "ChiefEngineer",

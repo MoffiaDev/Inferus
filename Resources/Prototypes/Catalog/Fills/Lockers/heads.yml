@@ -12,6 +12,7 @@
     - id: DoorRemoteCargo
     - id: AstroNavCartridge
     - id: ClothingHandsKnuckleDustersQM
+    - id: FunkyLockerMasterKey # Inferus
     - id: PlushieLizardJobQuartermaster
       prob: 0.02
 
@@ -72,6 +73,7 @@
     - id: ClothingMaskGasCaptain
     - id: JetpackCaptainFilled
     - id: OxygenTankFilled
+    - id: SuitSealantCanister # Funky
 
 # No laser locker, used when the antique laser is placed in the special display crate
 - type: entity
@@ -115,8 +117,11 @@
   table: !type:AllSelector
     children:
     - id: AccessConfigurator
+    - id: BoxBankCard # Inferus: bank cards for the Head of Personnel
+    - id: BoxPaymentSquare # Inferus: payment square for the Head of Personnel
     - id: BoxEncryptionKeyPassenger
     - id: BoxEncryptionKeyService
+    - id: BoxFolderCateringDigiboard # Inferus
     - id: BoxHeadset
     - id: BoxHoPCircuitboards
     - id: BoxHoPStamps
@@ -179,6 +184,7 @@
     - id: ClothingShoesBootsMagAdv
     - id: JetpackVoidFilled
     - id: OxygenTankFilled
+    - id: SuitSealantCanister # Funky
 
 # No hardsuit locker
 - type: entity
@@ -233,6 +239,7 @@
     - id: ClothingMaskBreathMedical
     - id: ClothingOuterHardsuitMedical
     - id: OxygenTankFilled
+    - id: SuitSealantCanister # Funky
 
 # No hardsuit locker
 - type: entity
@@ -284,6 +291,7 @@
     - id: ClothingMaskBreath
     - id: ClothingOuterHardsuitRd
     - id: OxygenTankFilled
+    - id: SuitSealantCanister # Funky
 
 # No hardsuit locker
 - type: entity
@@ -346,6 +354,7 @@
     - id: ClothingOuterHardsuitSecurityRed
     - id: JetpackSecurityFilled
     - id: OxygenTankFilled
+    - id: SuitSealantCanister # Funky
 
 # No hardsuit locker
 - type: entity

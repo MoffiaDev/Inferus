@@ -4,7 +4,8 @@ highlights-headofpersonnel = Head Of Personnel, "HoP", Service, "Serv", "Bridge"
 highlights-chiefengineer = Chief Engineer, "CE", Engineering, "Engi", "Bridge", "Command"
 highlights-chiefmedicalofficer = Chief Medical Officer, "CMO", Medbay, Medical, "Med", "Bridge", "Command"
 highlights-headofsecurity = Head of Security, "HoS", Armory, Security, "Sec", "Bridge", "Command"
-highlights-quartermaster = Quartermaster, "QM", Cargo, Supply, "Bridge", "Command"
+# Inferus - moved to _Inferus/job/logistics.ftl
+# highlights-quartermaster = Quartermaster, "QM", Cargo, Supply, "Bridge", "Command"
 highlights-researchdirector = Research Director, "RD", Science, "Sci", "Bridge", "Command"
 
 # Security

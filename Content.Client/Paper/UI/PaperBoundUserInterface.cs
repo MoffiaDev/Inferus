@@ -1,3 +1,5 @@
+using Content.Client._Funkystation.Paper; // funky
+using Content.Shared._Funkystation.Paper; // funky
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -8,7 +10,7 @@ using static Content.Shared.Paper.PaperComponent;
 namespace Content.Client.Paper.UI;
 
 [UsedImplicitly]
-public sealed class PaperBoundUserInterface : BoundUserInterface
+public sealed partial class PaperBoundUserInterface : BoundUserInterface // DeltaV - made partial, ported DeltaV PR #3689
 {
     [ViewVariables]
     private PaperWindow? _window;
@@ -23,6 +25,11 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindow<PaperWindow>();
         _window.OnSaved += InputOnTextEntered;
+        _window.OnSignatureRequested += OnSignatureRequested; // funky
+        _window.Typing += OnTyping; // DeltaV - ported DeltaV PR #3689
+        _window.SubmitPressed += OnSubmit; // DeltaV - ported DeltaV PR #3689
+        _window.OnClose += OnSubmit; // DeltaV - ported DeltaV PR #3689
+        _window.OnWriting += OnWriting; // funky, scribbles while you write
 
         if (EntMan.TryGetComponent<PaperComponent>(Owner, out var paper))
         {
@@ -49,5 +56,17 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
             _window.Input.TextRope = Rope.Leaf.Empty;
             _window.Input.CursorPosition = new TextEdit.CursorPos(0, TextEdit.LineBreakBias.Top);
         }
+    }
+
+    private void OnSignatureRequested(int signatureIndex) // funky
+    {
+        SendMessage(new PaperSignatureRequestMessage(signatureIndex));
+    }
+
+    // funky, everyone hear you're still at it
+    private void OnWriting()
+    {
+        if (EntMan.System<PaperWritingSystem>().TryWrite())
+            SendMessage(new PaperWritingMessage());
     }
 }

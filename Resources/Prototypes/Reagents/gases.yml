@@ -17,7 +17,7 @@
       - !type:Oxygenate
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Human, Animal, Rat, Plant, Arachnid, Apid ] #Macrocosm, add Apid
+          type: [ Human, Animal, Rat, Plant, Arachnid, Apid, Harpy ] #Macrocosm, add Apid. Inferus - Harpy added for the DV harpy lungs' metabolizer type
       # Convert Oxygen into CO2.
       - !type:ModifyLungGas
         conditions:
@@ -48,7 +48,7 @@
       - !type:Oxygenate
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Human, Animal, Rat, Plant, Arachnid, Moth, Apid ] #Macrocosm, add Apid
+          type: [ Human, Animal, Rat, Plant, Arachnid, Moth, Apid, Harpy ] #Macrocosm, add Apid. Inferus - Harpy added for the DV harpy lungs' metabolizer type
       # Convert Oxygen into CO2.
       - !type:ModifyLungGas
         conditions:
@@ -302,6 +302,8 @@
         - !type:MetabolizerTypeCondition
           type: [ Slime ]
           inverted: true
+        - !type:BloodReagentCondition #  Funky atmos - /tg/ gases
+          reagent: NitrosylPlasmide
         type: Local
         visualType: Medium
         messages: [ "effect-sleepy" ]
@@ -312,6 +314,8 @@
         - !type:MetabolizerTypeCondition
           type: [ Slime ]
           inverted: true
+        - !type:BloodReagentCondition #  Funky atmos - /tg/ gases
+          reagent: NitrosylPlasmide
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
       - !type:ModifyStatusEffect
@@ -320,6 +324,8 @@
         - !type:MetabolizerTypeCondition
           type: [ Slime ]
           inverted: true
+        - !type:BloodReagentCondition #  Funky atmos - /tg/ gases
+          reagent: NitrosylPlasmide
         effectProto: StatusEffectForcedSleeping
         time: 3
         type: Update

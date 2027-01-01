@@ -15,6 +15,7 @@ using Content.Shared._MACRO.Announcements;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Robust.Shared.Audio.Systems;
+using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -43,6 +44,7 @@ namespace Content.Server.RoundEnd
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private ServerStationSystem _stationSystem = default!;
         [Dependency] private AnnouncerManager _announcer = default!; // Macrocosm edit
+        [Dependency] private IPlayerManager _playerManager = default!; // Inferus
 
         // Macrocosm edit start
         private static readonly ProtoId<AnnouncementSoundPrototype> ShuttleCalledAnnouncementId = "ShuttleCalled";
@@ -55,6 +57,26 @@ namespace Content.Server.RoundEnd
         /// Countdown to use where there is no station alert countdown to be found.
         /// </summary>
         public TimeSpan DefaultCountdownDuration { get; set; } = TimeSpan.FromMinutes(10);
+
+        /// Inferus - dynamic round end time
+        private TimeSpan GetDynamicRoundEndTime()
+        {
+            // Inferus: honor an explicit DefaultCountdownDuration override (tests and admin tooling
+            // set this property directly, and it is also the upstream fallback knob); only fall
+            // back to the player-count-based dynamic time when it was left at its default.
+            if (DefaultCountdownDuration != TimeSpan.FromMinutes(10))
+                return DefaultCountdownDuration;
+
+            var players = _playerManager.PlayerCount;
+            if (players <= 10)
+                return TimeSpan.FromMinutes(5);
+
+            var minutes = 5 + (players - 10) / 4 * 3;
+            if (minutes > 20)
+                minutes = 20;
+
+            return TimeSpan.FromMinutes(minutes);
+        }
 
         private CancellationTokenSource? _countdownTokenSource = null;
         private CancellationTokenSource? _cooldownTokenSource = null;
@@ -149,18 +171,21 @@ namespace Content.Server.RoundEnd
         /// <param name="cantRecall">if the station shouldn't be able to recall the shuttle</param>
         public void RequestRoundEnd(EntityUid? requester = null, EntityUid? machine = null, bool checkCooldown = true, string text = "round-end-system-shuttle-called-announcement", string name = "round-end-system-shuttle-sender-announcement", bool cantRecall = false)
         {
-            var duration = DefaultCountdownDuration;
-
-            if (requester != null)
-            {
-                var stationUid = _stationSystem.GetOwningStation(requester.Value);
-                if (TryComp<AlertLevelComponent>(stationUid, out var alertLevelComp))
-                {
-                    duration = ProtoMan
-                        .Index(alertLevelComp.CurrentAlertLevel)
-                        .ShuttleTime;
-                }
-            }
+            // Inferus - start
+            // var duration = DefaultCountdownDuration;
+            //
+            // if (requester != null)
+            // {
+            //     var stationUid = _stationSystem.GetOwningStation(requester.Value);
+            //     if (TryComp<AlertLevelComponent>(stationUid, out var alertLevelComp))
+            //     {
+            //         duration = ProtoMan
+            //             .Index(alertLevelComp.CurrentAlertLevel)
+            //             .ShuttleTime;
+            //     }
+            // }
+            var duration = GetDynamicRoundEndTime();
+            // Inferus - end
 
             RequestRoundEnd(duration, requester, machine, checkCooldown, text, name, cantRecall);
         }

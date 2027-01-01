@@ -1,0 +1,5 @@
+- type: Tag # Impstation's BROS pet entity is not ported; the tag exists so the nest blacklist stays valid.
+  id: BROS
+
+- type: Tag # Prize tickets are not ported; the tag exists so the nest blacklist stays valid.
+  id: PrizeTicket

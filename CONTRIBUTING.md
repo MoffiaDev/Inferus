@@ -7,199 +7,76 @@ Importantly do not make webedits, copied verbatim from above:
 
 Upstream is the [Wizard's Den](https://github.com/space-wizards/space-station-14) repository that we run on.
 
-# Content Specific to Inferus
+## Codebase conventions
 
-In general, anything you create from scratch (not modifying something that exists from upstream files) should go in an Inferus subfolder, `_Inferus`.
+This section is mostly borrowed from Funky Station.
 
-Examples:
-- `Content.Server/_Inferus/Example/ImAnExampleSystem.cs`
-- `Resources/Prototypes/_Inferus_/example_yaml_file.yml`
-- `Resources/Audio/_Inferus_/Items/squeakyexample.ogg`
-- `Resources/Textures/_Inferus/Icons/crazy_example.rsi`
-- `Resources/Locale/en-US/_Inferus/language-file-example.ftl`
-- `Resources/ServerInfo/Guidebook/_Inferus/WeReallyNeedToWorkOnOurGuidebook.xml`
-  Note that guidebooks go in `ServerInfo/Guidebook/_Inferus_` and not `ServerInfo/_Inferus`!
+Between each fork and downstream of Space Station 14, you'll often notice that each codebase has specific ways of doing things. This is a (hopefully) comprehensive guide on how Inferus should organize its codebase, and a more general guide of what we do and don't want when creating and porting content.
 
-# Changes to Upstream Files
+Some of this information is repeated from WizDen's conventions, and a lot of information between each holds true. I've tried to get the most important information down here, but there's no harm in reading the other two articles. Especially WizDen's, since the information there is true of the entire codebase rather than Funky-specific conventions.
 
-Follow a few guidelines when modifying non-Inferus files, to help us manage our project.
+## Content brought to Inferus should match our licenses
 
-**What qualifies as an "Upstream File"?**
+Inferus is licensed under both the MIT License and the AGPLv3 License. Any code ported or made for Inferus must also be MIT or AGPLv3. Exceptions to other compliant licenses may only be granted after talking to the maintainers and hosts, though this is generally not reliable.
 
-Upstream files are generally known as **any file that isn't in a namespace.**
+## Content must be properly namespaced
 
-These include all files that aren't in any subfolders, like _Inferus.
+A "namespace" is a subfolder in the game's directories that represents content not made by WizDen.
 
-Primarily, **add comments on or around all new or changed lines** in upstream files. Explain what was changed to make resolving merge conflicts easier; we regularly merge new upstream changes into our project. If it's a small change, a simple ```// Inferus``` will do!
+All content PRed to Inferus must be in a downstream's namespace. If it is wholly original work, then it must be under _Inferus. If you are porting something, then the content should remain in its respective downstream namespace. For example, if I am porting something from Ephemeral Space, then the code should remain in the _ES namespace. If a codebase you are porting from does not namespace their own content, then please create a namespace for them.
 
-## Changes to other namespace files
+## Warning
 
-Similar to above, if you are porting anything from, say, Funky Station, and their content is within a _Funkystation folder, you need to try and keep that naming convention, otherwise everything gets messed up and confusing!
+Content being ported does not mean that these conventions do not apply. Please make sure any ported content still follows all of these, which may mean that you need to edit or refactor ported systems.
 
-### Changing Upstream YAML .yml Files
+This includes assets, such as audio, RSIs, XAML pages, and text files.
 
-**Add comments on or around any changed lines.**
+## Use partial classes to namespace clean C# edits
 
-If you add a new component to a prototype, add an explanation to the `type: ...` line. Example:
+If you are adding a new method to an already existing upstream class (either from WizDen or another namespace), you may be asked to move it to a partial class under our namespace. This means you would create a new file in our file structure, and then change the namespace declaration to match the original system. This allows you to cleanly extend the class and its using directives without having to copy paste everything over.
 
-```yml
-- type: entity
-  parent: MobSiliconBase
-  id: MobSupplyBot
-  components:
-  - type: InteractionPopup # Inferus - Pettable supplybots!
-    interactSuccessString: petting-success-supplybot
-    interactFailureString: petting-failure-supplybot
-    interactSuccessSound:
-      path: /Audio/Ambience/Objects/periodic_beep.ogg
-```
+For example, if I want to add a new method called AddTabbyStripes() to the upstream CatSystem, I would not create the method in Content.Server/Cats/CatSystem.cs. Instead, I would create Content.Server/_Inferus/Cats/CatSystem.cs and create my method there. Both classes would become partial, and I would call AddTabbyStripes() in the original system where necessary.
 
-Whereas if you just modify some fields of a component, comment the fields instead, using inline or block comments. Examples:
+## Use partial prototypes to edit upstream prototypes
 
-```yml
-- type: entityTable
-  id: FillLockerWarden
-  table: !type:AllSelector
-    children:
-    - id: ClothingHandsGlovesCombat
-    - id: ClothingShoesBootsSecurityMagboots # Inferus - Added security magboots.
-    - id: ClothingShoesBootsJack
-    #- id: ClothingOuterCoatWarden # Inferus - removed for incongruence
-    #- id: ClothingOuterWinterWarden # Inferus - removed for incongruence
-    - id: RubberStampWarden
-    - id: DoorRemoteArmory
-    - id: HoloprojectorSecurity
-    # Begin Inferus
-    - id: WeaponEnergyShotgun
-    - id: BoxPDAPrisoner
-    - id: LunchboxSecurityFilledRandom
-      prob: 0.3
-    # End Inferus
-```
+Touching non-namespaced prototypes, i.e. the base Wizard's Den YAML, should be avoided where possible. Instead, use partial prototypes to modify them. Partial prototypes are essentially a means for namespaced YAML to override specific attributes for existing prototypes. For more information, see the comments on partialPrototypes.yml in the codebase and the documentation for PartialDirectory in RobustToolbox's IPrototypeManager.
 
-You don't *always* need to append a reason for the comment. You can simply add ``# Inferus`` to let other contributors know that what was modified is an Inferus-related change.
+All partial prototypes created for Inferus go under Resources/Prototypes/_Inferus/_Partials/, replicating the file structure for the relevant prototype subdirectories. For example, if you want to make modifications to the lizard plushie, whose prototype is in Resources/Prototypes/Entities/Objects/Fun/Plushies/plushies.yml, you would create Resources/Prototypes/_Inferus/_Partials/Entities/Objects/Fun/Plushies/plushies.yml (if it doesn't already exist) and add the partial prototype to it. Keep partial prototypes within a file in the same order they are upstream.
 
-### Changing Upstream C# .cs Files
+If, for whatever reason, you are unable to use partial prototypes for a particular edit, make sure you use comments to make it clear that they were edited by Inferus.
 
-If you are adding a lot of C# code, then take advantage of partial classes. Put the new code in its own file in the `_Inferus` folder, if it makes sense.
+## Use the Inferus prefix for new prototypes and locale
 
-Otherwise, **add comments on or around any changed lines.**
+When creating a new prototype for Inferus, prefix the prototype's ID with Inferus (e.g. InferusFlaregunAdvanced, not just FlaregunAdvanced). Similarly, new locale strings should be prefixed with inferus- (e.g. inferus-flaregun-empty).
 
-### Single-Line Changes
-Format should look like this.
-```cs
-/* Importing Namespaces - Include optional comment if its not obvious what its being used for. */
-using Content.Server._DV.Psionics.Glimmer; // Inferus
-using Content.Shared.Damage.Systems; // Inferus - Addition of HandHeldArmor
+## Note
 
-/* Changing an upstream line - Same line as the change */
-if (!TryComp<EyeComponent>(ent, out var eye) || _disabled) // Inferus - check if disabled
+As a side note in regards to naming prototypes, write acronyms and initialisms in ALL CAPS (e.g. InferusClothingEyesGlassesQM, InferusAMEShieldingAdvanced, InferusSwordHOS).
 
-/* Adding - Either same line or above the line. */
-  EnsureComp<PotentialPsionicComponent>(entity); // Inferus - psionics
+If a new prototype would wholly replace an existing one (such as a job's jumpsuits being swapped out for a new wardrobe of clothing prototypes), you should add abstract: true to it using partial prototypes. Alternatively, a file that containly only deprecated prototypes can be ignored by adding the file path to ignoredPrototypes.yml.
 
-/* "Deleting" - Don't actually delete! Just comment out and say why. This only applies to upstream code. */
-// args.StatusIcons.Add(_prototype.Index(component.Icon)); // Inferus - commented out. status icon now added above
-```
+You can also add a line in migration.yml to migrate the old entity to the new one, for example adding the line ClothingOuterWinterHos: InferusClothingOuterWinterHOS. Migrations can be a little finicky, and are supposed to be a "temporary" solution, though, so use them sparingly.
+Also use it with classes that replace upstream functionality
 
-> * Its pretty obvious in the example above that importing `Content.Server._Inferus.Psionics.Glimmer` means we'll be interacting with glimmer so putting `// Inferus - Add Glimmer` is needlessly redundant.
-> * It's not as obvious what the `Content.Shared.Damage.Systems` namespace is used for, since its so broad, so adding a comment what feature is using it helps.
-> * Actual code changes should almost always include the comment after ``// Inferus`.
+Additionally, if you're writing a new system that entirely replaces something upstream (such as a new HandsSystem, for example), use the Inferus prefix to differentiate it (e.g. InferusHandsSystem).
 
-### Multi-Line Changes
-Depending on how much you are editing, putting a comment on EACH line may be excessive, so if you have a larger block of code you are changing, denote it like so:
-```cs
-// Begin Inferus - remove innate radio and radios from pockets
-for (var i = 1; i <= 4; i++) // Arachnids have 4 pockets
-{
-    if (_inventory.TryGetSlotEntity(target, $"pocket{i}", out var headset) && HasComp<HeadsetComponent>(headset))
-        _inventory.TryUnequip(target, $"pocket{i}", true, true);
-}
+## Sprites should adhere to the Inferus palette
 
-RemComp<ActiveRadioComponent>(target); // If the zombie has an innate radio, get rid of it.
-// End Inferus
-```
+This is taken from Funky Station, their artstyle applies to this.
 
-> * Denoting these with a BEGIN and END clearly shows they are block of code without having to read the entire comment. This makes it easier to tell when you're dealing with single-line comments versus a block with merging in conflicts.
->   * Case and order of the first two words is less of a concern. `// Inferus Begin` or `// Begin Inferus` will work fine too.
-> * Try to make your blocks as small as possible, but use your discretion.
-> * If you deleting multiple lines, use line comments (``//``) if its a few lines but if its a larger block (like commenting out an entire function), it is preferable to use block comments (`/* */`).
+We use a modified version of the SPLENDOR AAP palette, which you can find [here](https://github.com/vectorassembly/splendorstation/tree/main). Try to make sure you're using the newest version, since there will be more colors available. We also have a [beginner's guide](https://ellipsus.com/read/1JlZabybZn7IYUS26Y5agz/Funky-Art-Contribution-Beginners-Guide) to contributing art.
 
-#### Soft Exceptions to the Multi-Line "Rules"
-Some multi-line changes can use a single-line comment in certain scenarios. But if you are UNSURE, just use `// Begin Inferus` and `// End Inferus` comments like the previous section does and it'll be fine.
+## Content should be properly commented
 
-I'll give some examples.
-```cs
-/* This change comments out 3 lines but only needs a single line comment because commenting out the if statement implies that its logic will be commented out too. */
-// if (obj.WasModified<TraitPrototype>()) // Inferus - Refreshed in TraitsTab
-// {
-//     _profileEditor.RefreshTraits();
-// }
+You should have comments explaining why and what your code is doing, rather than assuming that code is self-documenting. Readable variable and class names are always good practice, but none of us are omnipresent and can immediately understand what you intended to do. Commenting your code helps lessen the burden on both your fellow contributors and maintainers.
 
-/* Same principle here. This adds two lines but the if statement implies the next line so commenting both lines isn't really needed. */
-if (_flight.IsFlying(entity.Owner)) // Inferus - Harpy Flight
-    return true;
-```
-### New Methods or Component Variables
-Sometimes, you'll need to implement a whole new method or component variable and instead of wrapping it in `// Begin Inferus` and `// End Inferus`, you can just denote that it's an Inferus function in the summary block before the function. This denotes the WHOLE function as an Inferus addition.
+All methods, including event methods, that you make (and port!) should have a comment explaining what they are doing. Line-by-line comments should be used as needed, and are not inherently required. If your code requires a lot of line-by-comments to be understandable, you might want to consider breaking it up into multiple methods and summarizing those.
 
-```cs
-/* New Method Example */
-/// <summary>
-/// Inferus - Handle revealing ninja if cloaked when attacked by a hitscan attack.
-/// </summary>
-private void OnNinjaAttacked(Entity<SpaceNinjaComponent> ent, ref DamageChangedEvent args)
-{
-  ...
-}
+## Comment changes made outside of _Inferus
 
-/* New Component Variable Example */
-/// <summary>
-/// Inferus - If disabled, the action will not disable when no charges remain. Use if you want to handle no charges differently.
-/// </summary>
-[DataField]
-public bool DisableWhenEmpty = true;
-```
+If you alter code, you must leave a comment to indicate that the code was altered and why it was altered. This is to prevent confusion during upstream merges and to ensure your edits do not get accidentally deleted. You may use inline edits to showcase how one line of code was changed, or start and end to indicate that an entire block was changed.
 
-In short:
-* Use `// Begin Inferus` and `// End Delta` to denote a *block* of changes.
-  * Keep blocks as small as possible.
-* Use `// Inferus` on or before the line if its not a block of changes.
-* Use exceptions when they make sense.
-
-### Changing Upstream Localization Fluent .ftl Files
-
-**Move all changed locale strings to a new Inferus file** - use a `.ftl` file in the `_Inferus` folder. Comment out the old strings in the upstream file, and explain that they were moved.
-
-Example:
-
-Commented out old string in `Resources\Locale\en-US\xenoarchaeology\artifact-analyzer.ftl`
-```
-# Inferus - moved to _Inferus file
-# analysis-console-info-effect-value = [font="Monospace" size=11][color=gray]{ $state ->
-#     [true] {$info}
-#     *[false] Unlock nodes to gain info
-# }[/color][/font]
-```
-
-The new version of the string in `Resources\Locale\en-US\_Inferus\xenoarchaeology\artifact-analyzer.ftl`
-```
-analysis-console-info-effect-value = [font="Monospace" size=11][color=gray]{ $state ->
-    [vagueandspecific] {$vagueInfo} ({$specificInfo})
-    [vagueonly] {$vagueInfo} (unable to detect details)
-    [simple] {$specificInfo}
-    [hidden] Unable to detect (unlock to discover)
-    *[noinfo] Unlock nodes to gain info
-}[/color][/font]
-```
-
-Also keep in mind that fluent (.ftl) files **do not support comments on the same line** as a locale value, so be careful when commenting.
-
-### Early merges
-
-We mostly do upstream merges (or, upmerges) in big chunks (e.g. a month of upstream PRs at a time), but urgent changes can be merged early, separately.
-
-Early merges are an exception to the above rules - if cherry-picking a PR for an early merge, you don't need to add `# Inferus` comments, since the code is coming *directly* from upstream without any changes.
+Building off of the prior section, it is especially important that you document why you edited something. If a maintainer does not understand why something was edited originally, and a refactor is pulled downwards, then it is likely that they will revert the change entirely. We need to understand why changes were done originally to be able to recreate them when systems are entirely refactored.
 
 # Mapping
 
@@ -220,8 +97,8 @@ By default, any changelogs goes in the Inferus changelog.
 If you are new to contributing to SS14 in general, have a look at the [SS14 docs](https://docs.spacestation14.io/)!
 
 ## AI-Generated Content
-AI-generated sprites, audio, and artistic content is strictly ***FORBIDDEN*** and *will* result in a repoban.
-Using AI to assist in code is *allowed*, but should not replace your own ability to be creative.
+AI-generated sprites, audio, and artistic content is strictly ***FORBIDDEN*** and *will* result in an automatic closure of your PR.
+Using AI to assist in code is *allowed*, but should not replace your own ability to write code, or be creative.
 
 # The End
 Following these guidelines helps us increase review turnaround time, so be sure to review all linked documents in full!

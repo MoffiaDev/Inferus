@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._DV.CustomObjectiveSummary; // DeltaV
 using Content.Client._ES.Objectives.Ui;
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
@@ -21,6 +22,9 @@ namespace Content.Client._ES.Mind.Ui;
 public sealed partial class ESCharacterWindow : FancyWindow
 {
     [Dependency] private IPrototypeManager _prototype = default!;
+    // Inferus: UIControllers live in the UserInterfaceManager's DI collection, not the global IoC that
+    // windows are injected from, so ESCharacterUIController hands the pinktext controller over instead.
+    public CustomObjectiveSummaryUIController? ObjectiveSummaryController { get; set; }
 
     public ESCharacterWindow()
     {
@@ -70,6 +74,8 @@ public sealed partial class ESCharacterWindow : FancyWindow
         ExtraInfoContainer.Visible = extraControls.Count > 0;
 
         ObjectivesContainer.RemoveAllChildren();
+        // Inferus
+        IssuerContainer.RemoveAllChildren();
         foreach (var (issuer, conditions) in objectives)
         {
             if (conditions.Count == 0)
@@ -77,8 +83,8 @@ public sealed partial class ESCharacterWindow : FancyWindow
 
             var issuerLabel = new RichTextLabel();
             issuerLabel.SetMarkup(Loc.GetString("es-character-window-objective-issuer-fmt",
-                ("issuer", FormattedMessage.EscapeText(issuer))));
-            ObjectivesContainer.AddChild(issuerLabel);
+                ("issuer", issuer)));
+            IssuerContainer.AddChild(issuerLabel);
 
             foreach (var condition in conditions)
             {
@@ -89,6 +95,21 @@ public sealed partial class ESCharacterWindow : FancyWindow
         }
 
         ObjectivesPlaceholder.Visible = !objectives.Values.Any(c => c.Count > 0);
+
+        // Inferus - start: the pinktext button from CharacterUIController (which this window replaces),
+        // so "Write antag summary" is available in the new character UI too. Shown only when the
+        // character has objectives, same as the stock window.
+        if (objectives.Count > 0)
+        {
+            var pinktextButton = new Button
+            {
+                Text = Loc.GetString("custom-objective-button-text"),
+                Margin = new Thickness(0, 10, 0, 10),
+            };
+            pinktextButton.OnPressed += _ => ObjectiveSummaryController?.OpenWindow();
+            ObjectivesContainer.AddChild(pinktextButton);
+        }
+        // Inferus - end
     }
 
     public void SetRoleType(RoleTypePrototype? roleType)

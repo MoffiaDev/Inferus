@@ -68,6 +68,7 @@
   loadouts:
   - ChiefMedicalOfficerCloak
   - ChiefMedicalOfficerMantle
+  - ChiefMedicalOfficerOffcoat # Omu
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerShoes

@@ -3,9 +3,36 @@
   name: job-name-centcommoff
   description: job-description-centcommoff
   playTimeTracker: JobCentralCommandOfficial
-  setPreference: false
+  requirements: # Inferus
+    - !type:OverallPlaytimeRequirement
+      time: 30h
+    - !type:DepartmentTimeRequirement
+      department: Civilian
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Command
+      time: 70h
+    - !type:DepartmentTimeRequirement
+      department: Engineering
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Logistics
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Medical
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Science
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Service
+      time: 10h
+  setPreference: true # Inferus
   startingGear: CentcommGear
-  icon: "JobIconNanotrasen"
+  icon: "JobIconCentCommOfficial" # Inferus - was "JobIconNanotrasen"; dedicated icon
   supervisors: job-supervisors-hos
   accessGroups:
   - AllAccess

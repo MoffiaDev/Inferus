@@ -1,0 +1,25 @@
+# Ported from The Den (https://codeberg.org/TheDenSS14/TheDenTwo, PR #61) via forky-station#505.
+# The Den is MIT licensed; see the attribution table in README.md.
+# Inferus - The Den also ships a SteelTiles category (TileDark/TileWhite/TileSteel); Inferus has
+# no tile construction prototypes (tiles are crafting recipes here), so that category was dropped.
+# Quick-construction categories reachable from steel sheets.
+- type: quickConstructionCategory
+  id: Steel
+  constructionEntries:
+  - MachineFrame
+  - Computer
+  - Girder
+  - MetalRod
+  categoryEntries:
+  - Pipes
+
+- type: quickConstructionCategory
+  id: Pipes
+  name: quickconstruction-category-pipe
+  icon: { sprite: Structures/Piping/Atmospherics/pipe.rsi, state: storageStraight }
+  constructionEntries:
+  - GasPipeStraight
+  - GasPipeBend
+  - GasPipeTJunction
+  - GasPipeFourway
+  - GasPipeManifold

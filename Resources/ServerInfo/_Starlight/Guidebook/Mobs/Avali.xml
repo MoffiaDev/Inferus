@@ -20,4 +20,11 @@
   ## Sounds
 
   The Avali, much like the Resomi, make sounds akin to common bird noises found on Terra, such as chirping and squawking.
+
+  ## Feathers
+  <Box>
+    <GuideEntityEmbed Entity="AvaliFeather" Caption=""/>
+  </Box>
+  Being injured has a chance to cause an Avali to drop a feather, granting them a [color=#1e90ff]short burst of adrenaline[/color]. They can lose up to three feathers at once, which will very slowly regrow over time. Feathers can also be [color=#1e90ff]manually preened[/color] via the context menu.
+
 </Document>

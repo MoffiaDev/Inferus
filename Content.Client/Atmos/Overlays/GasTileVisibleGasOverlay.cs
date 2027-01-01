@@ -1,4 +1,5 @@
 using Content.Client.Atmos.Components;
+using Content.Client._Inferus.Mothroach; // Inferus - mothroach command
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
@@ -33,6 +34,7 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
     private readonly SharedTransformSystem _xformSys;
     private readonly SharedGasTileOverlaySystem _gasTileOverlaySystem;
     private readonly SpriteSystem _spriteSystem;
+    [Dependency] private InferusMothroachManager _mothroach = default!; // Inferus - mothroach command
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities | OverlaySpace.WorldSpaceBelowWorld;
     private readonly ShaderInstance _shader;
@@ -99,7 +101,7 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
         for (var i = 0; i < _gasCount; i++)
         {
             var delays = _frameDelays[i];
-            if (delays.Length == 0)
+            if (delays is null || delays.Length == 0) // Inferus - null when a gas overlay state failed to resolve; skip instead of crashing
                 continue;
 
             var frameCount = _frameCounter[i];
@@ -130,7 +132,8 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
             _shader,
             overlayQuery,
             xformQuery,
-            _xformSys);
+            _xformSys,
+            _mothroach); // Inferus - mothroach command
 
         var mapUid = _mapSystem.GetMapOrInvalid(args.MapId);
 
@@ -154,7 +157,8 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
                     ShaderInstance shader,
                     EntityQuery<GasTileOverlayComponent> overlayQuery,
                     EntityQuery<TransformComponent> xformQuery,
-                    SharedTransformSystem xformSys) state) =>
+                    SharedTransformSystem xformSys,
+                    InferusMothroachManager Mothroach) state) => // last field Inferus - mothroach command
             {
                 if (!state.overlayQuery.TryGetComponent(uid, out var comp) ||
                     !state.xformQuery.TryGetComponent(uid, out var gridXform))
@@ -188,6 +192,26 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
                         var tilePosition = chunk.Origin + (enumerator.X, enumerator.Y);
                         if (!localBounds.Contains(tilePosition))
                             continue;
+
+                        // Start Inferus - mothroach command
+                        if (state.Mothroach.IsActive)
+                        {
+                            var hasVisibleGas = false;
+                            for (var i = 0; i < state.gasCount; i++)
+                            {
+                                if (gas.Opacity[i] > 0 && state.frames[i] != null)
+                                {
+                                    hasVisibleGas = true;
+                                    break;
+                                }
+                            }
+
+                            if (hasVisibleGas)
+                                state.drawHandle.DrawTexture(state.Mothroach.TileMothroach(tilePosition), tilePosition, Color.White);
+
+                            continue;
+                        }
+                        // End Inferus
 
                         for (var i = 0; i < state.gasCount; i++)
                         {

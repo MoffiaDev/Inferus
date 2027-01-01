@@ -1,0 +1,18 @@
+# Playtime gate for the HoP off-coat (50 hours as HoP)
+- type: loadoutEffectGroup
+  id: VeteranHoP
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobHeadOfPersonnel
+      time: 180000 # 50 hrs
+
+# Neck
+- type: loadout
+  id: HeadofPersonnelOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranHoP
+  equipment:
+    neck: ClothingNeckCloakHOPCoat

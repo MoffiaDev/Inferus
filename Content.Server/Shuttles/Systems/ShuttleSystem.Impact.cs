@@ -17,6 +17,7 @@ using Robust.Shared.Random;
 using System.Numerics;
 using Content.Shared.Damage.Components;
 using Content.Shared.Shuttles.Components;
+using Content.Shared._Mono; // Monolith
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -93,6 +94,14 @@ public sealed partial class ShuttleSystem
             !_gridQuery.TryComp(args.OtherEntity, out var otherGrid)
         )
             return;
+
+        // Check if either grid has GridGodMode protection, or if the grids are docked together, to prevent impact // Monolith start
+        var ourProtected = HasComp<GridGodModeComponent>(args.OurEntity);
+        var otherProtected = HasComp<GridGodModeComponent>(args.OtherEntity);
+        var areGridsDocked = _dockSystem.AreGridsDocked(args.OurEntity, args.OtherEntity);
+
+        if (ourProtected || otherProtected || areGridsDocked)
+            return; // Monolith end — Inferus adaptation: method-level guard, Omu used continue inside a loop
 
         var ourBody = args.OurBody;
         var otherBody = args.OtherBody;

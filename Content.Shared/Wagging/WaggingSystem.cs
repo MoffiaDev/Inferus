@@ -41,9 +41,71 @@ public sealed partial class WaggingSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnWaggingMapInit(Entity<WaggingComponent> ent, ref MapInitEvent args)
     {
-        _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action, ent);
-        DirtyField(ent.AsNullable(), nameof(WaggingComponent.ActionEntity));
+        // Inferus
     }
+
+    // Start Inferus
+    /// <summary>
+    /// Re-evaluates the wagging action whenever body markings are applied or changed
+    /// (character appearance load, marking modifier UI), so the action only exists while
+    /// the current tail markings have an animated variant. Runs after BodySystem relays the
+    /// event to the organs, so the marking data being checked is already updated.
+    /// </summary>
+    [SubscribeLocalEvent(after: [typeof(BodySystem)])]
+    private void OnWaggingMarkingsApplied(Entity<WaggingComponent> ent, ref ApplyOrganMarkingsEvent args)
+    {
+        RefreshWaggingAction(ent);
+    }
+
+    private void RefreshWaggingAction(Entity<WaggingComponent> ent)
+    {
+        if (HasAnimatedTailVariant(ent))
+        {
+            _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action, ent);
+            DirtyField(ent.AsNullable(), nameof(WaggingComponent.ActionEntity));
+        }
+        else if (ent.Comp.ActionEntity is not null)
+        {
+            _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
+            ent.Comp.ActionEntity = null;
+            DirtyField(ent.AsNullable(), nameof(WaggingComponent.ActionEntity));
+        }
+    }
+
+    private bool HasAnimatedTailVariant(Entity<WaggingComponent> ent)
+    {
+        if (!_visualBody.TryGatherMarkingsData(ent.Owner,
+                [ent.Comp.Layer],
+                out _,
+                out _,
+                out var applied))
+        {
+            return false;
+        }
+
+        if (!applied.TryGetValue(ent.Comp.Organ, out var markingsSet))
+            return false;
+
+        foreach (var (_, markings) in markingsSet)
+        {
+            foreach (var marking in markings)
+            {
+                var markingId = marking.MarkingId.Id;
+
+                // Inferus - a marking that already IS the animated variant means wagging is currently
+                // enabled; without this the re-check would look for {animated}Animated, find nothing,
+                // and remove the toggle mid-wag (the player could never wag back off).
+                if (markingId.EndsWith(ent.Comp.Suffix))
+                    return true;
+
+                if (ProtoMan.HasIndex<MarkingPrototype>($"{markingId}{ent.Comp.Suffix}"))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+    // End Inferus
 
     /// <summary>
     /// Removes the wagging action during shutdown.

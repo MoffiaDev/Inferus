@@ -363,7 +363,7 @@
   suffix: Cargo
   components:
   - type: AccessReader
-    access: [["Cargo"]]
+    access: [["Logistics"]] # Inferus - was Cargo
 
 - type: entity
   parent: LockableButton

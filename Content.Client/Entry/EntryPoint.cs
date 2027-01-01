@@ -9,6 +9,8 @@ using Content.Client.FeedbackPopup;
 using Content.Client.Fullscreen;
 using Content.Client.GameTicking.Managers;
 using Content.Client.GhostKick;
+using Content.Client._Inferus.Economy; // Inferus
+using Content.Client._Inferus.Mothroach; // Inferus
 using Content.Client.Guidebook;
 using Content.Client.Input;
 using Content.Client.IoC;
@@ -71,6 +73,8 @@ namespace Content.Client.Entry
         [Dependency] private IVoteManager _voteManager = default!;
         [Dependency] private DocumentParsingManager _documentParsingManager = default!;
         [Dependency] private GhostKickManager _ghostKick = default!;
+        [Dependency] private InferusLobbyBalanceManager _inferusLobbyBalances = default!; // Inferus
+        [Dependency] private InferusMothroachManager _inferusMothroach = default!; // Inferus
         [Dependency] private ExtendedDisconnectInformationManager _extendedDisconnectInformation = default!;
         [Dependency] private JobRequirementsManager _jobRequirements = default!;
         [Dependency] private ContentLocalizationManager _contentLoc = default!;
@@ -140,6 +144,8 @@ namespace Content.Client.Entry
             _changelogManager.Initialize();
             _viewportManager.Initialize();
             _ghostKick.Initialize();
+            _inferusLobbyBalances.Initialize(); // Inferus
+            _inferusMothroach.Initialize(); // Inferus
             _extendedDisconnectInformation.Initialize();
             _jobRequirements.Initialize();
             _playbackMan.Initialize();

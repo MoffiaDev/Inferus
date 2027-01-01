@@ -1,0 +1,18 @@
+# Playtime gate for the RD off-coat (50 hours as RD)
+- type: loadoutEffectGroup
+  id: VeteranRD
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobResearchDirector
+      time: 180000 # 50 hrs
+
+# Neck
+- type: loadout
+  id: ResearchDirectorOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranRD
+  equipment:
+    neck: ClothingNeckCloakRDCoat

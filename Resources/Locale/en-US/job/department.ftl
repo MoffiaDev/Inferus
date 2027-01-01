@@ -1,4 +1,5 @@
-department-Cargo = Cargo
+# Inferus - moved to _Inferus/job/logistics.ftl
+# department-Cargo = Cargo
 department-Civilian = Civilian
 department-Command = Command
 department-CentralCommand = Central Command

@@ -8,7 +8,7 @@ job-name-alt-hos-2 = Security Lead
 job-name-alt-hos-3 = Head of Security 2
 
 job-name-alt-qm-1 = Lead Box-Puller
-job-name-alt-qm-2 = Logistics Officer
+job-name-alt-qm-2 = Quartermaster
 job-name-alt-qm-3 = Cargo Lead
 
 job-name-alt-rd-1 = Mystagogue

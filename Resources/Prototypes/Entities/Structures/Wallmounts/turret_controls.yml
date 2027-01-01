@@ -92,7 +92,7 @@
   - type: StationAiWhitelist
   - type: DeployableTurretController
     accessGroups:
-    - Cargo
+    - Logistics # Inferus - was Cargo
     - Command
     - Engineering
     - General
@@ -110,7 +110,7 @@
     - Brig
     - Detective
     - Captain
-    - Cargo
+    - Logistics # Inferus - was Cargo
     - Chapel
     - Chemistry
     - ChiefEngineer

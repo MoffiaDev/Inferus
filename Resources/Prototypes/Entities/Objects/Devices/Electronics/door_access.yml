@@ -132,18 +132,18 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsCargo
-  suffix: Cargo, Locked
+  suffix: Logistics, Locked # Inferus - was Cargo
   components:
   - type: AccessReader
-    access: [["Cargo"]]
+    access: [["Logistics"]] # Inferus - was Cargo
 
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsCargoSalvage
-  suffix: Cargo, Salvage, Locked
+  suffix: Logistics, Salvage, Locked # Inferus - was Cargo
   components:
   - type: AccessReader
-    access: [["Cargo"], ["Salvage"]]
+    access: [["Logistics"], ["Salvage"]] # Inferus - was Cargo
 
 # Engineering
 - type: entity

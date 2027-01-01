@@ -1,0 +1,150 @@
+# SPDX-FileCopyrightText: 2026 Steve <marlumpy@gmail.com>
+# SPDX-License-Identifier: MIT
+
+# Funky atmos - /tg/ gases
+
+- type: gas
+  id: BZ
+  abbreviation: gas-bz-abbreviation
+  name: gases-bz
+  specificHeat: 20
+  heatCapacityRatio: 1.6
+  molarMass: 12
+  color: '#9370db'
+  reagent: BZ
+  pricePerMole: 1.2 #funkystation
+
+- type: gas
+  id: Healium
+  abbreviation: gas-healium-abbreviation
+  name: gases-healium
+  specificHeat: 10
+  heatCapacityRatio: 1.4
+  molarMass: 15
+  gasOverlaySprite:
+    sprite: /Textures/_Funkystation/Effects/atmospherics.rsi
+    state: healium
+  color: '#fa8072'
+  reagent: Healium
+  pricePerMole: 2.7 #funkystation
+
+- type: gas
+  id: Nitrium
+  abbreviation: gas-nitrium-abbreviation
+  name: gases-nitrium
+  specificHeat: 10
+  heatCapacityRatio: 1.4
+  gasOverlaySprite:
+    sprite: /Textures/_Funkystation/Effects/atmospherics.rsi
+    state: nitrium
+  molarMass: 8
+  color: '#a52a2a'
+  reagent: Nitrium
+  pricePerMole: 4
+
+- type: gas
+  id: Pluoxium
+  abbreviation: gas-pluoxium-abbreviation
+  name: gases-pluoxium
+  specificHeat: 80
+  heatCapacityRatio: 1.33
+  molarMass: 32
+  color: '#7b68ee'
+  reagent: Pluoxium
+  pricePerMole: 0.4
+
+- type: gas
+  id: Hydrogen
+  abbreviation: gas-hydrogen-abbreviation
+  name: gases-hydrogen
+  specificHeat: 15
+  heatCapacityRatio: 1.405
+  molarMass: 32
+  color: '#fffaf0'
+  reagent: Hydrogen
+  pricePerMole: 1.2
+
+- type: gas
+  id: HyperNoblium
+  abbreviation: gas-hyper-noblium-abbreviation
+  name: gases-hyper-noblium
+  specificHeat: 2000
+  heatCapacityRatio: 1.4
+  gasOverlaySprite:
+    sprite: /Textures/Effects/atmospherics.rsi
+    state: frezon_old
+  molarMass: 8
+  color: '#33cccc'
+  reagent: Hyper-Noblium
+  pricePerMole: 5
+
+- type: gas
+  id: ProtoNitrate
+  abbreviation: gas-proto-nitrate-abbreviation
+  name: gases-proto-nitrate
+  specificHeat: 30
+  heatCapacityRatio: 1.3
+  gasOverlaySprite:
+    sprite: /Textures/_Funkystation/Effects/atmospherics.rsi
+    state: proto_nitrate
+  gasMolesVisible: 0.1
+  molarMass: 120
+  color: '#009933'
+  reagent: Proto-Nitrate
+  pricePerMole: 0.6
+
+- type: gas
+  id: Zauker
+  abbreviation: gas-zauker-abbreviation
+  name: gases-zauker
+  specificHeat: 350
+  heatCapacityRatio: 1.3
+  gasOverlaySprite:
+    sprite: /Textures/_Funkystation/Effects/atmospherics.rsi
+    state: zauker
+  gasMolesVisible: 0.1
+  molarMass: 110
+  color: '#1c1a1a'
+  reagent: Zauker
+  pricePerMole: 6
+
+- type: gas
+  id: Halon
+  abbreviation: gas-halon-abbreviation
+  name: gases-halon
+  specificHeat: 1.4
+  heatCapacityRatio: 1.3
+  gasOverlaySprite:
+    sprite: /Textures/_Funkystation/Effects/atmospherics.rsi
+    state: halon
+  gasMolesVisible: 0.1
+  molarMass: 150
+  color: '#e3574d'
+  reagent: Halon
+  pricePerMole: 3
+
+- type: gas
+  id: Helium
+  abbreviation: gas-helium-abbreviation
+  name: gases-helium
+  specificHeat: 15
+  heatCapacityRatio: 20
+  molarMass: 4
+  color: '#005959'
+  reagent: Helium
+  pricePerMole: 0.8
+
+- type: gas
+  id: AntiNoblium
+  abbreviation: gas-anti-noblium-abbreviation
+  name: gases-anti-noblium
+  specificHeat: 1
+  heatCapacityRatio: 1
+  gasOverlaySprite:
+    sprite: /Textures/_Funkystation/Effects/atmospherics.rsi
+    state: anti_noblium
+  gasMolesVisible: 0.1
+  molarMass: 200
+  color: '#525151'
+  reagent: Anti-Noblium
+  pricePerMole: 8

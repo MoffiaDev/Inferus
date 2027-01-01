@@ -1434,7 +1434,7 @@
   suffix: Cargo Access
   components:
   - type: AccessReader
-    access: [["Salvage"], ["Cargo"]]
+    access: [["Salvage"], ["Logistics"]] # Inferus - was Cargo
 
 - type: entity
   parent: VendingMachine
@@ -1603,8 +1603,8 @@
 - type: entity
   parent: VendingMachine
   id: VendingMachineCargoDrobe
-  name: CargoDrobe
-  description: A highly advanced vending machine for buying cargo related clothing for free.
+  name: LogisticsDrobe # Inferus - was CargoDrobe
+  description: A highly advanced vending machine for buying logistics related clothing # Inferus - was cargo for free.
   components:
   - type: VendingMachine
     pack: CargoDrobeInventory
@@ -1627,7 +1627,7 @@
     energy: 3.0
     color: "#b89e2a"
   - type: AccessReader
-    access: [["Cargo"]]
+    access: [["Logistics"]] # Inferus - was Cargo
 
 - type: entity
   parent: VendingMachine

@@ -52,7 +52,8 @@ public static class RecordsSerialization
         return entries
             .Where(entry => entry.Type == type)
             .OrderBy(entry => entry.Id)
-            .Select(entry => new PlayerProvidedCharacterRecords.RecordEntry(entry.Title, entry.Involved, entry.Description))
+            // Inferus - carry the crew record stamps (added-by / added-round) through deserialization.
+            .Select(entry => new PlayerProvidedCharacterRecords.RecordEntry(entry.Title, entry.Involved, entry.Description, entry.AddedBy, entry.AddedRoundId))
             .ToList();
     }
 
@@ -90,6 +91,8 @@ public static class RecordsSerialization
             Involved = entry.Involved,
             Description = entry.Description,
             Type = type,
+            AddedBy = entry.AddedBy, // Inferus - crew record editing stamps
+            AddedRoundId = entry.AddedRoundId, // Inferus
         };
     }
 

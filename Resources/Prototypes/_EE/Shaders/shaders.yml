@@ -1,0 +1,10 @@
+# Inferus - renamed the shader id to EE-NightVision; upstream already ships a "NightVision" shader prototype.
+- type: shader
+  id: EE-NightVision
+  kind: source
+  path: "/Textures/_EE/Shaders/nightvision.swsl"
+
+- type: shader
+  id: Flap
+  kind: source
+  path: "/Textures/_EE/Shaders/flap.swsl"

@@ -1,0 +1,18 @@
+# Playtime gate for the captain off-coat (50 hours as Captain)
+- type: loadoutEffectGroup
+  id: VeteranCap
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 180000 # 50 hrs
+
+# Neck
+- type: loadout
+  id: CaptainOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranCap
+  equipment:
+    neck: ClothingNeckCloakCAPCoat

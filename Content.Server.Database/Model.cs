@@ -21,6 +21,7 @@ namespace Content.Server.Database
 
         public DbSet<Preference> Preference { get; set; } = null!;
         public DbSet<Profile> Profile { get; set; } = null!;
+        public DbSet<InferusEconomyModel.InferusCharacterBalance> InferusCharacterBalance { get; set; } = null!; // Inferus: per-character economy balances
         public DbSet<AssignedUserId> AssignedUserId { get; set; } = null!;
         public DbSet<Player> Player { get; set; } = default!;
         public DbSet<Admin> Admin { get; set; } = null!;
@@ -309,6 +310,7 @@ namespace Content.Server.Database
             MoffModel.Configure(modelBuilder); // Inferus
             CDModel.Configure(modelBuilder); // Inferus: Cosmatic Drift record system port
             StarLightModel.Configure(modelBuilder); // Inferus: Starlight character info port
+        InferusEconomyModel.Configure(modelBuilder); // Inferus: per-character economy balances
         }
 
         public virtual IQueryable<AdminLog> SearchLogs(IQueryable<AdminLog> query, string searchText)

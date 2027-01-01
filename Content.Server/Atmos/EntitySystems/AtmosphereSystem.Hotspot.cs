@@ -208,6 +208,9 @@ public sealed partial class AtmosphereSystem
             return;
 
         var isFlammable = IsMixtureFuel(tile.Air);
+        var hypernob = tile.Air.GetMoles(Gas.HyperNoblium); // Funky atmos - /tg/ gases
+        if (hypernob > 5f) // Funky atmos - /tg/ gases - hyper-noblium suppresses ignition
+            return;
 
         if (tile.Hotspot.Valid)
         {

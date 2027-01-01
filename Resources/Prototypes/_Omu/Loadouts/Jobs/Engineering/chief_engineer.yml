@@ -1,0 +1,28 @@
+# Playtime gate for the CE off-coats (50 hours as CE)
+- type: loadoutEffectGroup
+  id: VeteranCE
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChiefEngineer
+      time: 180000 # 50 hrs
+
+# Neck
+- type: loadout
+  id: ChiefEngineerWhiteOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranCE
+  equipment:
+    neck: ClothingNeckCloakCECoatWhite
+  groupBy: "ceoffcoat"
+
+- type: loadout
+  id: ChiefEngineerGreenOffcoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: VeteranCE
+  equipment:
+    neck: ClothingNeckCloakCECoatGreen
+  groupBy: "ceoffcoat"

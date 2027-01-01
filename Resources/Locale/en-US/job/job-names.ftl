@@ -36,7 +36,8 @@ job-name-musician = Musician
 job-name-paramedic = Paramedic
 job-name-passenger = Passenger
 job-name-psychologist = Psychologist
-job-name-qm = Quartermaster
+# Inferus - moved to _Inferus/job/logistics.ftl
+# job-name-qm = Quartermaster
 job-name-rd = Research Director
 job-name-reporter = Reporter
 job-name-research-assistant = Research Assistant
@@ -116,7 +117,8 @@ JobMusician = Musician
 JobParamedic = Paramedic
 JobPassenger = Passenger
 JobPsychologist = Psychologist
-JobQuartermaster = Quartermaster
+# Inferus - moved to _Inferus/job/logistics.ftl
+# JobQuartermaster = Quartermaster
 JobReporter = Reporter
 JobResearchAssistant = Research Assistant
 JobResearchDirector = Research Director

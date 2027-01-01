@@ -8,7 +8,7 @@
   supervisors: job-supervisors-qm
   guides: [ Cargo ] # TODO: should have a more specific guidebook page instead of using the department itself
   access:
-  - Cargo
+  - Logistics # Inferus - was Cargo
   - Maintenance
   extendedAccess:
   - Salvage

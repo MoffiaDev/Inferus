@@ -62,8 +62,8 @@
   layer: Mod
   isShaded: true
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
-    state: MindShield
+    sprite: /Textures/_Funkystation/Interface/Misc/job_icons_borders.rsi # Funky
+    state: MindShieldBorder # Funky - consistency with other job icon borders
 
 - type: statusIcon
   id: CrewBorderIcon

@@ -43,6 +43,8 @@
       path: /Audio/_MACRO/Voice/Allulalo/allulalo_say.ogg
     DefaultDeathgasp:
       /Audio/_MACRO/Voice/Allulalo/allulalo_deathgasp.ogg
+    Awebo: # Inferus
+      collection: AweboCalls
 
 - type: speechVerb
   id: Allulalo

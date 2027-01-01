@@ -47,6 +47,7 @@
     - id: LoneOpsSpawn
     - id: WizardSpawn
     - id: SpaceChangelingSpawn
+    - id: ReplicatorSpawn # Inferus
     - id: PursuerSpawn # Inferus
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
@@ -667,7 +668,7 @@
     reoccurrenceDelay: 20
   - type: GreytideVirusRule
     accessGroups:
-    - Cargo
+    - Logistics # Inferus - was Cargo
     - Command
     - Engineering
     - Research

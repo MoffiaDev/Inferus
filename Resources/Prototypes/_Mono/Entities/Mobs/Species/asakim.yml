@@ -1,0 +1,339 @@
+# SPDX-FileCopyrightText: 2022 DrSmugleaf
+# SPDX-FileCopyrightText: 2022 EmoGarbage404
+# SPDX-FileCopyrightText: 2022 Flipp Syder
+# SPDX-FileCopyrightText: 2025 starch
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceAsakim
+  name: asakim appearance
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganAsakimTorso
+      Head: OrganAsakimHead
+      ArmLeft: OrganAsakimArmLeft
+      ArmRight: OrganAsakimArmRight
+      HandLeft: OrganAsakimHandLeft
+      HandRight: OrganAsakimHandRight
+      LegLeft: OrganAsakimLegLeft
+      LegRight: OrganAsakimLegRight
+      FootLeft: OrganAsakimFootLeft
+      FootRight: OrganAsakimFootRight
+      Brain: OrganReptilianBrain
+      Eyes: OrganAsakimEyes
+      Tongue: OrganReptilianTongue
+      Appendix: OrganReptilianAppendix
+      Ears: OrganReptilianEars
+      Lungs: OrganReptilianLungs
+      Heart: OrganReptilianHeart
+      Stomach: OrganReptilianStomach
+      Liver: OrganReptilianLiver
+      Kidneys: OrganReptilianKidneys
+  - type: HumanoidProfile
+    species: Asakim
+  # DeltaV gear displacement maps for the 1.2-scale lizard body; overrides the
+  # inherited human jumpsuit/shoes maps only (rest of InventoryBase stays).
+  - type: Inventory
+    speciesId: asakim
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: jumpsuit
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
+    femaleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: jumpsuit-female
+      shoes: # Inferus - DeltaV had this too; without it female Asakim boots lose their displacement
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/displacement.rsi
+            state: shoes
+
+# Visual organs: same reptilian skeleton, Asakim sprites.
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganReptilianExternal ]
+  id: OrganAsakimTorso
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Tail
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganReptilianExternal ]
+  id: OrganAsakimHead
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.HeadTop
+    - enum.HumanoidVisualLayers.HeadSide
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganReptilianExternal ]
+  id: OrganAsakimArmLeft
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganReptilianExternal ]
+  id: OrganAsakimArmRight
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganReptilianExternal ]
+  id: OrganAsakimHandLeft
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganReptilianExternal ]
+  id: OrganAsakimHandRight
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganReptilianExternal ]
+  id: OrganAsakimLegLeft
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganReptilianExternal ]
+  id: OrganAsakimLegRight
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganReptilianExternal ]
+  id: OrganAsakimFootLeft
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganReptilianExternal ]
+  id: OrganAsakimFootRight
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+
+- type: entity
+  parent: [ OrganReptilianEyes ]
+  id: OrganAsakimEyes
+  name: asakim eyes
+  components:
+  # Inferus - only override the visual data (avali/resomi pattern). Overriding Sprite
+  # kept OrganBaseEyes' eyeball-l/r layers, which don't exist in asakimeyes.rsi (sprite error spam).
+  - type: VisualOrgan
+    data:
+      sprite: _Mono/Mobs/Customization/asakimeyes.rsi
+      state: eyes
+
+- type: entity
+  save: false
+  name: Urist McAsakim
+  parent:
+  - AppearanceAsakim
+  - BaseSpeciesMobOrganic
+  id: BaseMobAsakim
+  abstract: true
+  components:
+  # Inferus: species sprites come from organs; hideLayersOnEquip (Snout/HeadSide) has no
+  # current equivalent and the organ hideable layers cover it.
+  - type: Puller
+    needsHands: false
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.7
+    baseSprintSpeed: 4.65
+    weightlessAcceleration: 1.5 # Slightly more maneuverable in space.
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.48
+        density: 275 # It's an abandoned bioweapon species with 4 arms, of course it should be able to fight an Oni.
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Sprite
+    scale: 1.2, 1.2
+  # Inferus: upstream has no PlayerToolModifier component; the 0.7x pry bonus was dropped.
+  - type: BonusMeleeDamage
+    damageModifierSet:
+      coefficients:
+        Blunt: 1.1
+        Slash: 1.1
+        Piercing: 1.1
+        Asphyxiation: 1
+  - type: Icon
+    sprite: _Mono/Mobs/Species/Asakim/parts.rsi
+    state: full
+  # Inferus: Hunger/Thirst dropped; BaseSpeciesMobOrganicNoCrawl already carries Satiation.
+  - type: Butcherable
+    butcheringType: Spike
+    spawned:
+    - id: FoodMeatLizard
+      amount: 7
+  - type: Speech
+    speechSounds: Lizard
+    speechVerb: Reptilian
+    allowedEmotes: ['Thump']
+  - type: TypingIndicator
+    proto: lizard
+  - type: Vocal
+    emoteSounds: MaleReptilian
+  - type: BodyEmotes
+    soundsId: ReptilianBodyEmotes
+  - type: Damageable
+    damageModifierSet: GenemoddedScale
+  - type: Injurable
+    damageContainer: Biological
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    angle: 30
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 15
+        Structural: 24
+  # Inferus
+  - type: SolutionManager
+    solutions:
+    - SolutionAsakimVenom
+  # DeltaV moved night vision onto the eye organ via Organ.onAdd; Inferus organs don't
+  # relay overlays, so (like Resomi) it goes on the mob itself.
+  # Inferus - DeltaV had it permanently enabled
+  - type: NightVision
+    enabled: false
+    action: ActionToggleNightVision
+    overlayColor: "#ae65bf"
+  - type: MeleeChemicalInjector
+    solution: melee
+    transferAmount: 1
+  - type: TemperatureDamage
+    heatDamageThreshold: 400
+    coldDamageThreshold: 285
+    coldDamage:
+      types:
+        Cold: 0.05 # per second, scales with temperature & other constants
+    heatDamage:
+      types:
+        Heat: 0.6 # per second, scales with temperature & other constants
+  - type: Wagging
+  - type: NpcFactionMember
+    factions:
+    - Syndicate # Making new AI factions is annoying with all the hostilities I have to add, whatever.
+  # DeltaV gear displacements (_White displacement.rsi) hang off Inventory; see Appearance.
+  # Inferus
+  - type: LanguageKnowledge
+    speaks:
+    - Asakim
+    understands:
+    - Asakim
+    - GalacticCommon
+  - type: BlockWriting # can't speak common, can't write common. better get an AAC tablet
+
+- type: entity
+  save: false
+  name: Urist McAsakim
+  suffix: Urisst' MzAsakim
+  parent: BaseMobAsakim
+  id: MobAsakim
+
+- type: entity
+  parent: BaseMobAsakim
+  id: MobAsakimRandom
+  name: Urist McAsakim
+  suffix: Random Appearance
+  components:
+  - type: RandomHumanoidAppearance
+  - type: RandomMetadata
+    nameSegments:
+    - NamesReptilianMale
+
+- type: damageModifierSet
+  id: GenemoddedScale # Strong brute-focused scales.
+  coefficients:
+    Cold: 1.2
+    Radiation: 1.2
+    Poison: 1.2
+    Piercing: 0.8
+    Slash: 0.95 # DeltaV - emphasize slash weakness, was 0.75
+    Blunt: 0.75
+    Heat: 1.1
+    Shock: 1.1
+
+# Inferus - the asakim's melee venom, spawned by its SolutionManager (see BaseMobAsakim).
+- type: entity
+  parent: [SolutionWeapon, SolutionTiny]
+  id: SolutionAsakimVenom
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 20
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: GastroToxin
+        Quantity: 20

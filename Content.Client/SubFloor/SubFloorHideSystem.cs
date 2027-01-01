@@ -1,4 +1,5 @@
 using Content.Client.UserInterface.Systems.Sandbox;
+using Content.Shared.Atmos.Components; // SL ventcraw
 using Content.Shared.SubFloor;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
@@ -13,6 +14,21 @@ public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
     [Dependency] private IUserInterfaceManager _ui = default!;
 
     private bool _showAll;
+    private bool _showVentPipe; // SL ventcraw
+
+    // SL add, ported from Starlight via Impstation for ventcrawl pipe visibility
+    [ViewVariables(VVAccess.ReadWrite)]
+    public bool ShowVentPipe
+    {
+        get => _showVentPipe;
+        set
+        {
+            if (_showVentPipe == value) return;
+            _showVentPipe = value;
+
+            UpdateAll();
+        }
+    }
 
     [ViewVariables(VVAccess.ReadWrite)]
     public bool ShowAll
@@ -57,7 +73,15 @@ public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
 
         scannerRevealed &= !ShowAll; // no transparency for show-subfloor mode.
 
-        var revealed = !covered || ShowAll || scannerRevealed;
+        // SL edit start, ported from Starlight via Impstation for ventcrawl pipe visibility
+        var showVentPipe = false;
+        if (HasComp<PipeAppearanceComponent>(uid))
+        {
+            showVentPipe = ShowVentPipe;
+        }
+
+        var revealed = !covered || ShowAll || scannerRevealed || showVentPipe;
+        // SL edit end
 
         // set visibility & color of each layer
         foreach (var layer in args.Sprite.AllLayers)

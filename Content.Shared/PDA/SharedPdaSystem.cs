@@ -31,6 +31,14 @@ namespace Content.Shared.PDA
             ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaIdSlotId, pda.IdSlot);
             ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaPenSlotId, pda.PenSlot);
             ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaPaiSlotId, pda.PaiSlot);
+            // Inferus: ported Funky's bank card slot registration (fs98 scrip economy)
+            if (pda.BankCardSlot is { } bankCardSlot)
+            {
+                // wallets (and any other Pda holder) can configure a starting bank card
+                if (pda.BankCard is { } bankCard)
+                    bankCardSlot.StartingItem = bankCard;
+                ItemSlotsSystem.AddItemSlot(uid, PdaComponent.PdaBankCardSlotId, bankCardSlot);
+            }
 
             UpdatePdaAppearance(uid, pda);
         }
@@ -40,6 +48,9 @@ namespace Content.Shared.PDA
             ItemSlotsSystem.RemoveItemSlot(uid, pda.IdSlot);
             ItemSlotsSystem.RemoveItemSlot(uid, pda.PenSlot);
             ItemSlotsSystem.RemoveItemSlot(uid, pda.PaiSlot);
+            // Inferus
+            if (pda.BankCardSlot is { } bankCardSlot)
+                ItemSlotsSystem.RemoveItemSlot(uid, bankCardSlot);
         }
 
         protected virtual void OnItemInserted(EntityUid uid, PdaComponent pda, EntInsertedIntoContainerMessage args)

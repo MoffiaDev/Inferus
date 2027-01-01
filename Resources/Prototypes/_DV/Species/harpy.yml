@@ -1,0 +1,15 @@
+- type: species
+  id: Harpy
+  name: species-name-harpy
+  roundStart: true
+  prototype: MobHarpy
+  dollPrototype: AppearanceHarpy
+  skinColoration: Hues # Inferus - was HumanToned
+  voices:
+  - SoundsHarpyMale
+  - SoundsHarpyFemale
+  - SoundsHarpy
+  defaultSoundsBySex:
+  - SoundsHarpyMale
+  - SoundsHarpyFemale
+  - SoundsHarpy

@@ -5,14 +5,14 @@
   playTimeTracker: JobSalvageSpecialist
   requirements:
     - !type:DepartmentTimeRequirement
-      department: Cargo
+      department: Logistics # Inferus - was Cargo
       time: 2.5h
   icon: "JobIconShaftMiner"
   startingGear: SalvageSpecialistGear
   supervisors: job-supervisors-qm
   guides: [ Salvage ]
   access:
-  - Cargo
+  - Logistics # Inferus - was Cargo
   - Salvage
   - Maintenance
   - External

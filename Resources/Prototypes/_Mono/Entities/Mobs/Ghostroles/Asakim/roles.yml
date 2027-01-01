@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2025 starch
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# DeltaV - this goes unused in our port, but it's being left in so admins can spawn these guys with their gear
+- type: entity
+  parent: MobAsakim
+  id: MobAsakimGhostrole
+  name: asakim warrior
+  suffix: Asakim
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: True
+  # Inferus - DeltaV's empty HumanoidAppearance block removed (no such component here);
+  # RandomHumanoidAppearance above covers profile generation.
+  - type: Loadout
+    prototypes: [AsakimGear]
+    #roleLoadout: [RoleSurvivalTankOnly] # DeltaV - nope
+  - type: GhostRole
+    name: ghost-role-information-asakim-name
+    description: ghost-role-information-asakim-description
+    rules: ghost-role-information-asakim-rules
+    raffle:
+      settings: default
+    # Inferus - DeltaV's per-GhostRole requirements field doesn't exist here; the 48h
+    # playtime requirement lives on the Asakim antag prototype instead.
+    mindRoles: # DeltaV
+    - MindRoleAsakim
+  - type: GhostTakeoverAvailable
+  - type: RandomMetadata
+    nameSegments:
+    - NamesFirst # DeltaV - was NamesFirstMilitary
+    - NamesLast # DeltaV - was NamesLastMilitary
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  # Inferus - SurgerySpeedModifier removed (Shitmed surgery-speed event has no Inferus equivalent)
+  #- type: IntrinsicRadioReceiver # DeltaV - unused
+  #- type: IntrinsicRadioTransmitter
+  #  channels:
+  #  - Remnants
+  #- type: ActiveRadio
+  #  channels:
+  #  - Remnants

@@ -1,0 +1,18 @@
+- type: entity
+  parent: Paper
+  id: InferusCentCommBusinessCard
+  name: Aetheris Dynamics business card
+  description: A business card belonging to a Central Command representative of Aetheris Dynamics.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: paper
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: inferus-centcomm-business-card-content
