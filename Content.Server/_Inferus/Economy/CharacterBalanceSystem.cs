@@ -3,6 +3,7 @@ using Content.Server.Database;
 using Content.Server.Preferences.Managers;
 using Content.Shared._Inferus.CCVar;
 using Content.Shared._Inferus.Economy;
+using Content.Shared._Impstation.PersonalEconomy.Components; // Inferus - scrip economy bridge
 using Content.Shared.GameTicking;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
@@ -15,10 +16,7 @@ namespace Content.Server._Inferus.Economy;
 
 /// <summary>
 /// Per-character credits balances. Caches one balance per session, resolves it against the
-/// session's currently selected character slot, and persists changes to the database.
-/// Loosely based on the Starlight fork's player resources
-/// (https://github.com/ss14Starlight/space-station-14), rebuilt to be character-scoped:
-/// every character carries its own money instead of the player account.
+/// session's currently selected character slot, and persists changes to the database
 /// </summary>
 public sealed partial class CharacterBalanceSystem : EntitySystem
 {
@@ -29,10 +27,13 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IServerNetManager _net = default!;
+    [Dependency] private Content.Server._Impstation.PersonalEconomy.ServerBankingSystem _banking = default!; // Inferus - scrip economy bridge
 
     private ISawmill _sawmill = default!;
 
     private readonly Dictionary<ICommonSession, SessionBalance> _balances = new();
+    // Inferus - scrip economy bridge: in-round scrip bank account per session, bound at spawn.
+    private readonly Dictionary<ICommonSession, Entity<BankAccountComponent>> _accounts = new();
     private float _saveTimer;
 
     /// <summary>How often dirty balances are flushed to the database, in seconds.</summary>
@@ -43,8 +44,16 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         base.Initialize();
         _sawmill = _log.GetSawmill("inferus.economy");
         _userDb.AddOnPlayerDisconnect(OnDisconnect);
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => SaveAllDirty());
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+        {
+            SaveAllDirty();
+            // Inferus - scrip economy bridge: accounts die with the round grid.
+            _accounts.Clear();
+            // Inferus: drop the session caches so every round join reloads from the database
+            // (balances persist across rounds) and pays the cryo maintenance fee again.
+            _balances.Clear();
+        });
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: [typeof(Content.Server._Impstation.PersonalEconomy.ServerBankingSystem)]);
         _net.RegisterNetMessage<MsgRequestCharacterBalances>(OnLobbyBalanceRequest);
         // Sent back to the client; registering it puts the name in the server's string table.
         _net.RegisterNetMessage<MsgCharacterBalances>();
@@ -71,6 +80,14 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         if (session.Status != SessionStatus.InGame)
             return false;
 
+        // Inferus - scrip economy bridge: in-round, the character's scrip bank account is the
+        // source of truth for their money; the DB cache only backs the lobby and pre-round state.
+        if (TryGetScripAccount(session, out var scripAccount))
+        {
+            balance = scripAccount.Comp.Balance;
+            return true;
+        }
+
         var entry = GetEntry(session);
         if (entry == null)
             return false;
@@ -84,6 +101,16 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
         balance = entry.Balance;
         return true;
+    }
+
+    /// <summary>
+    /// Inferus - scrip economy bridge: resolves the session's bound in-round scrip bank account.
+    /// </summary>
+    private bool TryGetScripAccount(ICommonSession session, out Entity<BankAccountComponent> account)
+    {
+        return _accounts.TryGetValue(session, out account)
+            && account.Comp is { }
+            && Exists(account.Owner);
     }
 
     /// <summary>
@@ -130,11 +157,18 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
     /// <summary>
     /// Eagerly loads the session's balance when their character spawns so the first purchase
-    /// does not race the async database load.
+    /// does not race the async database load, and binds the player's in-round scrip bank account
+    /// (created and owned by the banking system on spawn) so charges and reads go to the account,
+    /// not the cache. Subscribed after ServerBankingSystem so the account is already owned.
     /// </summary>
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
         TryGetBalance(args.Player, out _, load: true);
+
+        // Inferus - scrip economy bridge
+        if (_players.TryGetSessionByEntity(args.Mob, out var session)
+            && _banking.TryGetPlayerScripAccount(args.Mob, out var account))
+            _accounts[session] = account;
     }
 
     /// <summary>
@@ -177,6 +211,14 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             value = 0;
         }
 
+        // Inferus - scrip economy bridge: keep the live scrip account in sync; it is the
+        // balance everything in-round reads and charges against.
+        if (TryGetScripAccount(session, out var account))
+        {
+            account.Comp.Balance = value;
+            Dirty(account.Owner, account.Comp);
+        }
+
         if (entry.Balance == value)
             return true;
 
@@ -199,7 +241,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             if (slot != existing.Slot || existing.ProfileId == null && existing.Loaded)
             {
                 // Character slot changed (or the character vanished): flush what we had and start over.
-                SaveEntry(existing);
+                SaveEntry(session, existing);
                 existing.Slot = slot;
                 existing.ProfileId = null;
                 existing.Balance = 0;
@@ -262,6 +304,24 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             }
 
             entry.Loaded = true;
+
+            // Inferus: cryogenic storage maintenance fee - charged once per round join, right
+            // when the character's balance loads, so it persists to the database and seeds the
+            // round's scrip account already reduced.
+            var maintenanceFee = _cfg.GetCVar(InferusCCVars.EconomyCryoMaintenanceFee);
+            if (maintenanceFee > 0 && entry.Balance > 0)
+            {
+                entry.Balance = Math.Max(0, entry.Balance - maintenanceFee);
+                entry.Dirty = true;
+            }
+
+            // Inferus - scrip economy bridge: seed the round's scrip account with the character's
+            // saved balance so money carries across rounds.
+            if (_accounts.TryGetValue(session, out var account) && account.Comp is { } comp && Exists(account.Owner))
+            {
+                comp.Balance = entry.Balance;
+                Dirty(account.Owner, comp);
+            }
         }
         catch (Exception e)
         {
@@ -275,21 +335,30 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
     private void OnDisconnect(ICommonSession session)
     {
+        _accounts.Remove(session); // Inferus - scrip economy bridge
         if (_balances.Remove(session, out var entry))
-            SaveEntry(entry, force: true);
+            SaveEntry(session, entry, force: true);
     }
 
     private void SaveAllDirty()
     {
-        foreach (var entry in _balances.Values)
+        foreach (var (session, entry) in _balances)
         {
             if (entry.Dirty)
-                SaveEntry(entry);
+                SaveEntry(session, entry);
         }
     }
 
-    private void SaveEntry(SessionBalance entry, bool force = false)
+    private void SaveEntry(ICommonSession session, SessionBalance entry, bool force = false)
     {
+        // Inferus - scrip economy bridge: pull the live scrip account balance into the cache so
+        // what gets persisted is what the character actually ended the round with.
+        if (TryGetScripAccount(session, out var account) && entry.Loaded)
+        {
+            entry.Balance = account.Comp.Balance;
+            entry.Dirty = true;
+        }
+
         if (!entry.Loaded || entry.ProfileId is not { } pid)
             return;
         if (!force && !entry.Dirty)

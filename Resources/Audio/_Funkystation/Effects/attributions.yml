@@ -7,3 +7,9 @@
   license: CC-BY-SA-3.0
   copyright: "Funky Station"
   source: "https://github.com/funky-station/forky-station"
+
+# Ported from Starfall, made by TrixxedHeart
+- files: ["migraine.ogg"]
+  license: CC0-1.0
+  copyright: "Made by Mora using heartbeat-150bpm.wav by loudernoises on freesound.org"
+  source: "https://freesound.org/people/loudernoises/sounds/332810/"

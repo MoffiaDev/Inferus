@@ -40,8 +40,8 @@ public sealed class StationJobsTest : GameTest
 
 - type: department
   id: StationJobsTestDepartment
-  name: department-Cargo
-  description: department-Cargo-description
+  name: department-Logistics # Inferus - was department-Cargo, the Cargo department is Logistics in Inferus
+  description: department-Logistics-description # Inferus - was department-Cargo-description
   color: ""#FFFFFF""
   roles:
   - TCaptain

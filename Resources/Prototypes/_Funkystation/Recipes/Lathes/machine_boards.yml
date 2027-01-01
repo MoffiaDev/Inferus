@@ -18,3 +18,15 @@
   parent: [ BaseCircuitboardRecipe, BaseEngineeringMachineRecipeCategory ]
   id: ElectrolyzerMachineCircuitboard
   result: ElectrolyzerMachineCircuitboard
+
+
+# FPT
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseEngineeringMachineRecipeCategory ]
+  id: FunkyFPTServerCircuitboard
+  result: FunkyFPTServerCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseEngineeringMachineRecipeCategory ]
+  id: FunkyFPTComputerCircuitboard
+  result: FunkyFPTComputerCircuitboard

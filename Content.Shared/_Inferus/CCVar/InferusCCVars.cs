@@ -40,22 +40,12 @@ public sealed class InferusCCVars : CVars
         CVarDef.Create("inferus.speech_blip_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Inferus economy: whether jobs pay a periodic salary in credits.
+    /// Inferus economy: cryogenic storage maintenance fee deducted from a character's balance on
+    /// every round join (once per round, when their balance loads). Hosts may raise it; zero
+    /// disables the fee.
     /// </summary>
-    public static readonly CVarDef<bool> EconomySalaryEnabled =
-        CVarDef.Create("inferus.economy.salary_enabled", true, CVar.SERVERONLY);
-
-    /// <summary>
-    /// Inferus economy: global multiplier applied to all salaries.
-    /// </summary>
-    public static readonly CVarDef<float> EconomySalaryMultiplier =
-        CVarDef.Create("inferus.economy.salary_multiplier", 1f, CVar.SERVERONLY);
-
-    /// <summary>
-    /// Inferus economy: seconds between salary payouts for the same character.
-    /// </summary>
-    public static readonly CVarDef<float> EconomySalaryInterval =
-        CVarDef.Create("inferus.economy.salary_interval", 900f, CVar.SERVERONLY);
+    public static readonly CVarDef<int> EconomyCryoMaintenanceFee =
+        CVarDef.Create("inferus.economy.cryo_maintenance_fee", 200, CVar.SERVERONLY);
 
     /// <summary>
     /// Inferus economy: credits balance a character starts with the first time it is loaded.

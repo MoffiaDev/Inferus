@@ -132,6 +132,9 @@
   # all below are for egg cooking/exploding
   - type: AtmosExposed
   - type: Temperature
+    # Inferus: SharedTemperatureSystem.OnMapInit computes HeatCapacity as mass * SpecificHeat
+    # (5kg * 3000 for these eggs); pin it so UninitializedSaveTest sees no drift on spawn.
+    heatCapacity: 15000
   - type: TemperatureDamage
   - type: InternalTemperature
     # ~1mm shell and ~1cm of albumen
