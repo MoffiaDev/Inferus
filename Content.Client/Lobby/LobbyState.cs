@@ -34,6 +34,7 @@ namespace Content.Client.Lobby
 
         private ClientGameTicker _gameTicker = default!;
         private ContentAudioSystem _contentAudioSystem = default!;
+        private ESSpawningWindow? _esSpawnWindow;
 
         protected override Type? LinkedScreenType { get; } = typeof(LobbyGui);
         public LobbyGui? Lobby;
@@ -93,6 +94,9 @@ namespace Content.Client.Lobby
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
 
+            _esSpawnWindow?.Close();
+            _esSpawnWindow = null;
+
             Lobby = null;
         }
 
@@ -116,7 +120,9 @@ namespace Content.Client.Lobby
             }
 
             // new LateJoinGui().OpenCentered(); // Inferus - replaced with the ES spawn menu
-            new ESSpawningWindow().OpenCentered(); // Inferus
+            _esSpawnWindow?.Close();
+            _esSpawnWindow = new ESSpawningWindow();
+            _esSpawnWindow.OpenCentered(); // Inferus
         }
 
         private void OnReadyToggled(BaseButton.ButtonToggledEventArgs args)
