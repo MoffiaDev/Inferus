@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: Scrip
-  name: scrip
-  description: Money makes the world go round..
+  name: credits
+  description: The currency used by the Federation. Mainly used in Sol for goods and services. There's a little square (▪) depicting its value on the front.
   components:
   - type: Item
     size: Tiny # Funky

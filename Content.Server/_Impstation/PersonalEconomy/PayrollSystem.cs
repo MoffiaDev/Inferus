@@ -111,10 +111,25 @@ public sealed partial class PayrollSystem : EntitySystem
 
             // Inferus: stamp the pay time only on a successful transfer, so economy_payday can
             // tell the account was paid this cycle and refuse to pay it again.
-            if (_banking.TryMakeTransaction(station.Comp.StationAccount, comp.AccountNumber, comp.Salary, Loc.GetString("nanobank-salary-reason"))) // Inferus: inlined the reason - the funky timecards variant (GetSalaryReason) is not ported
+            if (_banking.TryMakeTransaction(station.Comp.StationAccount, comp.AccountNumber, comp.Salary, Loc.GetString("nanobank-salary-reason"), senderNameOverride: GetSalarySenderName(comp))) // Inferus: inlined the reason - the funky timecards variant (GetSalaryReason) is not ported
                 comp.LastSalaryPay = _timing.CurTime;
             Dirty(uid, comp);
         }
+    }
+
+    /// <summary>
+    /// Inferus: resolves the sender name shown on a salary transaction. Each department has a
+    /// lore sender string (inferus-economy-salary-sender-&lt;department&gt;); anything unknown
+    /// falls back to the generic Aetheris Dynamics sender.
+    /// </summary>
+    private string GetSalarySenderName(BankAccountComponent comp)
+    {
+        if (comp.Department.Length != 0
+            && Loc.TryGetString($"inferus-economy-salary-sender-{comp.Department.ToLowerInvariant()}", out var sender)
+            && sender is { })
+            return sender;
+
+        return Loc.GetString("inferus-economy-salary-sender");
     }
 
     /// <summary>
@@ -165,7 +180,7 @@ public sealed partial class PayrollSystem : EntitySystem
             return false;
         }
 
-        if (!_banking.TryMakeTransaction(payroll.StationAccount, account.Comp.AccountNumber, account.Comp.Salary, Loc.GetString("nanobank-salary-reason")))
+        if (!_banking.TryMakeTransaction(payroll.StationAccount, account.Comp.AccountNumber, account.Comp.Salary, Loc.GetString("nanobank-salary-reason"), senderNameOverride: GetSalarySenderName(account.Comp)))
         {
             result = PaydayResult.Failed;
             return false;

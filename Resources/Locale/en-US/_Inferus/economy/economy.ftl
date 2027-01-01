@@ -1,36 +1,5 @@
 # Salaries
 inferus-economy-salary-sender = Aetheris Dynamics
-inferus-economy-salary-message = {$sender} transferred your salary: {$amount} credits.
-inferus-economy-salary-wrapped-message = {$sender} transferred your salary: [bold]{$amount} credits[/bold].
-
-# ATM window
-inferus-economy-atm-company = AETHERIS DYNAMICS AUTOMATED TELLER
-inferus-economy-atm-balance-label = Balance:
-inferus-economy-atm-withdraw-header = WITHDRAW CASH
-inferus-economy-atm-amount-placeholder = Amount
-inferus-economy-atm-withdraw-button = Withdraw
-inferus-economy-atm-transfer-header = TRANSFER
-inferus-economy-atm-transfer-recipient-placeholder = Recipient character name
-inferus-economy-atm-transfer-button = Transfer
-inferus-economy-atm-flavor = Your credits, your character.
-
-# ATM interactions
-inferus-economy-atm-insufficient-funds = Insufficient credits: you need {$amount} credits.
-inferus-economy-atm-cash-left = Your hands are full - the cash was left at the machine.
-inferus-economy-atm-examine = This accepts spesos, and credits at a 2:1 ratio.
-inferus-economy-character-credits = Credits: {$credits}
-inferus-economy-atm-deposit-too-small = That stack of {$count} is worth too few credits to deposit.
-inferus-economy-atm-deposited = Deposited {$amount} credits ({$fee} credit fee).
-
-# Transfers
-inferus-economy-atm-transfer-error-invalid-name = That name is not a valid transfer target.
-inferus-economy-atm-transfer-error-no-recipient = No on-station recipient matches that name.
-inferus-economy-atm-transfer-error-self = You cannot transfer credits to yourself.
-inferus-economy-atm-transfer-error-ambiguous = Multiple recipients match that name, be more specific.
-inferus-economy-atm-transfer-error-generic = The transfer failed. Try again.
-inferus-economy-atm-transfer-sent = Transferred {$amount} credits to {$recipient}.
-inferus-economy-atm-transfer-received = You received {$amount} credits from {$sender}.
-inferus-economy-anonymous = Someone
 
 # Paid vending machines
 inferus-economy-vending-insufficient-funds = Insufficient credits: this item costs {$price} credits.

@@ -329,7 +329,7 @@ public abstract partial class SharedBankingSystem : EntitySystem
         return false;
     }
 
-    public bool TryMakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null)
+    public bool TryMakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null, string? senderNameOverride = null)
     {
         // a transaction should be ok after (there might be the rare possibility that money is withdrawn twice for 2
         // different transactions, and that leaves the account at 0
@@ -338,7 +338,7 @@ public abstract partial class SharedBankingSystem : EntitySystem
         if (!VerifyTransaction(sender, recipient, amount))
             return false;
 
-        MakeTransaction(sender, recipient, amount, reason, recipientNameOverride);
+        MakeTransaction(sender, recipient, amount, reason, recipientNameOverride, senderNameOverride);
         return true;
     }
 
@@ -357,7 +357,7 @@ public abstract partial class SharedBankingSystem : EntitySystem
         return senderAccount.Value.Comp.Balance >= amount;
     }
 
-    private void MakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null)
+    private void MakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null, string? senderNameOverride = null)
     {
         //this should always be true by the time this gets called but
         //could make these out variables from the verify method, maybe?
@@ -373,7 +373,10 @@ public abstract partial class SharedBankingSystem : EntitySystem
         //the sender sees the override name (pos merchant name) if one was given
         var senderSeesName = string.IsNullOrWhiteSpace(recipientNameOverride) ? recipientAccount.Value.Comp.Name : recipientNameOverride;
         AddTransaction(senderAccount.Value, senderSeesName, -amount, recipient, reason);
-        AddTransaction(recipientAccount.Value, senderAccount.Value.Comp.Name, amount, senderAccount.Value.Comp.AccountNumber, reason);
+        // Inferus: the recipient sees the override name if one was given (payroll uses it to
+        // show the paying department's lore sender instead of the station bank account name)
+        var recipientSeesName = string.IsNullOrWhiteSpace(senderNameOverride) ? senderAccount.Value.Comp.Name : senderNameOverride;
+        AddTransaction(recipientAccount.Value, recipientSeesName, amount, senderAccount.Value.Comp.AccountNumber, reason);
     }
 
     private void AddTransaction(Entity<BankAccountComponent> account, string otherName, int amount, int from, string reason)

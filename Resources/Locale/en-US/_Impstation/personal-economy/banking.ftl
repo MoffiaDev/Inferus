@@ -149,13 +149,13 @@ nanobank-withheld-detained = Detained
 #currency exchange
 currency-exchange-window-title = Currency Exchange
 currency-exchange-slot-name = Cash
-currency-exchange-title = Spesos {"<->"} Scrip
+currency-exchange-title = Spesos {"<->"} Credits
 currency-exchange-rate = Conversion tax: {$tax}%
-currency-exchange-empty = Insert spesos or scrip to begin.
+currency-exchange-empty = Insert spesos or credits to begin.
 currency-exchange-inserted = Inserted: {$count} {$currency}
 currency-exchange-preview = You get: {$amount} {$currency}
 currency-exchange-spesos = spesos
-currency-exchange-scrip = scrip
+currency-exchange-scrip = credits
 currency-exchange-insert-button = Insert Cash
 currency-exchange-eject-button = Eject
 currency-exchange-convert-button = Convert
@@ -178,11 +178,11 @@ nanobank-new-account-button = Create Account
 
 #scrip cash-out
 nanobank-cash-out-button = Cash Out
-nanobank-cash-out-title = Cash Out Station Scrip
-nanobank-cash-out-balance = Station scrip: {$balance}
-nanobank-cash-out-rate = Rate: {$rate} scrip per speso
+nanobank-cash-out-title = Cash Out Station Credits
+nanobank-cash-out-balance = Station credits: {$balance}
+nanobank-cash-out-rate = Rate: {$rate} credits per speso
 nanobank-cash-out-confirm = Convert
 nanobank-cash-out-preview = Station gets: {$amount} spesos
 
-materials-scrip = scrip
-stack-scrip = scrip
+materials-scrip = credits
+stack-scrip = credits
