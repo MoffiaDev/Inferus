@@ -61,9 +61,14 @@ namespace Content.Server.GameTicking.Commands
 
             if (ticker.PlayerGameStatuses.TryGetValue(player.UserId, out var status) && status == PlayerGameStatus.JoinedGame)
             {
-                _sawmill.Info($"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
-                shell.WriteError($"{player.Name} is not in the lobby. This incident will be reported.");
-                return;
+                if (charSlot is not { } newLifeSlot
+                    || !_entManager.System<Content.Server._Starlight.NewLife.NewLifeSystem>()
+                        .CanTakeNewLife(player, newLifeSlot, out _))
+                {
+                    _sawmill.Info($"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
+                    shell.WriteError($"{player.Name} is not in the lobby. This incident will be reported.");
+                    return;
+                }
             }
 
             if (ticker.RunLevel == GameRunLevel.PreRoundLobby)

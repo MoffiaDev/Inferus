@@ -72,14 +72,12 @@
   - type: Computer
     board: ATMMachineCircuitboard
   - type: ComputerVisuals
-    # Inferus: the ATM sprite has no Frame/Keyboard/Keys layers, so the inherited base-computer
-    # ComputerVisuals states make the client visualizer log missing-layer errors on every spawn
-    # (which fails the integration tests). Null them so nothing writes those layers.
-    stateFrame: null
+    # Inferus
+    stateFrame: off
+    stateScreen: normal-unshaded
+    statePanel: panel
     stateKeyboard: null
-    stateScreen: null
     stateKeys: null
-    statePanel: null
   - type: PointLight
     radius: 2.4
     energy: 1.6

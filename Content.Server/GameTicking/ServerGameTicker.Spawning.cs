@@ -316,6 +316,8 @@ namespace Content.Server.GameTicking
                 return;
             }
 
+            StarlightSaveCharacterToUsed(player, character);
+
             DoSpawn(player, character, station, jobId, silent, out var mob, out var jobPrototype, out var jobName);
 
             if (lateJoin && !silent)

@@ -1,0 +1,43 @@
+using Content.Client.Eui;
+using Content.Client.Lobby;
+using Content.Shared._Starlight.NewLife;
+using Content.Shared.Eui;
+using JetBrains.Annotations;
+
+namespace Content.Client._Starlight.NewLife;
+
+/// <summary>
+/// client-side EUI for the new-life window. Opens the window when the server
+/// pushes state and forwards state updates (used slots, lives, cooldown) into it.
+/// </summary>
+[UsedImplicitly]
+public sealed partial class NewLifeEui : BaseEui
+{
+    [Dependency] private IClientPreferencesManager _preferencesManager = default!;
+
+    private readonly NewLifeWindow _window;
+
+    public NewLifeEui()
+        => _window = new NewLifeWindow(_preferencesManager);
+
+    public override void Opened()
+    {
+        base.Opened();
+        _window.OpenCentered();
+    }
+
+    public override void Closed()
+    {
+        base.Closed();
+        _window.Close();
+    }
+
+    public override void HandleState(EuiStateBase state)
+    {
+        base.HandleState(state);
+
+        if (state is not NewLifeEuiState newLifeEuiState)
+            return;
+        _window.ReloadUI(newLifeEuiState.UsedSlots, newLifeEuiState.RemainingLives, newLifeEuiState.MaxLives, newLifeEuiState.LastGhostTime, newLifeEuiState.Cooldown);
+    }
+}

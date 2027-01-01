@@ -46,6 +46,12 @@ public sealed partial class BankAccountComponent : Component
     [DataField]
     public uint StationRecordId;
 
+    // Inferus: server-side stamp of when this account was last paid salary (by the scheduled
+    // cycle or the economy_payday admin command), so a payday can't be double-paid within the
+    // current payroll cycle. Not networked - only payroll logic reads it.
+    [DataField]
+    public TimeSpan LastSalaryPay = TimeSpan.Zero;
+
     // true for the station's scrip-pool account; hidden from the management console crew list
     [DataField, AutoNetworkedField]
     public bool IsStationAccount;

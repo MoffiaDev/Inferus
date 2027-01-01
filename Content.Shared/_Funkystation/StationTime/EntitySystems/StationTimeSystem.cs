@@ -22,8 +22,8 @@ public sealed partial class StationTimeSystem : EntitySystem
             ticks = DateTime.MaxValue.Ticks;
 
         var realNow = new DateTime(ticks, DateTimeKind.Utc);
-        // it's 2426
-        return new DateTime(2426,
+        // it's 2427
+        return new DateTime(2427,
             realNow.Month,
             realNow.Day,
             realNow.Hour,

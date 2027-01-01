@@ -27,7 +27,7 @@ book-text-ame-scribbles = I don't know if you're trained already, so I hope this
       Higher will burn the engine out and eventually make it explode. Don't.
       Don't forget to refuel it, it tends to stop at the worst possible time.
 
-# Inferus - rebranded NanoTrasen to Aetheris Dynamics; year was 2468, moved before 2426 per lore
+# Inferus - rebranded NanoTrasen to Aetheris Dynamics; year was 2468, moved before 2427 per lore
 book-text-agrichemkit-manual = Thank you for choosing the safe-for-all-ages Aetheris Agri-Chem is Fun! chemistry kit, the best learning-adjacent toy of 2425! Be prepared to discover all about the biggest innovations in agriculture since people buried fish with their corn seeds.
 
       Contents:

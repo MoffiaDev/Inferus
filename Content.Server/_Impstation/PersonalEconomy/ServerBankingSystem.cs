@@ -364,7 +364,7 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
         Entity<BankCardComponent> card = (uid, Comp<BankCardComponent>(uid));
 
         // Inferus
-        if (_inventory.TryGetSlotEntity(mob, "idcard", out var pdaUid)
+        if (_inventory.TryGetSlotEntity(mob, "id", out var pdaUid)
             && TryComp<PdaComponent>(pdaUid, out var pda)
             && pda.BankCardSlot is { } bankSlot
             && bankSlot.ContainerSlot is { } slotContainer

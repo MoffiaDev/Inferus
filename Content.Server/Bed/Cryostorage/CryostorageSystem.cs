@@ -171,6 +171,12 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
         var station = _station.GetOwningStation(ent);
         var name = Name(ent.Owner);
 
+        // Inferus - start: leaving the round through cryo does not disconnect the session, so the
+        // economy's disconnect hook never runs; purge the character's bank account here instead so
+        // it stops listing in the account management console (balance is saved for next round).
+        InferusPurgeBankAccountOnCryo(ent.Owner);
+        // Inferus - end
+
         if (!TryComp<CryostorageComponent>(cryostorageEnt, out var cryostorageComponent))
             return;
 

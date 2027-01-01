@@ -299,8 +299,21 @@ public abstract partial class SharedBankingSystem : EntitySystem
         if (!_inventory.TryGetSlotEntity(player, "id", out var idUid))
             return false;
 
-        // Inferus: dropped the PdaComponent.BankCardSlot lookup from the ported code - Inferus PDAs
-        // have no dedicated bank-card slot. Cards stored in the PDA (below) work the same way.
+        // Inferus: PDAs keep the bank card in PdaComponent.BankCardSlot (the "PDA-bank-card"
+        // container from the Funky partial pda.yml), not in a storage grid. The previous
+        // StorageComponent-only lookup always failed on PDAs, which killed the PIN display in
+        // the character info panel, the server's PIN pushes, and OnRequestPin.
+        if (TryComp<PdaComponent>(idUid, out var pda)
+            && pda.BankCardSlot?.ContainerSlot is { } bankSlot)
+        {
+            if (bankSlot.ContainedEntity is { } bankCard && TryComp<BankCardComponent>(bankCard, out var bankComp))
+            {
+                card = (bankCard, bankComp);
+                return true;
+            }
+        }
+
+        // wallet jobs put a storage wallet in the id slot instead of a PDA; scan it too
         if (!TryComp<StorageComponent>(idUid, out var storage))
             return false;
 
@@ -316,7 +329,7 @@ public abstract partial class SharedBankingSystem : EntitySystem
         return false;
     }
 
-    public bool TryMakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null)
+    public bool TryMakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null, string? senderNameOverride = null)
     {
         // a transaction should be ok after (there might be the rare possibility that money is withdrawn twice for 2
         // different transactions, and that leaves the account at 0
@@ -325,7 +338,7 @@ public abstract partial class SharedBankingSystem : EntitySystem
         if (!VerifyTransaction(sender, recipient, amount))
             return false;
 
-        MakeTransaction(sender, recipient, amount, reason, recipientNameOverride);
+        MakeTransaction(sender, recipient, amount, reason, recipientNameOverride, senderNameOverride);
         return true;
     }
 
@@ -344,7 +357,7 @@ public abstract partial class SharedBankingSystem : EntitySystem
         return senderAccount.Value.Comp.Balance >= amount;
     }
 
-    private void MakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null)
+    private void MakeTransaction(AccountNumber sender, AccountNumber recipient, int amount, string reason, string? recipientNameOverride = null, string? senderNameOverride = null)
     {
         //this should always be true by the time this gets called but
         //could make these out variables from the verify method, maybe?
@@ -360,7 +373,10 @@ public abstract partial class SharedBankingSystem : EntitySystem
         //the sender sees the override name (pos merchant name) if one was given
         var senderSeesName = string.IsNullOrWhiteSpace(recipientNameOverride) ? recipientAccount.Value.Comp.Name : recipientNameOverride;
         AddTransaction(senderAccount.Value, senderSeesName, -amount, recipient, reason);
-        AddTransaction(recipientAccount.Value, senderAccount.Value.Comp.Name, amount, senderAccount.Value.Comp.AccountNumber, reason);
+        // Inferus: the recipient sees the override name if one was given (payroll uses it to
+        // show the paying department's lore sender instead of the station bank account name)
+        var recipientSeesName = string.IsNullOrWhiteSpace(senderNameOverride) ? senderAccount.Value.Comp.Name : senderNameOverride;
+        AddTransaction(recipientAccount.Value, recipientSeesName, amount, senderAccount.Value.Comp.AccountNumber, reason);
     }
 
     private void AddTransaction(Entity<BankAccountComponent> account, string otherName, int amount, int from, string reason)

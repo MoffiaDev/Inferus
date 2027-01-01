@@ -31,6 +31,7 @@ public sealed partial class ESSpawningSystem : EntitySystem
     // Inferus: use server-owned profiles and the existing explicit-choice spawn path
     [Dependency] private Content.Server.Preferences.Managers.IServerPreferencesManager _characterPreferences = default!;
     [Dependency] private Content.Server._Moffstation.Station.MoffCharacterPickerSystem _characterPicker = default!;
+    [Dependency] private Content.Server._Starlight.NewLife.NewLifeSystem _newLife = default!; // new-life: gates in-game ghosts taking another character
 
     private ISawmill _securitySawmill = default!;
 
@@ -49,8 +50,12 @@ public sealed partial class ESSpawningSystem : EntitySystem
 
         if (_gameTicker.PlayerGameStatuses.TryGetValue(player.UserId, out var status) && status == PlayerGameStatus.JoinedGame)
         {
-            _securitySawmill.Info($"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
-            return;
+            if (msg.CharacterSlot is not { } newLifeSlot
+                || !_newLife.CanTakeNewLife(player, newLifeSlot, out _))
+            {
+                _securitySawmill.Info($"{player.Name} ({player.UserId}) attempted to latejoin while in-game.");
+                return;
+            }
         }
 
         if (_gameTicker.RunLevel == GameRunLevel.PreRoundLobby)
