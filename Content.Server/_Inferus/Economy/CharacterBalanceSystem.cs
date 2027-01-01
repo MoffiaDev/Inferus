@@ -28,12 +28,16 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IServerNetManager _net = default!;
     [Dependency] private Content.Server._Impstation.PersonalEconomy.ServerBankingSystem _banking = default!; // Inferus - scrip economy bridge
+    [Dependency] private Content.Server.Shuttles.Systems.EmergencyShuttleSystem _shuttles = default!; // Central Command maps for the round-end fund save
 
     private ISawmill _sawmill = default!;
 
     private readonly Dictionary<ICommonSession, SessionBalance> _balances = new();
     // Inferus - scrip economy bridge: in-round scrip bank account per session, bound at spawn.
     private readonly Dictionary<ICommonSession, Entity<BankAccountComponent>> _accounts = new();
+    // sessions whose round funds were lost at round end (character never made it to
+    // Central Command); saves are blocked for them so the rollback sticks.
+    private readonly HashSet<ICommonSession> _roundLost = new();
     private float _saveTimer;
 
     /// <summary>How often dirty balances are flushed to the database, in seconds.</summary>
@@ -49,11 +53,15 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             SaveAllDirty();
             // Inferus - scrip economy bridge: accounts die with the round grid.
             _accounts.Clear();
-            // Inferus: drop the session caches so every round join reloads from the database
+            // round-end rollback flags die with the round too
+            _roundLost.Clear();
+            // drop the session caches so every round join reloads from the database
             // (balances persist across rounds) and pays the cryo maintenance fee again.
             _balances.Clear();
         });
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete, after: [typeof(Content.Server._Impstation.PersonalEconomy.ServerBankingSystem)]);
+        // round-end fund saving happens while mobs still exist
+        SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEnd);
         _net.RegisterNetMessage<MsgRequestCharacterBalances>(OnLobbyBalanceRequest);
         // Sent back to the client; registering it puts the name in the server's string table.
         _net.RegisterNetMessage<MsgCharacterBalances>();
@@ -163,15 +171,65 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     /// </summary>
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
-        // Inferus
-        if (_players.TryGetSessionByEntity(args.Mob, out var session))
+        // link the PDA's blank bank card to an account first, then bind that account
+        // as the in-round source of truth for the character's balance. Binding happens before
+        // the balance load starts so the async load seeds the bound account (an unseeded account
+        // would later be persisted back as a zero balance).
+        ICommonSession? session = null;
+        if (_players.TryGetSessionByEntity(args.Mob, out var spawnSession))
         {
-            _banking.EnsureBankCardAccount(args.Mob, session.Name);
+            session = spawnSession;
+            _banking.EnsureBankCardAccount(args.Mob, spawnSession.UserId, spawnSession.Name);
             if (_banking.TryGetPlayerScripAccount(args.Mob, out var account))
-                _accounts[session] = account;
+                _accounts[spawnSession] = account;
         }
 
         TryGetBalance(args.Player, out _, load: true);
+
+        // remember the spawned mob so OnRoundEnd can tell who made it to Central Command
+        if (session is { } roundSession && _balances.TryGetValue(roundSession, out var spawnEntry))
+            spawnEntry.Mob = args.Mob;
+    }
+
+    /// <summary>
+    /// round-end fund saving. Characters who are at (or arrived at) Central Command keep
+    /// the round's funds; the live scrip account is persisted for them. Everyone else loses the
+    /// round's earnings: the database is rolled back to the round-start snapshot and further saves
+    /// are blocked. Only the character's own linked card account counts - an account owned by a
+    /// different player is never saved or rolled back through this character.
+    /// </summary>
+    private void OnRoundEnd(RoundEndMessageEvent args)
+    {
+        var centcommMaps = _shuttles.GetCentcommMaps();
+
+        foreach (var (session, entry) in _balances)
+        {
+            if (!entry.Loaded)
+                continue;
+
+            // own-card guard: the bound account must belong to this character, so a stray or
+            // stolen card can never carry its account through the round-end save
+            if (!_accounts.TryGetValue(session, out var account) || account.Comp is not { } comp
+                || comp.OwnerUserId != session.UserId)
+                continue;
+
+            if (entry.Mob is { } mob && Exists(mob) && Transform(mob).MapUid is { } map
+                && centcommMaps.Contains(map))
+            {
+                // made it to Central Command: persist the round's funds
+                SaveEntry(session, entry, force: true);
+                continue;
+            }
+
+            // never made it: roll the database back to the round-start snapshot and block further
+            // saves (disconnect, periodic flush) from re-pulling the account into the database.
+            _roundLost.Add(session);
+            if (entry.ProfileId is { } pid)
+            {
+                entry.Dirty = false;
+                _ = SaveAsync(pid, entry.RoundStartBalance);
+            }
+        }
     }
 
     /// <summary>
@@ -308,7 +366,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
             entry.Loaded = true;
 
-            // Inferus: cryogenic storage maintenance fee - charged once per round join, right
+            // cryogenic storage maintenance fee - charged once per round join, right
             // when the character's balance loads, so it persists to the database and seeds the
             // round's scrip account already reduced.
             var maintenanceFee = _cfg.GetCVar(InferusCCVars.EconomyCryoMaintenanceFee);
@@ -317,6 +375,10 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
                 entry.Balance = Math.Max(0, entry.Balance - maintenanceFee);
                 entry.Dirty = true;
             }
+
+            // snapshot the round-start balance; round end rolls back to it when the
+            // character never made it to Central Command.
+            entry.RoundStartBalance = entry.Balance;
 
             // Inferus - scrip economy bridge: seed the round's scrip account with the character's
             // saved balance so money carries across rounds.
@@ -354,6 +416,11 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
     private void SaveEntry(ICommonSession session, SessionBalance entry, bool force = false)
     {
+        // this character's round funds were lost at round end; never re-pull the account
+        // or rewrite the rollback.
+        if (_roundLost.Contains(session))
+            return;
+
         // Inferus - scrip economy bridge: pull the live scrip account balance into the cache so
         // what gets persisted is what the character actually ended the round with.
         if (TryGetScripAccount(session, out var account) && entry.Loaded)
@@ -392,6 +459,11 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         public bool Loaded;
         public bool Loading;
         public bool Dirty;
+        // the character's mob at spawn, so round end can tell who made it to Central Command
+        public EntityUid Mob;
+        // balance at round start (after the cryo fee), used to roll back the round's
+        // funds when the character never made it to Central Command
+        public int RoundStartBalance;
     }
 
     #endregion
