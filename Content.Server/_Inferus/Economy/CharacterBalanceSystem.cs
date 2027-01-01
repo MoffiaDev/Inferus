@@ -429,12 +429,35 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
     private void OnDisconnect(ICommonSession session)
     {
+        PurgeSessionAccount(session);
+    }
+
+    /// <summary>
+    /// Inferus: saves the session's balance to the database and deletes their in-round bank
+    /// account entity. Shared by the disconnect hook and the cryostorage leave-round hook
+    /// (RemoveAccountForCryostorage). Idempotent: repeated calls are no-ops once purged.
+    /// </summary>
+    private void PurgeSessionAccount(ICommonSession session)
+    {
         var account = _accounts.GetValueOrDefault(session);
         if (_balances.Remove(session, out var entry))
             SaveEntry(session, entry, force: true);
         _accounts.Remove(session);
         if (account is { } acc && acc.Comp is { } && Exists(acc.Owner))
             QueueDel(acc.Owner);
+    }
+
+    /// <summary>
+    /// Inferus: called when a character leaves the round via cryogenic storage
+    /// (CryostorageSystem.HandleEnterCryostorage). Leaving through cryo does not disconnect
+    /// the session, so OnDisconnect never fires and the account would linger in the account
+    /// management console listing forever. Saving the balance here carries the character's
+    /// funds into their next round, where spawn mints a fresh account from it.
+    /// </summary>
+    public void RemoveAccountForCryostorage(EntityUid mob)
+    {
+        if (_players.TryGetSessionByEntity(mob, out var session))
+            PurgeSessionAccount(session);
     }
 
     private void SaveAllDirty()

@@ -1,6 +1,9 @@
 # Salaries
 inferus-economy-salary-sender = Aetheris Dynamics
 
+# Lobby character picker
+inferus-economy-character-credits = Balance: {$credits}
+
 # Paid vending machines
 inferus-economy-vending-insufficient-funds = Insufficient credits: this item costs {$price} credits.
 inferus-economy-vending-debited = Paid {$price} credits. Balance: {$balance} credits.

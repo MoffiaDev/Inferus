@@ -209,11 +209,35 @@ public sealed partial class AccountManagementMenu : FancyWindow
         }
 
         // keep the list statuses and the open detail panel live
+        // Inferus - start: also drop rows whose account entity no longer exists. Populate() only
+        // runs on open, so when a character leaves the round via cryostorage and the server
+        // deletes their account, the listing would otherwise keep showing the stale entry.
+        List<int>? removed = null;
         foreach (var (access, row) in _rows)
         {
             if (_banking.TryGetAccount(access, out var ent))
                 row.Update(ent.Value.Comp);
+            else
+                (removed ??= []).Add(access);
         }
+
+        if (removed != null)
+        {
+            foreach (var access in removed)
+            {
+                var row = _rows[access];
+                _rows.Remove(access);
+                CrewListContainer.RemoveChild(row);
+                row.Dispose();
+            }
+
+            if (_selected != null && !_rows.ContainsKey(_selected.Value))
+            {
+                _selected = null;
+                ShowDetail(null);
+            }
+        }
+        // Inferus - end
 
         if (_selected != null && _banking.TryGetAccount(_selected.Value, out var sel))
             ShowDetail(sel.Value.Comp);
