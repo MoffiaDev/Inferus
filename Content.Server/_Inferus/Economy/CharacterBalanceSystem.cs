@@ -116,7 +116,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     /// <summary>
     /// Inferus - scrip economy bridge: resolves the session's bound in-round scrip bank account.
     /// </summary>
-    private bool TryGetScripAccount(ICommonSession session, out Entity<BankAccountComponent> account)
+    public bool TryGetScripAccount(ICommonSession session, out Entity<BankAccountComponent> account)
     {
         return _accounts.TryGetValue(session, out account)
             && account.Comp is { }
@@ -167,9 +167,10 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
     /// <summary>
     /// Eagerly loads the session's balance when their character spawns so the first purchase
-    /// does not race the async database load, and binds the player's in-round scrip bank account
-    /// (created and owned by the banking system on spawn) so charges and reads go to the account,
-    /// not the cache. Subscribed after ServerBankingSystem so the account is already owned.
+    /// does not race the async database load, binds the player's in-round scrip bank account as
+    /// the balance source of truth, and pushes the PIN to the owner's client.
+    /// Subscribed BEFORE ServerBankingSystem's own spawn handler so the bridge validates the
+    /// spawn PDA's card (and mints a fresh owned account) first.
     /// </summary>
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
@@ -269,7 +270,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     private bool SetBalance(ICommonSession session, int value)
     {
         var entry = GetEntry(session);
-        if (entry == null || !entry.Loaded)
+        if (entry == null)
             return false;
 
         if (value < 0)
@@ -279,18 +280,27 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         }
 
         // Inferus - scrip economy bridge: keep the live scrip account in sync; it is the
-        // balance everything in-round reads and charges against.
+        // balance everything in-round reads and charges against. The account is written even
+        // when the DB cache hasn't loaded yet - the old !entry.Loaded guard made the economy
+        // commands fail right after spawn (while the async load was still in flight), since the
+        // bound account is the in-round source of truth and does not depend on the load.
         if (TryGetScripAccount(session, out var account))
         {
             account.Comp.Balance = value;
             Dirty(account.Owner, account.Comp);
         }
 
-        if (entry.Balance == value)
+        if (entry.Loaded && entry.Balance == value)
             return true;
 
         entry.Balance = value;
         entry.Dirty = true;
+        if (!entry.Loaded)
+        {
+            // The load hasn't resolved yet: remember that the balance was set out-of-band so
+            // LoadAsync keeps this value instead of seeding the stale database balance over it.
+            entry.Overridden = true;
+        }
         return true;
     }
 
@@ -315,6 +325,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
                 existing.Loaded = false;
                 existing.Loading = false;
                 existing.Dirty = false;
+                existing.Overridden = false;
             }
             return existing;
         }
@@ -355,36 +366,48 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
             entry.ProfileId = profileId;
 
-            if (profileId is not { } pid)
+            if (entry.Overridden)
             {
-                // No character saved in this slot; nothing to load.
-                entry.Balance = 0;
-            }
-            else if (await _db.GetCharacterBalanceAsync(pid) is { } stored)
-            {
-                entry.Balance = stored;
+                // Inferus: an admin command set the balance before this load resolved (see
+                // SetBalance). Keep that value instead of the database's, skip the cryo fee, and
+                // let the normal dirty flush persist it. The profile id is still resolved above so
+                // the override can be saved.
+                entry.Loaded = true;
+                entry.RoundStartBalance = entry.Balance;
             }
             else
             {
-                entry.Balance = _cfg.GetCVar(InferusCCVars.EconomyStartingBalance);
-                await _db.SetCharacterBalanceAsync(pid, entry.Balance);
+                if (profileId is not { } pid)
+                {
+                    // No character saved in this slot; nothing to load.
+                    entry.Balance = 0;
+                }
+                else if (await _db.GetCharacterBalanceAsync(pid) is { } stored)
+                {
+                    entry.Balance = stored;
+                }
+                else
+                {
+                    entry.Balance = _cfg.GetCVar(InferusCCVars.EconomyStartingBalance);
+                    await _db.SetCharacterBalanceAsync(pid, entry.Balance);
+                }
+
+                entry.Loaded = true;
+
+                // cryogenic storage maintenance fee - charged once per round join, right
+                // when the character's balance loads, so it persists to the database and seeds the
+                // round's scrip account already reduced.
+                var maintenanceFee = _cfg.GetCVar(InferusCCVars.EconomyCryoMaintenanceFee);
+                if (maintenanceFee > 0 && entry.Balance > 0)
+                {
+                    entry.Balance = Math.Max(0, entry.Balance - maintenanceFee);
+                    entry.Dirty = true;
+                }
+
+                // snapshot the round-start balance; round end rolls back to it when the
+                // character never made it to Central Command.
+                entry.RoundStartBalance = entry.Balance;
             }
-
-            entry.Loaded = true;
-
-            // cryogenic storage maintenance fee - charged once per round join, right
-            // when the character's balance loads, so it persists to the database and seeds the
-            // round's scrip account already reduced.
-            var maintenanceFee = _cfg.GetCVar(InferusCCVars.EconomyCryoMaintenanceFee);
-            if (maintenanceFee > 0 && entry.Balance > 0)
-            {
-                entry.Balance = Math.Max(0, entry.Balance - maintenanceFee);
-                entry.Dirty = true;
-            }
-
-            // snapshot the round-start balance; round end rolls back to it when the
-            // character never made it to Central Command.
-            entry.RoundStartBalance = entry.Balance;
 
             // Inferus - scrip economy bridge: seed the round's scrip account with the character's
             // saved balance so money carries across rounds.
@@ -473,6 +496,9 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         // balance at round start (after the cryo fee), used to roll back the round's
         // funds when the character never made it to Central Command
         public int RoundStartBalance;
+        // Inferus: true when SetBalance ran before the async load resolved (admin command);
+        // LoadAsync honors that value instead of seeding the database balance over it.
+        public bool Overridden;
     }
 
     #endregion

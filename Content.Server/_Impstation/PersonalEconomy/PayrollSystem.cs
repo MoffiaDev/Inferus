@@ -109,8 +109,72 @@ public sealed partial class PayrollSystem : EntitySystem
                 continue;
             }
 
-            _banking.TryMakeTransaction(station.Comp.StationAccount, comp.AccountNumber, comp.Salary, Loc.GetString("nanobank-salary-reason")); // Inferus: inlined the reason - the funky timecards variant (GetSalaryReason) is not ported
+            // Inferus: stamp the pay time only on a successful transfer, so economy_payday can
+            // tell the account was paid this cycle and refuse to pay it again.
+            if (_banking.TryMakeTransaction(station.Comp.StationAccount, comp.AccountNumber, comp.Salary, Loc.GetString("nanobank-salary-reason"))) // Inferus: inlined the reason - the funky timecards variant (GetSalaryReason) is not ported
+                comp.LastSalaryPay = _timing.CurTime;
+            Dirty(uid, comp);
         }
+    }
+
+    /// <summary>
+    /// Inferus: pays a single account's salary right now, for the economy_payday admin command.
+    /// Mirrors the scheduled cycle's rules: pays out of the account's station payroll pool,
+    /// respects the suspension/wanted withhold rules, and refuses when the account was already
+    /// paid within the current payout interval so the command can't be spammed for extra salary.
+    /// </summary>
+    public bool TryPaySalaryNow(Entity<BankAccountComponent> account, out PaydayResult result, out string withheldReason)
+    {
+        result = PaydayResult.Failed;
+        withheldReason = string.Empty;
+
+        // the account is parented to its station at creation; that station's payroll entity
+        // owns the pool the salary is paid out of
+        var station = _xform.GetParentUid(account.Owner);
+        if (!station.IsValid() || !TryComp<StationPayrollComponent>(station, out var payroll))
+        {
+            result = PaydayResult.NoStation;
+            return false;
+        }
+
+        if (account.Comp.Salary <= 0)
+        {
+            result = PaydayResult.NoSalary;
+            return false;
+        }
+
+        // RunCycle stamps LastSalaryPay on every successful cycle payment, so this also catches
+        // accounts the scheduled cycle already paid since the interval started
+        if (_timing.CurTime - account.Comp.LastSalaryPay < payroll.PayoutInterval)
+        {
+            result = PaydayResult.AlreadyPaid;
+            return false;
+        }
+
+        if (ShouldWithhold(station, account.Comp, out withheldReason))
+        {
+            _banking.LogWithheld(account.Comp.AccountNumber, withheldReason);
+            result = PaydayResult.Withheld;
+            return false;
+        }
+
+        if (!_banking.TryGetAccount(payroll.StationAccount, out var stationAccount)
+            || stationAccount.Value.Comp.Balance < account.Comp.Salary)
+        {
+            result = PaydayResult.NoFunds;
+            return false;
+        }
+
+        if (!_banking.TryMakeTransaction(payroll.StationAccount, account.Comp.AccountNumber, account.Comp.Salary, Loc.GetString("nanobank-salary-reason")))
+        {
+            result = PaydayResult.Failed;
+            return false;
+        }
+
+        account.Comp.LastSalaryPay = _timing.CurTime;
+        Dirty(account);
+        result = PaydayResult.Paid;
+        return true;
     }
 
     // pay is withheld for manually-suspended accounts and for wanted/detained crew
@@ -146,4 +210,19 @@ public sealed partial class PayrollSystem : EntitySystem
     {
         return _xform.GetParentUid(account) == station;
     }
+}
+
+/// <summary>
+/// Inferus: outcome of an on-demand salary payment (economy_payday), so the admin command
+/// can explain why a payment was refused.
+/// </summary>
+public enum PaydayResult
+{
+    Paid,
+    Withheld,
+    NoSalary,
+    AlreadyPaid,
+    NoStation,
+    NoFunds,
+    Failed,
 }
