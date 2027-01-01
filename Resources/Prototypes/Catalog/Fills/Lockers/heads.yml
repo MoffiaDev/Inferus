@@ -117,6 +117,8 @@
   table: !type:AllSelector
     children:
     - id: AccessConfigurator
+    - id: BoxBankCard # Inferus: bank cards for the Head of Personnel
+    - id: BoxPaymentSquare # Inferus: payment square for the Head of Personnel
     - id: BoxEncryptionKeyPassenger
     - id: BoxEncryptionKeyService
     - id: BoxFolderCateringDigiboard # Inferus

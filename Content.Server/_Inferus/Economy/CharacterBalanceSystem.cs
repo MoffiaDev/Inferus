@@ -163,12 +163,15 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     /// </summary>
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
-        TryGetBalance(args.Player, out _, load: true);
+        // Inferus
+        if (_players.TryGetSessionByEntity(args.Mob, out var session))
+        {
+            _banking.EnsureBankCardAccount(args.Mob, session.Name);
+            if (_banking.TryGetPlayerScripAccount(args.Mob, out var account))
+                _accounts[session] = account;
+        }
 
-        // Inferus - scrip economy bridge
-        if (_players.TryGetSessionByEntity(args.Mob, out var session)
-            && _banking.TryGetPlayerScripAccount(args.Mob, out var account))
-            _accounts[session] = account;
+        TryGetBalance(args.Player, out _, load: true);
     }
 
     /// <summary>

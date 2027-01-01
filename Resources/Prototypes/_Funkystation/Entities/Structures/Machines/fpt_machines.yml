@@ -92,20 +92,24 @@
   components:
   - type: Sprite
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: account
       sprite: _Impstation/Structures/Machines/computers.rsi
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: ActivatableUI
     key: enum.FptComputerUiKey.Key
     singleUser: true
+  - type: ComputerVisuals
+    # Inferus: the inherited base ComputerVisuals would set the screen layer to "generic",
+    # but this machine's screen layer uses _Impstation computers.rsi which only has "account".
+    stateScreen: account
   - type: ActivatableUIRequiresAccess
   - type: AccessReader
     # Inferus: Funky gates this on ExecutiveOfficer/Magistrate access levels that do not

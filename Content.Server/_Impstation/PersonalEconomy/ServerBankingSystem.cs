@@ -5,6 +5,8 @@ using Content.Shared.DeviceLinking.Systems; // Inferus: DeviceLink lives in Shar
 using Content.Server.Stack;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared._Impstation.PersonalEconomy;
+using Content.Shared.PDA; // Inferus
+using Robust.Shared.Containers; // Inferus
 using Content.Shared._Impstation.PersonalEconomy.Components;
 using Content.Shared._Impstation.PersonalEconomy.Events;
 using Content.Shared._Impstation.PersonalEconomy.Systems;
@@ -46,6 +48,7 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!; // Inferus: inserting bank cards into the PDA slot
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
@@ -359,6 +362,16 @@ public sealed partial class ServerBankingSystem : SharedBankingSystem
     {
         var uid = Spawn(_bankCardProto, Transform(mob).Coordinates);
         Entity<BankCardComponent> card = (uid, Comp<BankCardComponent>(uid));
+
+        // Inferus
+        if (_inventory.TryGetSlotEntity(mob, "idcard", out var pdaUid)
+            && TryComp<PdaComponent>(pdaUid, out var pda)
+            && pda.BankCardSlot is { } bankSlot
+            && bankSlot.ContainerSlot is { } slotContainer
+            && _containerSystem.Insert(uid, slotContainer))
+        {
+            return card;
+        }
 
         if (_inventory.TryGetSlotEntity(mob, "id", out var wallet)
             && HasComp<StorageComponent>(wallet)
