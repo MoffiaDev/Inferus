@@ -642,3 +642,17 @@ Entries:
       message: Fixed more bugs, i seriously cant list them all
   id: 40
   time: '2027-01-01T16:35:04.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added new-life/respawning
+    - type: Fix
+      message: Fixed a bug where you never got a bank account
+    - type: Fix
+      message: Fixed a bug where you wouldn't get paid?? smh corporate negligence
+    - type: Tweak
+      message: Added a payday command to give someone their salary early
+    - type: Tweak
+      message: Updated 2426 references to 2427. happy new year
+  id: 41
+  time: '2027-01-01T23:50:40.0000000+00:00'
