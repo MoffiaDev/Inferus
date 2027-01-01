@@ -21,16 +21,15 @@
     maxFillLevels: 4
     fillBaseName: cornmoth- # Euphoria - Name change
     changeColor: false
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Protein
-          Quantity: 10
-        - ReagentId: Fiber # Euphoria - fibah for cotton flavor
-          Quantity: 5
+  - type: Solution # Inferus: the parent chain already carries a legacy food solution (SolutionFood); override its reagents instead of adding a SolutionContainerManager, which collides and fails the solution-port tests (cornmoth port)
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 10
+      - ReagentId: Fiber # Euphoria - fibah for cotton flavor
+        Quantity: 5
   - type: Appearance
   - type: Edible # Euphoria - change to "Edible"
     trash:
@@ -58,10 +57,9 @@
     flavors:
     - paper
   - type: BadFood
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 1
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 5
+  - type: Solution # Inferus: legacy solution override; a SolutionContainerManager here collides with the parent chain's food solution (cornmoth port)
+    solution:
+      maxVol: 1
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 5

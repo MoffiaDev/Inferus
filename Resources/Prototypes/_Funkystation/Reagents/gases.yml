@@ -10,7 +10,7 @@
   flavor: bitter
   color: "#9370db"
   metabolisms:
-    Gas:
+    Respiration: # Inferus
       effects:
       - !type:Emote
         conditions:
@@ -124,7 +124,7 @@
   flavor: strange
   color: "#90560b"
   metabolisms:
-    Gas:
+    Respiration: # Inferus
       effects:
       - !type:HealthChange
         conditions:
@@ -182,7 +182,7 @@
           min: 4
         boozePower: 35
 
-    Medicine:
+    Bloodstream: # Inferus: Funky's Medicine stage is not a MetabolismStagePrototype here; Bloodstream matches upstream medicine reagents
       effects:
       - !type:HealthChange
         damage:
@@ -216,7 +216,7 @@
   flavor: sour
   color: "#90560B"
   metabolisms:
-    Gas:
+    Respiration: # Inferus
       effects:
       - !type:NitriumMovementSpeedModifier
         conditions:
@@ -279,7 +279,7 @@
   flavor: bitter
   color: "#7b68ee"
   metabolisms:
-    Gas:
+    Respiration: # Inferus
       effects:
       - !type:Oxygenate
         factor: 8
@@ -334,7 +334,7 @@
   flavor: bitter
   color: "#1c1a1a"
   metabolisms:
-    Gas:
+    Respiration: # Inferus
       effects:
       - !type:HealthChange
         conditions:

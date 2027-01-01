@@ -22,7 +22,11 @@ public sealed partial class RiggableSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnRejuvenate(Entity<RiggableComponent> entity, ref RejuvenateEvent args)
     {
-        if (!_solution.TryGetSolution(entity.Owner, entity.Comp.Solution, out var solution, true))
+        // Inferus: errorOnMissing disabled. Riggable items (stun batons, antique/hyper power cells)
+        // legitimately have no solution container; grid-protect godmode (and any rejuvenate) sends
+        // RejuvenateEvent to everything on the grid, which spammed false "no solution with ID: battery"
+        // errors. A missing solution is a normal state here - the handler just skips it.
+        if (!_solution.TryGetSolution(entity.Owner, entity.Comp.Solution, out var solution))
             return;
 
         _solution.RemoveAllSolution(solution.Value);

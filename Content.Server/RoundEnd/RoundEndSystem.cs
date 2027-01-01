@@ -61,6 +61,12 @@ namespace Content.Server.RoundEnd
         /// Inferus - dynamic round end time
         private TimeSpan GetDynamicRoundEndTime()
         {
+            // Inferus: honor an explicit DefaultCountdownDuration override (tests and admin tooling
+            // set this property directly, and it is also the upstream fallback knob); only fall
+            // back to the player-count-based dynamic time when it was left at its default.
+            if (DefaultCountdownDuration != TimeSpan.FromMinutes(10))
+                return DefaultCountdownDuration;
+
             var players = _playerManager.PlayerCount;
             if (players <= 10)
                 return TimeSpan.FromMinutes(5);

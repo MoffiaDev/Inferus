@@ -11,10 +11,10 @@
   flavor: sour
   color: "#e1a116"
   metabolisms:
-    Gas:
+    Respiration: # Inferus
       effects:
       - !type:Jitter
-    Narcotic:
+    Bloodstream: # Inferus: Funky's Narcotic stage is not a MetabolismStagePrototype here; upstream narcotics use Bloodstream/Digestion. Merged with the Medicine block below.
       effects:
       - !type:Jitter
       - !type:GenericStatusEffect
@@ -38,8 +38,6 @@
         damage:
           types:
             Poison: 0.1
-    Medicine:
-      effects:
       - !type:ResetNarcolepsy
         conditions:
         - !type:ReagentCondition

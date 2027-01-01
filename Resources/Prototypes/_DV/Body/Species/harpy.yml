@@ -251,8 +251,8 @@
   id: OrganHarpyArmRight
   components:
   - type: VisualOrganMarkings
-    hideableLayers:
-    - enum.HumanoidVisualLayers.RArmExtension
+    # Inferus: hideableLayers removed - no clothing in Inferus hides the RArmExtension layer,
+    # and NoOrgansWithoutClothing fails on hideable layers that nothing can cover.
     markingData:
       layers:
       - RArmExtension

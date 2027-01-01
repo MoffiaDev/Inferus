@@ -268,7 +268,7 @@
   - type: SolutionManager
     solutions:
     - SolutionUdderChocolate
-  # Inferus:  Udder component does not exist in Inferus, commented out (Funky #77)
+  # Inferus:  Udder component does not exist in Inferus, commented out
   # - type: Udder
   #     reagentId: MilkChocolate
   #     quantityPerUpdate: 25
@@ -305,7 +305,7 @@
   - type: SolutionManager
     solutions:
     - SolutionUdderStrawberry
-  # Inferus:  Udder component does not exist in Inferus, commented out (Funky #77)
+  # Inferus:  Udder component does not exist in Inferus, commented out
   # - type: Udder
   #     reagentId: MilkStrawberry
   #     quantityPerUpdate: 25
@@ -342,7 +342,7 @@
   - type: SolutionManager
     solutions:
     - SolutionUdderBanana
-  # Inferus:  Udder component does not exist in Inferus, commented out (Funky #77)
+  # Inferus:  Udder component does not exist in Inferus, commented out
   # - type: Udder
   #     reagentId: MilkBanana
   #     quantityPerUpdate: 25
@@ -376,12 +376,12 @@
     drawdepth: Mobs
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
-      state: cow
-      sprite: Mobs/Animals/cow.rsi
+      state: alive # Inferus
+      sprite: Mobs/Animals/Farm/cow.rsi
   - type: SolutionManager
     solutions:
     - SolutionUdderPilk
-  # Inferus:  Udder component does not exist in Inferus, commented out (Funky #77)
+  # Inferus: Udder component does not exist in Inferus, commented out
   # - type: Udder
   #     reagentId: Pilk
   #     quantityPerUpdate: 25
@@ -407,9 +407,9 @@
   id: MobGooseGolden
   description: Its stomach and mind are an enigma beyond human comprehension.
   suffix: GOLD
-  # Inferus:  ExaminableHunger component does not exist in Inferus, commented out (Funky #77)
+  # Inferus:  ExaminableHunger component does not exist in Inferus, commented out
   # - type: ExaminableHunger
-  # Inferus: EggLayer component does not exist in Inferus, commented out (Funky #77)
+  # Inferus: EggLayer component does not exist in Inferus, commented out
   # - type: EggLayer
   #     eggSpawn:
   #     - id: WeirdEggGold
@@ -420,9 +420,9 @@
   id: MobGooseUranium
   description: Its stomach and mind are an enigma beyond human comprehension.
   suffix: URANIUM
-  # Inferus:  ExaminableHunger component does not exist in Inferus, commented out (Funky #77)
+  # Inferus:  ExaminableHunger component does not exist in Inferus, commented out
   # - type: ExaminableHunger
-  # Inferus: EggLayer component does not exist in Inferus, commented out (Funky #77)
+  # Inferus: EggLayer component does not exist in Inferus, commented out
   # - type: EggLayer
   #     eggSpawn:
   #     - id: WeirdEggUranium
@@ -433,9 +433,9 @@
   id: MobGoosePlasma
   description: Its stomach and mind are an enigma beyond human comprehension.
   suffix: PLASMA
-  # Inferus:  ExaminableHunger component does not exist in Inferus, commented out (Funky #77)
+  # Inferus:  ExaminableHunger component does not exist in Inferus, commented out
   # - type: ExaminableHunger
-  # Inferus: EggLayer component does not exist in Inferus, commented out (Funky #77)
+  # Inferus: EggLayer component does not exist in Inferus, commented out
   # - type: EggLayer
   #     eggSpawn:
   #     - id: WeirdEggPlasma
@@ -492,7 +492,7 @@
     blackboard:
       NavSmash: !type:Bool
         true
-  # Inferus: BloodCultist faction does not exist in Inferus, commented out (Funky #77)
+  # Inferus: BloodCultist faction does not exist in Inferus, commented out
   # - type: NpcFactionMember
   #   factions:
   #   - BloodCultist

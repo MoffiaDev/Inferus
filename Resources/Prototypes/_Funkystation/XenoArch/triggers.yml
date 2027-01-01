@@ -3,7 +3,6 @@
 - type: entity
   id: TriggerVodka
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-vodka
   components:
   - type: XATReactive
     reagents:
@@ -12,7 +11,6 @@
 - type: entity
   id: TriggerMilk
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-milk
   components:
   - type: XATReactive
     reagents:
@@ -25,7 +23,6 @@
 - type: entity
   id: TriggerBleach
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-bleach
   components:
   - type: XATReactive
     reagents:
@@ -34,7 +31,6 @@
 - type: entity
   id: TriggerCleaner
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-surfactant
   components:
   - type: XATReactive
     reagents:
@@ -43,7 +39,6 @@
 - type: entity
   id: TriggerMutagen
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-unstable-mutagen
   components:
   - type: XATReactive
     reagents:
@@ -52,7 +47,6 @@
 - type: entity
   id: TriggerCoffee
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-coffee
   components:
   - type: XATReactive
     reagents:
@@ -62,7 +56,6 @@
 - type: entity
   id: TriggerLube
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-lube
   components:
   - type: XATReactive
     reagents:
@@ -71,7 +64,6 @@
 - type: entity
   id: TriggerLSD
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-lsd
   components:
   - type: XATReactive
     reagents:
@@ -81,7 +73,6 @@
 - type: entity
   id: TriggerCopper
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-copper
   components:
   - type: XATReactive
     reagents:
@@ -91,7 +82,6 @@
 - type: entity
   id: TriggerEgg
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-egg
   components:
   - type: XATReactive
     reagents:
@@ -100,7 +90,6 @@
 - type: entity
   id: TriggerWine
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-wine
   components:
   - type: XATReactive
     reagents:
@@ -109,7 +98,6 @@
 - type: entity
   id: TriggerBeer
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-beer
   components:
   - type: XATReactive
     reagents:
@@ -118,7 +106,6 @@
 - type: entity
   id: TriggerCitrus
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-citrus
   components:
   - type: XATReactive
     reagents:
@@ -132,7 +119,6 @@
 - type: entity
   id: TriggerSilicon
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-silicon
   components:
   - type: XATCompNearby
     requireComponentWithName: BorgChassis
@@ -144,7 +130,6 @@
 - type: entity
   id: TriggerMatch
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-match
   components:
   - type: XATCompNearby
     requireComponentWithName: Matchstick
@@ -158,7 +143,6 @@
 - type: entity
   id: TriggerGeiger
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-geiger
   components:
   - type: XATCompNearby
     requireComponentWithName: Geiger
@@ -167,7 +151,6 @@
 - type: entity
   id: TriggerRadio
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-radio
   components:
   - type: XATCompNearby
     requireComponentWithName: RadioSpeaker
@@ -176,7 +159,6 @@
 - type: entity
   id: TriggerFlashImmunity
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-flash-immunity
   components:
   - type: XATCompNearby
     requireComponentWithName: FlashImmunity
@@ -185,7 +167,6 @@
 - type: entity
   id: TriggerTechnologyDisk
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-tech-disc
   components:
   - type: XATCompNearby
     requireComponentWithName: TechnologyDisk
@@ -194,7 +175,6 @@
 - type: entity
   id: TriggerPaper
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-paper
   components:
   - type: XATCompNearby
     requireComponentWithName: Paper
@@ -203,7 +183,6 @@
 - type: entity
   id: TriggerBattery
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-battery
   components:
   - type: XATCompNearby
     requireComponentWithName: Battery
@@ -212,7 +191,6 @@
 - type: entity
   id: TriggerAnomScanner
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-anom-scanner
   components:
   - type: XATCompNearby
     requireComponentWithName: AnomalyScanner
@@ -221,7 +199,6 @@
 - type: entity
   id: TriggerLightbulb
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-light-bulb
   components:
   - type: XATCompNearby
     requireComponentWithName: LightBulb
@@ -230,7 +207,6 @@
 - type: entity
   id: TriggerPAI
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-pai
   components:
   - type: XATCompNearby
     requireComponentWithName: PAI
@@ -239,7 +215,6 @@
 - type: entity
   id: TriggerDice
   parent: BaseXenoArtifactTrigger
-  name: artifact-trigger-hint-dice
   components:
   - type: XATCompNearby
     requireComponentWithName: Dice

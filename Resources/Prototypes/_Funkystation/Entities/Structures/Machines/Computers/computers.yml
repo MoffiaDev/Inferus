@@ -7,16 +7,25 @@
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: comm_science
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: ComputerVisuals # Inferus
+    # Inferus: null the ComputerVisuals runtime states - the sprite layers above set the
+    # states directly in YAML, and the visualizer otherwise errors on missing layer-map
+    # keys for these consoles.
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+    stateScreen: comm_science
   - type: AccessReader
     access: [[ "ResearchDirector" ]]
   - type: CommunicationsConsole
@@ -31,6 +40,7 @@
     energy: 1.6
     color: "#b54ed6"
 
+
 - type: entity
   parent: ComputerComms
   id: SecurityComputerComms
@@ -40,16 +50,25 @@
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: comm_security
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: ComputerVisuals # Inferus
+    # Inferus: null the ComputerVisuals runtime states - the sprite layers above set the
+    # states directly in YAML, and the visualizer otherwise errors on missing layer-map
+    # keys for these consoles.
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+    stateScreen: comm_security
   - type: AccessReader
     access: [[ "HeadOfSecurity" ]]
   - type: CommunicationsConsole
@@ -64,6 +83,7 @@
     energy: 1.6
     color: "#de3a3a"
 
+
 - type: entity
   parent: ComputerComms
   id: ServiceComputerComms
@@ -73,16 +93,25 @@
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: comm_service
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: ComputerVisuals # Inferus
+    # Inferus: null the ComputerVisuals runtime states - the sprite layers above set the
+    # states directly in YAML, and the visualizer otherwise errors on missing layer-map
+    # keys for these consoles.
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+    stateScreen: comm_service
   - type: AccessReader
     access: [[ "HeadOfPersonnel" ]] # Inferus: access id stays HeadOfPersonnel, job is rebranded Hospitality Director
   - type: LightingConsole
@@ -98,6 +127,7 @@
     energy: 1.6
     color: "#88be14"
 
+
 - type: entity
   parent: ComputerComms
   id: CargoComputerComms
@@ -107,16 +137,25 @@
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: comm_cargo
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: ComputerVisuals # Inferus
+    # Inferus: null the ComputerVisuals runtime states - the sprite layers above set the
+    # states directly in YAML, and the visualizer otherwise errors on missing layer-map
+    # keys for these consoles.
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+    stateScreen: comm_cargo
   - type: AccessReader
     access: [[ "Quartermaster" ]]
   - type: CommunicationsConsole
@@ -131,6 +170,7 @@
     energy: 1.6
     color: "#995a16"
 
+
 - type: entity
   parent: ComputerComms
   id: EngiComputerComms
@@ -140,16 +180,25 @@
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: comm_engi
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: ComputerVisuals # Inferus
+    # Inferus: null the ComputerVisuals runtime states - the sprite layers above set the
+    # states directly in YAML, and the visualizer otherwise errors on missing layer-map
+    # keys for these consoles.
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+    stateScreen: comm_engi
   - type: AccessReader
     access: [[ "ChiefEngineer" ]]
   - type: CommunicationsConsole
@@ -164,6 +213,7 @@
     energy: 1.6
     color: "#f9a524"
 
+
 - type: entity
   parent: ComputerComms
   id: MedicalComputerComms
@@ -173,16 +223,25 @@
   - type: Sprite
     sprite: _Funkystation/Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
       state: computer
-    - map: ["computerLayerKeyboard"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
       state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       state: comm_medical
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       state: generic_keys
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
+  - type: ComputerVisuals # Inferus
+    # Inferus: null the ComputerVisuals runtime states - the sprite layers above set the
+    # states directly in YAML, and the visualizer otherwise errors on missing layer-map
+    # keys for these consoles.
+    stateFrame: null
+    stateKeyboard: null
+    stateKeys: null
+    statePanel: null
+    stateScreen: comm_medical
   - type: AccessReader
     access: [[ "ChiefMedicalOfficer" ]]
   - type: CommunicationsConsole

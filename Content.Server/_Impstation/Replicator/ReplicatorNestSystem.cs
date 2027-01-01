@@ -139,6 +139,25 @@ public sealed partial class ReplicatorNestSystem : SharedReplicatorNestSystem
         ent.Comp.PointsStorage = pointsStorageEnt;
     }
 
+    /// <summary>
+    /// Inferus: delete the spawned points storage when the nest terminates. The storage is a separate
+    /// entity at the nest's location and would otherwise leak after the nest is deleted
+    /// (SpawnAndDeleteEntityCountTest flags the leftover ReplicatorNestPointsStorage entity).
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnNestTerminating(Entity<ReplicatorNestComponent> ent, ref EntityTerminatingEvent args)
+    {
+        // Same teardown guard as MindSystem: don't delete entities during shutdown.
+        if (EntityManager.ShuttingDown)
+            return;
+
+        if (ent.Comp.PointsStorage == EntityUid.Invalid)
+            return;
+
+        if (Exists(ent.Comp.PointsStorage))
+            QueueDel(ent.Comp.PointsStorage);
+    }
+
     private void OnStepTriggerAttempt(Entity<ReplicatorNestComponent> ent, ref StepTriggerAttemptEvent args)
     {
         args.Continue = true;
