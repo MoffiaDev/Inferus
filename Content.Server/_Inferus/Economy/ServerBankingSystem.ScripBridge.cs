@@ -36,7 +36,7 @@ public sealed partial class ServerBankingSystem
     /// </summary>
     public bool EnsureBankCardAccount(EntityUid player, NetUserId userId, string accountName)
     {
-        if (!_inventory.TryGetSlotEntity(player, "idcard", out var pdaUid))
+        if (!_inventory.TryGetSlotEntity(player, "id", out var pdaUid))
             return false;
         if (!TryComp<PdaComponent>(pdaUid, out var pda) || pda.BankCardSlot?.ContainerSlot is not { } slotContainer)
             return false;

@@ -5,6 +5,7 @@ using Content.Shared._Inferus.CCVar;
 using Content.Shared._Inferus.Economy;
 using Content.Shared._Impstation.PersonalEconomy.Components; // Inferus - scrip economy bridge
 using Content.Shared.GameTicking;
+using Content.Shared.Mind;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -28,6 +29,7 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     [Dependency] private ILogManager _log = default!;
     [Dependency] private IServerNetManager _net = default!;
     [Dependency] private Content.Server._Impstation.PersonalEconomy.ServerBankingSystem _banking = default!; // Inferus - scrip economy bridge
+    [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private Content.Server.Shuttles.Systems.EmergencyShuttleSystem _shuttles = default!; // Central Command maps for the round-end fund save
 
     private ISawmill _sawmill = default!;
@@ -179,7 +181,8 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         if (_players.TryGetSessionByEntity(args.Mob, out var spawnSession))
         {
             session = spawnSession;
-            _banking.EnsureBankCardAccount(args.Mob, spawnSession.UserId, spawnSession.Name);
+            var accountName = _minds.GetCharacterName(spawnSession.UserId) ?? spawnSession.Name;
+            _banking.EnsureBankCardAccount(args.Mob, spawnSession.UserId, accountName);
             if (_banking.TryGetPlayerScripAccount(args.Mob, out var account))
                 _accounts[spawnSession] = account;
         }
@@ -400,9 +403,12 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
 
     private void OnDisconnect(ICommonSession session)
     {
-        _accounts.Remove(session); // Inferus - scrip economy bridge
+        var account = _accounts.GetValueOrDefault(session);
         if (_balances.Remove(session, out var entry))
             SaveEntry(session, entry, force: true);
+        _accounts.Remove(session);
+        if (account is { } acc && acc.Comp is { } && Exists(acc.Owner))
+            QueueDel(acc.Owner);
     }
 
     private void SaveAllDirty()
