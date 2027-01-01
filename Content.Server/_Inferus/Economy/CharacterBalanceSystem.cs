@@ -40,10 +40,16 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     // sessions whose round funds were lost at round end (character never made it to
     // Central Command); saves are blocked for them so the rollback sticks.
     private readonly HashSet<ICommonSession> _roundLost = new();
+    private readonly HashSet<ICommonSession> _reachedCentcomm = new();
+
+    private float _centcommTimer;
     private float _saveTimer;
 
     /// <summary>How often dirty balances are flushed to the database, in seconds.</summary>
     private const float SaveInterval = 300f;
+
+    /// <summary>How often the CentComm arrival sweep runs, in seconds.</summary>
+    private const float CentcommCheckInterval = 5f;
 
     public override void Initialize()
     {
@@ -55,8 +61,9 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             SaveAllDirty();
             // Inferus - scrip economy bridge: accounts die with the round grid.
             _accounts.Clear();
-            // round-end rollback flags die with the round too
+            // round-end rollback and CentComm arrival flags die with the round too
             _roundLost.Clear();
+            _reachedCentcomm.Clear();
             // drop the session caches so every round join reloads from the database
             // (balances persist across rounds) and pays the cryo maintenance fee again.
             _balances.Clear();
@@ -156,11 +163,42 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        _centcommTimer += frameTime;
+        if (_centcommTimer >= CentcommCheckInterval)
+        {
+            _centcommTimer = 0;
+            SweepCentcommArrivals();
+        }
+
         _saveTimer += frameTime;
         if (_saveTimer < SaveInterval)
             return;
         _saveTimer = 0;
         SaveAllDirty();
+    }
+
+    /// <summary>
+    /// flags sessions whose spawned mob - living or a corpse - currently sits on a
+    /// Central Command map. Once flagged, the session keeps its earnings at round end wherever
+    /// the character ends up afterwards.
+    /// </summary>
+    private void SweepCentcommArrivals()
+    {
+        var centcommMaps = _shuttles.GetCentcommMaps();
+        if (centcommMaps.Count == 0)
+            return;
+
+        foreach (var (session, entry) in _balances)
+        {
+            if (_reachedCentcomm.Contains(session))
+                continue;
+
+            var mob = entry.Mob;
+            if (!Exists(mob) || Transform(mob).MapUid is not { } map || !centcommMaps.Contains(map))
+                continue;
+
+            _reachedCentcomm.Add(session);
+        }
     }
 
     #region internals
@@ -191,7 +229,8 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             }
         }
 
-        TryGetBalance(args.Player, out _, load: true);
+        if (GetEntry(args.Player) is { } loadEntry)
+            EnsureLoading(args.Player, loadEntry);
 
         // remember the spawned mob so OnRoundEnd can tell who made it to Central Command
         if (session is { } roundSession && _balances.TryGetValue(roundSession, out var spawnEntry))
@@ -199,11 +238,12 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
     }
 
     /// <summary>
-    /// round-end fund saving. Characters who are at (or arrived at) Central Command keep
-    /// the round's funds; the live scrip account is persisted for them. Everyone else loses the
-    /// round's earnings: the database is rolled back to the round-start snapshot and further saves
-    /// are blocked. Only the character's own linked card account counts - an account owned by a
-    /// different player is never saved or rolled back through this character.
+    /// round-end fund saving. Characters who made it to Central Command at any point this round
+    /// - dead or alive, even only briefly - keep the round's funds; the live scrip account is
+    /// persisted for them. Everyone else loses the round's earnings: the database is rolled back
+    /// to the round-start snapshot and further saves are blocked. Only the character's own linked
+    /// card account counts - an account owned by a different player is never saved or rolled back
+    /// through this character.
     /// </summary>
     private void OnRoundEnd(RoundEndMessageEvent args)
     {
@@ -220,8 +260,12 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
                 || comp.OwnerUserId != session.UserId)
                 continue;
 
-            if (entry.Mob is { } mob && Exists(mob) && Transform(mob).MapUid is { } map
-                && centcommMaps.Contains(map))
+            // made it to CentComm at least once this round (periodic sweep), or sits on a CentComm
+            // map right now (e.g. arrived just before round end). Dead or alive: the tracked mob is
+            // the corpse when the character died.
+            if (_reachedCentcomm.Contains(session)
+                || (Exists(entry.Mob) && Transform(entry.Mob).MapUid is { } map
+                    && centcommMaps.Contains(map)))
             {
                 // made it to Central Command: persist the round's funds
                 SaveEntry(session, entry, force: true);
@@ -427,37 +471,55 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
         }
     }
 
+    // Inferus: disconnecting has no effect on earnings - the purge carries the character's
+    // funds over to their next round exactly as they were.
     private void OnDisconnect(ICommonSession session)
     {
         PurgeSessionAccount(session);
     }
 
     /// <summary>
-    /// Inferus: saves the session's balance to the database and deletes their in-round bank
-    /// account entity. Shared by the disconnect hook and the cryostorage leave-round hook
-    /// (RemoveAccountForCryostorage). Idempotent: repeated calls are no-ops once purged.
+    /// deletes the session's in-round bank account entity and resolves their cached
+    /// balance against the database. Idempotent: repeated calls are no-ops once purged. By
+    /// default the character's funds carry over to the next round exactly as they were
+    /// (disconnect has no effect on earnings); with <paramref name="forfeit"/> true the round's
+    /// earnings are instead lost: the database is rolled back to the round-start snapshot and
+    /// further saves for the session are blocked so the rollback sticks (cryo forfeit).
     /// </summary>
-    private void PurgeSessionAccount(ICommonSession session)
+    private void PurgeSessionAccount(ICommonSession session, bool forfeit = false)
     {
         var account = _accounts.GetValueOrDefault(session);
         if (_balances.Remove(session, out var entry))
-            SaveEntry(session, entry, force: true);
+        {
+            if (forfeit && !_roundLost.Contains(session))
+            {
+                _roundLost.Add(session);
+                if (entry.Loaded && entry.ProfileId is { } pid)
+                {
+                    entry.Dirty = false;
+                    _ = SaveAsync(pid, entry.RoundStartBalance);
+                }
+            }
+            else
+                SaveEntry(session, entry, force: true);
+        }
         _accounts.Remove(session);
         if (account is { } acc && acc.Comp is { } && Exists(acc.Owner))
             QueueDel(acc.Owner);
     }
 
     /// <summary>
-    /// Inferus: called when a character leaves the round via cryogenic storage
+    /// called when a character enters cryogenic storage
     /// (CryostorageSystem.HandleEnterCryostorage). Leaving through cryo does not disconnect
     /// the session, so OnDisconnect never fires and the account would linger in the account
-    /// management console listing forever. Saving the balance here carries the character's
-    /// funds into their next round, where spawn mints a fresh account from it.
+    /// management console listing forever. Entering cryo forfeits the round's money: the
+    /// database is rolled back to the round-start snapshot and further saves are blocked (the
+    /// cryo maintenance fee is still deducted on their next round join, when the balance loads).
     /// </summary>
     public void RemoveAccountForCryostorage(EntityUid mob)
     {
         if (_players.TryGetSessionByEntity(mob, out var session))
-            PurgeSessionAccount(session);
+            PurgeSessionAccount(session, forfeit: true);
     }
 
     private void SaveAllDirty()
