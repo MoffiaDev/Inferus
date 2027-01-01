@@ -138,6 +138,7 @@ public sealed partial class GhostUIController : UIController, IOnSystemChanged<G
         Gui.RequestWarpsPressed += RequestWarps;
         Gui.ReturnToBodyPressed += ReturnToBody;
         Gui.GhostRolesPressed += GhostRolesPressed;
+        Gui.NewLifePressed += NewLifePressed; // new-life
         Gui.TargetWindow.WarpClicked += OnWarpClicked;
         Gui.TargetWindow.OnGhostnadoClicked += OnGhostnadoClicked;
         Gui.TargetWindow.OnWarpToRandomFollowedClicked += OnWarpToRandomFollowedClicked;
@@ -154,6 +155,7 @@ public sealed partial class GhostUIController : UIController, IOnSystemChanged<G
         Gui.RequestWarpsPressed -= RequestWarps;
         Gui.ReturnToBodyPressed -= ReturnToBody;
         Gui.GhostRolesPressed -= GhostRolesPressed;
+        Gui.NewLifePressed -= NewLifePressed; // new-life
         Gui.TargetWindow.WarpClicked -= OnWarpClicked;
 
         Gui.Hide();
@@ -174,5 +176,11 @@ public sealed partial class GhostUIController : UIController, IOnSystemChanged<G
     private void GhostRolesPressed()
     {
         _system?.OpenGhostRoles();
+    }
+
+    // new-life: opens the new-life window through the ghost system.
+    private void NewLifePressed()
+    {
+        _system?.OpenNewLife();
     }
 }

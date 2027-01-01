@@ -142,6 +142,7 @@ public sealed partial class ESSpawningWindow : FancyWindow
                     var ev = new ESSpawnPlayerEvent(job.ID, slot);
                     _entityManager.EntityNetManager.SendSystemNetworkMessage(ev);
                     Close();
+                    NewLifeJobPressed?.Invoke(); // new-life: closes the new-life window that embeds this menu
                 };
                 button.OnMouseEntered += _ =>
                 {

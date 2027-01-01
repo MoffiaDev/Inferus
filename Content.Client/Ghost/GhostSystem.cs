@@ -176,6 +176,13 @@ namespace Content.Client.Ghost
             _console.RemoteExecuteCommand(null, "ghostroles");
         }
 
+        // new-life: runs the server's newlife command remotely, which
+        // opens the new-life character picker window for this ghost.
+        public void OpenNewLife()
+        {
+            _console.RemoteExecuteCommand(null, "newlife");
+        }
+
         /// <summary>
         /// Advances through the available ghost visibility modes in sequence.
         /// </summary>

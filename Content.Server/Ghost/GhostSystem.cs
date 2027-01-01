@@ -636,6 +636,9 @@ namespace Content.Server.Ghost
             if (ghost == null)
                 return false;
 
+            if (mind.UserId.HasValue)
+                StarlightSaveGhostTime(mind);
+
             return true;
         }
     }

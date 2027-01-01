@@ -1,0 +1,47 @@
+using Content.Server.EUI;
+using Content.Shared._Starlight.NewLife;
+using Content.Shared.Eui;
+
+namespace Content.Server._Starlight.NewLife;
+
+/// <summary>
+/// server-side EUI for the new-life window. Pushes the used-slot, lives, and
+/// cooldown state to the client and forgets the window when the client closes it.
+/// </summary>
+public sealed class NewLifeEui : BaseEui
+{
+    private readonly NewLifeSystem _newLifeSystem;
+    private readonly HashSet<int> _usedSlots;
+    private readonly int _remainingLives;
+    private readonly int _maxLives;
+    private readonly TimeSpan _lastGhostTime;
+    private readonly TimeSpan _cooldown;
+    public NewLifeEui(HashSet<int> usedSlots, int remainingLives, int maxLives, TimeSpan lastGhostTime, TimeSpan cooldown)
+    {
+        _newLifeSystem = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<NewLifeSystem>();
+        _usedSlots = usedSlots;
+        _remainingLives = remainingLives;
+        _maxLives = maxLives;
+        _lastGhostTime = lastGhostTime;
+        _cooldown = cooldown;
+    }
+
+    public override NewLifeEuiState GetNewState() => new()
+    {
+        UsedSlots = _usedSlots,
+        RemainingLives = _remainingLives,
+        MaxLives = _maxLives,
+        LastGhostTime = _lastGhostTime,
+        Cooldown = _cooldown
+    };
+
+    public override void HandleMessage(EuiMessageBase msg)
+        => base.HandleMessage(msg);
+
+    public override void Closed()
+    {
+        base.Closed();
+
+        _newLifeSystem.CloseEui(Player);
+    }
+}
