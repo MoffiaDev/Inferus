@@ -1,0 +1,13 @@
+- type: trait
+  id: UnionLeader
+  conditions:
+  - !type:InDepartmentCondition
+    department: Command
+    invert: true
+
+- type: trait
+  id: UnionMember
+  conditions:
+  - !type:InDepartmentCondition
+    department: Command
+    invert: true

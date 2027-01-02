@@ -7,7 +7,9 @@ using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Mind; // Inferus - command membership check
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs; // Inferus - command membership check
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -24,6 +26,8 @@ public sealed partial class UnionClipboardSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedMindSystem _minds = default!; // Inferus - command membership check
+    [Dependency] private SharedJobSystem _jobs = default!; // Inferus - command membership check
 
     private const int MaxNoteTitleLength = 64;
     private const int MaxNoteTextLength = 512;
@@ -140,7 +144,9 @@ public sealed partial class UnionClipboardSystem : EntitySystem
             return;
         }
 
-        if (idCard.Comp.JobDepartments.Any(dept => dept == CommandDepartment))
+        //inferus
+        if (idCard.Comp.JobDepartments.Any(dept => dept == CommandDepartment)
+            || IsCommandStaff(target.Value))
         {
             _popup.PopupEntity(Loc.GetString("union-clipboard-command-member", ("name", cardName)), args.User, args.User);
             return;
@@ -237,7 +243,7 @@ public sealed partial class UnionClipboardSystem : EntitySystem
         info.AssignedSteward = steward;
         UpdateUi(ent);
     }
-    
+
     // we do this because we need to store the right entity uid, since thats how we keep track of them
     // in a single union unit
     // IM FAIRLY CERTAIN THIS WILL WORK FINE?
@@ -251,6 +257,19 @@ public sealed partial class UnionClipboardSystem : EntitySystem
         }
 
         return null;
+    }
+
+    // inferus
+    private bool IsCommandStaff(EntityUid target)
+    {
+        if (!_minds.TryGetMind(target, out var mindId, out _))
+            return false;
+
+        if (!_jobs.MindTryGetJobId(mindId, out var jobId) || jobId is not { })
+            return false;
+
+        return _jobs.TryGetAllDepartments(jobId.Value.Id, out var departments)
+            && departments.Any(dept => dept.ID == CommandDepartment.Id);
     }
 
     private void OnBoundUiOpened(Entity<UnionClipboardComponent> ent, ref BoundUIOpenedEvent args)

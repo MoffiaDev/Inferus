@@ -1,0 +1,6 @@
+# no scam here officer
+- type: entity
+  id: VendingMachineMedicalBase
+  components:
+  - type: VendingMachine
+    showPrices: false

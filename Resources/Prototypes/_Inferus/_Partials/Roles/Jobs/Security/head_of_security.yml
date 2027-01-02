@@ -1,0 +1,6 @@
+- type: job
+  id: HeadOfSecurity
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: DepartmentHead

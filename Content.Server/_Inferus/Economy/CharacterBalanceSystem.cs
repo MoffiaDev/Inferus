@@ -421,10 +421,14 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
             }
             else
             {
+                // Inferus - brand-new characters get the full configured starting balance and are exempt from the cryo fee
+                var isNewCharacter = false;
+
                 if (profileId is not { } pid)
                 {
-                    // No character saved in this slot; nothing to load.
-                    entry.Balance = 0;
+                    // No character saved in this slot yet
+                    entry.Balance = _cfg.GetCVar(InferusCCVars.EconomyStartingBalance);
+                    isNewCharacter = true;
                 }
                 else if (await _db.GetCharacterBalanceAsync(pid) is { } stored)
                 {
@@ -434,15 +438,18 @@ public sealed partial class CharacterBalanceSystem : EntitySystem
                 {
                     entry.Balance = _cfg.GetCVar(InferusCCVars.EconomyStartingBalance);
                     await _db.SetCharacterBalanceAsync(pid, entry.Balance);
+                    isNewCharacter = true;
                 }
 
                 entry.Loaded = true;
 
-                // cryogenic storage maintenance fee - charged once per round join, right
-                // when the character's balance loads, so it persists to the database and seeds the
-                // round's scrip account already reduced.
+                // cryogenic storage maintenance fee - charged once per round join for characters
+                // with a stored balance, right when it loads, so it persists to the database and
+                // seeds the round's scrip account already reduced. New characters are exempt (see
+                // above): the fee is for characters coming back out of cryo storage, not for a
+                // character's first round.
                 var maintenanceFee = _cfg.GetCVar(InferusCCVars.EconomyCryoMaintenanceFee);
-                if (maintenanceFee > 0 && entry.Balance > 0)
+                if (!isNewCharacter && maintenanceFee > 0 && entry.Balance > 0)
                 {
                     entry.Balance = Math.Max(0, entry.Balance - maintenanceFee);
                     entry.Dirty = true;
