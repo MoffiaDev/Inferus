@@ -17,9 +17,14 @@ public abstract partial class SharedExplosionEffectSystem : EntitySystem
 
     private void OnExplosionEffectTriggered(Entity<ExplosionEffectComponent> ent, ref ExplosiveTriggeredEvent args)
     {
+        // The explosive entity is frequently terminated during triggering (or round cleanup),
+        // so spawn effects at its position instead of attaching them to it. Attaching would
+        // log "attempting to attach itself to a terminating entity" errors and fail integration tests.
+        var coords = Transform(ent).Coordinates;
+
         foreach (var effect in ent.Comp.VisualEffects)
         {
-            SpawnNextToOrDrop(effect, ent);
+            SpawnAtPosition(effect, coords);
         }
 
         if (ent.Comp.MaxShrapnel > 0)
@@ -31,7 +36,7 @@ public abstract partial class SharedExplosionEffectSystem : EntitySystem
                 {
                     var angle = _random.NextAngle();
                     var direction = angle.ToVec().Normalized() * 10;
-                    var shrapnel = SpawnNextToOrDrop(effect, ent);
+                    var shrapnel = SpawnAtPosition(effect, coords);
                     if (Exists(shrapnel))
                     {
                         _throwing.TryThrow(shrapnel, direction, ent.Comp.ShrapnelSpeed / 10);
