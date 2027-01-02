@@ -1,3 +1,4 @@
+using Content.Shared._Starlight.Camera; // Inferus
 using Content.Shared.Damage.Systems;
 using Content.Shared.Disposal.Components;
 using Content.Shared.Disposal.Tube;
@@ -27,6 +28,7 @@ public abstract partial class SharedDisposalHolderSystem : EntitySystem
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private ScreenshakeSystem _screenshake = default!; // Inferus
 
     [Dependency] private EntityQuery<TransformComponent> _xformQuery;
 
@@ -144,6 +146,27 @@ public abstract partial class SharedDisposalHolderSystem : EntitySystem
             if (_net.IsServer)
             {
                 _audio.PlayPvs(ent.Comp.ClangSound, xform.Coordinates);
+
+                // Inferus
+                if (ent.Comp.Container is { } container)
+                {
+                    foreach (var held in container.ContainedEntities)
+                    {
+                        if (!HasComp<ActorComponent>(held))
+                            continue;
+
+                        _screenshake.Screenshake(held,
+                            new ScreenshakeParameters
+                            {
+                                Trauma = 0.2f,
+                                DecayRate = 1.5f,
+                                Frequency = 0.02f,
+                            },
+                            null,
+                            "disposalTurn",
+                            0.35f);
+                    }
+                }
             }
 
             // If the disposed entity re-entered a suspect pipe,

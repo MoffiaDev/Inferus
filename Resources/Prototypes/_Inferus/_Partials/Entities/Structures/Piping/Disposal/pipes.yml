@@ -1,0 +1,7 @@
+- type: entity
+  id: DisposalHolder
+  components:
+  - type: DisposalHolder
+    damageOnTurn:
+      types:
+        Blunt: 1

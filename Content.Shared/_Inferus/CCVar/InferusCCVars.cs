@@ -40,16 +40,14 @@ public sealed class InferusCCVars : CVars
         CVarDef.Create("inferus.speech_blip_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Inferus economy: cryogenic storage maintenance fee deducted from a character's balance on
-    /// every round join (once per round, when their balance loads). Hosts may raise it; zero
-    /// disables the fee.
+    /// cryogenic storage maintenance fee
     /// </summary>
     public static readonly CVarDef<int> EconomyCryoMaintenanceFee =
         CVarDef.Create("inferus.economy.cryo_maintenance_fee", 200, CVar.SERVERONLY);
 
     /// <summary>
-    /// Inferus economy: credits balance a character starts with the first time it is loaded.
+    /// initial amount new characters start with
     /// </summary>
     public static readonly CVarDef<int> EconomyStartingBalance =
-        CVarDef.Create("inferus.economy.starting_balance", 500, CVar.SERVERONLY);
+        CVarDef.Create("inferus.economy.starting_balance", 1000, CVar.SERVERONLY);
 }
