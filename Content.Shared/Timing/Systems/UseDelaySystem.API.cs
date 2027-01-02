@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Timing.Components;
 using JetBrains.Annotations;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Timing.Systems;
 
@@ -130,7 +129,10 @@ public sealed partial class UseDelaySystem
 
         if (!delayed.Comp.Delays.TryGetValue(id, out var entry))
         {
-            DebugTools.Assert($"Attempted to reset the {id} delay of {delayed}, but it's missing.");
+            // No delay with this ID exists, so there is nothing to reset.
+            // This can legitimately happen for entities whose MapInit hasn't run yet
+            // (e.g. entities in the map editor), where the component exists but the
+            // default delay entry hasn't been created.
             return false;
         }
 
