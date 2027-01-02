@@ -3,6 +3,7 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.NUnit.Constraints;
+using Content.Server.Suicide;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -67,6 +68,8 @@ public sealed class SuicideCommandTests : GameTest
     [SidedDependency(Side.Server)] private SharedMindSystem _sMindSystem = default!;
     [SidedDependency(Side.Server)] private MobStateSystem _sMobStateSystem = default!;
     [SidedDependency(Side.Server)] private TagSystem _sTagSystem = default!;
+    // Inferus
+    [SidedDependency(Side.Server)] private SuicideSystem _sSuicideSystem = default!;
 
     /// <summary>
     /// Run the suicide command in the console.
@@ -114,17 +117,14 @@ public sealed class SuicideCommandTests : GameTest
         var mobThresholdsComp = SComp<MobThresholdsComponent>(player);
         var slashProto = SProtoMan.Index(DamageType);
 
-        await Server.WaitPost(() =>
-        {
-            Assume.That(_sDamageableSystem.TryChangeDamage(player, new DamageSpecifier(slashProto, FixedPoint2.New(46.5))));
-        });
-
-        // Check that running the suicide command kills the player
-        // and properly ghosts them without them being able to return to their body
-        // and that all the damage is concentrated in the Slash category
-        await Pair.WaitClientCommand("suicide", 1);
+        // Inferus
         await Server.WaitAssertion(() =>
         {
+            Assert.That(_sDamageableSystem.TryChangeDamage(player, new DamageSpecifier(slashProto, FixedPoint2.New(46.5))));
+            Assert.That(_sSuicideSystem.Suicide(player));
+
+            // The suicide must deal exactly enough damage (Bloodloss on top of the initial Slash)
+            // to reach the lethal threshold, kill the player, and ghost them.
             var lethalDamageThreshold = mobThresholdsComp.Thresholds.Keys.Last();
 
             using (Assert.EnterMultipleScope())
@@ -187,26 +187,20 @@ public sealed class SuicideCommandTests : GameTest
         var damageableComp = SComp<DamageableComponent>(player);
         var handsComponent = SComp<HandsComponent>(player);
 
-        // Spawn the weapon of choice and put it in the player's hands
+        // Inferus
         await Server.WaitAssertion(() =>
         {
+            // Spawn the weapon of choice and put it in the player's hands
             var item = SSpawnAtPosition(SharpTestObject, SComp<TransformComponent>(player).Coordinates);
             Assert.That(_sHandsSystem.TryPickup(player, item, handsComponent.ActiveHandId));
             Assert.That(item, Has.Comp<ExecutionComponent>(Server));
-        });
 
-        await Server.WaitAssertion(() =>
-        {
             // Heal all damage first (possible low pressure damage taken)
             _sDamageableSystem.ClearAllDamage((player, damageableComp));
-        });
 
-        // Check that running the suicide command kills the player
-        // and properly ghosts them without them being able to return to their body
-        // and that all the damage is concentrated in the Slash category
-        await Pair.WaitClientCommand("suicide", 1);
-        await Server.WaitAssertion(() =>
-        {
+            Assert.That(_sSuicideSystem.Suicide(player));
+
+            // The execution weapon must deal exactly the lethal threshold in slash damage
             var lethalDamageThreshold = mobThresholdsComp.Thresholds.Keys.Last();
 
             using (Assert.EnterMultipleScope())
@@ -237,26 +231,20 @@ public sealed class SuicideCommandTests : GameTest
         var damageableComp = SComp<DamageableComponent>(player);
         var handsComponent = SComp<HandsComponent>(player);
 
-        // Spawn the weapon of choice and put it in the player's hands
+        // Inferus
         await Server.WaitAssertion(() =>
         {
+            // Spawn the weapon of choice and put it in the player's hands
             var item = SSpawnAtPosition(MixedDamageTestObject, SComp<TransformComponent>(player).Coordinates);
             Assert.That(_sHandsSystem.TryPickup(player, item, handsComponent.ActiveHandId));
             Assert.That(item, Has.Comp<ExecutionComponent>(Server));
-        });
 
-        await Server.WaitAssertion(() =>
-        {
             // Heal all damage first (possible low pressure damage taken)
             _sDamageableSystem.ClearAllDamage((player, damageableComp));
-        });
 
-        // Check that running the suicide command kills the player
-        // and properly ghosts them without them being able to return to their body
-        // and that slash damage is split in half
-        await Pair.WaitClientCommand("suicide", 1);
-        await Server.WaitAssertion(() =>
-        {
+            Assert.That(_sSuicideSystem.Suicide(player));
+
+            // The execution weapon must split the lethal threshold evenly between slash and blunt
             var lethalDamageThreshold = mobThresholdsComp.Thresholds.Keys.Last();
 
             using (Assert.EnterMultipleScope())

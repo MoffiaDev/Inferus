@@ -33,7 +33,8 @@
 
 - type: unionGrouping
   id: CargoUnion
-  department: Cargo
+  # Inferus
+  department: Logistics
   minMembers: 3
   mergesWith: [ ServiceUnion, EngineeringUnion, MedicalUnion, ScienceUnion, CivilianUnion ]
   leaderItemSet: unionItemSetCargo
