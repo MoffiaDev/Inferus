@@ -656,3 +656,19 @@ Entries:
       message: Updated 2426 references to 2427. happy new year
   id: 41
   time: '2027-01-01T23:50:40.0000000+00:00'
+- author: Tarazicon
+  changes:
+    - type: Add
+      message: Added sec cryo to Packed, along with lockers
+    - type: Tweak
+      message: >-
+        Removed arrivals from Packed, replaced them with a brand-new cryo area
+        with lockers
+    - type: Tweak
+      message: Removed the old cryo area from Packed, replaced it with new botany
+    - type: Tweak
+      message: Removed the old botany from Packed, replaced it with a laundromat
+    - type: Add
+      message: Added ATMs to Packed
+  id: 42
+  time: '2027-01-02T15:46:27.0000000+00:00'
