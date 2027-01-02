@@ -57,7 +57,7 @@ public sealed partial class CCVars
     /// </summary>
     [CVarControl(AdminFlags.Server)]
     public static readonly CVarDef<string> AfkConfirmSound =
-        CVarDef.Create("afk.confirm_sound", "/Audio/Effects/pop.ogg", CVar.SERVER | CVar.REPLICATED); // Replaced airhorn.ogg with pop.ogg
+        CVarDef.Create("afk.confirm_sound", "/Audio/Effects/pop.ogg", CVar.SERVER | CVar.REPLICATED); // Inferus - Replaced airhorn.ogg with pop.ogg
 
     /// <summary>
     ///     Flavor limit. This is to ensure that having a large mass of flavors in
