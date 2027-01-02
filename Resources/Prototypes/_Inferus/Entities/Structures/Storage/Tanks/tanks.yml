@@ -1,0 +1,14 @@
+- type: entity
+  parent: WaterCooler
+  id: WaterCoolerPink
+  name: water cooler
+  suffix: Spared
+  description: buble
+  components:
+  - type: Sprite
+    sprite: _Inferus/Structures/Storage/tanks.rsi
+    layers:
+      - state: watercooler-2
+      - state: watercooler-2-1
+        map: ["enum.SolutionContainerLayers.Fill"]
+        visible: false

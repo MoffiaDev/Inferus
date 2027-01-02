@@ -1,6 +1,3 @@
-# Ported from Funky Station fs660 (Financial Penalty Ticket system): security carries the
-# FPT printer. Inferus: targets the job's starting gear and lists upstream's back-storage
-# contents plus the printer, since a partial prototype replaces the whole section it declares.
 - type: startingGear
   id: SecurityOfficerGear
   storage:

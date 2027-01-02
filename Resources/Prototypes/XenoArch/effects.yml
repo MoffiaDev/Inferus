@@ -10,130 +10,130 @@
     - id: XenoArtifactBecomeRainbowLamp
       weight: 1
     - id: XenoArtifactSolutionStorage
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactPhasing
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactWandering
-      weight: 1.0 # Inferus - was 4, Funky #77
+      weight: 1.0 # Inferus - was 4
     - id: XenoArtifactSpeedUp
-      weight: 1.0 # Inferus - was 4, Funky #77
+      weight: 1.0 # Inferus - was 4
     - id: XenoArtifactGhost
-      weight: 0.5 # Inferus - was 2, Funky #77
+      weight: 0.5 # Inferus - was 2
     - id: XenoArtifactEffectBadFeeling
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactEffectGoodFeeling
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactEffectJunkSpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactEffectLightFlicker
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactPotassiumWave
-      weight: 1.0 # Inferus - was 7, Funky #77
+      weight: 1.0 # Inferus - was 7
     - id: XenoArtifactFloraSpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
-    - id: XenoArtifactChemicalPuddle # Inferus - removed, Funky #77 split the table
+      weight: 1.0 # Inferus - was 10
+    - id: XenoArtifactChemicalPuddle # Inferus - removed split the table
     #           weight: 10
     - id: XenoArtifactThrowThingsAround
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactColdWave
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactHeatWave
-      weight: 1.0 # Inferus - was 4, Funky #77
-    - id: XenoArtifactFoamMild # Inferus - removed, Funky #77 split the table
+      weight: 1.0 # Inferus - was 4
+    - id: XenoArtifactFoamMild # Inferus - removed split the table
     #           weight: 8
     - id: XenoArtifactRandomInstrumentSpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactMonkeySpawn
-      weight: 0.7 # Inferus - was 10, Funky #77
+      weight: 0.7 # Inferus - was 10
     - id: XenoArtifactRadioactive
-      weight: 2.0 # Inferus - was 8, Funky #77
+      weight: 2.0 # Inferus - was 8
     - id: XenoArtifactChargeBattery
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactKnock
-      weight: 2.0 # Inferus - was 4, Funky #77
+      weight: 2.0 # Inferus - was 4
     - id: XenoArtifactMagnet
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactMagnetNegative
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactStealth
-      weight: 1.0 # Inferus - was 1, Funky #77
+      weight: 1.0 # Inferus - was 1
     - id: XenoArtifactRareMaterialSpawnSilver
-      weight: 1.0 # Inferus - was 1.8, Funky #77
+      weight: 1.0 # Inferus - was 1.8
     - id: XenoArtifactRareMaterialSpawnPlasma
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactRareMaterialSpawnGold
-      weight: 1.0 # Inferus - was 1.8, Funky #77
+      weight: 1.0 # Inferus - was 1.8
     - id: XenoArtifactRareMaterialSpawnUranium
-      weight: 1.0 # Inferus - was 1, Funky #77
+      weight: 1.0 # Inferus - was 1
     - id: XenoArtifactAngryCarpSpawn
-      weight: 1.0 # Inferus - was 4, Funky #77
+      weight: 1.0 # Inferus - was 4
     - id: XenoArtifactFaunaSpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactHostileFaunaSpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactCashSpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactShatterWindows
-      weight: 1.0 # Inferus - was 8, Funky #77
-    - id: XenoArtifactFoamGood # Inferus - removed, Funky #77 split the table
+      weight: 1.0 # Inferus - was 8
+    - id: XenoArtifactFoamGood # Inferus - removed split the table
     #           weight: 4
-    - id: XenoArtifactFoamDangerous # Inferus - removed, Funky #77 split the table
+    - id: XenoArtifactFoamDangerous # Inferus - removed split the table
     #           weight: 2
-    - id: XenoArtifactPuddleRare # Inferus - removed, Funky #77 split the table
+    - id: XenoArtifactPuddleRare # Inferus - removed split the table
     #           weight: 2
     - id: XenoArtifactAnomalySpawn
-      weight: 1.0 # Inferus - was 10, Funky #77
+      weight: 1.0 # Inferus - was 10
     - id: XenoArtifactIgnite
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactTeleport
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactEmp
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactPolyMonkey
-      weight: 0.7 # Inferus - was 2, Funky #77
+      weight: 0.7 # Inferus - was 2
     - id: XenoArtifactPolyLuminous
-      weight: 0.7 # Inferus - was 2, Funky #77
+      weight: 0.7 # Inferus - was 2
     - id: XenoArtifactPolyLizard
-      weight: 0.7 # Inferus - was 2, Funky #77
+      weight: 0.7 # Inferus - was 2
     - id: XenoArtifactRadioactiveStrong
-      weight: 1.0 # Inferus - was 3, Funky #77
+      weight: 1.0 # Inferus - was 3
     - id: XenoArtifactMaterialSpawnGlass
-      weight: 1.0 # Inferus - was 3.3, Funky #77
+      weight: 1.0 # Inferus - was 3.3
     - id: XenoArtifactMaterialSpawnSteel
-      weight: 1.0 # Inferus - was 3.3, Funky #77
+      weight: 1.0 # Inferus - was 3.3
     - id: XenoArtifactMaterialSpawnPlastic
-      weight: 1.0 # Inferus - was 3.3, Funky #77
+      weight: 1.0 # Inferus - was 3.3
     - id: XenoArtifactPortal
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactArtifactSpawn
       weight: 0.5
     - id: XenoArtifactShuffle
-      weight: 1.0 # Inferus - was 3, Funky #77
+      weight: 1.0 # Inferus - was 3
     - id: XenoArtifactHealAll
-      weight: 1.0 # Inferus - was 1, Funky #77
+      weight: 1.0 # Inferus - was 1
     #- id: XenoArtifactTesla
     #  weight: 10
     #- id: XenoArtifactSingularity
     #  weight: 10
     - id: XenoArtifactExplosionScary
-      weight: 1.0 # Inferus - was 1, Funky #77
+      weight: 1.0 # Inferus - was 1
     - id: XenoArtifactBoom
-      weight: 1.0 # Inferus - was 5, Funky #77
+      weight: 1.0 # Inferus - was 5
     - id: XenoArtifactEffectCreationGasPlasma
-      weight: 1.0 # Inferus - was 2, Funky #77
+      weight: 1.0 # Inferus - was 2
     - id: XenoArtifactEffectCreationGasTritium
-      weight: 0.5 # Inferus - was 2, Funky #77
+      weight: 0.5 # Inferus - was 2
     - id: XenoArtifactEffectCreationGasAmmonia
-      weight: 1.0 # Inferus - was 3, Funky #77
+      weight: 1.0 # Inferus - was 3
     - id: XenoArtifactEffectCreationGasFrezon
-      weight: 0.5 # Inferus - was 1, Funky #77
+      weight: 0.5 # Inferus - was 1
     - id: XenoArtifactEffectCreationGasNitrousOxide
-      weight: 1.0 # Inferus - was 4, Funky #77
+      weight: 1.0 # Inferus - was 4
     - id: XenoArtifactEffectCreationGasCarbonDioxide
-      weight: 1.0 # Inferus - was 4, Funky #77
+      weight: 1.0 # Inferus - was 4
 
     # End Inferus
-    # Start Inferus - Funky Station #77 artifact effect table splits and new effects
+    # Start Inferus - artifact effect table splits and new effects
     - id: XenoArtifactChemicalAluminiumPuddle
       weight: 1.0
     - id: XenoArtifactChemicalCarbonPuddle
@@ -348,17 +348,7 @@
       weight: 0.2
     - id: XenoArtifactEffectZleebSpawn
       weight: 0.05
-    - id: RandomFloraTree
-      weight: 5
-    - id: PottedPlant2
-      weight: 1
-    - id: MobMonkey
-      weight: 95.0
-    - id: MobGorilla
-      weight: 5.0
-    - id: MobGorilla
-      weight: 5.0
-    # End Inferus
+
 - type: entityTable
   id: XenoArtifactEffectsHandheldOnlyTable
   table: !type:GroupSelector
@@ -1511,7 +1501,7 @@
     maxIntensity: 1.5
     canCreateVacuum: false
     repeatable: true
-  - type: ExplosionEffect # Funky RMC Explosions
+  - type: ExplosionEffect # Funky
 
 - type: entity
   parent: BaseOneTimeXenoArtifactEffect
@@ -1521,12 +1511,12 @@
   - type: XAETriggerExplosives
   - type: Explosive
     deleteAfterExplosion: false
-    explosionType: Transparent # Funky RMC Explosions - was Default
+    explosionType: Transparent # Funky - was Default
     totalIntensity: 500
     intensitySlope: 2.5
     maxIntensity: 50
     repeatable: true
-  - type: ExplosionEffect # Funky RMC Explosions
+  - type: ExplosionEffect # Funky
 
 - type: entity
   parent: BaseXenoArtifactEffect
@@ -1581,7 +1571,7 @@
   - type: XAECreateGas
     gases:
       CarbonDioxide: 300
-# Start Inferus - Funky Station #77 new artifact effects definitions
+# Start Inferus - new artifact effects definitions
 - type: entity
   id: XenoArtifactChemicalAluminiumPuddle
   parent: BaseXenoArtifactEffect

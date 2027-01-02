@@ -115,7 +115,7 @@
 - type: entity
   parent: BaseDocumentPrinter
   id: DocumentPrinterXO
-  suffix: Executive Officer
+  suffix: Head of Personnel # inferus
   components:
   - type: Machine
     board: DocumentPrinterXOCircuitboard

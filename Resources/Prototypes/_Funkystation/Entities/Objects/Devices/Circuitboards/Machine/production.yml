@@ -28,9 +28,9 @@
 - type: entity
   parent: BaseMachineCircuitboard
   id: DocumentPrinterXOCircuitboard
-  suffix: XO
+  suffix: Head of Personnel
   name: Model XF-880 document printer machine board
-  description: A machine printed circuit board for a heavy-duty document printer. This one is tagged "XO".
+  description: A machine printed circuit board for a heavy-duty document printer. This one is tagged "HoP".
   components:
   - type: MachineBoard
     prototype: DocumentPrinterXO
